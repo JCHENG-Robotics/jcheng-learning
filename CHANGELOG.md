@@ -14,6 +14,25 @@ All notable changes to this project are documented here. Format based on
 
 ### Added
 
+- Own-real LeRobot v3 import: `jcheng-dataset import --source-class own-real`
+  decodes `videos/` streams with the optional `av` extra, converts
+  plugin-normalised `m100_100` joints to rad and the gripper to metres, writes
+  a per-episode `measurements.jsonl` (`GetBusServoState`), and records the
+  operator session, authorization reference, license and calibration.
+  `--dedup-images` drops frames whose images repeat a kept frame.
+- `piper_x` adapter profile 1.1.0: firmware command envelope for j4/j5/j6 and
+  the `top` / `left_wrist` capture cameras.
+- Episode-subset export: `jcheng-dataset convert --episodes` and
+  `export_native_dataset(episodes=..., repo_id=...)`; unknown, duplicate or
+  empty selections are rejected.
+- Formal M2 entry: `jcheng-train formal` with `jcheng.m2.train-config.v1`.
+  The config pins the dataset id and root hash and freezes the train and
+  validation episode lists. The runner refuses a mismatch, exports both splits
+  to LeRobot v3 and writes a train record with the config hash, split, exports
+  and checkpoint hashes. `--dry-run` validates without exporting or training.
+- `configs/m2/piper-x-own-real-v1.yaml`: 50 training episodes plus `ep_0050`
+  as the held-out episode over `own-real-piper_x-20261129-000004`, a dedup
+  import whose kept frames are re-timed on the 30 fps grid.
 - Isolated regression baseline: `uv sync --frozen --extra test` in a venv
   outside the repository, pyarrow 24.0.0 and 68 tests passed. The host
   interpreter had no project dependencies; no `pyproject.toml` or `uv.lock`

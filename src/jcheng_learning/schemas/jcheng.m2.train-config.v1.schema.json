@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jcheng-robotics.github.io/schemas/jcheng.m2.train-config.v1.schema.json",
+  "title": "jcheng.m2.train-config.v1",
+  "description": "Pre-registered formal M2 training configuration. Dataset content, weights and operator paths never appear here.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "dataset", "split", "training"],
+  "properties": {
+    "schema": {
+      "const": "jcheng.m2.train-config.v1"
+    },
+    "dataset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dataset_id", "root_sha256", "source_class", "profile"],
+      "properties": {
+        "dataset_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Native dataset id; the runner refuses a different dataset."
+        },
+        "root_sha256": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "description": "Pinned native root hash (SHA-256 of SHA256SUMS)."
+        },
+        "source_class": {
+          "enum": ["own-real", "public-real", "simulation", "synthetic"]
+        },
+        "profile": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Robot adapter profile id."
+        },
+        "export_mode": {
+          "enum": ["images", "videos"],
+          "default": "images"
+        }
+      }
+    },
+    "split": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["train_episodes", "validation_episodes"],
+      "properties": {
+        "train_episodes": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "validation_episodes": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "training": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "policy",
+        "batch_size",
+        "grad_accum",
+        "optimizer_updates",
+        "seed",
+        "job_name"
+      ],
+      "properties": {
+        "policy": {"type": "string", "minLength": 1},
+        "batch_size": {"type": "integer", "minimum": 1},
+        "grad_accum": {"type": "integer", "minimum": 1},
+        "optimizer_updates": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Optimizer updates; micro-batches = optimizer_updates * grad_accum."
+        },
+        "seed": {"type": "integer", "minimum": 0},
+        "job_name": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]*$",
+          "description": "Artifact and job prefix; no local paths or secrets."
+        },
+        "save_freq": {"type": "integer", "minimum": 1},
+        "num_workers": {"type": "integer", "minimum": 0}
+      }
+    }
+  }
+}

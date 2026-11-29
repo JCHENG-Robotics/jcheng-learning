@@ -111,6 +111,34 @@ uv run --extra lerobot jcheng-dataset convert /tmp/jcheng-m1/synthetic-armpi_ult
   --to lerobot --out /tmp/jcheng-m1-export --mode images
 ```
 
+按 episode id 导出子集（未知、重复或空选择会被拒绝）：
+`jcheng-dataset convert ... --episodes ep_0000,ep_0001`。
+
+正式 M2 使用预注册配置，并拒绝不匹配的数据集。训练 venv 请放在仓库外，
+避免仓库门禁扫描已安装的包：
+
+```bash
+export UV_PROJECT_ENVIRONMENT="$HOME/.cache/jcheng-learning/venv"
+uv sync --frozen --extra test --extra lerobot --extra video
+
+# 校验配置、dataset id、root hash 与冻结划分；不跑 GPU、不导出
+uv run jcheng-train formal \
+  --config configs/m2/piper-x-own-real-v1.yaml \
+  --dataset-root <native-dataset-root> --dry-run
+
+# 导出训练/留出集并训练（操作员运行，预算显式）
+uv run jcheng-train formal \
+  --config configs/m2/piper-x-own-real-v1.yaml \
+  --dataset-root <native-dataset-root> \
+  --work-dir <lerobot-export-dir> --out <artifact-dir>
+```
+
+正式入口会拒绝错误的 `dataset_id`、root hash、profile 或 source class，拒绝
+重叠或含未知 episode 的划分，以及 own-real 中非 `measured` 或
+`truth_source=bus_read` 的状态。train record 记录配置哈希、冻结划分、两份
+导出和 checkpoint 哈希。排练运行仍然可用：
+`jcheng-train rehearsal --train <lerobot-root> --out <dir>`。
+
 操作员运行的兼容性套件在 [compat/](compat/README.md)。
 
 ## 验证状态
@@ -119,11 +147,14 @@ uv run --extra lerobot jcheng-dataset convert /tmp/jcheng-m1/synthetic-armpi_ult
 |---|---|---|
 | 仓库门禁与单元测试通过 | Verified（L0/L1，2026-11-26） | [evidence/20261126_m1/](evidence/20261126_m1/README.md) |
 | M0 scaffold 与准入清单 | Verified（L0/L1，2026-11-26） | `evidence/20261126_scaffold/`；CI run 45733617970 |
-| 原生数据集 schema、校验器与 CLI | Verified（L1，2026-11-26） | `evidence/20261126_m1/`；M1 验收时 65 个测试（当前 68 个，含 M2 harness） |
+| 原生数据集 schema、校验器与 CLI | Verified（L1，2026-11-26） | `evidence/20261126_m1/`；M1 验收时 65 个测试（当前 83 个） |
+| own-real LeRobot v3 导入（视频解码、去重、measurements） | Verified（L1，2026-11-29） | `tests/test_own_real_import.py`；[evidence/20261129_m2-formal-entry/](evidence/20261129_m2-formal-entry/README.md) |
+| 正式 M2 配置、冻结划分与 dry-run | Verified（L1，2026-11-29） | `tests/test_m2_formal.py`；`configs/m2/piper-x-own-real-v1.yaml`；[evidence/20261129_m2-formal-entry/](evidence/20261129_m2-formal-entry/README.md) |
+| 正式 M2 数据集准入（51 集 own-real） | Verified（L1，2026-11-30） | 质量 `pass`，0 errors / 0 warnings；`evidence/20261129_m2-formal-entry/own-real-piper_x-20261129-000004.quality.json` |
 | 公开 LeRobot v3 导入与导出 | Verified（L1，2026-11-26） | pusht 206 eps/25,650 frames；SO-101 50 eps/11,939 frames；表格数据 round-trip 完全一致 |
 | 确定性合成转换 | Verified（L1，2026-11-26） | 相同 `root_sha256`；图像像素差 0 |
 | 17 类异常检测 | Verified（L1，2026-11-26） | `evidence/20261126_m1/anomaly-matrix.json` |
-| 离线训练与评估 | Unverified | 未实现（M2） |
+| 离线训练与评估 | Unverified | 正式 M2 CLI/配置已存在；尚无正式训练或评估运行 |
 | 策略推理意图 | Unverified | 未实现（M3） |
 | 硬件行为 | Unverified | 无 L5 会话；M1/M2 不接触机器人 |
 | M2.0 排练 harness（不是策略） | Verified（L1，2026-11-26） | `evidence/20261126_m2-rehearsal/`；`evidence/20261126_m2-mve0/` |

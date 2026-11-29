@@ -82,7 +82,8 @@
 
 ## 4.2 Post-M1 note
 
-Three M2 harness tests were added after this M1 snapshot (current suite: 68).
+Three M2 harness tests were added after this M1 snapshot. The suite is 83 tests
+as of 2026-11-29, including the own-real importer and formal M2 config checks.
 They exercise the `jcheng-train`/`jcheng-eval` modules without torch and are not
 an M1 claim. The M1 counts above remain the 2026-11-26 snapshot.
 

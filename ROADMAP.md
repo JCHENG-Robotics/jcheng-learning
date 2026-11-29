@@ -13,7 +13,9 @@
 | Validator, quality report and CLI | Complete (M1, 2026-11-26) | `src/jcheng_learning/validate/`; `evidence/20261126_m1/` |
 | LeRobot v3 reader, importer and exporter | Complete (M1, 2026-11-26) | pusht 206 eps/25,650 frames; SO-101 50 eps/11,939 frames; exact tabular round-trip |
 | M2.0 rehearsal harness (train/eval/policy card) | Complete (2026-11-26) | `evidence/20261126_m2-rehearsal/` |
-| M2 formal training and evaluation | Planned | — |
+| Formal M2 CLI, config and frozen split | Complete (2026-11-30): verified dry-run, no training | `configs/m2/piper-x-own-real-v1.yaml`; `tests/test_m2_formal.py`; `evidence/20261129_m2-formal-entry/` |
+| Accepted formal M2 dataset | Complete (2026-11-30): own-real, 51 eps / 25,541 frames, quality `pass` | `evidence/20261129_m2-formal-entry/own-real-piper_x-20261129-000004.quality.json` |
+| M2 formal training and evaluation | In progress (no run yet) | `configs/m2/piper-x-own-real-v1.yaml` |
 | Policy inference intent node | Planned (M3) | — |
 | Hardware acceptance | Not started (M4) | — |
 
@@ -23,7 +25,7 @@
 |---|---|---|---|---|
 | M0 | Repository scaffold and admission manifest | Complete (2026-11-26) | The document set, gate and CI `learning-gate` pass; the manifest claims no runtime surface | `evidence/20261126_scaffold/`; CI run 45733617970 |
 | M1 | Offline dataset infrastructure | Complete (2026-11-26) | Schema, adapters, validator, action-space mapping, provenance, offline pipeline and CLI are implemented; synthetic, pusht and SO-101 round-trips are recorded; no robot access | `evidence/20261126_m1/` |
-| M2 | Offline training and evaluation | In progress (M2.0 rehearsal) | A reproducible training run on external data with fixed seeds, an evaluation protocol and a hashed model artifact; no hardware | `evidence/20261126_m2-mve0/`; `evidence/20261126_m2-rehearsal/` |
+| M2 | Offline training and evaluation | In progress (M2.0 rehearsal + formal entry) | A reproducible training run on external data with fixed seeds, an evaluation protocol and a hashed model artifact; no hardware | `evidence/20261126_m2-mve0/`; `evidence/20261126_m2-rehearsal/` |
 | M3 | Policy inference intent node | Planned | A contract-first intent surface exists in `jcheng-interfaces`; mock integration proves lease, deadman and fail-closed behavior; no motion | — |
 | M4 | Supervised hardware acceptance | Planned | Every motion session is separately authorized; the system layer applies limits and the stop latch; L5 evidence is recorded | — |
 
@@ -52,21 +54,21 @@
 | M2 multi-seed stability | Complete (2026-11-26): seeds 0/1/2, fixed eval seed | `evidence/20261126_m2-sweep/` |
 | Benchmark suite proposal | Proposed (2026-11-26): draft L1/L4 suites validate with the benchmark loader | `docs/m2/BENCHMARK-PROPOSAL.md` |
 | Effective batch 64 on 6 GB | Complete (2026-11-26): batch 8 × accum 8, 20 updates, 3.75 GB | `evidence/20261126_m2-gradaccum/` |
-| own-real state-truth decision | Pending operator decision | — |
-| Evaluation protocol pre-registration | Pending | — |
-| Model-artifact and policy-card rules | Pending | — |
+| own-real state-truth decision | Complete (2026-11-29): `measured` + `bus_read` importer; duplicate images require `--dedup-images` | `src/jcheng_learning/lerobot/own_real.py`; `tests/test_own_real_import.py` |
+| Accepted training dataset | Complete (2026-11-30): `own-real-piper_x-20261129-000004`, quality `pass` (0 errors, 0 warnings) | `evidence/20261129_m2-formal-entry/own-real-piper_x-20261129-000004.quality.json` |
+| Evaluation protocol pre-registration | Complete (2026-11-26): frozen v1 | `docs/m2/EVAL.md` |
+| Model-artifact and policy-card rules | Complete (2026-11-26): weights outside git, hashed policy card | `evidence/20261126_m2-rehearsal/` |
 
 ## Next
 
-1. **M2 — offline training and evaluation.** Reproducible training configuration,
-   seed control, artifact hashing and an evaluation protocol on the operator
-   laptop. Start from the measured batch-8 envelope; no hardware.
-2. **Decide the training data.** Pick the first accepted dataset (source class,
-   `state.truth`, profile) and decide whether own-real recordings are in scope;
-   `state.truth=commanded` is degraded and cannot be presented as measured.
-3. **Pre-register the evaluation protocol.** Metrics, held-out episodes,
-   thresholds and failure semantics before any training run; formal evaluation
-   remains in `jcheng-benchmark`.
+1. **M2 — run the formal training.** The CLI, config, frozen split and dry-run
+   are ready (`jcheng-train formal --config configs/m2/piper-x-own-real-v1.yaml`).
+   A formal run needs explicit operator authorization and a GPU session; no
+   hardware motion is involved.
+2. **Evaluate the held-out episode.** Run `jcheng-eval` for the learning record;
+   formal acceptance remains in `jcheng-benchmark` with pre-registered suites.
+3. **Keep the split frozen.** A change to the dataset, split or budget needs a
+   new config version and a new train record; do not edit v1 in place.
 
 ## Out of scope
 

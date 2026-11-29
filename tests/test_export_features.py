@@ -1,3 +1,4 @@
+import sys
 from pathlib import Path
 
 import pytest
@@ -34,7 +35,7 @@ def test_feature_map_without_images():
     assert set(features) == {"observation.state", "action"}
 
 
-def test_export_without_lerobot_is_a_dependency_error(tmp_path):
+def test_export_without_lerobot_is_a_dependency_error(tmp_path, monkeypatch):
     root, _ = generate(
         root=tmp_path,
         profile_id="probe_2d",
@@ -44,5 +45,8 @@ def test_export_without_lerobot_is_a_dependency_error(tmp_path):
         seed=1,
         image_size=(8, 8),
     )
+    # Simulate a test-only environment even when the operator installed the
+    # optional lerobot extra in the same venv.
+    monkeypatch.setitem(sys.modules, "lerobot", None)
     with pytest.raises(DependencyError, match="lerobot"):
         export_native_dataset(root, tmp_path / "export", include_images=False)

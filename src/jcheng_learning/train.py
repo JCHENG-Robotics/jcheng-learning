@@ -1,53 +1,33 @@
-"""M2 offline training rehearsal harness.
+"""M2 offline training entry points.
 
-This module wraps the official ``lerobot-train`` CLI, records a reproducible
-run record and hashes the resulting checkpoint. It does not train on the robot
-and does not promote a policy.
+``rehearsal`` wraps the official ``lerobot-train`` on a short run and records a
+reproducible train record. ``formal`` runs a pre-registered M2 configuration:
+it refuses to start without a frozen split and a pinned dataset root hash, and
+records both the train and validation exports.
+
+Neither path trains on the robot or promotes a policy.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
-import subprocess
 import sys
-import time
-from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from .errors import DatasetError, UsageError
+from .errors import DatasetError, JchengError, UsageError
+from .formal import formal_plan, train_formal
 from .io.hashing import file_sha256
 from .lerobot import LeRobotV3Reader
-from .provenance import git_info, lock_sha256, repo_root
+from .provenance import git_info, lock_sha256
+from .training import (
+    checkpoint_dir,
+    checkpoint_hashes,
+    package_version,
+    run_lerobot_train,
+)
 from .version import __version__
-
-
-def _pkg_version(name: str) -> str:
-    try:
-        import importlib.metadata
-
-        return importlib.metadata.version(name)
-    except Exception:
-        return "unknown"
-
-
-def _checkpoint_dir(out: Path, steps: int) -> Path:
-    candidate = out / "checkpoints" / f"{steps:06d}" / "pretrained_model"
-    if candidate.is_dir():
-        return candidate
-    candidates = sorted(out.glob("checkpoints/*/pretrained_model"))
-    if not candidates:
-        raise DatasetError(f"no checkpoint under {out / 'checkpoints'}")
-    return candidates[-1]
-
-
-def _checkpoint_hashes(checkpoint: Path) -> dict[str, str]:
-    hashes: dict[str, str] = {}
-    for path in sorted(checkpoint.rglob("*")):
-        if path.is_file():
-            hashes[path.relative_to(checkpoint).as_posix()] = file_sha256(path)
-    return hashes
 
 
 def train_rehearsal(
@@ -71,61 +51,30 @@ def train_rehearsal(
             dataset_id = json.loads(provenance_path.read_text(encoding="utf-8"))["dataset_id"]
         except (json.JSONDecodeError, KeyError):
             pass
-    cameras = [key.split(".")[-1] for key in reader.image_keys]
-    if not cameras:
-        raise DatasetError("training dataset has no cameras")
-    rename_map = {
-        f"observation.images.{key}": f"observation.images.camera{index + 1}"
-        for index, key in enumerate(cameras)
-    }
-    empty_cameras = max(0, 3 - len(cameras))
     out = Path(out)
     if out.exists():
         raise DatasetError(f"output already exists: {out}")
-    out.parent.mkdir(parents=True, exist_ok=True)
-    executable = Path(sys.executable).with_name("lerobot-train")
-    lerobot_train = str(executable) if executable.is_file() else "lerobot-train"
-    command = [
-        lerobot_train,
-        f"--policy.path={policy_path}",
-        "--policy.repo_id=local/m2-rehearsal",
-        "--policy.push_to_hub=false",
-        f"--policy.empty_cameras={empty_cameras}",
-        "--policy.device=cuda",
-        f"--dataset.repo_id=local/{dataset_id}",
-        f"--dataset.root={train_root}",
-        f"--rename_map={json.dumps(rename_map, separators=(',', ':'))}",
-        f"--batch_size={batch_size}",
-        f"--accelerator.gradient_accumulation.steps={grad_accum}",
-        f"--steps={steps}",
-        "--num_workers=0",
-        f"--save_freq={steps}",
-        "--log_freq=1",
-        f"--output_dir={out}",
-        "--job_name=m2-rehearsal",
-        "--trackio.enable=false",
-        f"--seed={seed}",
-    ]
-    commit, dirty = git_info()
-    started = datetime.now(timezone.utc).isoformat()
-    started_monotonic = time.monotonic()
-    result = subprocess.run(
-        command,
-        cwd=str(repo_root()),
-        capture_output=True,
-        text=True,
-        timeout=timeout_s,
+    run = run_lerobot_train(
+        train_root=train_root,
+        out=out,
+        steps=steps,
+        batch_size=batch_size,
+        grad_accum=grad_accum,
+        seed=seed,
+        policy_path=policy_path,
+        job_name="m2-rehearsal",
+        dataset_repo_id=f"local/{dataset_id}",
+        policy_repo_id="local/m2-rehearsal",
+        timeout_s=timeout_s,
     )
-    duration = round(time.monotonic() - started_monotonic, 3)
-    out.mkdir(exist_ok=True)
-    log = out / "train.log"
-    log.write_text(result.stdout + result.stderr, encoding="utf-8")
+    commit, dirty = git_info()
     record: dict[str, Any] = {
         "schema": "jcheng.m2.train-record.v1",
+        "mode": "rehearsal",
         "tool": {
             "jcheng_learning": __version__,
-            "lerobot": _pkg_version("lerobot"),
-            "torch": _pkg_version("torch"),
+            "lerobot": package_version("lerobot"),
+            "torch": package_version("torch"),
             "git_commit": commit,
             "git_dirty": dirty,
             "lock_sha256": lock_sha256(),
@@ -138,10 +87,10 @@ def train_rehearsal(
             "profile": reader.robot_type,
             "episodes": reader.total_episodes,
             "frames": reader.total_frames,
-            "cameras": cameras,
+            "cameras": run["cameras"],
         },
         "run": {
-            "command": command,
+            "command": run["command"],
             "steps": steps,
             "micro_steps": steps,
             "optimizer_steps": steps // grad_accum,
@@ -150,33 +99,36 @@ def train_rehearsal(
             "effective_batch_size": batch_size * grad_accum,
             "seed": seed,
             "policy_path": policy_path,
-            "empty_cameras": empty_cameras,
-            "rename_map": rename_map,
-            "started_at": started,
-            "duration_s": duration,
-            "returncode": result.returncode,
-            "log": str(log),
+            "empty_cameras": run["empty_cameras"],
+            "rename_map": run["rename_map"],
+            "started_at": run["started_at"],
+            "duration_s": run["duration_s"],
+            "returncode": run["returncode"],
+            "log": run["log"],
         },
     }
-    if result.returncode != 0:
+    if run["returncode"] != 0:
         record["result"] = "fail"
-        record["error"] = (result.stderr or result.stdout)[-2000:]
-        (out / "train-record.json").write_text(
-            json.dumps(record, indent=2, sort_keys=True) + "\n", encoding="utf-8"
-        )
+        record["error"] = run["error"]
+        _write_record(out, record)
         raise DatasetError(
-            f"training rehearsal failed with exit {result.returncode}; see {log}"
+            f"training rehearsal failed with exit {run['returncode']}; "
+            f"see {run['log']}"
         )
-    checkpoint = _checkpoint_dir(out, steps)
+    checkpoint = checkpoint_dir(out, steps)
     record["result"] = "pass"
     record["checkpoint"] = {
         "path": str(checkpoint),
-        "files": _checkpoint_hashes(checkpoint),
+        "files": checkpoint_hashes(checkpoint),
     }
-    (out / "train-record.json").write_text(
+    _write_record(out, record)
+    return record
+
+
+def _write_record(out: Path, record: dict[str, Any]) -> None:
+    (Path(out) / "train-record.json").write_text(
         json.dumps(record, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
-    return record
 
 
 def _cmd_rehearsal(args: argparse.Namespace) -> int:
@@ -195,6 +147,30 @@ def _cmd_rehearsal(args: argparse.Namespace) -> int:
         grad_accum=args.grad_accum,
         seed=args.seed,
         policy_path=args.policy,
+    )
+    print(json.dumps(record, indent=2, sort_keys=True))
+    return 0
+
+
+def _cmd_formal(args: argparse.Namespace) -> int:
+    if args.dry_run:
+        plan = formal_plan(
+            config_path=Path(args.config),
+            dataset_root=Path(args.dataset_root),
+            work_dir=Path(args.work_dir) if args.work_dir else None,
+            verify=not args.no_verify,
+        )
+        print(json.dumps(plan, indent=2, sort_keys=True))
+        return 0
+    if not args.work_dir or not args.out:
+        raise UsageError("formal training requires --work-dir and --out")
+    record = train_formal(
+        config_path=Path(args.config),
+        dataset_root=Path(args.dataset_root),
+        work_dir=Path(args.work_dir),
+        out=Path(args.out),
+        verify=not args.no_verify,
+        timeout_s=args.timeout_s,
     )
     print(json.dumps(record, indent=2, sort_keys=True))
     return 0
@@ -220,14 +196,37 @@ def main(argv: list[str] | None = None) -> int:
     rehearsal.add_argument("--seed", type=int, default=0)
     rehearsal.add_argument("--policy", default="lerobot/smolvla_base")
     rehearsal.set_defaults(func=_cmd_rehearsal)
+
+    formal = sub.add_parser(
+        "formal", help="pre-registered M2 run over a native dataset"
+    )
+    formal.add_argument("--config", required=True, help="train-config v1 YAML")
+    formal.add_argument(
+        "--dataset-root", required=True, help="accepted native dataset root"
+    )
+    formal.add_argument(
+        "--work-dir", default=None, help="LeRobot export directory (must be empty)"
+    )
+    formal.add_argument("--out", default=None, help="artifact directory")
+    formal.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="validate config, dataset and split; do not export or train",
+    )
+    formal.add_argument(
+        "--no-verify",
+        action="store_true",
+        help="skip the full SHA256SUMS re-hash (not acceptance evidence)",
+    )
+    formal.add_argument(
+        "--timeout-s", type=int, default=43200, help="training timeout (default 12 h)"
+    )
+    formal.set_defaults(func=_cmd_formal)
     args = parser.parse_args(argv)
     try:
         return args.func(args)
-    except DatasetError as exc:
-        print(f"DatasetError: {exc}", file=sys.stderr)
-        return exc.exit_code
-    except UsageError as exc:
-        print(f"UsageError: {exc}", file=sys.stderr)
+    except JchengError as exc:
+        print(f"{type(exc).__name__}: {exc}", file=sys.stderr)
         return exc.exit_code
 
 

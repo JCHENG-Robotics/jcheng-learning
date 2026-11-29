@@ -30,6 +30,37 @@ def _version(name: str) -> str:
         return "unknown"
 
 
+def _source_class(val_root: Path) -> str | None:
+    provenance = Path(val_root) / "jcheng" / "provenance.json"
+    if not provenance.is_file():
+        return None
+    try:
+        payload = json.loads(provenance.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError):
+        return None
+    value = payload.get("source_class")
+    return str(value) if value else None
+
+
+def _limitations(source_class: str | None) -> list[str]:
+    items = [
+        "Teacher-forced offline action error; not closed-loop control.",
+        "No success rate, no hardware and no safety claim.",
+    ]
+    if source_class == "synthetic":
+        items.append(
+            "Synthetic training dataset; this is a pipeline rehearsal, not a useful policy."
+        )
+    elif source_class:
+        items.append(
+            f"Source class {source_class}; this JSON is a learning record, not "
+            "acceptance. Formal evaluation stays in jcheng-benchmark."
+        )
+    else:
+        items.append("Source class unknown; do not present this as a policy result.")
+    return items
+
+
 def _rename_cameras(sample: dict[str, Any], count: int) -> dict[str, Any]:
     result = dict(sample)
     image_keys = sorted(
@@ -138,6 +169,7 @@ def evaluate_checkpoint(
         "chunk_size": chunk,
         "action_dim": len(per_dim),
     }
+    source_class = _source_class(Path(val_root))
     payload: dict[str, Any] = {
         "schema": "jcheng.m2.eval.v1",
         "date": datetime.now(timezone.utc).isoformat(),
@@ -154,13 +186,10 @@ def evaluate_checkpoint(
             "info_sha256": file_sha256(Path(val_root) / "meta" / "info.json"),
             "features": sorted(info["features"]),
             "fps": fps,
+            "source_class": source_class,
         },
         "metrics": metrics,
-        "limitations": [
-            "Teacher-forced offline action error; not closed-loop control.",
-            "No success rate, no hardware and no safety claim.",
-            "Synthetic training dataset; this is a pipeline rehearsal, not a useful policy.",
-        ],
+        "limitations": _limitations(source_class),
     }
     out = Path(out)
     out.parent.mkdir(parents=True, exist_ok=True)

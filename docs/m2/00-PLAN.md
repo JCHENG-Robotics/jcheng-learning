@@ -97,3 +97,42 @@ seed 0 重跑得到相同的 `model.safetensors` 哈希与相同评估指标。�
 | 评测是 teacher-forced | 不能代表闭环 | 正式验收交给 benchmark / M4 监督会话 |
 | 训练数据未定 | M2 无法进入正式阶段 | 先接受 own-real 数据并确认 `bus_read` |
 | 评测后调参 | 指标不可信 | 协议冻结；变更需新协议版本并记录 |
+
+## 7. 正式 M2 入口（2026-11-29，未运行）
+
+正式路径与排练分开。排练接受任意 LeRobot v3 根目录；正式入口只接受
+`jcheng.m2.train-config.v1` 配置和已接受的 native 数据集。
+
+```bash
+# 仓库外 venv（门禁会扫描工作树，不扫描已安装包）
+export UV_PROJECT_ENVIRONMENT="$HOME/.cache/jcheng-learning/venv"
+uv sync --frozen --extra test --extra lerobot --extra video
+
+# 只校验，不导出、不训练
+uv run jcheng-train formal --config configs/m2/piper-x-own-real-v1.yaml \
+  --dataset-root <native-root> --dry-run
+
+# 导出训练/留出集并训练
+uv run jcheng-train formal --config configs/m2/piper-x-own-real-v1.yaml \
+  --dataset-root <native-root> --work-dir <export-root> --out <artifact-root>
+```
+
+首个配置：`configs/m2/piper-x-own-real-v1.yaml`。
+
+| 项 | 值 |
+|---|---|
+| 数据集 | `own-real-piper_x-20261129-000004`（去重导入，时间戳重采样） |
+| 规模 | 51 集 / 25,541 帧（`--dedup-images` 丢弃 586 个重复帧） |
+| 状态真值 | `measured` + `bus_read`；每集有 `measurements.jsonl` |
+| 划分 | `ep_0000`–`ep_0049` 训练（25,153 帧）；`ep_0050` 留出（388 帧） |
+| 预算 | batch 8 × grad-accum 8，1000 optimizer updates = 8000 micro-batches |
+| 产物 | `<artifact-root>` 下 train-record、日志和 checkpoint 哈希 |
+
+入口的 fail-closed 条件：配置 schema 违约、`dataset_id`/root hash/profile/
+source class 不符、own-real 非 `bus_read`、划分重叠或含未知 episode、输出或
+导出目录已存在。训练记录写入配置哈希、冻结划分、两份导出（含
+`meta/info.json` 哈希）和 checkpoint 哈希。
+
+当前状态：**验证型 dry-run 通过（完整 SHA256SUMS 复核），正式训练尚未运行**。
+运行正式训练需要单独的显式授权；训练指标仍不是验收，正式评测由
+`jcheng-benchmark` 按预注册 suite 执行。

@@ -120,6 +120,35 @@ uv run --extra lerobot jcheng-dataset convert /tmp/jcheng-m1/synthetic-armpi_ult
   --to lerobot --out /tmp/jcheng-m1-export --mode images
 ```
 
+Episode subsets are exported by id (unknown, duplicate or empty selections are
+rejected): `jcheng-dataset convert ... --episodes ep_0000,ep_0001`.
+
+Formal M2 uses a pre-registered config and refuses a mismatched dataset. Keep
+the training venv outside the repository so the repository gate does not scan
+installed packages:
+
+```bash
+export UV_PROJECT_ENVIRONMENT="$HOME/.cache/jcheng-learning/venv"
+uv sync --frozen --extra test --extra lerobot --extra video
+
+# Validate config, dataset id, root hash and frozen split; no GPU, no export
+uv run jcheng-train formal \
+  --config configs/m2/piper-x-own-real-v1.yaml \
+  --dataset-root <native-dataset-root> --dry-run
+
+# Export both splits and train (operator-run with an explicit budget)
+uv run jcheng-train formal \
+  --config configs/m2/piper-x-own-real-v1.yaml \
+  --dataset-root <native-dataset-root> \
+  --work-dir <lerobot-export-dir> --out <artifact-dir>
+```
+
+The formal entry rejects a wrong `dataset_id`, root hash, profile or source
+class, a split that overlaps or names unknown episodes, and own-real state that
+is not `measured` with `truth_source=bus_read`. The run record stores the config
+hash, the frozen split, both exports and the checkpoint hashes. A rehearsal run
+is still available: `jcheng-train rehearsal --train <lerobot-root> --out <dir>`.
+
 The operator-run compatibility suite is in [compat/](compat/README.md).
 
 ## Validation status
@@ -128,11 +157,14 @@ The operator-run compatibility suite is in [compat/](compat/README.md).
 |---|---|---|
 | Repository gate and unit tests pass | Verified (L0/L1, 2026-11-26) | [evidence/20261126_m1/](evidence/20261126_m1/README.md) |
 | M0 scaffold and admission manifest | Verified (L0/L1, 2026-11-26) | `evidence/20261126_scaffold/`; CI run 45733617970 |
-| Native dataset schema, validator and CLI | Verified (L1, 2026-11-26) | `evidence/20261126_m1/`; 65 tests at M1 acceptance (68 current, including M2 harness) |
+| Native dataset schema, validator and CLI | Verified (L1, 2026-11-26) | `evidence/20261126_m1/`; 65 tests at M1 acceptance (83 current) |
+| Own-real LeRobot v3 import (video decode, dedup, measurements) | Verified (L1, 2026-11-29) | `tests/test_own_real_import.py`; [evidence/20261129_m2-formal-entry/](evidence/20261129_m2-formal-entry/README.md) |
+| Formal M2 config, frozen split and dry-run | Verified (L1, 2026-11-29) | `tests/test_m2_formal.py`; `configs/m2/piper-x-own-real-v1.yaml`; [evidence/20261129_m2-formal-entry/](evidence/20261129_m2-formal-entry/README.md) |
+| Formal M2 dataset accepted (51 own-real episodes) | Verified (L1, 2026-11-30) | quality `pass`, 0 errors / 0 warnings; `evidence/20261129_m2-formal-entry/own-real-piper_x-20261129-000004.quality.json` |
 | Public LeRobot v3 import and export | Verified (L1, 2026-11-26) | pusht 206 eps/25,650 frames; SO-101 50 eps/11,939 frames; exact tabular round-trip |
 | Deterministic synthetic conversion | Verified (L1, 2026-11-26) | identical `root_sha256`; image pixel diff 0 |
 | 17-case anomaly detection | Verified (L1, 2026-11-26) | `evidence/20261126_m1/anomaly-matrix.json` |
-| Offline training and evaluation | Unverified | Not implemented (M2) |
+| Offline training and evaluation | Unverified | Formal M2 CLI/config exist; no formal training or evaluation run yet |
 | Policy inference intent | Unverified | Not implemented (M3) |
 | Hardware behavior | Unverified | No L5 session; M1/M2 never touch a robot |
 | M2.0 rehearsal harness (not a policy) | Verified (L1, 2026-11-26) | `evidence/20261126_m2-rehearsal/`; `evidence/20261126_m2-mve0/` |
