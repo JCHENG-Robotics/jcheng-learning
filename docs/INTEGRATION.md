@@ -56,9 +56,12 @@ Contract-first checklist for M3:
 2. ~~Update `capability.yaml` with explicit scopes, `max_rate_hz`,
    `deadman_ms` and a non-empty `runtime`.~~ Done (`intent_source`).
 3. ~~Update this document and `docs/ARCHITECTURE.md`.~~ Done.
-4. **Open:** prove the mock path (L2/L3): the system `SkillIntake` rejects
-   intent without a lease, drops stale input and clamps limits. The system and
-   the domain-42 relays are external to this repository.
+4. ~~Prove the mock path (L2): the system `SkillIntake` rejects intent without
+   a lease, drops stale input and clamps limits.~~ Done 2026-11-30 on a local
+   mock plant (16 intents → 85 bounded `JOINT_STEP`s, all `COMPLETED`; no
+   stale refusal; clean node shutdown). The intake and relays live in
+   `jcheng-system`/`jcheng-perception`; see
+   `evidence/20261130_m3-closed-loop/`.
 5. **Open:** only then request a supervised hardware session (L5), separately
    authorized.
 
@@ -104,7 +107,7 @@ What the system layer must do with learning intent:
 | M2 training | reproducible run record and hashed artifact |
 | M3 core (ROS-free) | `tests/test_m3_inference_core.py`; `docs/m3/00-PLAN.md` |
 | M3 Jazzy node | `ros2_ws/src/jcheng_learning_inference/test/test_node.py`; `ros-jazzy` CI; `docs/m3/01-NODE.md` |
-| M3 mock integration | rejection, stale-input and deadman scenarios |
+| M3 mock closed loop | `evidence/20261130_m3-closed-loop/`; 85 `COMPLETED` `JOINT_STEP`s; not policy quality or hardware |
 | M4 hardware | separately authorized L5 session with system limits active |
 
 No hardware claim is valid before M4. Synthetic or mock results are never

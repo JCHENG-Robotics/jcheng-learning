@@ -1,0 +1,7 @@
+<frozen runpy>:128: RuntimeWarning: 'jcheng_runtime.node' found in sys.modules after import of package 'jcheng_runtime', but prior to execution of 'jcheng_runtime.node'; this may result in unpredictable behaviour
+[INFO] [1796039505.945802720] [jcheng_runtime]: teleop simulation bridge enabled: runtime on its domain, bridge on domain 43 (test-only)
+[INFO] [1796039505.946334003] [jcheng_runtime]: skill intake enabled: allowed models=sha256:29de9ffe7a402e113b93d0ac3a0a1452f215b497c5c1067f4f9dfcf355b25ec4
+[INFO] [1796039505.995975489] [jcheng_runtime]: M5.1 runtime started: Mock hardware only, no vendor command publisher
+Exception in thread Thread-1 (spin):
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/threading.py", line 1073, in _bootstrap_inner

@@ -25,9 +25,10 @@
 | Isolated environment regression baseline | Complete, L1 (2026-11-27) | `docs/REGRESSION-20261127.md`; 68 tests, gate OK |
 | M3 inference wrapper plan (ROS 2 Jazzy) | Documented (2026-11-28); implemented (2026-11-30) | `docs/ARCHITECTURE.md` §4; `ros2_ws/src/jcheng_learning_inference/` |
 | M3 ROS-free inference core | Complete (2026-11-30): fail-closed proposal path, 32 tests; no topic, DDS, lease or model load | `tests/test_m3_inference_core.py`; `docs/m3/00-PLAN.md` |
-| M3 Jazzy inference node | Complete (2026-11-30): publishes `/jcheng/intent/skill` on domain 42; no lease, consumer or hardware | `ros2_ws/src/jcheng_learning_inference/`; `docs/m3/01-NODE.md` |
+| M3 Jazzy inference node | Complete (2026-11-30): publishes `/jcheng/intent/skill` on domain 42; no lease or hardware; executor concurrency fixed and tested | `ros2_ws/src/jcheng_learning_inference/`; `docs/m3/01-NODE.md` |
+| M3 mock closed loop (intent → system intake) | Complete, L2 (2026-11-30): sim plant + formal checkpoint; 85 bounded `JOINT_STEP`s all `COMPLETED`; integration only | `evidence/20261130_m3-closed-loop/` |
 | Contract pin `jcheng-interfaces` `>=0.5,<0.6` | Complete (2026-11-30) | `capability.yaml`; `tests/test_contract.py` |
-| Policy inference intent node | Planned (M3) | — |
+| Production intent deployment (domain-42 relays, systemd) | Planned (M3) | — |
 | Hardware acceptance | Not started (M4) | — |
 
 ## Milestones
@@ -37,7 +38,7 @@
 | M0 | Repository scaffold and admission manifest | Complete (2026-11-26) | The document set, gate and CI `learning-gate` pass; the manifest claims no runtime surface | `evidence/20261126_scaffold/`; CI run 45733617970 |
 | M1 | Offline dataset infrastructure | Complete (2026-11-26) | Schema, adapters, validator, action-space mapping, provenance, offline pipeline and CLI are implemented; synthetic, pusht and SO-101 round-trips are recorded; no robot access | `evidence/20261126_m1/` |
 | M2 | Offline training and evaluation | In progress (formal run complete; benchmark gate inconclusive) | A reproducible training run on external data with fixed seeds, an evaluation protocol and a hashed model artifact; no hardware | `evidence/20261126_m2-mve0/`; `evidence/20261126_m2-rehearsal/`; `evidence/20261130_m2-formal-train/`; `evidence/20261130_m2-acceptance/` |
-| M3 | Policy inference intent node | In progress: node publishes SkillIntent (2026-11-30); system intake and mock integration pending | A contract-first intent surface exists in `jcheng-interfaces`; mock integration proves lease, deadman and fail-closed behavior; no motion | `docs/ARCHITECTURE.md` §4; `ros2_ws/src/jcheng_learning_inference/`; `docs/m3/00-PLAN.md`; `docs/m3/01-NODE.md` |
+| M3 | Policy inference intent node | In progress: node publishes SkillIntent and the mock closed loop runs (2026-11-30); production relays/deployment pending | A contract-first intent surface exists in `jcheng-interfaces`; mock integration proves lease, deadman and fail-closed behavior; no motion | `docs/ARCHITECTURE.md` §4; `ros2_ws/src/jcheng_learning_inference/`; `docs/m3/00-PLAN.md`; `docs/m3/01-NODE.md`; `evidence/20261130_m3-closed-loop/` |
 | M4 | Supervised hardware acceptance | Planned | Every motion session is separately authorized; the system layer applies limits and the stop latch; L5 evidence is recorded | — |
 
 ## M1 scope (delivered)

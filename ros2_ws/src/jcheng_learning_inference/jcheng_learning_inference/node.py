@@ -10,12 +10,19 @@ from __future__ import annotations
 
 import io
 import sys
+import threading
 import uuid
 from typing import Any
 
 import rclpy
 from builtin_interfaces.msg import Time
 from jcheng_interfaces.msg import ContractVersion, RobotState, SkillIntent
+from rclpy._rclpy_pybind11 import RCLError  # no public rclpy alias
+from rclpy.callback_groups import (
+    MutuallyExclusiveCallbackGroup,
+    ReentrantCallbackGroup,
+)
+from rclpy.executors import ExternalShutdownException, MultiThreadedExecutor
 from rclpy.node import Node
 from rclpy.qos import (
     DurabilityPolicy,
@@ -43,6 +50,10 @@ CONTRACT_MAJOR = 0
 CONTRACT_MINOR = 1
 CONTRACT_PATCH = 0
 INTENT_TOPIC = "/jcheng/intent/skill"
+# One thread for the inference tick and one for the subscriptions. The model
+# call blocks for 0.3-0.8 s on the operator GPU; sharing a single thread
+# starves the observation callbacks and the next tick sees a stale cache.
+EXECUTOR_THREADS = 2
 
 
 def _stamp_ns(stamp: Any) -> int:
@@ -161,42 +172,96 @@ class InferenceNode(Node):
             reliability=ReliabilityPolicy.BEST_EFFORT,
             durability=DurabilityPolicy.VOLATILE,
         )
-        self._publisher = self.create_publisher(SkillIntent, INTENT_TOPIC, qos)
-        self.create_subscription(
-            RobotState, state_topic, self._on_state, qos
-        )
-        self.create_subscription(
-            CompressedImage, top_topic, self._on_top, qos
-        )
-        self.create_subscription(
-            CompressedImage, wrist_topic, self._on_wrist, qos
-        )
+        # Subscriptions and the inference tick live in separate callback
+        # groups so a multi-threaded executor can keep draining observations
+        # while the policy runs. The tick group is reentrant on purpose: a
+        # mutually exclusive timer stays "ready" while its group is busy, so
+        # the other executor thread spins on the wait set and starves the
+        # inference thread. The non-blocking lock below is the serialization
+        # point; a timer that fires during an inference returns immediately.
+        self._observation_group = MutuallyExclusiveCallbackGroup()
+        self._tick_group = ReentrantCallbackGroup()
+        self._cache_lock = threading.Lock()
+        self._tick_lock = threading.Lock()
         self._state: RobotState | None = None
         self._top: CompressedImage | None = None
         self._wrist: CompressedImage | None = None
+        self._publisher = self.create_publisher(SkillIntent, INTENT_TOPIC, qos)
+        self.create_subscription(
+            RobotState,
+            state_topic,
+            self._on_state,
+            qos,
+            callback_group=self._observation_group,
+        )
+        self.create_subscription(
+            CompressedImage,
+            top_topic,
+            self._on_top,
+            qos,
+            callback_group=self._observation_group,
+        )
+        self.create_subscription(
+            CompressedImage,
+            wrist_topic,
+            self._on_wrist,
+            qos,
+            callback_group=self._observation_group,
+        )
         self._seq = 0
         # Slightly slower than the cap so timer jitter cannot trip the core rate.
         self._timer = self.create_timer(
-            1.05 / float(settings.max_rate_hz), self._tick
+            1.05 / float(settings.max_rate_hz),
+            self._tick,
+            callback_group=self._tick_group,
         )
 
     # ---- subscriptions -------------------------------------------------
 
     def _on_state(self, message: RobotState) -> None:
-        self._state = message
+        with self._cache_lock:
+            self._state = message
 
     def _on_top(self, message: CompressedImage) -> None:
-        self._top = message
+        with self._cache_lock:
+            self._top = message
 
     def _on_wrist(self, message: CompressedImage) -> None:
-        self._wrist = message
+        with self._cache_lock:
+            self._wrist = message
+
+    def _latest(
+        self,
+    ) -> tuple[RobotState | None, CompressedImage | None, CompressedImage | None]:
+        """Return one consistent snapshot of the three cached messages."""
+        with self._cache_lock:
+            return self._state, self._top, self._wrist
+
+    # ---- logging -------------------------------------------------------
+
+    def _warn(self, message: str) -> None:
+        """Log only while the context is valid; rosout dies with it."""
+        if rclpy.ok(context=self.context):
+            self.get_logger().warning(message, throttle_duration_sec=2.0)
 
     # ---- timer ---------------------------------------------------------
 
     def _tick(self) -> None:
-        state = self._state
-        top = self._top
-        wrist = self._wrist
+        # The lock is the serialization point: a timer that fires during an
+        # inference skips this tick instead of running a second policy.
+        if not self._tick_lock.acquire(blocking=False):
+            return
+        try:
+            self._tick_once()
+        finally:
+            self._tick_lock.release()
+
+    def _tick_once(self) -> None:
+        if not rclpy.ok(context=self.context):
+            # An external shutdown (SIGINT/SIGTERM) invalidates the context.
+            # Do not start an inference or touch the publisher afterwards.
+            return
+        state, top, wrist = self._latest()
         if state is None or top is None or wrist is None:
             return
         if not state.fresh:
@@ -219,15 +284,10 @@ class InferenceNode(Node):
             )
             images = {"top": _decode_image(top), "left_wrist": _decode_image(wrist)}
         except InferenceRefused as exc:
-            self.get_logger().warning(
-                f"observation refused: {exc}", throttle_duration_sec=2.0
-            )
+            self._warn(f"observation refused: {exc}")
             return
         except Exception as exc:  # decode failure is external data
-            self.get_logger().warning(
-                f"observation decode failed: {type(exc).__name__}: {exc}",
-                throttle_duration_sec=2.0,
-            )
+            self._warn(f"observation decode failed: {type(exc).__name__}: {exc}")
             return
 
         observation = make_observation(
@@ -239,9 +299,13 @@ class InferenceNode(Node):
         try:
             proposal = self.core.propose(observation, now_ns=now_ns)
         except InferenceRefused as exc:
-            self.get_logger().warning(
-                f"intent refused: {exc}", throttle_duration_sec=2.0
-            )
+            self._warn(f"intent refused: {exc}")
+            return
+
+        # The inference above can take most of a second. A shutdown received
+        # meanwhile must not turn into a publish on an invalid context; the
+        # intent is dropped and the system deadman stays the only stop path.
+        if not rclpy.ok(context=self.context):
             return
 
         try:
@@ -259,9 +323,7 @@ class InferenceNode(Node):
                 chain_id=self.chain_id,
             )
         except InferenceRefused as exc:
-            self.get_logger().warning(
-                f"intent body refused: {exc}", throttle_duration_sec=2.0
-            )
+            self._warn(f"intent body refused: {exc}")
             return
 
         message = SkillIntent()
@@ -299,20 +361,43 @@ class InferenceNode(Node):
         message.max_velocity_rad_s = float(body["max_velocity_rad_s"])
         message.duration_s = float(body["duration_s"])
         message.require_measured_state = bool(body["require_measured_state"])
-        self._publisher.publish(message)
+        try:
+            self._publisher.publish(message)
+        except RCLError as exc:  # shutdown between the check and the write
+            self._warn(f"intent publish dropped: {exc}")
+            return
         self._seq += 1
-        self.get_logger().info(
-            f"published SkillIntent seq={message.seq} steps={message.steps}",
-            throttle_duration_sec=5.0,
-        )
+        if rclpy.ok(context=self.context):
+            self.get_logger().info(
+                f"published SkillIntent seq={message.seq} steps={message.steps}",
+                throttle_duration_sec=5.0,
+            )
+
+
+def build_executor(node: Node) -> MultiThreadedExecutor:
+    """Build the executor shared by ``main`` and the concurrency tests.
+
+    Two threads are enough: one owns the long inference tick and the other
+    keeps the observation subscriptions drained while the model runs.
+    """
+    executor = MultiThreadedExecutor(
+        num_threads=EXECUTOR_THREADS, context=node.context
+    )
+    executor.add_node(node)
+    return executor
 
 
 def main(args: list[str] | None = None) -> int:
     rclpy.init(args=args)
     node: InferenceNode | None = None
+    executor: MultiThreadedExecutor | None = None
     try:
         node = InferenceNode()
-        rclpy.spin(node)
+        executor = build_executor(node)
+        executor.spin()
+    except (KeyboardInterrupt, ExternalShutdownException):
+        # SIGINT/SIGTERM during inference is a normal operator stop.
+        pass
     except InferenceRefused as exc:
         print(f"inference node refused to start: {exc}", file=sys.stderr)
         return 1
@@ -320,11 +405,20 @@ def main(args: list[str] | None = None) -> int:
         print(f"inference node dependency missing: {exc}", file=sys.stderr)
         return 1
     finally:
+        if executor is not None:
+            try:
+                # Wait for an in-flight tick before destroying its node; the
+                # shutdown path must never mask the original failure.
+                executor.shutdown()
+            except Exception:
+                pass
         if node is not None:
-            node.destroy_node()
-        if rclpy.ok():
-            rclpy.shutdown()
+            try:
+                node.destroy_node()
+            except Exception:
+                pass
+        rclpy.try_shutdown()
     return 0
 
 
-__all__ = ["InferenceNode", "main"]
+__all__ = ["InferenceNode", "build_executor", "main"]
