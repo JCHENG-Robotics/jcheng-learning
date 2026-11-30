@@ -43,8 +43,14 @@ jobs:
       - name: Install Python dependencies
         shell: bash
         run: |
-          python3 -m pip install --quiet --no-cache-dir numpy PyYAML Pillow pytest
-          python3 -m pip install --quiet --no-deps -e .
+          export DEBIAN_FRONTEND=noninteractive
+          if ! python3 -m pip --version >/dev/null 2>&1; then
+            apt-get update
+            apt-get install -y --no-install-recommends python3-pip
+          fi
+          python3 -m pip install --quiet --no-cache-dir --break-system-packages \
+            numpy PyYAML Pillow pytest
+          python3 -m pip install --quiet --no-deps --break-system-packages -e .
       - name: Build interfaces and node
         shell: bash
         run: |
