@@ -36,9 +36,12 @@ for f in \
   docs/m1/04-DATA-CONTRACT.md \
   docs/m2/00-PLAN.md \
   docs/m2/EVAL.md \
+  docs/m2/EVAL-v2.md \
+  docs/m2/DIAGNOSTICS.md \
   docs/m2/BENCHMARK-PROPOSAL.md \
   docs/m2/suites/m2-rehearsal-action-error-v1.yaml \
   docs/m2/suites/m2-action-error-v1.yaml \
+  docs/m2/suites/m2-action-error-v2.yaml \
   docs/m3/00-PLAN.md \
   docs/m3/01-NODE.md \
   pyproject.toml \

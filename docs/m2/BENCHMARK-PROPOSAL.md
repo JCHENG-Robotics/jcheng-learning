@@ -76,9 +76,23 @@ benchmark 还会给出 `count/p50/p95/max/min`；它们与 learning 的聚合口
 `inconclusive`（suite 无阈值，退出码 2），这是设计预期；报告在
 `evidence/20261126_m2-sweep/benchmark-rehearsal-report.{json,md}`。
 
+2026-11-30 正式运行：`m2-action-error-v1` 已用真实 harness 跑过正式留出集
+（388 帧，suite SHA-256 `2f9f1237…`，dataset SHA-256 `0c557513…`），结果
+`inconclusive`（无阈值，退出码 2），报告在
+`evidence/20261130_m2-formal-train/benchmark-report.json`。阈值仍未注册；
+下一次留出采集前必须在新 suite 版本中预注册，不能补到本次结果上。
+
+2026-11-30 预注册 v2：新增 [EVAL-v2.md](EVAL-v2.md) 与
+[suites/m2-action-error-v2.yaml](suites/m2-action-error-v2.yaml)。门禁改为
+chunk step 0 的 `action_mae_first_step` 均值 ≤ 1°
+（0.017453292519943295 rad），依据槽位 0.12 × 0.10 m、每侧 10 mm 余量和
+0.6 m 有效力臂；**不引用** 2026-11-30 的 0.1680 rad。v2 只用于下一次新采集
+的留出集，不得回测旧数据；`ep_0050` 不得复用。
+
 ## 6. 未决问题
 
-- 正式阈值取多少？必须先有 own-real 留出集和任务定义，不能凭合成数据定。
+- 正式阈值（v2）已注册为首步 MAE ≤1°；采集前需实测槽位、商品包络和
+  有效力臂，确认 0.6 m 假设；若不符，必须在采集前升级 v3 并收紧阈值。
 - 是否要求 per-joint 阈值？v1 只做整体 MAE/RMSE。
 - 是否要求闭环成功率？M2 不要求；闭环留给 M4 受监督会话。
 - 多 seed 是否各跑一个 suite？建议正式验收固定训练 seed，并附多 seed

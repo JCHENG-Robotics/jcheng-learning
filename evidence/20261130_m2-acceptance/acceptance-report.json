@@ -1,0 +1,77 @@
+{
+  "date": "2026-11-30",
+  "limitations": [
+    "Teacher-forced offline action error only; no closed-loop control, success rate, safety or hardware claim.",
+    "One operator, one PiPER X cell and one temporal holdout episode; no cross-cell or generalization claim.",
+    "No threshold was pre-registered before the held-out data was captured, so the benchmark result is inconclusive and the policy quality is unverified.",
+    "The mean error is not a uniform fit: p95 action_mae is 0.5563 rad against a 0.1680 rad mean.",
+    "Datasets, exports and weights stay outside the repository; only summaries, hashes and metric rows are checked in."
+  ],
+  "lockfile": "uv.lock sha256:1930bf12e4e38b3f540f266e7d0491eb9aede50fc54457b08db5be2f89c76865; capability contract sha256:8bc92d18a503ec54db443596eec232b5117f4c6d510f7493d4e107b93a5d3358",
+  "metrics": {
+    "action_dim": 7,
+    "action_mae_rad": 0.16799572778960678,
+    "action_rmse_rad": 0.2557268961687985,
+    "benchmark_exit_code": 2,
+    "benchmark_result": "inconclusive",
+    "checkpoint_sha256": "sha256:29de9ffe7a402e113b93d0ac3a0a1452f215b497c5c1067f4f9dfcf355b25ec4",
+    "chunk_size": 50,
+    "dataset_quality_errors": 0,
+    "dataset_quality_warnings": 0,
+    "dataset_root_sha256": "sha256:262318c97331a89ed7161b5d3d438cb4cf4bf4e9c0c6398421739834baf36859",
+    "first_duration_s": 6498.117,
+    "n_samples": 388,
+    "optimizer_updates": 1000,
+    "rerun_checkpoint_equal": true,
+    "rerun_duration_s": 6503.513,
+    "training_micro_batches": 8000
+  },
+  "operator": "JerichoCheng",
+  "result": "inconclusive",
+  "reviewer": "pending",
+  "scenarios": [
+    {
+      "evidence": "evidence/20261129_m2-formal-entry/own-real-piper_x-20261129-000004.quality.json",
+      "id": "m2-dataset-admission",
+      "level": "L1",
+      "notes": "0 errors / 0 warnings; 51 episodes / 25,541 frames; own-real with state.truth_source=bus_read.",
+      "result": "pass"
+    },
+    {
+      "evidence": "evidence/20261130_m2-formal-train/train-record.json",
+      "id": "m2-formal-training",
+      "level": "L1",
+      "notes": "8000 micro-batches / 1000 optimizer updates at grad-accum 8, seed 0; checkpoint 008000 hashed.",
+      "result": "pass"
+    },
+    {
+      "evidence": "evidence/20261130_m2-acceptance/reproducibility.json",
+      "id": "m2-training-reproducibility",
+      "level": "L1",
+      "notes": "Same train-record structure and training parameters on a seed-0 rerun; checkpoint weights are bit-identical.",
+      "result": "pass"
+    },
+    {
+      "evidence": "evidence/20261130_m2-formal-train/eval.json",
+      "id": "m2-held-out-evaluation",
+      "level": "L1",
+      "notes": "Teacher-forced over 388 held-out frames, 7 dimensions, chunk 50, seed 0; no NaN/Inf. Not a policy-quality result.",
+      "result": "pass"
+    },
+    {
+      "evidence": "evidence/20261130_m2-formal-train/benchmark-report.json",
+      "id": "m2-benchmark-replay",
+      "level": "L4",
+      "notes": "m2-action-error-v1 registers no thresholds; the harness exits 2 and the result is informational.",
+      "result": "inconclusive"
+    },
+    {
+      "evidence": "tests/test_no_hardware.py",
+      "id": "m2-no-hardware",
+      "level": "L0",
+      "notes": "No device access, DDS domain, lease or motion path; no robot was contacted.",
+      "result": "pass"
+    }
+  ],
+  "schema_version": 1
+}

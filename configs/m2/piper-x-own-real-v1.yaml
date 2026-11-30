@@ -1,0 +1,90 @@
+# Formal M2 training configuration v1 (pre-registered).
+#
+# Dataset: 51 operator-recorded PiPER teach episodes imported from the Orin
+# capture stack as own-real (2026-11-29/30). The dedup import dropped 586
+# repeated frames (DQ-I08 flags duplicate images) and re-timed the kept frames
+# on the nominal 30 fps grid, leaving 51 episodes / 25,541 frames at low jitter.
+# state.truth=measured and truth_source=bus_read; the validator rejects the
+# dataset otherwise.
+#
+# Split: episodes are frozen here before any training run. ep_0050 is the
+# temporal holdout and is never trained on. Changing this split requires a new
+# config version, not an edit in place.
+#
+# Budget: 1000 optimizer updates x grad-accum 8 = 8000 micro-batches at batch 8
+# (effective batch 64), about 2.5 passes over the 25,153 training frames. This
+# is a provisional v1 budget, not a tuning result; the evaluation protocol in
+# docs/m2/EVAL.md is frozen independently.
+#
+# The dataset root hash is SHA-256 of the native SHA256SUMS file. The runner
+# re-hashes the tree by default and refuses a mismatch.
+schema: jcheng.m2.train-config.v1
+dataset:
+  dataset_id: own-real-piper_x-20261129-000004
+  root_sha256: sha256:262318c97331a89ed7161b5d3d438cb4cf4bf4e9c0c6398421739834baf36859
+  source_class: own-real
+  profile: piper_x
+  export_mode: images
+split:
+  train_episodes:
+    - ep_0000
+    - ep_0001
+    - ep_0002
+    - ep_0003
+    - ep_0004
+    - ep_0005
+    - ep_0006
+    - ep_0007
+    - ep_0008
+    - ep_0009
+    - ep_0010
+    - ep_0011
+    - ep_0012
+    - ep_0013
+    - ep_0014
+    - ep_0015
+    - ep_0016
+    - ep_0017
+    - ep_0018
+    - ep_0019
+    - ep_0020
+    - ep_0021
+    - ep_0022
+    - ep_0023
+    - ep_0024
+    - ep_0025
+    - ep_0026
+    - ep_0027
+    - ep_0028
+    - ep_0029
+    - ep_0030
+    - ep_0031
+    - ep_0032
+    - ep_0033
+    - ep_0034
+    - ep_0035
+    - ep_0036
+    - ep_0037
+    - ep_0038
+    - ep_0039
+    - ep_0040
+    - ep_0041
+    - ep_0042
+    - ep_0043
+    - ep_0044
+    - ep_0045
+    - ep_0046
+    - ep_0047
+    - ep_0048
+    - ep_0049
+  validation_episodes:
+    - ep_0050
+training:
+  policy: lerobot/smolvla_base
+  batch_size: 8
+  grad_accum: 8
+  optimizer_updates: 1000
+  seed: 0
+  job_name: m2-formal-piper-x-v1
+  save_freq: 2000
+  num_workers: 0

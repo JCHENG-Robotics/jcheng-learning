@@ -19,7 +19,7 @@ import numpy as np
 
 from ..errors import DatasetError, DependencyError
 from ..io.hashing import file_sha256, root_hash
-from ..native import NativeDatasetReader
+from ..native import Episode, NativeDatasetReader
 from ..profiles import load_profile
 from ..validate import validate_dataset
 from .features import feature_map, feature_rename_map
@@ -33,6 +33,7 @@ class ExportResult:
     frames: int
     dropped_frames: int
     lerobot_version: str
+    episode_ids: tuple[str, ...] = ()
 
 
 def _lerobot():
@@ -59,11 +60,16 @@ def export_native_dataset(
     mode: str = "images",
     include_images: bool = True,
     sample_policy: str = "strict",
+    episodes: list[str] | None = None,
+    repo_id: str | None = None,
+    verify: bool = True,
+    validate_source: bool = True,
 ) -> ExportResult:
     if sample_policy != "strict":
         raise DatasetError("only --sample-policy strict is implemented")
-    reader = NativeDatasetReader(source)
+    reader = NativeDatasetReader(source, verify=verify)
     manifest = reader.manifest
+    selected = _select_episodes(list(reader.episodes()), episodes)
     profile = load_profile(str(manifest["robot"]["adapter_id"]))
     fps = int(manifest["timing"]["nominal_fps"])
     out = Path(out)
@@ -82,7 +88,7 @@ def export_native_dataset(
     tmp_root = tmp_parent / "lerobot"
     try:
         ds = LeRobotDataset.create(
-            repo_id=f"local/{reader.dataset_id}",
+            repo_id=repo_id or f"local/{reader.dataset_id}",
             fps=fps,
             features=features,
             root=tmp_root,
@@ -91,8 +97,8 @@ def export_native_dataset(
         )
         dropped = 0
         exported_frames = 0
-        native_frames = sum(len(episode.frames) for episode in reader.episodes())
-        for episode in reader.episodes():
+        native_frames = sum(len(episode.frames) for episode in selected)
+        for episode in selected:
             episode_frames = 0
             for frame_index, frame in enumerate(episode.frames):
                 if not frame.get("valid", True):
@@ -121,7 +127,7 @@ def export_native_dataset(
 
         info_path = tmp_root / "meta" / "info.json"
         info = json.loads(info_path.read_text(encoding="utf-8"))
-        if int(info.get("total_episodes", -1)) != len(reader.manifest["episodes"]):
+        if int(info.get("total_episodes", -1)) != len(selected):
             raise DatasetError("LeRobot episode count does not match the native dataset")
         if int(info.get("total_frames", -1)) != exported_frames:
             raise DatasetError("LeRobot frame count does not match the export")
@@ -131,10 +137,12 @@ def export_native_dataset(
         (sidecar / "provenance.json").write_text(
             (source / "provenance.json").read_text(encoding="utf-8"), encoding="utf-8"
         )
-        report = validate_dataset(source).to_dict()
-        (sidecar / "quality.json").write_text(
-            json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8"
-        )
+        if validate_source:
+            report = validate_dataset(source).to_dict()
+            (sidecar / "quality.json").write_text(
+                json.dumps(report, indent=2, sort_keys=True) + "\n",
+                encoding="utf-8",
+            )
         export_record = {
             "schema": "jcheng.lerobot-export.v1",
             "lerobot_version": _lerobot_version(),
@@ -147,6 +155,9 @@ def export_native_dataset(
             "mode": mode,
             "include_images": include_images,
             "sample_policy": sample_policy,
+            "repo_id": repo_id or f"local/{reader.dataset_id}",
+            "episodes": [episode.episode_id for episode in selected],
+            "source_validated": validate_source,
             "dropped_frames": dropped,
             "time_compression": (
                 exported_frames / native_frames if native_frames else 0.0
@@ -163,11 +174,31 @@ def export_native_dataset(
         return ExportResult(
             root=out,
             dataset_id=reader.dataset_id,
-            episodes=len(reader.manifest["episodes"]),
+            episodes=len(selected),
             frames=exported_frames,
             dropped_frames=dropped,
             lerobot_version=_lerobot_version(),
+            episode_ids=tuple(episode.episode_id for episode in selected),
         )
     finally:
         if tmp_parent.exists():
             shutil.rmtree(tmp_parent, ignore_errors=True)
+
+
+def _select_episodes(
+    available: list[Episode], episodes: list[str] | None
+) -> list[Episode]:
+    """Return *available* in the requested order, or all episodes when unset."""
+
+    if episodes is None:
+        return available
+    wanted = [str(episode_id) for episode_id in episodes]
+    if not wanted:
+        raise DatasetError("episode selection is empty")
+    if len(set(wanted)) != len(wanted):
+        raise DatasetError("episode selection contains duplicates")
+    by_id = {episode.episode_id: episode for episode in available}
+    missing = [episode_id for episode_id in wanted if episode_id not in by_id]
+    if missing:
+        raise DatasetError(f"unknown episodes: {', '.join(missing)}")
+    return [by_id[episode_id] for episode_id in wanted]

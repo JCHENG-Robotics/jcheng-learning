@@ -1,0 +1,52 @@
+schema_version: 1
+suite: m2-action-error-v2
+title: PiPER X first-step action error (recorded, task-geometry threshold)
+level: L4
+data_source: recorded
+description: >-
+  Formal first-step action-error suite for the next held-out PiPER X capture.
+  Input is one JSONL row per held-out frame, produced by jcheng-eval teacher
+  with a fixed inference seed and a checkpoint whose SHA-256 is recorded. The
+  gate is the mean first-step (chunk step 0) action MAE; the 50-step mean
+  remains informational. Teacher-forced only; no success rate.
+min_samples: 30
+metrics:
+  - id: action_mae_first_step_rad
+    kind: scalar
+    source: action_mae_first_step_rad
+    aggregate: mean
+    unit: rad
+  - id: action_mae_rad
+    kind: scalar
+    source: action_mae_rad
+    aggregate: mean
+    unit: rad
+thresholds:
+  - metric: action_mae_first_step_rad
+    aggregate: mean
+    op: "<="
+    value: 0.017453292519943295
+limitations:
+  - >-
+    Threshold 1 deg (0.017453 rad) derives from the declared 0.12 x 0.10 m
+    shelf slot, an assumed 10 mm per-side placement margin and a 0.6 m
+    effective lever arm at the placement pose; the operator accepted it on
+    2026-11-30 before the next capture.
+  - >-
+    The derivation does not use the 2026-11-30 action error. It applies only
+    to the next, not-yet-collected holdout; do not run it against
+    evidence/20261130_m2-formal-train/samples.jsonl.
+  - >-
+    It is a design-declaration derivation, not a measurement. Confirm the
+    slot, product envelope, base offset and lever arm before the capture. If
+    the lever arm exceeds 0.6 m or the margin is below 10 mm, register a
+    tighter v3 suite before capture.
+  - >-
+    The first-step metric is the EVAL v2 gate; the 50-step action_mae_rad is
+    informational and has no threshold.
+  - >-
+    own-real data must have state.truth_source=bus_read.
+  - >-
+    Teacher-forced only; no closed-loop success, safety or hardware claim.
+  - >-
+    No hardware motion, device access or DDS domain.

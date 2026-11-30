@@ -1,0 +1,108 @@
+{
+  "artifact": {
+    "files": {
+      "config.json": "sha256:e87ce5f966fd2787acef6f4cd2502cfc7f5268b2ae5580095713e16264efe880",
+      "model.safetensors": "sha256:29de9ffe7a402e113b93d0ac3a0a1452f215b497c5c1067f4f9dfcf355b25ec4",
+      "policy_postprocessor.json": "sha256:3b51f092c70c710ce0213ee1b63bf51b4878ec67828dd2d67daf9ef51081a41a",
+      "policy_postprocessor_step_0_unnormalizer_processor.safetensors": "sha256:3a8a04d2ecb96826a6742615e18d21c6bd978a864d0b92bf491e8665c86edb1d",
+      "policy_preprocessor.json": "sha256:cf0e31aab160d666caa5f8813917dbd849d2a0ce06201d9c60c2afda368da6ad",
+      "policy_preprocessor_step_5_normalizer_processor.safetensors": "sha256:cbc6f6571cc0ff4df32af059ac9464aca16c7377b8ebdf083c496b344c0f565f",
+      "tokenizer/chat_template.jinja": "sha256:af80b984f1e7c2dff1bb2dc3ecbf83fe385ab1cf84118b810e4bf64e73b414b8",
+      "tokenizer/tokenizer.json": "sha256:fd73abe390ac52c1058c41c69715800963dd1bc77a5867cade946a544eee219e",
+      "tokenizer/tokenizer_config.json": "sha256:0cb5277b6b245ad1e11f70af71c41342888b1ae1e967f2c639b0d739d872d9ec",
+      "train_config.json": "sha256:4253121267498200c8d9ff34410d25df768f226db14e1c8664b1994942fc0842"
+    },
+    "model_sha256": "sha256:29de9ffe7a402e113b93d0ac3a0a1452f215b497c5c1067f4f9dfcf355b25ec4",
+    "path": "/opt/jcheng/models/m2-formal-piper-x-v1-20261130/checkpoints/008000/pretrained_model"
+  },
+  "base_model": "lerobot/smolvla_base",
+  "created_at": "2026-11-30T11:25:00+08:00",
+  "dataset": {
+    "train": {
+      "dataset_id": "own-real-piper_x-20261129-000004",
+      "episodes": 50,
+      "frames": 25153,
+      "info_sha256": "f3cb42499ccc99aaf73778794a94a0865b3e930632d8a1a3bfff614263bf0cd9",
+      "profile": "piper_x",
+      "root": "/home/jerichocheng/datasets/jcheng-work/m2-formal-20261130/lerobot-train",
+      "root_sha256": "sha256:262318c97331a89ed7161b5d3d438cb4cf4bf4e9c0c6398421739834baf36859",
+      "source_class": "own-real"
+    },
+    "val": {
+      "dataset_id": "own-real-piper_x-20261129-000004",
+      "episodes": 1,
+      "frames": 388,
+      "info_sha256": "7756072a377f28fa19e7e4816a35c3d5db2f28fa8682a3556c32980af33a6276",
+      "profile": "piper_x",
+      "root": "/home/jerichocheng/datasets/jcheng-work/m2-formal-20261130/lerobot-val",
+      "root_sha256": "sha256:262318c97331a89ed7161b5d3d438cb4cf4bf4e9c0c6398421739834baf36859",
+      "source_class": "own-real"
+    }
+  },
+  "evaluation": {
+    "checkpoint_sha256": "sha256:29de9ffe7a402e113b93d0ac3a0a1452f215b497c5c1067f4f9dfcf355b25ec4",
+    "metrics": {
+      "action_dim": 7,
+      "action_mae": 0.16799572778960678,
+      "action_rmse": 0.2557268961687985,
+      "chunk_size": 50,
+      "n_samples": 388,
+      "per_dim_mae": [
+        0.04916479856798368,
+        0.33761274927900625,
+        0.2940565578725919,
+        0.18081015559662247,
+        0.06706857594863042,
+        0.22979483689114297,
+        0.017462418616578924
+      ]
+    },
+    "protocol": "docs/m2/EVAL.md (v1, frozen 2026-11-26)",
+    "samples_jsonl": "evidence/20261130_m2-formal-train/samples.jsonl",
+    "schema": "jcheng.m2.eval.v1",
+    "seed": 0
+  },
+  "hardware_validation": false,
+  "limitations": [
+    "Teacher-forced offline action error against one held-out own-real episode; no closed-loop control and no success rate.",
+    "The benchmark suite m2-action-error-v1 registers no thresholds, so its verdict is inconclusive, not pass.",
+    "Trained on one operator's PiPER X cell (top + left-wrist cameras); no cross-cell or cross-robot claim.",
+    "No robot, camera, DDS, lease, ExecuteMotion or motion path was used in training or evaluation."
+  ],
+  "no_hardware": true,
+  "policy_id": "m2-formal-piper-x-v1",
+  "schema": "jcheng.policy-card.v1",
+  "status": "trained-offline",
+  "training": {
+    "batch_size": 8,
+    "command": [
+      "/home/jerichocheng/.cache/jcheng-learning/venv/bin/lerobot-train",
+      "--policy.path=lerobot/smolvla_base",
+      "--policy.repo_id=local/m2-formal-piper-x-v1",
+      "--policy.push_to_hub=false",
+      "--policy.empty_cameras=1",
+      "--policy.device=cuda",
+      "--dataset.repo_id=local/m2-formal-piper-x-v1-train",
+      "--dataset.root=/home/jerichocheng/datasets/jcheng-work/m2-formal-20261130/lerobot-train",
+      "--rename_map={\"observation.images.top\":\"observation.images.camera1\",\"observation.images.left_wrist\":\"observation.images.camera2\"}",
+      "--batch_size=8",
+      "--accelerator.gradient_accumulation.steps=8",
+      "--steps=8000",
+      "--num_workers=0",
+      "--save_freq=2000",
+      "--log_freq=1",
+      "--output_dir=/opt/jcheng/models/m2-formal-piper-x-v1-20261130",
+      "--job_name=m2-formal-piper-x-v1",
+      "--trackio.enable=false",
+      "--seed=0"
+    ],
+    "duration_s": 6498.117,
+    "exports_reused": true,
+    "final_loss": 0.109,
+    "grad_accum": 8,
+    "mem_gb": 3.8,
+    "optimizer_steps": 1000,
+    "seed": 0,
+    "steps": 8000
+  }
+}

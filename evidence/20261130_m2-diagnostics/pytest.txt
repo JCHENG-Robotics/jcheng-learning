@@ -1,0 +1,8 @@
+.......................................................ss............... [ 70%]
+ss............................                                           [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_m2_formal.py:248: could not import 'lerobot': No module named 'lerobot'
+SKIPPED [1] tests/test_m2_formal.py:295: could not import 'lerobot': No module named 'lerobot'
+SKIPPED [1] tests/test_own_real_import.py:290: could not import 'av': No module named 'av'
+SKIPPED [1] tests/test_own_real_import.py:309: could not import 'av': No module named 'av'
+98 passed, 4 skipped in 2.12s

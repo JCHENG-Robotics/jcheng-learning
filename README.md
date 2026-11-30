@@ -4,13 +4,14 @@
 
 > Status: **Experimental** as of 2026-11-30. Version 0.2.0, pin
 > `jcheng-interfaces` v0.5.0.
-> M1 offline dataset infrastructure is complete; the M2.0 rehearsal harness
-> (train/eval/policy card), the multi-seed sweep and an isolated 68-test
-> regression baseline are recorded at L1. The M3 ROS-free core, the
-> `SkillIntent` contract and the Jazzy node are in place: the node publishes
-> bounded intent on domain 42 and holds no lease. The system intake and the
-> domain-42 observation relays are not implemented. It still has no policy in
-> the tree, no device access and no motion authority.
+> M1 offline dataset infrastructure is complete; the formal M2 run produced a
+> hashed SmolVLA checkpoint, a seed-0 reproducibility rerun with bit-identical
+> weights and a held-out teacher-forced evaluation. The formal benchmark gate
+> is `inconclusive` (no thresholds), so no policy-quality claim is made. The
+> M3 ROS-free core, `SkillIntent` contract and Jazzy intent node are in place:
+> the node publishes bounded intent on domain 42 and holds no lease. The system
+> intake and the domain-42 observation relays are not implemented. It still has
+> no policy in the tree, no device access and no motion authority.
 > English canonical; the Chinese README is a translation.
 
 `jcheng-learning` is the L3 learning capability of the JCHENG ecosystem. Its
@@ -61,24 +62,47 @@ before anything moves.
 The design and the frozen data contract are in [docs/m1/](docs/m1/00-INDEX.md).
 M1 evidence is in [evidence/20261126_m1/](evidence/20261126_m1/README.md).
 
-## M2/M3 status
+## M2 status (2026-11-30)
 
-- **M2.0 rehearsal (L1, not a policy).** `jcheng-train` wraps the official
-  `lerobot-train`, `jcheng-eval` computes teacher-forced action error, and a
-  policy card records checkpoint hashes and limitations. MVE-0 measured that
-  SmolVLA batch 8 fits 6 GB (batch 16 OOM); a multi-seed sweep (0/1/2) and an
-  effective-batch-64 gradient-accumulation rehearsal are recorded. There is no
-  policy-quality claim yet; formal M2 training and the evaluation protocol are
-  pending.
-- **M3 plan (design only, 2026-11-28).** The inference node is planned as a
-  thin ROS 2 Jazzy wrapper around a ROS-free core on the laptop/container. The
-  ArmPi runtime stays Humble and is not the M3 inference target. No wrapper
-  code, topic or contract exists yet.
-- **Regression baseline (2026-11-27).** An isolated Python 3.12 venv with
-  `uv sync --frozen --extra test` passes 68 tests and the repository gate; the
-  host interpreter had no project dependencies. This is L1 only, not ROS,
+- **Dataset.** `own-real-piper_x-20261129-000004` (51 episodes / 25,541
+  frames) is accepted with quality `pass` (0 errors / 0 warnings) and
+  `truth_source=bus_read`.
+- **Training.** The formal run used 50 train episodes / 25,153 frames and a
+  frozen `ep_0050` holdout / 388 frames: 8000 micro-batches, 1000 optimizer
+  updates at grad-accum 8, seed 0, on the 6 GB RTX 3060. Checkpoint `008000`
+  is hashed and stored outside git.
+- **Reproducibility.** A seed-0 rerun reproduced the same train-record
+  structure and parameters; all weights and processor files are bit-identical
+  (only `train_config.json` differs by output path/time).
+- **Evaluation.** Teacher-forced over the 388 held-out frames: `action_mae`
+  0.1680 rad and `action_rmse` 0.2557 rad (p95 MAE 0.5563 rad).
+- **Benchmark.** `jcheng-benchmark` ran `m2-action-error-v1` and returned
+  `inconclusive` (exit 2) because the frozen suite has no thresholds. Policy
+  quality is unverified; M2 is not closed by a quality pass.
+- **Next gate (pre-registered).** `m2-action-error-v2` gates the first-step
+  (`chunk step 0`) action MAE at ≤1° (`0.017453 rad`), derived from the
+  declared shelf-slot geometry. It does not apply to the 2026-11-30 samples; a
+  new holdout capture and benchmark run are required.
+
+See [evidence/20261130_m2-acceptance/](evidence/20261130_m2-acceptance/README.md).
+
+## M3 and regression status
+
+- **M3 ROS-free inference core (L1, 2026-11-30).** `jcheng_learning.inference`
+  is a fail-closed proposal path with a pinned-artifact check, observation
+  freshness and measured-truth requirements, rate limiting, profile
+  joint/gripper bounds and a per-step guard. It starts no node, publishes
+  nothing, holds no lease and loads no model; 32 tests. The thin Jazzy wrapper
+  remains a design plan (`docs/m3/00-PLAN.md`, `docs/m3/01-NODE.md`).
+- **Regression baseline (2026-11-27).** An isolated Python 3.12 venv
+  (`uv sync --frozen --extra test`) passes 68 tests and the repository gate;
+  the host interpreter has no project dependencies. L1 only, not ROS,
   simulation or hardware validation. See
   [docs/REGRESSION-20261127.md](docs/REGRESSION-20261127.md).
+- **M2.0 rehearsal (L1, superseded by the formal run above).** The
+  `jcheng-train`/`jcheng-eval` harness and policy card, the measured batch-8
+  envelope, the multi-seed sweep and the gradient-accumulation rehearsal are
+  recorded; no policy-quality claim.
 
 ## Repository layout
 
@@ -103,6 +127,8 @@ jcheng-learning/
 │   └── m2/                        # M2 plan and frozen evaluation protocol
 ├── evidence/20261126_scaffold/    # M0 evidence record
 ├── evidence/20261126_m1/          # M1 offline evidence record
+├── evidence/20261130_m2-formal-train/ # formal M2 training evidence
+├── evidence/20261130_m2-acceptance/   # M2 acceptance record
 ├── VERSION / CHANGELOG.md / ACCEPTANCE.md / ROADMAP.md
 └── LICENSE-REVIEW.md
 ```
@@ -143,6 +169,35 @@ uv run --extra lerobot jcheng-dataset convert /tmp/jcheng-m1/synthetic-armpi_ult
   --to lerobot --out /tmp/jcheng-m1-export --mode images
 ```
 
+Episode subsets are exported by id (unknown, duplicate or empty selections are
+rejected): `jcheng-dataset convert ... --episodes ep_0000,ep_0001`.
+
+Formal M2 uses a pre-registered config and refuses a mismatched dataset. Keep
+the training venv outside the repository so the repository gate does not scan
+installed packages:
+
+```bash
+export UV_PROJECT_ENVIRONMENT="$HOME/.cache/jcheng-learning/venv"
+uv sync --frozen --extra test --extra lerobot --extra video --extra training
+
+# Validate config, dataset id, root hash and frozen split; no GPU, no export
+uv run jcheng-train formal \
+  --config configs/m2/piper-x-own-real-v1.yaml \
+  --dataset-root <native-dataset-root> --dry-run
+
+# Export both splits and train (operator-run with an explicit budget)
+uv run jcheng-train formal \
+  --config configs/m2/piper-x-own-real-v1.yaml \
+  --dataset-root <native-dataset-root> \
+  --work-dir <lerobot-export-dir> --out <artifact-dir>
+```
+
+The formal entry rejects a wrong `dataset_id`, root hash, profile or source
+class, a split that overlaps or names unknown episodes, and own-real state that
+is not `measured` with `truth_source=bus_read`. The run record stores the config
+hash, the frozen split, both exports and the checkpoint hashes. A rehearsal run
+is still available: `jcheng-train rehearsal --train <lerobot-root> --out <dir>`.
+
 The operator-run compatibility suite is in [compat/](compat/README.md).
 
 ## Validation status
@@ -156,11 +211,19 @@ The operator-run compatibility suite is in [compat/](compat/README.md).
 | M3 SkillIntent mapping (contract body) | Verified (L1, 2026-11-30) | 18 tests; maps the core proposal to the merged `SkillIntent` body; [docs/m3/01-NODE.md](docs/m3/01-NODE.md) |
 | M3 Jazzy intent node | Verified (L1, 2026-11-30) | `ros-jazzy` CI: node + observation tests; publishes `/jcheng/intent/skill`, no lease, consumer or hardware; [docs/m3/01-NODE.md](docs/m3/01-NODE.md) |
 | M0 scaffold and admission manifest | Verified (L0/L1, 2026-11-26) | `evidence/20261126_scaffold/`; CI run 45733617970 |
-| Native dataset schema, validator and CLI | Verified (L1, 2026-11-26) | `evidence/20261126_m1/`; 65 tests at M1 acceptance (118 current) |
+| Native dataset schema, validator and CLI | Verified (L1, 2026-11-26) | `evidence/20261126_m1/`; 65 tests at M1 acceptance (152 current) |
+| Own-real LeRobot v3 import (video decode, dedup, measurements) | Verified (L1, 2026-11-29) | `tests/test_own_real_import.py`; [evidence/20261129_m2-formal-entry/](evidence/20261129_m2-formal-entry/README.md) |
+| Formal M2 config, frozen split and dry-run | Verified (L1, 2026-11-29) | `tests/test_m2_formal.py`; `configs/m2/piper-x-own-real-v1.yaml`; [evidence/20261129_m2-formal-entry/](evidence/20261129_m2-formal-entry/README.md) |
+| Formal M2 dataset accepted (51 own-real episodes) | Verified (L1, 2026-11-30) | quality `pass`, 0 errors / 0 warnings; `evidence/20261129_m2-formal-entry/own-real-piper_x-20261129-000004.quality.json` |
 | Public LeRobot v3 import and export | Verified (L1, 2026-11-26) | pusht 206 eps/25,650 frames; SO-101 50 eps/11,939 frames; exact tabular round-trip |
 | Deterministic synthetic conversion | Verified (L1, 2026-11-26) | identical `root_sha256`; image pixel diff 0 |
 | 17-case anomaly detection | Verified (L1, 2026-11-26) | `evidence/20261126_m1/anomaly-matrix.json` |
-| Offline training and policy quality | Unverified | M2.0 rehearsal only; no policy-quality claim (formal M2 pending) |
+| Formal M2 offline training (own-real, 8000 micro-batches) | Verified (L1, 2026-11-30) | checkpoint `008000`, `model.safetensors` `sha256:29de9ffe…b25ec4`; [evidence/20261130_m2-formal-train/](evidence/20261130_m2-formal-train/README.md) |
+| Teacher-forced held-out action error (ep_0050, 388 frames) | Verified (L1, 2026-11-30) | MAE 0.1680 rad / RMSE 0.2557 rad, exact rerun; benchmark `inconclusive` (no thresholds); [evidence/20261130_m2-formal-train/](evidence/20261130_m2-formal-train/README.md) |
+| M2 training reproducibility (seed-0 rerun) | Verified (L1, 2026-11-30) | same train-record structure and parameters, bit-identical weights; [evidence/20261130_m2-acceptance/](evidence/20261130_m2-acceptance/README.md) |
+| Formal M2 benchmark replay | Inconclusive (L4, 2026-11-30): suite has no thresholds; exit 2 | `evidence/20261130_m2-formal-train/benchmark-report.json` |
+| M2 benchmark v2 pre-registration | Complete (2026-11-30): first-step ≤1°; next holdout required | `docs/m2/EVAL-v2.md`; `docs/m2/suites/m2-action-error-v2.yaml` |
+| Shadow rollout and train/holdout overfit diagnostics | Verified (L1, 2026-11-30) | feedback MAE 0.462 rad; chunked 0.065→0.253 rad; train/holdout 0.76; diagnostics only, not acceptance; [evidence/20261130_m2-diagnostics/](evidence/20261130_m2-diagnostics/README.md) |
 | Policy inference intent (runtime) | Unverified | Contract and node not implemented (M3); ROS-free core only |
 | Hardware behavior | Unverified | No L5 session; M1/M2 never touch a robot |
 | M2.0 rehearsal harness (not a policy) | Verified (L1, 2026-11-26) | `evidence/20261126_m2-rehearsal/`; `evidence/20261126_m2-mve0/` |

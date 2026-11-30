@@ -8,6 +8,98 @@ All notable changes to this project are documented here. Format based on
 
 ### Added
 
+- `jcheng_learning.inference.build_skill_intent`: maps a core proposal to the
+  `jcheng_interfaces/msg/SkillIntent.msg` body (arm joints flattened per step,
+  per-step gripper, model/profile hashes, observation stamp). It imports no ROS
+  or interfaces package, so it is testable before the v0.5.0 tag; 18 tests.
+- `docs/m3/01-NODE.md`: the Jazzy thin-wrapper design, the fail-closed behavior
+  and the post-tag `capability.yaml`/pin changes. No node is built or enabled
+  until `jcheng-interfaces` v0.5.0 is tagged.
+
+### Changed
+
+- M2 setup instructions now install the `training` extra; without it
+  `lerobot-train` aborts on `accelerate` and then `transformers`.
+- `jcheng-eval` now takes an explicit `teacher` / `rollout` subcommand. The
+  historical flat form (`jcheng-eval --checkpoint ...`) still routes to
+  `teacher`, so recorded commands keep working.
+- Adopted `jcheng-interfaces` v0.5.0 (2026-11-30): the capability pin moves to
+  `>=0.5,<0.6` with contract hash `sha256:d2185f40…e972027`, adding the
+  `SkillIntent` message. The manifest stays `offline` with an empty runtime;
+  the node PR enables it. No code or runtime change in this step.
+- Adopted `jcheng-interfaces` v0.3.0 (2026-11-29): the capability pin moves to
+  `>=0.3,<0.4` with contract hash `sha256:8bc92d…`, and the contract tests and
+  `version.py` constants follow. No code or runtime change.
+- Documentation sync (2026-11-30): README, ROADMAP and ACCEPTANCE now record
+  the v0.3.0 pin, the M2.0 rehearsal status, the M3 Jazzy wrapper plan and the
+  2026-11-27 isolated regression baseline (68 tests). No code or evidence
+  change.
+- The planned M3 inference wrapper is documented as ROS 2 Jazzy on the
+  laptop/container, matching the default host toolchain. The ArmPi robot
+  runtime remains Humble and is not the M3 inference target.
+
+### Added
+
+- M2 benchmark v2 pre-registration (2026-11-30): `jcheng-eval` sample rows now
+  carry `action_mae_first_step_rad`, and `m2-action-error-v2` gates the next
+  holdout on the first-step mean MAE ≤1° (`0.017453 rad`). The threshold
+  derives from the declared shelf-slot geometry, not from the 2026-11-30
+  result; the suite must not be used to re-score that data.
+- M2 acceptance record (2026-11-30): `ACCEPTANCE.md`, `ROADMAP.md` and both
+  READMEs now cover the formal run, its seed-0 reproducibility rerun and the
+  benchmark replay. Evidence is under `evidence/20261130_m2-acceptance/`.
+- Seed-0 reproducibility rerun of the formal 8000-micro-batch run: the
+  train-record structure, config, dataset, split, export hashes and training
+  parameters match the first run, and all checkpoint weights and processor
+  files are bit-identical (`train_config.json` differs only by output path and
+  time).
+- Machine-readable M2 acceptance report
+  (`evidence/20261130_m2-acceptance/acceptance-report.json`), validated against
+  `acceptance-report.v1.schema.json`.
+- M2 shadow-rollout diagnostics: `jcheng-eval rollout` replays a recorded
+  episode with (a) the predicted action fed back as the next state
+  (`feedback`) and (b) open-loop chunks re-anchored at every boundary
+  (`chunked`), emitting `jcheng.m2.rollout.v1` plus per-step JSONL. It is a
+  diagnostic under `docs/m2/DIAGNOSTICS.md`, not the frozen EVAL.md metric.
+- Teacher-forced diagnostics: `--split train|held_out` and
+  `--sample-mode sequential|uniform`, padding-aware `action_mae_valid` /
+  `action_rmse_valid` / `per_dim_mae_valid` fields and a `mae_by_step` curve.
+  The original `action_mae` / `action_rmse` definitions are unchanged, so a
+  rerun stays comparable with the 2026-11-30 formal record.
+- M2 diagnostic evidence (2026-11-30): shadow rollout and the training-split
+  overfitting control in `evidence/20261130_m2-diagnostics/`.
+- Own-real LeRobot v3 import: `jcheng-dataset import --source-class own-real`
+  decodes `videos/` streams with the optional `av` extra, converts
+  plugin-normalised `m100_100` joints to rad and the gripper to metres, writes
+  a per-episode `measurements.jsonl` (`GetBusServoState`), and records the
+  operator session, authorization reference, license and calibration.
+  `--dedup-images` drops frames whose images repeat a kept frame.
+- `piper_x` adapter profile 1.1.0: firmware command envelope for j4/j5/j6 and
+  the `top` / `left_wrist` capture cameras.
+- Episode-subset export: `jcheng-dataset convert --episodes` and
+  `export_native_dataset(episodes=..., repo_id=...)`; unknown, duplicate or
+  empty selections are rejected.
+- Formal M2 entry: `jcheng-train formal` with `jcheng.m2.train-config.v1`.
+  The config pins the dataset id and root hash and freezes the train and
+  validation episode lists. The runner refuses a mismatch, exports both splits
+  to LeRobot v3 and writes a train record with the config hash, split, exports
+  and checkpoint hashes. `--dry-run` validates without exporting or training.
+- `training` extra: `lerobot[training]==0.7.0`, which supplies `accelerate` and
+  the rest of the official training stack. Without it `lerobot-train` aborts at
+  import after the exports are already written.
+- `jcheng-train formal --reuse-exports`: resume after a failed training step by
+  adopting existing exports, but only when their sidecars and LeRobot metadata
+  match the pinned dataset, split, mode and repo id; the train record marks the
+  run with `exports.reused`.
+- M2 formal training evidence (2026-11-30): `own-real-piper_x-20261129-000004`,
+  8000 micro-batches at grad-accum 8, seed 0, final checkpoint `008000`;
+  held-out `action_mae 0.1680 rad` / `action_rmse 0.2557 rad` over all 388
+  frames. The benchmark verdict is `inconclusive` (no thresholds registered);
+  no policy-quality or hardware claim. See
+  `evidence/20261130_m2-formal-train/`.
+- `configs/m2/piper-x-own-real-v1.yaml`: 50 training episodes plus `ep_0050`
+  as the held-out episode over `own-real-piper_x-20261129-000004`, a dedup
+  import whose kept frames are re-timed on the 30 fps grid.
 - M3 ROS-free inference core (`jcheng_learning.inference`): a fail-closed
   proposal path with a pinned-artifact check, observation freshness and
   measured-truth requirements, rate limiting, profile joint/gripper bounds and
@@ -62,6 +154,12 @@ All notable changes to this project are documented here. Format based on
 - The M3 inference wrapper is documented as ROS 2 Jazzy on the
   laptop/container, matching the default host toolchain. The ArmPi robot
   runtime remains Humble and is not the M3 inference target.
+
+### Fixed
+
+- The two `--reuse-exports` tests now skip when the optional `lerobot` extra is
+  absent (the same pattern as the `av` tests), so the test-extra repository gate
+  and CI run without the GPU stack instead of failing on an import.
 
 ## [0.2.0] — 2026-11-26
 
