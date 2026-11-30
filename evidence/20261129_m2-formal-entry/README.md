@@ -41,8 +41,10 @@ duplicate frames, and `…-000003` predates the timestamp re-timing fix and
 validates as `degraded` (`DQ-T04`, 33.334 ms jitter in `ep_0000`; 0 errors,
 1 warning, 51 episodes). Its report is kept at
 [own-real-piper_x-20261129-000003.quality.json](own-real-piper_x-20261129-000003.quality.json).
-None of them is referenced by a config. `…-000004` re-times kept frames on the
-nominal 30 fps grid, so its residual jitter is about 1 ns.
+None of them is referenced by a config. The unreferenced native directories
+were removed from operator storage on 2026-11-30; the archived 000003 report
+stays here. `…-000004` re-times kept frames on the nominal 30 fps grid, so its
+residual jitter is about 1 ns.
 
 ## 3. Frozen split and dry-run
 
