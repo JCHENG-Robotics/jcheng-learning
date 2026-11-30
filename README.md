@@ -2,12 +2,15 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-> Status: **Experimental** as of 2026-11-30. Version 0.2.0.
+> Status: **Experimental** as of 2026-11-30. Version 0.2.0, pin
+> `jcheng-interfaces` v0.3.0.
 > M1 offline dataset infrastructure is complete; the formal M2 run produced a
 > hashed SmolVLA checkpoint, a seed-0 reproducibility rerun with bit-identical
 > weights and a held-out teacher-forced evaluation. The formal benchmark gate
-> is `inconclusive` (no thresholds), so no policy-quality claim is made. It
-> still has no runtime node, no device access and no motion authority.
+> is `inconclusive` (no thresholds), so no policy-quality claim is made. The
+> M3 ROS-free inference core is complete; the Jazzy wrapper is planned (design
+> only). It still has no runtime node, no device access and no motion
+> authority.
 > English canonical; the Chinese README is a translation.
 
 `jcheng-learning` is the L3 learning capability of the JCHENG ecosystem. Its
@@ -23,7 +26,7 @@ motion itself and never bypasses `jcheng-system`.
 | Layer | L3 capability (`capability.yaml`) |
 | Inputs | Recorded episodes exported by an operator, public LeRobot v3 datasets, deterministic synthetic data |
 | Outputs | Immutable native datasets (`jcheng.dataset.v1`), quality reports, LeRobot v3 exports, and model artifacts from M2 |
-| Motion authority | None in v0.2.0 (`safety.class: offline`, empty runtime surface) |
+| Motion authority | None in v0.2.0 (`safety.class: offline`, empty runtime surface); M3 adds skill intent on domain 42 only through a contract-first PR |
 | Hardware access | `none` |
 | Owned devices | none |
 | Forbidden | device access, vendor topics, `/cmd_vel`, `/move_action`, `ExecuteMotion`, fabricated sensor data, datasets or model weights in git |
@@ -81,6 +84,24 @@ M1 evidence is in [evidence/20261126_m1/](evidence/20261126_m1/README.md).
   new holdout capture and benchmark run are required.
 
 See [evidence/20261130_m2-acceptance/](evidence/20261130_m2-acceptance/README.md).
+
+## M3 and regression status
+
+- **M3 ROS-free inference core (L1, 2026-11-30).** `jcheng_learning.inference`
+  is a fail-closed proposal path with a pinned-artifact check, observation
+  freshness and measured-truth requirements, rate limiting, profile
+  joint/gripper bounds and a per-step guard. It starts no node, publishes
+  nothing, holds no lease and loads no model; 32 tests. The thin Jazzy wrapper
+  remains a design plan (`docs/m3/00-PLAN.md`, `docs/m3/01-NODE.md`).
+- **Regression baseline (2026-11-27).** An isolated Python 3.12 venv
+  (`uv sync --frozen --extra test`) passes 68 tests and the repository gate;
+  the host interpreter has no project dependencies. L1 only, not ROS,
+  simulation or hardware validation. See
+  [docs/REGRESSION-20261127.md](docs/REGRESSION-20261127.md).
+- **M2.0 rehearsal (L1, superseded by the formal run above).** The
+  `jcheng-train`/`jcheng-eval` harness and policy card, the measured batch-8
+  envelope, the multi-seed sweep and the gradient-accumulation rehearsal are
+  recorded; no policy-quality claim.
 
 ## Repository layout
 
@@ -182,9 +203,14 @@ The operator-run compatibility suite is in [compat/](compat/README.md).
 
 | Claim | Status | Evidence |
 |---|---|---|
-| Repository gate and unit tests pass | Verified (L0/L1, 2026-11-26) | [evidence/20261126_m1/](evidence/20261126_m1/README.md) |
+| Repository gate and unit tests pass | Verified (L0/L1, 2026-11-30) | [evidence/20261126_m1/](evidence/20261126_m1/README.md); 118 tests |
+| Isolated regression baseline | Verified (L1, 2026-11-27) | [docs/REGRESSION-20261127.md](docs/REGRESSION-20261127.md); 68 tests, gate OK |
+| Contract pin `jcheng-interfaces` `>=0.3,<0.4` | Verified (L0, 2026-11-29) | `capability.yaml`; `tests/test_contract.py` |
+| M3 ROS-free inference core | Verified (L1, 2026-11-30) | 32 tests; no topic, DDS, lease or model load; [docs/m3/00-PLAN.md](docs/m3/00-PLAN.md) |
+| M3 SkillIntent mapping (contract body) | Verified (L1, 2026-11-30) | 18 tests; maps the core proposal to the merged `SkillIntent` body; [docs/m3/01-NODE.md](docs/m3/01-NODE.md) |
+| M3 Jazzy intent node | Unverified | Blocked on the `v0.5.0` tag and the observation relays; design in `docs/m3/01-NODE.md` |
 | M0 scaffold and admission manifest | Verified (L0/L1, 2026-11-26) | `evidence/20261126_scaffold/`; CI run 45733617970 |
-| Native dataset schema, validator and CLI | Verified (L1, 2026-11-26) | `evidence/20261126_m1/`; 65 tests at M1 acceptance (102 current) |
+| Native dataset schema, validator and CLI | Verified (L1, 2026-11-26) | `evidence/20261126_m1/`; 65 tests at M1 acceptance (152 current) |
 | Own-real LeRobot v3 import (video decode, dedup, measurements) | Verified (L1, 2026-11-29) | `tests/test_own_real_import.py`; [evidence/20261129_m2-formal-entry/](evidence/20261129_m2-formal-entry/README.md) |
 | Formal M2 config, frozen split and dry-run | Verified (L1, 2026-11-29) | `tests/test_m2_formal.py`; `configs/m2/piper-x-own-real-v1.yaml`; [evidence/20261129_m2-formal-entry/](evidence/20261129_m2-formal-entry/README.md) |
 | Formal M2 dataset accepted (51 own-real episodes) | Verified (L1, 2026-11-30) | quality `pass`, 0 errors / 0 warnings; `evidence/20261129_m2-formal-entry/own-real-piper_x-20261129-000004.quality.json` |
@@ -197,7 +223,7 @@ The operator-run compatibility suite is in [compat/](compat/README.md).
 | Formal M2 benchmark replay | Inconclusive (L4, 2026-11-30): suite has no thresholds; exit 2 | `evidence/20261130_m2-formal-train/benchmark-report.json` |
 | M2 benchmark v2 pre-registration | Complete (2026-11-30): first-step ≤1°; next holdout required | `docs/m2/EVAL-v2.md`; `docs/m2/suites/m2-action-error-v2.yaml` |
 | Shadow rollout and train/holdout overfit diagnostics | Verified (L1, 2026-11-30) | feedback MAE 0.462 rad; chunked 0.065→0.253 rad; train/holdout 0.76; diagnostics only, not acceptance; [evidence/20261130_m2-diagnostics/](evidence/20261130_m2-diagnostics/README.md) |
-| Policy inference intent | Unverified | Not implemented (M3) |
+| Policy inference intent (runtime) | Unverified | Contract and node not implemented (M3); ROS-free core only |
 | Hardware behavior | Unverified | No L5 session; M1/M2 never touch a robot |
 | M2.0 rehearsal harness (not a policy) | Verified (L1, 2026-11-26) | `evidence/20261126_m2-rehearsal/`; `evidence/20261126_m2-mve0/` |
 | M2 multi-seed stability + suite proposal | Verified (L1, 2026-11-26) | `evidence/20261126_m2-sweep/`; `docs/m2/BENCHMARK-PROPOSAL.md` |

@@ -1,10 +1,12 @@
 # jcheng-learning roadmap
 
-> Status: **v0.2.0** as of 2026-11-30. M1 offline dataset infrastructure is
-> complete and verified at L1. The formal M2 run, seed-0 reproducibility rerun
-> and held-out evaluation are recorded; the formal benchmark gate is
-> `inconclusive` because the frozen suite has no thresholds. No runtime node,
-> policy-quality claim or hardware access.
+> Status: **v0.2.0** as of 2026-11-30, pin `jcheng-interfaces` v0.3.0. M1
+> offline dataset infrastructure is complete and verified at L1. The formal M2
+> run, seed-0 reproducibility rerun and held-out evaluation are recorded; the
+> formal benchmark gate is `inconclusive` because the frozen suite has no
+> thresholds. The M3 ROS-free inference core is complete; the Jazzy wrapper is
+> planned (design only). No runtime node, policy-quality claim or hardware
+> access.
 
 ## Current state
 
@@ -19,6 +21,10 @@
 | Formal M2 CLI, config and frozen split | Complete (2026-11-30): verified dry-run, no training | `configs/m2/piper-x-own-real-v1.yaml`; `tests/test_m2_formal.py`; `evidence/20261129_m2-formal-entry/` |
 | Accepted formal M2 dataset | Complete (2026-11-30): own-real, 51 eps / 25,541 frames, quality `pass` | `evidence/20261129_m2-formal-entry/own-real-piper_x-20261129-000004.quality.json` |
 | M2 formal training and evaluation | Complete (2026-11-30): 8000 micro-batches + held-out eval; rerun weights bit-identical; benchmark `inconclusive` | `evidence/20261130_m2-formal-train/`; `evidence/20261130_m2-acceptance/` |
+| Isolated environment regression baseline | Complete, L1 (2026-11-27) | `docs/REGRESSION-20261127.md`; 68 tests, gate OK |
+| M3 inference wrapper plan (ROS 2 Jazzy) | Documented (2026-11-28) | `docs/ARCHITECTURE.md` §4; no node yet |
+| M3 ROS-free inference core | Complete (2026-11-30): fail-closed proposal path, 32 tests; no topic, DDS, lease or model load | `tests/test_m3_inference_core.py`; `docs/m3/00-PLAN.md` |
+| Contract pin `jcheng-interfaces` `>=0.3,<0.4` | Complete (2026-11-29) | `capability.yaml`; `tests/test_contract.py` |
 | Policy inference intent node | Planned (M3) | — |
 | Hardware acceptance | Not started (M4) | — |
 
@@ -29,7 +35,7 @@
 | M0 | Repository scaffold and admission manifest | Complete (2026-11-26) | The document set, gate and CI `learning-gate` pass; the manifest claims no runtime surface | `evidence/20261126_scaffold/`; CI run 45733617970 |
 | M1 | Offline dataset infrastructure | Complete (2026-11-26) | Schema, adapters, validator, action-space mapping, provenance, offline pipeline and CLI are implemented; synthetic, pusht and SO-101 round-trips are recorded; no robot access | `evidence/20261126_m1/` |
 | M2 | Offline training and evaluation | In progress (formal run complete; benchmark gate inconclusive) | A reproducible training run on external data with fixed seeds, an evaluation protocol and a hashed model artifact; no hardware | `evidence/20261126_m2-mve0/`; `evidence/20261126_m2-rehearsal/`; `evidence/20261130_m2-formal-train/`; `evidence/20261130_m2-acceptance/` |
-| M3 | Policy inference intent node | Planned | A contract-first intent surface exists in `jcheng-interfaces`; mock integration proves lease, deadman and fail-closed behavior; no motion | — |
+| M3 | Policy inference intent node | In progress: ROS-free core complete (2026-11-30); contract and node pending | A contract-first intent surface exists in `jcheng-interfaces`; mock integration proves lease, deadman and fail-closed behavior; no motion | `docs/ARCHITECTURE.md` §4; `tests/test_m3_inference_core.py`; `docs/m3/00-PLAN.md` |
 | M4 | Supervised hardware acceptance | Planned | Every motion session is separately authorized; the system layer applies limits and the stop latch; L5 evidence is recorded | — |
 
 ## M1 scope (delivered)
@@ -75,9 +81,10 @@
    confirm the slot/lever-arm preconditions, then run `jcheng-benchmark`. Do
    not score the 2026-11-30 samples with v2, and do not reuse `ep_0050`. Until
    a pass exists M2 stays In progress and policy quality stays unverified.
-2. **M3 — contract-first inference skeleton.** Interfaces contract, capability
-   domains and a thin Jazzy node with mock tests; the checkpoint is a fixture,
-   not a motion source.
+2. **M3 — wrap the ROS-free core.** The intent/observation contract proposals
+   and the fail-closed inference core are in place; the thin Jazzy node,
+   topics, mock tests and capability domains follow. The checkpoint is a
+   fixture, not a motion source.
 3. **Keep the split frozen.** A change to the dataset, split or budget needs a
    new config version and a new train record; do not edit v1 in place. A v2
    training run must use a new held-out episode (`ep_0050` is now used).
@@ -94,8 +101,8 @@
 
 ## Dependencies
 
-- `jcheng-interfaces` `>=0.2,<0.3`; contract hash
-  `sha256:afca22a42f7163e0351d185d5a8577b0b51f2f3da4b92278f161a4a7d2c35b1c`.
+- `jcheng-interfaces` `>=0.3,<0.4`; contract hash
+  `sha256:8bc92d18a503ec54db443596eec232b5117f4c6d510f7493d4e107b93a5d3358`.
 - `jcheng-system` API `>=0.1,<0.2` from M3; the system layer remains the only
   origin of motion.
 - LeRobot `0.7.0` / dataset `v3.0` for the optional compatibility path; the core

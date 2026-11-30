@@ -40,6 +40,12 @@ The inference node will publish **skill intent**, not motion. The exact topic
 and message type do not exist in `jcheng-interfaces` v0.1.0 and are therefore
 not claimed here.
 
+The ROS-free decision core already exists
+([docs/m3/00-PLAN.md](m3/00-PLAN.md)): it verifies the artifact hash, refuses
+stale, future or unmeasured observations, bounds the predicted chunk and returns
+a proposal object. It publishes and subscribes nothing, holds no lease and loads
+no model; the items below remain open.
+
 Contract-first checklist for M3:
 
 1. Add the skill-intent message and any observation agreement to
@@ -89,6 +95,7 @@ What the system layer must do with learning intent:
 | v0.1.0 admission | `python3 -m pytest -q tests`; `bash scripts/check_repo_gate.sh` |
 | M1 dataset gate | `evidence/20261126_m1/`; 61 tests; synthetic/pusht/SO-101 records |
 | M2 training | reproducible run record and hashed artifact |
+| M3 core (ROS-free) | `tests/test_m3_inference_core.py`; `docs/m3/00-PLAN.md` |
 | M3 mock integration | rejection, stale-input and deadman scenarios |
 | M4 hardware | separately authorized L5 session with system limits active |
 

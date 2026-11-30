@@ -1,12 +1,15 @@
 # Acceptance report — jcheng-learning
 
 > Status: **M1 pass (L1) as of 2026-11-26; M2 inconclusive as of 2026-11-30.**
-> Version: v0.2.0. Operator: JerichoCheng. Reviewer: pending.
+> Version: v0.2.0, pin `jcheng-interfaces` v0.3.0. Operator: JerichoCheng.
+> Reviewer: pending.
 > M1 scope: offline dataset schema, native store, validator, CLI, LeRobot v3
 > reader/importer/exporter, synthetic generator and evidence.
 > M2 scope: own-real dataset admission, formal 8000-micro-batch training,
 > seed-0 reproducibility rerun, held-out teacher-forced evaluation and the
 > `jcheng-benchmark` replay.
+> M3 scope: ROS-free fail-closed inference core (L1, 32 tests); the Jazzy
+> wrapper is a design plan only, with no topic, lease or model load.
 > The M2 pipeline, dataset and artifact-hash gates pass at L1. The formal
 > policy-quality gate is `inconclusive` because `m2-action-error-v1` registers
 > no thresholds and the benchmark exits 2. No policy-quality, closed-loop or
@@ -18,7 +21,9 @@
 | Gate | Command | Level | Result | Evidence |
 |---|---|---|---|---|
 | Repository gate | `bash scripts/check_repo_gate.sh` | L0 | pass | `evidence/20261126_m1/gate.txt` |
-| Unit/integration tests | `uv run --frozen --extra test python -m pytest -q` | L1 | pass (65 tests) | `evidence/20261126_m1/pytest.txt` |
+| Unit/integration tests | `uv run --frozen --extra test python -m pytest -q` | L1 | pass (68 tests, 2026-11-30; 65 at the M1 snapshot) | `evidence/20261126_m1/pytest.txt`; `docs/REGRESSION-20261127.md` |
+| Isolated regression baseline | `uv sync --frozen --extra test` in a `/tmp` venv, then `python -m pytest` + gate | L0/L1 | pass (68 tests, gate OK, 2026-11-27) | `docs/REGRESSION-20261127.md`; `evidence/20261127_regression/summary.txt` |
+| Contract pin (v0.3.0) | `pytest tests/test_contract.py` | L0 | pass | `capability.yaml`; `tests/test_contract.py` |
 | No-hardware static tests | `pytest -q -v tests/test_no_hardware.py` | L0 | pass (4 tests) | `evidence/20261126_m1/no-hardware.txt` |
 | M0 regression | original 13 tests | L0/L1 | pass | `evidence/20261126_m1/pytest.txt` |
 | Synthetic quality | `jcheng-dataset validate` | L1 | pass | `evidence/20261126_m1/synthetic-quality.json` |
@@ -45,13 +50,17 @@
 | No device, vendor topic or motion service exists in the tree | L0 | `tests/test_no_hardware.py`; `no-hardware.txt` |
 | The core path has no torch, ROS, GPU or network dependency | L0/L1 | `pyproject.toml`; core tests; `pytest.txt` |
 | The M0 document set, manifest and CI still pass | L0/L1 | `gate.txt`; `pytest.txt` |
+| The capability pin and contract hash match interfaces v0.3.0 | L0 | `tests/test_contract.py`; `capability.yaml` |
+| The locked dependency set installs with `--frozen` on Python 3.12 and the 68 offline tests pass in an isolated venv | L1 | `docs/REGRESSION-20261127.md` |
+| The M2.0 train/eval harness modules run without torch (rehearsal, not a policy) | L1 | `evidence/20261126_m2-rehearsal/`; 3 harness tests |
 
 ## 3. Not verified
 
 | Item | Reason | Risk |
 |---|---|---|
-| Offline training and evaluation | Not implemented (M2) | No policy or metric exists |
-| Inference intent behavior | Not implemented (M3) | No runtime surface |
+| Offline training and evaluation | Only the M2.0 rehearsal harness exists; formal M2 training and pre-registered evaluation are pending | No policy or policy-quality metric exists |
+| Inference intent behavior | Not implemented (M3); only a Jazzy wrapper design plan | No runtime surface |
+| M3 wrapper build/runtime | Planned on Jazzy; no code, topic or contract | Jazzy build and mock integration are unverified |
 | Full SO-101 image import | AV1 video was decoded (U1) but the 11,939-frame image import was not run | Image path on real public video is only partially exercised |
 | SO-101 gripper semantics | Public data has no gripper range | Report is `inconclusive`, not pass |
 | Video-mode export | Only image-mode export was run | `videos` mode remains unverified (U7) |
@@ -69,6 +78,9 @@
 - Image-mode LeRobot datasets embed image bytes in Parquet; the final dataset
   has no `images/` directory. Pixel equality is checked from the embedded image.
 - No `LICENSE` file exists; the organization license review is still open.
+- The M2.0 rehearsal is a harness check on synthetic/public data, not a policy
+  quality result; the 6 GB GPU measurements only establish a memory envelope.
+- The M3 wrapper is a documented plan on Jazzy; it adds no runtime claim.
 - No e-stop, brake, encoder or self-collision model exists on the platform. A
   software stop is not an e-stop.
 - This report is an operator acceptance of M1, not an organization-wide or
@@ -129,11 +141,15 @@ diagnostics under `docs/m2/DIAGNOSTICS.md`, not a success rate, acceptance or
 hardware evidence; the benchmark verdict remains `inconclusive`. See
 `evidence/20261130_m2-diagnostics/README.md`.
 
+The 2026-11-27 isolated regression run reproduces the current 68 tests and the
+gate on Python 3.12.3; it adds no M1 or policy claim. The 2026-11-29 v0.3.0 pin
+is a manifest/test change only.
+
 ## 5. Sign-off
 
 | Role | Name | Date |
 |---|---|---|
-| Operator | JerichoCheng | 2026-11-26 |
+| Operator | JerichoCheng | 2026-11-30 |
 | Reviewer | pending | — |
 
 ## 6. Machine-readable report

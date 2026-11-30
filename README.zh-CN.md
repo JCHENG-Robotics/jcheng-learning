@@ -2,10 +2,11 @@
 
 **简体中文** | [English](README.md)
 
-> 状态：**实验性**，2026-11-30。版本 0.2.0。
+> 状态：**实验性**，2026-11-30。版本 0.2.0，pin `jcheng-interfaces` v0.3.0。
 > M1 离线数据基础设施已完成；正式 M2 训练产出了带哈希的 SmolVLA checkpoint、
 > 权重逐位相同的 seed-0 可复现重跑，以及留出集 teacher-forced 评估。正式
 > benchmark 门禁为 `inconclusive`（suite 无阈值），因此不作策略质量声明。
+> M3 ROS-free 推理核心已完成；Jazzy wrapper 仍为设计阶段。
 > 仍然没有运行时节点、没有设备访问、没有运动权限。
 > 本文为英文主文档的中文对照；如有歧义，以英文版为准。
 
@@ -20,7 +21,7 @@
 | 层级 | L3 能力（`capability.yaml`） |
 | 输入 | 操作员导出的 episode、公开 LeRobot v3 数据集、确定性合成数据 |
 | 输出 | 不可变原生数据集（`jcheng.dataset.v1`）、质量报告、LeRobot v3 导出；M2 起还有模型产物 |
-| 运动权限 | v0.2.0 无（`safety.class: offline`，运行时面为空） |
+| 运动权限 | v0.2.0 无（`safety.class: offline`，运行时面为空）；M3 仅通过契约先行 PR 在域 42 上加入技能意图 |
 | 硬件访问 | `none` |
 | 自有设备 | 无 |
 | 禁止 | 设备访问、厂商话题、`/cmd_vel`、`/move_action`、`ExecuteMotion`、伪造传感器数据、数据集或模型权重入库 |
@@ -70,6 +71,20 @@
   几何推导；不适用于 2026-11-30 的样本，需要重新采集并运行 benchmark。
 
 见 [evidence/20261130_m2-acceptance/](evidence/20261130_m2-acceptance/README.md)。
+
+## M3 与回归状态
+
+- **M3 ROS-free 推理核心（L1，2026-11-30）。** `jcheng_learning.inference` 是
+  fail-closed 提案路径（固定产物校验、观测新鲜度/实测真值要求、限速、关节/
+  夹爪边界、逐步 guard），32 项测试；不启动节点、不发布、不持有租约、不加载
+  模型。Jazzy wrapper 仍为设计（`docs/m3/00-PLAN.md`、`docs/m3/01-NODE.md`）。
+- **回归基线（2026-11-27）。** 隔离的 Python 3.12 venv（`uv sync --frozen
+  --extra test`）通过 68 项测试与仓库门禁；宿主解释器没有项目依赖。仅 L1，
+  不是 ROS、仿真或硬件验证。见
+  [docs/REGRESSION-20261127.md](docs/REGRESSION-20261127.md)。
+- **M2.0 排练（L1，已被上面的正式运行取代）。** `jcheng-train`/`jcheng-eval`
+  与 policy card、batch-8 包络、多种子扫描与梯度累积排练均已记录；无策略
+  质量结论。
 
 ## 仓库布局
 
@@ -169,9 +184,14 @@ uv run jcheng-train formal \
 
 | 声明 | 状态 | 证据 |
 |---|---|---|
-| 仓库门禁与单元测试通过 | Verified（L0/L1，2026-11-26） | [evidence/20261126_m1/](evidence/20261126_m1/README.md) |
+| 仓库门禁与单元测试通过 | Verified（L0/L1，2026-11-30） | [evidence/20261126_m1/](evidence/20261126_m1/README.md)；118 项测试 |
+| 隔离环境回归基线 | Verified（L1，2026-11-27） | [docs/REGRESSION-20261127.md](docs/REGRESSION-20261127.md)；68 项测试，门禁通过 |
+| 契约 pin `jcheng-interfaces` `>=0.3,<0.4` | Verified（L0，2026-11-29） | `capability.yaml`；`tests/test_contract.py` |
+| M3 ROS-free 推理核心 | Verified（L1，2026-11-30） | 32 项测试；无话题、DDS、租约或模型加载；[docs/m3/00-PLAN.md](docs/m3/00-PLAN.md) |
+| M3 SkillIntent 映射（契约 body） | Verified（L1，2026-11-30） | 18 项测试；把核心提案映射到已合并的 `SkillIntent` body；[docs/m3/01-NODE.md](docs/m3/01-NODE.md) |
+| M3 Jazzy 意图节点 | Unverified | 等待 `v0.5.0` tag 与观测中继；设计见 `docs/m3/01-NODE.md` |
 | M0 scaffold 与准入清单 | Verified（L0/L1，2026-11-26） | `evidence/20261126_scaffold/`；CI run 45733617970 |
-| 原生数据集 schema、校验器与 CLI | Verified（L1，2026-11-26） | `evidence/20261126_m1/`；M1 验收时 65 个测试（当前 102 个） |
+| 原生数据集 schema、校验器与 CLI | Verified（L1，2026-11-26） | `evidence/20261126_m1/`；M1 验收时 65 个测试（当前 152 个） |
 | own-real LeRobot v3 导入（视频解码、去重、measurements） | Verified（L1，2026-11-29） | `tests/test_own_real_import.py`；[evidence/20261129_m2-formal-entry/](evidence/20261129_m2-formal-entry/README.md) |
 | 正式 M2 配置、冻结划分与 dry-run | Verified（L1，2026-11-29） | `tests/test_m2_formal.py`；`configs/m2/piper-x-own-real-v1.yaml`；[evidence/20261129_m2-formal-entry/](evidence/20261129_m2-formal-entry/README.md) |
 | 正式 M2 数据集准入（51 集 own-real） | Verified（L1，2026-11-30） | 质量 `pass`，0 errors / 0 warnings；`evidence/20261129_m2-formal-entry/own-real-piper_x-20261129-000004.quality.json` |
@@ -184,7 +204,7 @@ uv run jcheng-train formal \
 | 正式 M2 benchmark replay | Inconclusive（L4，2026-11-30）：suite 无阈值；exit 2 | `evidence/20261130_m2-formal-train/benchmark-report.json` |
 | M2 benchmark v2 预注册 | Complete（2026-11-30）：首步 ≤1°；需下一次留出集 | `docs/m2/EVAL-v2.md`；`docs/m2/suites/m2-action-error-v2.yaml` |
 | shadow rollout 与训练/留出过拟合诊断 | Verified（L1，2026-11-30） | feedback MAE 0.462 rad；chunked 0.065→0.253 rad；train/holdout 0.76；仅诊断，不是验收；[evidence/20261130_m2-diagnostics/](evidence/20261130_m2-diagnostics/README.md) |
-| 策略推理意图 | Unverified | 未实现（M3） |
+| 策略推理意图（运行时） | Unverified | 契约与节点未实现（M3）；仅 ROS-free 核心 |
 | 硬件行为 | Unverified | 无 L5 会话；M1/M2 不接触机器人 |
 | M2.0 排练 harness（不是策略） | Verified（L1，2026-11-26） | `evidence/20261126_m2-rehearsal/`；`evidence/20261126_m2-mve0/` |
 | M2 多 seed 稳定性 + suite 提案 | Verified（L1，2026-11-26） | `evidence/20261126_m2-sweep/`；`docs/m2/BENCHMARK-PROPOSAL.md` |

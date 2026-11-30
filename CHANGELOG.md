@@ -6,6 +6,16 @@ All notable changes to this project are documented here. Format based on
 
 ## [Unreleased]
 
+### Added
+
+- `jcheng_learning.inference.build_skill_intent`: maps a core proposal to the
+  `jcheng_interfaces/msg/SkillIntent.msg` body (arm joints flattened per step,
+  per-step gripper, model/profile hashes, observation stamp). It imports no ROS
+  or interfaces package, so it is testable before the v0.5.0 tag; 18 tests.
+- `docs/m3/01-NODE.md`: the Jazzy thin-wrapper design, the fail-closed behavior
+  and the post-tag `capability.yaml`/pin changes. No node is built or enabled
+  until `jcheng-interfaces` v0.5.0 is tagged.
+
 ### Changed
 
 - M2 setup instructions now install the `training` extra; without it
@@ -13,6 +23,13 @@ All notable changes to this project are documented here. Format based on
 - `jcheng-eval` now takes an explicit `teacher` / `rollout` subcommand. The
   historical flat form (`jcheng-eval --checkpoint ...`) still routes to
   `teacher`, so recorded commands keep working.
+- Adopted `jcheng-interfaces` v0.3.0 (2026-11-29): the capability pin moves to
+  `>=0.3,<0.4` with contract hash `sha256:8bc92d…`, and the contract tests and
+  `version.py` constants follow. No code or runtime change.
+- Documentation sync (2026-11-30): README, ROADMAP and ACCEPTANCE now record
+  the v0.3.0 pin, the M2.0 rehearsal status, the M3 Jazzy wrapper plan and the
+  2026-11-27 isolated regression baseline (68 tests). No code or evidence
+  change.
 - The planned M3 inference wrapper is documented as ROS 2 Jazzy on the
   laptop/container, matching the default host toolchain. The ArmPi robot
   runtime remains Humble and is not the M3 inference target.
@@ -79,6 +96,13 @@ All notable changes to this project are documented here. Format based on
 - `configs/m2/piper-x-own-real-v1.yaml`: 50 training episodes plus `ep_0050`
   as the held-out episode over `own-real-piper_x-20261129-000004`, a dedup
   import whose kept frames are re-timed on the 30 fps grid.
+- M3 ROS-free inference core (`jcheng_learning.inference`): a fail-closed
+  proposal path with a pinned-artifact check, observation freshness and
+  measured-truth requirements, rate limiting, profile joint/gripper bounds and
+  a per-step guard. Refusals carry stable reason codes; the proposal is a
+  50-step absolute-joint chunk, not a trajectory or a command. It starts no
+  node, publishes nothing, holds no lease and loads no model. 32 tests; see
+  `docs/m3/00-PLAN.md`.
 - Isolated regression baseline: `uv sync --frozen --extra test` in a venv
   outside the repository, pyarrow 24.0.0 and 68 tests passed. The host
   interpreter had no project dependencies; no `pyproject.toml` or `uv.lock`

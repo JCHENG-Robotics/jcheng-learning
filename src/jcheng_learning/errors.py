@@ -34,3 +34,17 @@ class InconclusiveError(JchengError):
     """
 
     exit_code = 4
+
+
+class InferenceRefused(JchengError):
+    """The inference core refused to produce an intent; fail closed.
+
+    ``reason`` is a stable reason code (see ``inference.models``) so a runtime
+    failure can be logged and tested without parsing the message.
+    """
+
+    exit_code = 5
+
+    def __init__(self, reason: str, detail: str = "") -> None:
+        self.reason = reason
+        super().__init__(f"{reason}: {detail}" if detail else reason)
