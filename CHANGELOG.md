@@ -19,6 +19,11 @@ All notable changes to this project are documented here. Format based on
 
 ### Added
 
+- M2 benchmark v2 pre-registration (2026-11-30): `jcheng-eval` sample rows now
+  carry `action_mae_first_step_rad`, and `m2-action-error-v2` gates the next
+  holdout on the first-step mean MAE ≤1° (`0.017453 rad`). The threshold
+  derives from the declared shelf-slot geometry, not from the 2026-11-30
+  result; the suite must not be used to re-score that data.
 - M2 acceptance record (2026-11-30): `ACCEPTANCE.md`, `ROADMAP.md` and both
   READMEs now cover the formal run, its seed-0 reproducibility rerun and the
   benchmark replay. Evidence is under `evidence/20261130_m2-acceptance/`.

@@ -184,3 +184,27 @@ M2 不以质量通过关闭。验收记录见
 证据：[evidence/20261130_m2-diagnostics/](../../evidence/20261130_m2-diagnostics/README.md)。
 结论：checkpoint 可用于离线分析和 M3 fixture，不适合直接闭环运动；下一步是
 benchmark 阈值、M3 契约骨架和新留出集的 v2 训练。
+
+## 10. v2 预注册（2026-11-30）
+
+阈值依据已由操作员确认（任务几何推导）。预注册文件：
+
+- [EVAL-v2.md](EVAL-v2.md)：新增 `action_mae_first_step`（chunk step 0），
+  v1 的 50 步均值保留为信息性指标。
+- [suites/m2-action-error-v2.yaml](suites/m2-action-error-v2.yaml)：L4 /
+  recorded，阈值 `action_mae_first_step` 均值 ≤ 1° =
+  0.017453292519943295 rad。
+
+推导：槽位 0.12 m × 0.10 m（`merchandise_organizing` design declaration），
+假设商品 footprint ≤ 槽位 80%、短边每侧 ≥10 mm 余量，放置位姿有效力臂约
+0.6 m；10 mm / 0.6 m ≈ 0.95°，取整 1°（0.6 m 处约 10.5 mm）。该推导
+**不引用** 2026-11-30 的 0.1680 rad。
+
+约束：
+
+- v2 suite 只用于下一次**新采集**的留出集；`ep_0050` 已使用，不得复用，
+  也不得用 v2 回测 `evidence/20261130_m2-formal-train/samples.jsonl`。
+- 采集前必须实测槽位、商品包络、底座偏移和有效力臂；若力臂 >0.6 m 或
+  单侧余量 <10 mm，必须在采集前新建 v3 并收紧阈值。
+- 采集需要单独的 per-session 操作员授权；本仓库不触发采集或运动。
+- 只有 benchmark report 为 `pass` 才能关闭 M2。
