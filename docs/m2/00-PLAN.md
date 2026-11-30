@@ -76,7 +76,7 @@
 seed 0 重跑得到相同的 `model.safetensors` 哈希与相同评估指标。记录见
 [evidence/20261126_m2-sweep/](../../evidence/20261126_m2-sweep/README.md)。
 
-## 5. M2 正式退出条件（尚未满足）
+## 5. M2 正式退出条件与验收结果（2026-11-30）
 
 1. 使用一个已接受的数据集（`result: pass` 或经批准的 `inconclusive`），
    记录 `dataset_id` / `root_sha256` / `source_class`。
@@ -88,6 +88,11 @@ seed 0 重跑得到相同的 `model.safetensors` 哈希与相同评估指标。�
 5. own-real 数据若进入训练，必须 `truth_source=bus_read`；否则拒绝。
 6. 无任何硬件运动路径；M4 之前不做硬件有效性声明。
 
+验收结果：条件 1/2/3/5/6 满足；条件 4 为 `inconclusive`——`m2-action-error-v1`
+未注册阈值，benchmark 退出码 2。按预注册规则，不得在看到结果后补阈值，
+因此 M2 不以策略质量通过关闭。总体验收结果 `inconclusive`，记录见
+[evidence/20261130_m2-acceptance/](../../evidence/20261130_m2-acceptance/README.md)。
+
 ## 6. 风险
 
 | 风险 | 影响 | 处理 |
@@ -98,7 +103,7 @@ seed 0 重跑得到相同的 `model.safetensors` 哈希与相同评估指标。�
 | 训练数据未定 | M2 无法进入正式阶段 | 先接受 own-real 数据并确认 `bus_read` |
 | 评测后调参 | 指标不可信 | 协议冻结；变更需新协议版本并记录 |
 
-## 7. 正式 M2 入口（2026-11-29，未运行）
+## 7. 正式 M2 入口（2026-11-29；2026-11-30 已运行）
 
 正式路径与排练分开。排练接受任意 LeRobot v3 根目录；正式入口只接受
 `jcheng.m2.train-config.v1` 配置和已接受的 native 数据集。
@@ -133,9 +138,11 @@ source class 不符、own-real 非 `bus_read`、划分重叠或含未知 episode
 导出目录已存在。训练记录写入配置哈希、冻结划分、两份导出（含
 `meta/info.json` 哈希）和 checkpoint 哈希。
 
-当前状态：**正式训练已于 2026-11-30 完成**（见第 8 节）。训练指标仍不是
-验收，正式评测由 `jcheng-benchmark` 按预注册 suite 执行；`m2-action-error-v1`
-尚未注册阈值，因此 benchmark 结论为 `inconclusive`。
+当前状态：**正式训练已于 2026-11-30 完成，seed-0 重跑验证了结构一致且权重逐位
+相同**（见第 8 节）。训练指标仍不是验收；`jcheng-benchmark` 按预注册 suite
+运行的结果为 `inconclusive`（suite 无阈值，exit 2），因此策略质量未验证，
+M2 不以质量通过关闭。验收记录见
+[evidence/20261130_m2-acceptance/](../../evidence/20261130_m2-acceptance/README.md)。
 
 ## 8. 正式训练结果（2026-11-30）
 
@@ -153,7 +160,13 @@ source class 不符、own-real 非 `bus_read`、划分重叠或含未知 episode
 - 两次环境失败（缺 `accelerate`、缺 `transformers`）的 record 原样保留；
   正式运行用 `--reuse-exports` 复用并校验首轮导出，三份记录的
   `meta/info.json` 哈希一致。
-- 证据：[evidence/20261130_m2-formal-train/](../../evidence/20261130_m2-formal-train/README.md)。
+- 可复现重跑（同配置、seed 0、8000 micro-batches，新 `--out`）：耗时
+  6503.5 s；train-record 结构、参数和导出哈希一致；10 个 checkpoint 文件中
+  9 个逐位相同，只有 `train_config.json` 因输出路径/时间不同；最终
+  `model.safetensors` 与首轮完全相同。重跑记录的 `git_dirty: true` 来自
+  同一 checkout 中另一执行者的未提交 diagnostics 改动，训练代码未变。
+- 证据：[evidence/20261130_m2-formal-train/](../../evidence/20261130_m2-formal-train/README.md)；
+  验收记录：[evidence/20261130_m2-acceptance/](../../evidence/20261130_m2-acceptance/README.md)。
 
 ## 9. 诊断分析（2026-11-30）
 

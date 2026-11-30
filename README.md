@@ -2,11 +2,12 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-> Status: **Experimental** as of 2026-11-26. Version 0.2.0.
-> M1 offline dataset infrastructure: the repository defines and validates the
-> dataset contract, converts public LeRobot v3 datasets to the native store and
-> exports the native store through the official LeRobot writer. It still has no
-> runtime node, no policy, no device access and no motion authority.
+> Status: **Experimental** as of 2026-11-30. Version 0.2.0.
+> M1 offline dataset infrastructure is complete; the formal M2 run produced a
+> hashed SmolVLA checkpoint, a seed-0 reproducibility rerun with bit-identical
+> weights and a held-out teacher-forced evaluation. The formal benchmark gate
+> is `inconclusive` (no thresholds), so no policy-quality claim is made. It
+> still has no runtime node, no device access and no motion authority.
 > English canonical; the Chinese README is a translation.
 
 `jcheng-learning` is the L3 learning capability of the JCHENG ecosystem. Its
@@ -57,6 +58,26 @@ before anything moves.
 The design and the frozen data contract are in [docs/m1/](docs/m1/00-INDEX.md).
 M1 evidence is in [evidence/20261126_m1/](evidence/20261126_m1/README.md).
 
+## M2 status (2026-11-30)
+
+- **Dataset.** `own-real-piper_x-20261129-000004` (51 episodes / 25,541
+  frames) is accepted with quality `pass` (0 errors / 0 warnings) and
+  `truth_source=bus_read`.
+- **Training.** The formal run used 50 train episodes / 25,153 frames and a
+  frozen `ep_0050` holdout / 388 frames: 8000 micro-batches, 1000 optimizer
+  updates at grad-accum 8, seed 0, on the 6 GB RTX 3060. Checkpoint `008000`
+  is hashed and stored outside git.
+- **Reproducibility.** A seed-0 rerun reproduced the same train-record
+  structure and parameters; all weights and processor files are bit-identical
+  (only `train_config.json` differs by output path/time).
+- **Evaluation.** Teacher-forced over the 388 held-out frames: `action_mae`
+  0.1680 rad and `action_rmse` 0.2557 rad (p95 MAE 0.5563 rad).
+- **Benchmark.** `jcheng-benchmark` ran `m2-action-error-v1` and returned
+  `inconclusive` (exit 2) because the frozen suite has no thresholds. Policy
+  quality is unverified; M2 is not closed by a quality pass.
+
+See [evidence/20261130_m2-acceptance/](evidence/20261130_m2-acceptance/README.md).
+
 ## Repository layout
 
 ```text
@@ -80,6 +101,8 @@ jcheng-learning/
 │   └── m2/                        # M2 plan and frozen evaluation protocol
 ├── evidence/20261126_scaffold/    # M0 evidence record
 ├── evidence/20261126_m1/          # M1 offline evidence record
+├── evidence/20261130_m2-formal-train/ # formal M2 training evidence
+├── evidence/20261130_m2-acceptance/   # M2 acceptance record
 ├── VERSION / CHANGELOG.md / ACCEPTANCE.md / ROADMAP.md
 └── LICENSE-REVIEW.md
 ```
@@ -129,7 +152,7 @@ installed packages:
 
 ```bash
 export UV_PROJECT_ENVIRONMENT="$HOME/.cache/jcheng-learning/venv"
-uv sync --frozen --extra test --extra lerobot --extra video
+uv sync --frozen --extra test --extra lerobot --extra video --extra training
 
 # Validate config, dataset id, root hash and frozen split; no GPU, no export
 uv run jcheng-train formal \
@@ -166,6 +189,8 @@ The operator-run compatibility suite is in [compat/](compat/README.md).
 | 17-case anomaly detection | Verified (L1, 2026-11-26) | `evidence/20261126_m1/anomaly-matrix.json` |
 | Formal M2 offline training (own-real, 8000 micro-batches) | Verified (L1, 2026-11-30) | checkpoint `008000`, `model.safetensors` `sha256:29de9ffe…b25ec4`; [evidence/20261130_m2-formal-train/](evidence/20261130_m2-formal-train/README.md) |
 | Teacher-forced held-out action error (ep_0050, 388 frames) | Verified (L1, 2026-11-30) | MAE 0.1680 rad / RMSE 0.2557 rad, exact rerun; benchmark `inconclusive` (no thresholds); [evidence/20261130_m2-formal-train/](evidence/20261130_m2-formal-train/README.md) |
+| M2 training reproducibility (seed-0 rerun) | Verified (L1, 2026-11-30) | same train-record structure and parameters, bit-identical weights; [evidence/20261130_m2-acceptance/](evidence/20261130_m2-acceptance/README.md) |
+| Formal M2 benchmark replay | Inconclusive (L4, 2026-11-30): suite has no thresholds; exit 2 | `evidence/20261130_m2-formal-train/benchmark-report.json` |
 | Shadow rollout and train/holdout overfit diagnostics | Verified (L1, 2026-11-30) | feedback MAE 0.462 rad; chunked 0.065→0.253 rad; train/holdout 0.76; diagnostics only, not acceptance; [evidence/20261130_m2-diagnostics/](evidence/20261130_m2-diagnostics/README.md) |
 | Policy inference intent | Unverified | Not implemented (M3) |
 | Hardware behavior | Unverified | No L5 session; M1/M2 never touch a robot |

@@ -1,0 +1,160 @@
+{
+  "checkpoint": {
+    "files": {
+      "config.json": "e87ce5f966fd2787acef6f4cd2502cfc7f5268b2ae5580095713e16264efe880",
+      "model.safetensors": "29de9ffe7a402e113b93d0ac3a0a1452f215b497c5c1067f4f9dfcf355b25ec4",
+      "policy_postprocessor.json": "3b51f092c70c710ce0213ee1b63bf51b4878ec67828dd2d67daf9ef51081a41a",
+      "policy_postprocessor_step_0_unnormalizer_processor.safetensors": "3a8a04d2ecb96826a6742615e18d21c6bd978a864d0b92bf491e8665c86edb1d",
+      "policy_preprocessor.json": "cf0e31aab160d666caa5f8813917dbd849d2a0ce06201d9c60c2afda368da6ad",
+      "policy_preprocessor_step_5_normalizer_processor.safetensors": "cbc6f6571cc0ff4df32af059ac9464aca16c7377b8ebdf083c496b344c0f565f",
+      "tokenizer/chat_template.jinja": "af80b984f1e7c2dff1bb2dc3ecbf83fe385ab1cf84118b810e4bf64e73b414b8",
+      "tokenizer/tokenizer.json": "fd73abe390ac52c1058c41c69715800963dd1bc77a5867cade946a544eee219e",
+      "tokenizer/tokenizer_config.json": "0cb5277b6b245ad1e11f70af71c41342888b1ae1e967f2c639b0d739d872d9ec",
+      "train_config.json": "95d93952b44805f34e402ffb71c06cea62bc8a4364fc85a087d1f8b26e1dc230"
+    },
+    "path": "/opt/jcheng/models/m2-acceptance-rerun-20261130/checkpoints/008000/pretrained_model"
+  },
+  "config": {
+    "path": "configs/m2/piper-x-own-real-v1.yaml",
+    "sha256": "sha256:526c8ff4c069ad0516545b3bab588d6b5fbe5754b98b894fee5c7cbb6ff68d69"
+  },
+  "dataset": {
+    "dataset_id": "own-real-piper_x-20261129-000004",
+    "episodes": 51,
+    "frames": 25541,
+    "profile": "piper_x",
+    "root": "/home/jerichocheng/datasets/jcheng-native/own-real-piper_x-20261129-000004",
+    "root_sha256": "sha256:262318c97331a89ed7161b5d3d438cb4cf4bf4e9c0c6398421739834baf36859",
+    "source_class": "own-real",
+    "verified": true
+  },
+  "exports": {
+    "reused": true,
+    "train": {
+      "dropped_frames": 0,
+      "episodes": 50,
+      "frames": 25153,
+      "info_sha256": "f3cb42499ccc99aaf73778794a94a0865b3e930632d8a1a3bfff614263bf0cd9",
+      "root": "/home/jerichocheng/datasets/jcheng-work/m2-formal-20261130/lerobot-train"
+    },
+    "validation": {
+      "dropped_frames": 0,
+      "episodes": 1,
+      "frames": 388,
+      "info_sha256": "7756072a377f28fa19e7e4816a35c3d5db2f28fa8682a3556c32980af33a6276",
+      "root": "/home/jerichocheng/datasets/jcheng-work/m2-formal-20261130/lerobot-val"
+    }
+  },
+  "mode": "formal",
+  "result": "pass",
+  "run": {
+    "batch_size": 8,
+    "command": [
+      "/home/jerichocheng/.cache/jcheng-learning/venv/bin/lerobot-train",
+      "--policy.path=lerobot/smolvla_base",
+      "--policy.repo_id=local/m2-formal-piper-x-v1",
+      "--policy.push_to_hub=false",
+      "--policy.empty_cameras=1",
+      "--policy.device=cuda",
+      "--dataset.repo_id=local/m2-formal-piper-x-v1-train",
+      "--dataset.root=/home/jerichocheng/datasets/jcheng-work/m2-formal-20261130/lerobot-train",
+      "--rename_map={\"observation.images.top\":\"observation.images.camera1\",\"observation.images.left_wrist\":\"observation.images.camera2\"}",
+      "--batch_size=8",
+      "--accelerator.gradient_accumulation.steps=8",
+      "--steps=8000",
+      "--num_workers=0",
+      "--save_freq=2000",
+      "--log_freq=1",
+      "--output_dir=/opt/jcheng/models/m2-acceptance-rerun-20261130",
+      "--job_name=m2-formal-piper-x-v1",
+      "--trackio.enable=false",
+      "--seed=0"
+    ],
+    "duration_s": 6503.513,
+    "effective_batch_size": 64,
+    "empty_cameras": 1,
+    "grad_accum": 8,
+    "job_name": "m2-formal-piper-x-v1",
+    "log": "/opt/jcheng/models/m2-acceptance-rerun-20261130/train.log",
+    "micro_steps": 8000,
+    "optimizer_steps": 1000,
+    "policy_path": "lerobot/smolvla_base",
+    "rename_map": {
+      "observation.images.left_wrist": "observation.images.camera2",
+      "observation.images.top": "observation.images.camera1"
+    },
+    "returncode": 0,
+    "seed": 0,
+    "started_at": "2026-11-30T03:48:08.935147+00:00",
+    "steps": 8000
+  },
+  "schema": "jcheng.m2.train-record.v1",
+  "split": {
+    "train_episodes": [
+      "ep_0000",
+      "ep_0001",
+      "ep_0002",
+      "ep_0003",
+      "ep_0004",
+      "ep_0005",
+      "ep_0006",
+      "ep_0007",
+      "ep_0008",
+      "ep_0009",
+      "ep_0010",
+      "ep_0011",
+      "ep_0012",
+      "ep_0013",
+      "ep_0014",
+      "ep_0015",
+      "ep_0016",
+      "ep_0017",
+      "ep_0018",
+      "ep_0019",
+      "ep_0020",
+      "ep_0021",
+      "ep_0022",
+      "ep_0023",
+      "ep_0024",
+      "ep_0025",
+      "ep_0026",
+      "ep_0027",
+      "ep_0028",
+      "ep_0029",
+      "ep_0030",
+      "ep_0031",
+      "ep_0032",
+      "ep_0033",
+      "ep_0034",
+      "ep_0035",
+      "ep_0036",
+      "ep_0037",
+      "ep_0038",
+      "ep_0039",
+      "ep_0040",
+      "ep_0041",
+      "ep_0042",
+      "ep_0043",
+      "ep_0044",
+      "ep_0045",
+      "ep_0046",
+      "ep_0047",
+      "ep_0048",
+      "ep_0049"
+    ],
+    "train_frames": 25153,
+    "validation_episodes": [
+      "ep_0050"
+    ],
+    "validation_frames": 388
+  },
+  "tool": {
+    "git_commit": "b1c2dbc32e3fb6f714be6bbbf302da7e752e740f",
+    "git_dirty": true,
+    "jcheng_learning": "0.2.0",
+    "lerobot": "0.7.0",
+    "lock_sha256": "sha256:1930bf12e4e38b3f540f266e7d0491eb9aede50fc54457b08db5be2f89c76865",
+    "python": "3.12.3",
+    "torch": "2.15.0"
+  }
+}

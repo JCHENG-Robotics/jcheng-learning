@@ -2,10 +2,11 @@
 
 **简体中文** | [English](README.md)
 
-> 状态：**实验性**，2026-11-26。版本 0.2.0。
-> M1 离线数据基础设施：仓库定义并校验数据契约，把公开 LeRobot v3 数据集
-> 导入原生存储，并通过官方 LeRobot 写入器导出。仍然没有运行时节点、没有
-> 策略、没有设备访问、没有运动权限。
+> 状态：**实验性**，2026-11-30。版本 0.2.0。
+> M1 离线数据基础设施已完成；正式 M2 训练产出了带哈希的 SmolVLA checkpoint、
+> 权重逐位相同的 seed-0 可复现重跑，以及留出集 teacher-forced 评估。正式
+> benchmark 门禁为 `inconclusive`（suite 无阈值），因此不作策略质量声明。
+> 仍然没有运行时节点、没有设备访问、没有运动权限。
 > 本文为英文主文档的中文对照；如有歧义，以英文版为准。
 
 `jcheng-learning` 是 JCHENG 生态的 L3 学习能力。职责是把录制的机器人 episode
@@ -49,6 +50,24 @@
 设计与冻结的数据契约见 [docs/m1/](docs/m1/00-INDEX.md)。M1 证据见
 [evidence/20261126_m1/](evidence/20261126_m1/README.md)。
 
+## M2 状态（2026-11-30）
+
+- **数据集**：`own-real-piper_x-20261129-000004`（51 集 / 25,541 帧）质量
+  `pass`（0 errors / 0 warnings），`truth_source=bus_read`。
+- **训练**：正式运行使用 50 个训练集 episode / 25,153 帧，冻结留出
+  `ep_0050` / 388 帧；8000 micro-batches、1000 次 optimizer 更新
+  （grad-accum 8）、seed 0，在 6 GB RTX 3060 上完成。checkpoint `008000`
+  有哈希，权重存放在仓库外。
+- **可复现性**：seed-0 重跑得到相同的 train-record 结构与参数；权重与
+  processor 文件逐位相同（只有 `train_config.json` 因输出路径/时间不同）。
+- **评估**：留出 388 帧的 teacher-forced 误差：`action_mae` 0.1680 rad、
+  `action_rmse` 0.2557 rad（p95 MAE 0.5563 rad）。
+- **Benchmark**：`jcheng-benchmark` 运行 `m2-action-error-v1`，结果为
+  `inconclusive`（exit 2），因为冻结 suite 没有阈值。策略质量未验证，
+  M2 不以质量通过关闭。
+
+见 [evidence/20261130_m2-acceptance/](evidence/20261130_m2-acceptance/README.md)。
+
 ## 仓库布局
 
 ```text
@@ -72,6 +91,8 @@ jcheng-learning/
 │   └── m2/                        # M2 计划与冻结评测协议
 ├── evidence/20261126_scaffold/    # M0 证据
 ├── evidence/20261126_m1/          # M1 离线证据
+├── evidence/20261130_m2-formal-train/ # 正式 M2 训练证据
+├── evidence/20261130_m2-acceptance/   # M2 验收记录
 ├── VERSION / CHANGELOG.md / ACCEPTANCE.md / ROADMAP.md
 └── LICENSE-REVIEW.md
 ```
@@ -119,7 +140,7 @@ uv run --extra lerobot jcheng-dataset convert /tmp/jcheng-m1/synthetic-armpi_ult
 
 ```bash
 export UV_PROJECT_ENVIRONMENT="$HOME/.cache/jcheng-learning/venv"
-uv sync --frozen --extra test --extra lerobot --extra video
+uv sync --frozen --extra test --extra lerobot --extra video --extra training
 
 # 校验配置、dataset id、root hash 与冻结划分；不跑 GPU、不导出
 uv run jcheng-train formal \
@@ -156,6 +177,8 @@ uv run jcheng-train formal \
 | 17 类异常检测 | Verified（L1，2026-11-26） | `evidence/20261126_m1/anomaly-matrix.json` |
 | 正式 M2 离线训练（own-real，8000 微批） | Verified（L1，2026-11-30） | checkpoint `008000`，`model.safetensors` `sha256:29de9ffe…b25ec4`；[evidence/20261130_m2-formal-train/](evidence/20261130_m2-formal-train/README.md) |
 | 留出集 teacher-forced 动作误差（ep_0050，388 帧） | Verified（L1，2026-11-30） | MAE 0.1680 rad / RMSE 0.2557 rad，重跑精确复现；benchmark 无阈值 → `inconclusive`；[evidence/20261130_m2-formal-train/](evidence/20261130_m2-formal-train/README.md) |
+| M2 训练可复现性（seed-0 重跑） | Verified（L1，2026-11-30） | train-record 结构与参数一致，权重逐位相同；[evidence/20261130_m2-acceptance/](evidence/20261130_m2-acceptance/README.md) |
+| 正式 M2 benchmark replay | Inconclusive（L4，2026-11-30）：suite 无阈值；exit 2 | `evidence/20261130_m2-formal-train/benchmark-report.json` |
 | shadow rollout 与训练/留出过拟合诊断 | Verified（L1，2026-11-30） | feedback MAE 0.462 rad；chunked 0.065→0.253 rad；train/holdout 0.76；仅诊断，不是验收；[evidence/20261130_m2-diagnostics/](evidence/20261130_m2-diagnostics/README.md) |
 | 策略推理意图 | Unverified | 未实现（M3） |
 | 硬件行为 | Unverified | 无 L5 会话；M1/M2 不接触机器人 |

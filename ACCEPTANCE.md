@@ -1,11 +1,17 @@
 # Acceptance report — jcheng-learning
 
-> Status: **pass (L1)** as of 2026-11-26 for v0.2.0, M1 scope.
-> Operator: JerichoCheng. Reviewer: pending.
-> Scope: offline dataset schema, native store, validator, CLI, LeRobot v3
+> Status: **M1 pass (L1) as of 2026-11-26; M2 inconclusive as of 2026-11-30.**
+> Version: v0.2.0. Operator: JerichoCheng. Reviewer: pending.
+> M1 scope: offline dataset schema, native store, validator, CLI, LeRobot v3
 > reader/importer/exporter, synthetic generator and evidence.
-> No training run, policy, runtime node, device or motion command exists.
-> No robot was contacted.
+> M2 scope: own-real dataset admission, formal 8000-micro-batch training,
+> seed-0 reproducibility rerun, held-out teacher-forced evaluation and the
+> `jcheng-benchmark` replay.
+> The M2 pipeline, dataset and artifact-hash gates pass at L1. The formal
+> policy-quality gate is `inconclusive` because `m2-action-error-v1` registers
+> no thresholds and the benchmark exits 2. No policy-quality, closed-loop or
+> hardware claim is made. No robot was contacted; no device, DDS domain, lease
+> or motion path exists.
 
 ## 1. Gates
 
@@ -101,8 +107,9 @@ is `action_mae 0.1680 rad` / `action_rmse 0.2557 rad` over all 388 frames.
 `inconclusive`; this is not an acceptance and no hardware claim applies. See
 `evidence/20261130_m2-formal-train/README.md`.
 
-Still not verified: formal `jcheng-benchmark` acceptance (thresholds
-unregistered), closed-loop behavior and every hardware path (M3/M4).
+Still not verified: a formal `jcheng-benchmark` pass (thresholds unregistered),
+closed-loop behavior and every hardware path (M3/M4). The M2 acceptance record
+is §7.
 
 ## 4.4 Post-M1 note — M2 diagnostics (2026-11-30)
 
@@ -131,8 +138,94 @@ hardware evidence; the benchmark verdict remains `inconclusive`. See
 
 ## 6. Machine-readable report
 
-None. The M1 quality reports validate against
+None for M1. The M1 quality reports validate against
 `src/jcheng_learning/schemas/jcheng.dataset-quality-report.v1.schema.json` and
-are stored under `evidence/20261126_m1/`. When an ecosystem acceptance report is
-produced, it must validate against
-`jcheng-interfaces/schemas/acceptance-report.v1.schema.json`.
+are stored under `evidence/20261126_m1/`. An M2 machine-readable report is
+`evidence/20261130_m2-acceptance/acceptance-report.json` (§7.7); it validates
+against `jcheng-interfaces/schemas/acceptance-report.v1.schema.json`.
+
+## 7. M2 acceptance — offline training and evaluation (2026-11-30)
+
+> Result: **inconclusive**. Dataset admission, formal training, reproducibility
+> and artifact hashes pass at L1; the formal policy-quality gate is
+> `inconclusive` because `m2-action-error-v1` declares no thresholds.
+> Operator: JerichoCheng. Reviewer: pending.
+> Scope: own-real PiPER X dataset, formal 8000-micro-batch run, seed-0
+> reproducibility rerun, held-out teacher-forced evaluation and the
+> `jcheng-benchmark` replay.
+> No closed-loop, policy-quality or hardware claim.
+
+### 7.1 Gates
+
+| Gate | Command | Level | Result | Evidence |
+|---|---|---|---|---|
+| Repository gate | `bash scripts/check_repo_gate.sh` | L0 | pass | `evidence/20261130_m2-acceptance/gate.txt` |
+| Tests | `pytest -q tests` | L1 | pass (102 tests) | `evidence/20261130_m2-acceptance/pytest.txt` |
+| Dataset admission | `jcheng-dataset validate` | L1 | pass (0 errors / 0 warnings; 51 eps / 25,541 frames) | `evidence/20261129_m2-formal-entry/own-real-piper_x-20261129-000004.quality.json` |
+| Formal training | `jcheng-train formal --reuse-exports` | L1 | pass (8000 micro-batches / 1000 updates) | `evidence/20261130_m2-formal-train/train-record.json` |
+| Reproducibility rerun | same config, seed and budget, new `--out` | L1 | pass (same record structure; weights bit-identical) | `evidence/20261130_m2-acceptance/reproducibility.json` |
+| Held-out evaluation | `jcheng-eval --samples 388 --seed 0` | L1 | pass (388 frames, 7 dims, no NaN/Inf) | `evidence/20261130_m2-formal-train/eval.json` |
+| Benchmark replay | `jcheng-benchmark run --spec docs/m2/suites/m2-action-error-v1.yaml` | L4 | **inconclusive** (exit 2; no thresholds) | `evidence/20261130_m2-formal-train/benchmark-report.json` |
+| No hardware path | `pytest -q tests/test_no_hardware.py` | L0 | pass | `evidence/20261130_m2-acceptance/pytest.txt` |
+
+### 7.2 Exit conditions (docs/m2/00-PLAN.md §5)
+
+| # | Condition | Result |
+|---|---|---|
+| 1 | Accepted dataset (`pass`) with `dataset_id`, root hash and source class | pass |
+| 2 | Reproducible training: fixed seed/batch/steps/dependencies; same record structure | pass (weights bit-identical) |
+| 3 | Hashed checkpoint and policy card; weights outside git | pass |
+| 4 | Pre-registered evaluation and formal benchmark acceptance | **inconclusive** |
+| 5 | own-real state `measured` with `truth_source=bus_read` | pass |
+| 6 | No hardware motion path | pass |
+
+Overall: **inconclusive**. Condition 4 cannot be repaired after the fact: the
+held-out episode was captured on 2026-11-29 and the metric was visible on
+2026-11-30, so a threshold registered now would violate `EVAL.md` and the
+benchmark protocol. M2 is not closed by a policy-quality pass.
+
+### 7.3 Verified claims (M2)
+
+| Claim | Level | Evidence |
+|---|---|---|
+| The accepted own-real dataset is `pass` with 0 errors / 0 warnings and `truth_source=bus_read` | L1 | `evidence/20261129_m2-formal-entry/own-real-piper_x-20261129-000004.quality.json` |
+| The formal runner refuses a mismatch and records the config hash, frozen split, exports and checkpoint hashes | L1 | `evidence/20261130_m2-formal-train/train-record.json`; `tests/test_m2_formal.py` |
+| 8000 micro-batches / 1000 optimizer updates at seed 0 completed; checkpoint `008000` is hashed | L1 | `evidence/20261130_m2-formal-train/train-record.json` |
+| A seed-0 rerun reproduced the same train-record structure and parameters, with bit-identical weights | L1 | `evidence/20261130_m2-acceptance/reproducibility.json` |
+| The held-out evaluation produced 388 finite samples with 7 dimensions and chunk 50 | L1 | `evidence/20261130_m2-formal-train/eval.json` |
+| `jcheng-benchmark` consumed the 388-row JSONL and reported `inconclusive` (exit 2) | L4 | `evidence/20261130_m2-formal-train/benchmark-report.json` |
+| No device, DDS domain, lease or motion path exists | L0 | `tests/test_no_hardware.py` |
+
+### 7.4 Not verified (M2)
+
+| Item | Reason | Risk |
+|---|---|---|
+| Policy quality or suitability | No pre-registered threshold; benchmark inconclusive | The policy cannot be called good enough |
+| Closed-loop control or task success | M2 is teacher-forced offline only | Behaviour under feedback is unknown |
+| Cross-cell or cross-robot transfer | One cell and one temporal holdout episode | Overfit to this cell |
+| Inference repeatability | The evaluation was not replayed; the checkpoint is bit-identical | No separate inference-repeat claim |
+| Hardware behaviour | No L5 session | Nothing to validate on the robot |
+
+### 7.5 Limitations
+
+- M2 remains offline. It opens no camera, serial, CAN or GPIO device, publishes
+  no topic and joins no DDS domain.
+- A benchmark result is a project gate, not a safety certification.
+- The mean error is not a uniform fit: p95 `action_mae` is 0.5563 rad against a
+  0.1680 rad mean.
+- The rerun record's `git_dirty: true` reflects another actor's uncommitted
+  diagnostics work in the shared checkout; the training code was unchanged.
+- No `LICENSE` file exists; the organization license review is still open.
+
+### 7.6 Sign-off (M2)
+
+| Role | Name | Date |
+|---|---|---|
+| Operator | JerichoCheng | 2026-11-30 |
+| Reviewer | pending | — |
+
+### 7.7 Machine-readable report
+
+`evidence/20261130_m2-acceptance/acceptance-report.json` validates against
+`jcheng-interfaces/schemas/acceptance-report.v1.schema.json`; the overall
+result is `inconclusive`.
