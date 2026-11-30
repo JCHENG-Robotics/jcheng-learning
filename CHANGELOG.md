@@ -8,12 +8,25 @@ All notable changes to this project are documented here. Format based on
 
 ### Changed
 
+- M2 setup instructions now install the `training` extra; without it
+  `lerobot-train` aborts on `accelerate` and then `transformers`.
 - The planned M3 inference wrapper is documented as ROS 2 Jazzy on the
   laptop/container, matching the default host toolchain. The ArmPi robot
   runtime remains Humble and is not the M3 inference target.
 
 ### Added
 
+- M2 acceptance record (2026-11-30): `ACCEPTANCE.md`, `ROADMAP.md` and both
+  READMEs now cover the formal run, its seed-0 reproducibility rerun and the
+  benchmark replay. Evidence is under `evidence/20261130_m2-acceptance/`.
+- Seed-0 reproducibility rerun of the formal 8000-micro-batch run: the
+  train-record structure, config, dataset, split, export hashes and training
+  parameters match the first run, and all checkpoint weights and processor
+  files are bit-identical (`train_config.json` differs only by output path and
+  time).
+- Machine-readable M2 acceptance report
+  (`evidence/20261130_m2-acceptance/acceptance-report.json`), validated against
+  `acceptance-report.v1.schema.json`.
 - Own-real LeRobot v3 import: `jcheng-dataset import --source-class own-real`
   decodes `videos/` streams with the optional `av` extra, converts
   plugin-normalised `m100_100` joints to rad and the gripper to metres, writes

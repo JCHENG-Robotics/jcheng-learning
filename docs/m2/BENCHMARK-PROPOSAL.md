@@ -76,9 +76,16 @@ benchmark 还会给出 `count/p50/p95/max/min`；它们与 learning 的聚合口
 `inconclusive`（suite 无阈值，退出码 2），这是设计预期；报告在
 `evidence/20261126_m2-sweep/benchmark-rehearsal-report.{json,md}`。
 
+2026-11-30 正式运行：`m2-action-error-v1` 已用真实 harness 跑过正式留出集
+（388 帧，suite SHA-256 `2f9f1237…`，dataset SHA-256 `0c557513…`），结果
+`inconclusive`（无阈值，退出码 2），报告在
+`evidence/20261130_m2-formal-train/benchmark-report.json`。阈值仍未注册；
+下一次留出采集前必须在新 suite 版本中预注册，不能补到本次结果上。
+
 ## 6. 未决问题
 
-- 正式阈值取多少？必须先有 own-real 留出集和任务定义，不能凭合成数据定。
+- 正式阈值取多少？必须在下一次留出采集前、依据独立任务容差写入新 suite
+  版本；不能依据 2026-11-30 的 `inconclusive` 结果回填。
 - 是否要求 per-joint 阈值？v1 只做整体 MAE/RMSE。
 - 是否要求闭环成功率？M2 不要求；闭环留给 M4 受监督会话。
 - 多 seed 是否各跑一个 suite？建议正式验收固定训练 seed，并附多 seed

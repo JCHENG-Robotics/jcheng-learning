@@ -1,0 +1,8 @@
+suite: m2-action-error-v1 (L4, recorded)
+dataset: /home/jerichocheng/01_Projects/jcheng-robotics/.worktrees/m2-acceptance-20261130/evidence/20261130_m2-formal-train/samples.jsonl (388 samples)
+result: inconclusive — suite declares no thresholds; the result is informational
+action_mae_rad: mean=0.167996 p95=0.556289 max=0.73827 rad
+action_rmse_rad: mean=0.255727 p95=0.80351 max=0.989621 rad
+json: /home/jerichocheng/datasets/jcheng-work/acceptance-tmp/benchmark-report-independent.json
+markdown: /home/jerichocheng/datasets/jcheng-work/acceptance-tmp/benchmark-report-independent.md
+benchmark_exit=2

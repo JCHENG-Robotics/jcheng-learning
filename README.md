@@ -2,11 +2,12 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-> Status: **Experimental** as of 2026-11-26. Version 0.2.0.
-> M1 offline dataset infrastructure: the repository defines and validates the
-> dataset contract, converts public LeRobot v3 datasets to the native store and
-> exports the native store through the official LeRobot writer. It still has no
-> runtime node, no policy, no device access and no motion authority.
+> Status: **Experimental** as of 2026-11-30. Version 0.2.0.
+> M1 offline dataset infrastructure is complete; the formal M2 run produced a
+> hashed SmolVLA checkpoint, a seed-0 reproducibility rerun with bit-identical
+> weights and a held-out teacher-forced evaluation. The formal benchmark gate
+> is `inconclusive` (no thresholds), so no policy-quality claim is made. It
+> still has no runtime node, no device access and no motion authority.
 > English canonical; the Chinese README is a translation.
 
 `jcheng-learning` is the L3 learning capability of the JCHENG ecosystem. Its
@@ -57,6 +58,26 @@ before anything moves.
 The design and the frozen data contract are in [docs/m1/](docs/m1/00-INDEX.md).
 M1 evidence is in [evidence/20261126_m1/](evidence/20261126_m1/README.md).
 
+## M2 status (2026-11-30)
+
+- **Dataset.** `own-real-piper_x-20261129-000004` (51 episodes / 25,541
+  frames) is accepted with quality `pass` (0 errors / 0 warnings) and
+  `truth_source=bus_read`.
+- **Training.** The formal run used 50 train episodes / 25,153 frames and a
+  frozen `ep_0050` holdout / 388 frames: 8000 micro-batches, 1000 optimizer
+  updates at grad-accum 8, seed 0, on the 6 GB RTX 3060. Checkpoint `008000`
+  is hashed and stored outside git.
+- **Reproducibility.** A seed-0 rerun reproduced the same train-record
+  structure and parameters; all weights and processor files are bit-identical
+  (only `train_config.json` differs by output path/time).
+- **Evaluation.** Teacher-forced over the 388 held-out frames: `action_mae`
+  0.1680 rad and `action_rmse` 0.2557 rad (p95 MAE 0.5563 rad).
+- **Benchmark.** `jcheng-benchmark` ran `m2-action-error-v1` and returned
+  `inconclusive` (exit 2) because the frozen suite has no thresholds. Policy
+  quality is unverified; M2 is not closed by a quality pass.
+
+See [evidence/20261130_m2-acceptance/](evidence/20261130_m2-acceptance/README.md).
+
 ## Repository layout
 
 ```text
@@ -80,6 +101,8 @@ jcheng-learning/
 │   └── m2/                        # M2 plan and frozen evaluation protocol
 ├── evidence/20261126_scaffold/    # M0 evidence record
 ├── evidence/20261126_m1/          # M1 offline evidence record
+├── evidence/20261130_m2-formal-train/ # formal M2 training evidence
+├── evidence/20261130_m2-acceptance/   # M2 acceptance record
 ├── VERSION / CHANGELOG.md / ACCEPTANCE.md / ROADMAP.md
 └── LICENSE-REVIEW.md
 ```
@@ -129,7 +152,7 @@ installed packages:
 
 ```bash
 export UV_PROJECT_ENVIRONMENT="$HOME/.cache/jcheng-learning/venv"
-uv sync --frozen --extra test --extra lerobot --extra video
+uv sync --frozen --extra test --extra lerobot --extra video --extra training
 
 # Validate config, dataset id, root hash and frozen split; no GPU, no export
 uv run jcheng-train formal \
@@ -157,14 +180,15 @@ The operator-run compatibility suite is in [compat/](compat/README.md).
 |---|---|---|
 | Repository gate and unit tests pass | Verified (L0/L1, 2026-11-26) | [evidence/20261126_m1/](evidence/20261126_m1/README.md) |
 | M0 scaffold and admission manifest | Verified (L0/L1, 2026-11-26) | `evidence/20261126_scaffold/`; CI run 45733617970 |
-| Native dataset schema, validator and CLI | Verified (L1, 2026-11-26) | `evidence/20261126_m1/`; 65 tests at M1 acceptance (83 current) |
+| Native dataset schema, validator and CLI | Verified (L1, 2026-11-26) | `evidence/20261126_m1/`; 65 tests at M1 acceptance (85 current) |
 | Own-real LeRobot v3 import (video decode, dedup, measurements) | Verified (L1, 2026-11-29) | `tests/test_own_real_import.py`; [evidence/20261129_m2-formal-entry/](evidence/20261129_m2-formal-entry/README.md) |
 | Formal M2 config, frozen split and dry-run | Verified (L1, 2026-11-29) | `tests/test_m2_formal.py`; `configs/m2/piper-x-own-real-v1.yaml`; [evidence/20261129_m2-formal-entry/](evidence/20261129_m2-formal-entry/README.md) |
 | Formal M2 dataset accepted (51 own-real episodes) | Verified (L1, 2026-11-30) | quality `pass`, 0 errors / 0 warnings; `evidence/20261129_m2-formal-entry/own-real-piper_x-20261129-000004.quality.json` |
 | Public LeRobot v3 import and export | Verified (L1, 2026-11-26) | pusht 206 eps/25,650 frames; SO-101 50 eps/11,939 frames; exact tabular round-trip |
 | Deterministic synthetic conversion | Verified (L1, 2026-11-26) | identical `root_sha256`; image pixel diff 0 |
 | 17-case anomaly detection | Verified (L1, 2026-11-26) | `evidence/20261126_m1/anomaly-matrix.json` |
-| Offline training and evaluation | Unverified | Formal M2 CLI/config exist; no formal training or evaluation run yet |
+| Offline training and evaluation | Partially verified (L1, 2026-11-30): formal run + reproducibility + held-out eval; benchmark `inconclusive` (no thresholds) | [evidence/20261130_m2-acceptance/](evidence/20261130_m2-acceptance/README.md) |
+| Formal M2 benchmark replay | Inconclusive (L4, 2026-11-30): suite has no thresholds; exit 2 | `evidence/20261130_m2-formal-train/benchmark-report.json` |
 | Policy inference intent | Unverified | Not implemented (M3) |
 | Hardware behavior | Unverified | No L5 session; M1/M2 never touch a robot |
 | M2.0 rehearsal harness (not a policy) | Verified (L1, 2026-11-26) | `evidence/20261126_m2-rehearsal/`; `evidence/20261126_m2-mve0/` |
