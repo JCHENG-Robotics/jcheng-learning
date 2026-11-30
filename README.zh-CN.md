@@ -147,14 +147,16 @@ uv run jcheng-train formal \
 |---|---|---|
 | 仓库门禁与单元测试通过 | Verified（L0/L1，2026-11-26） | [evidence/20261126_m1/](evidence/20261126_m1/README.md) |
 | M0 scaffold 与准入清单 | Verified（L0/L1，2026-11-26） | `evidence/20261126_scaffold/`；CI run 45733617970 |
-| 原生数据集 schema、校验器与 CLI | Verified（L1，2026-11-26） | `evidence/20261126_m1/`；M1 验收时 65 个测试（当前 83 个） |
+| 原生数据集 schema、校验器与 CLI | Verified（L1，2026-11-26） | `evidence/20261126_m1/`；M1 验收时 65 个测试（当前 102 个） |
 | own-real LeRobot v3 导入（视频解码、去重、measurements） | Verified（L1，2026-11-29） | `tests/test_own_real_import.py`；[evidence/20261129_m2-formal-entry/](evidence/20261129_m2-formal-entry/README.md) |
 | 正式 M2 配置、冻结划分与 dry-run | Verified（L1，2026-11-29） | `tests/test_m2_formal.py`；`configs/m2/piper-x-own-real-v1.yaml`；[evidence/20261129_m2-formal-entry/](evidence/20261129_m2-formal-entry/README.md) |
 | 正式 M2 数据集准入（51 集 own-real） | Verified（L1，2026-11-30） | 质量 `pass`，0 errors / 0 warnings；`evidence/20261129_m2-formal-entry/own-real-piper_x-20261129-000004.quality.json` |
 | 公开 LeRobot v3 导入与导出 | Verified（L1，2026-11-26） | pusht 206 eps/25,650 frames；SO-101 50 eps/11,939 frames；表格数据 round-trip 完全一致 |
 | 确定性合成转换 | Verified（L1，2026-11-26） | 相同 `root_sha256`；图像像素差 0 |
 | 17 类异常检测 | Verified（L1，2026-11-26） | `evidence/20261126_m1/anomaly-matrix.json` |
-| 离线训练与评估 | Unverified | 正式 M2 CLI/配置已存在；尚无正式训练或评估运行 |
+| 正式 M2 离线训练（own-real，8000 微批） | Verified（L1，2026-11-30） | checkpoint `008000`，`model.safetensors` `sha256:29de9ffe…b25ec4`；[evidence/20261130_m2-formal-train/](evidence/20261130_m2-formal-train/README.md) |
+| 留出集 teacher-forced 动作误差（ep_0050，388 帧） | Verified（L1，2026-11-30） | MAE 0.1680 rad / RMSE 0.2557 rad，重跑精确复现；benchmark 无阈值 → `inconclusive`；[evidence/20261130_m2-formal-train/](evidence/20261130_m2-formal-train/README.md) |
+| shadow rollout 与训练/留出过拟合诊断 | Verified（L1，2026-11-30） | feedback MAE 0.462 rad；chunked 0.065→0.253 rad；train/holdout 0.76；仅诊断，不是验收；[evidence/20261130_m2-diagnostics/](evidence/20261130_m2-diagnostics/README.md) |
 | 策略推理意图 | Unverified | 未实现（M3） |
 | 硬件行为 | Unverified | 无 L5 会话；M1/M2 不接触机器人 |
 | M2.0 排练 harness（不是策略） | Verified（L1，2026-11-26） | `evidence/20261126_m2-rehearsal/`；`evidence/20261126_m2-mve0/` |

@@ -1,8 +1,16 @@
-"""Offline, teacher-forced action-error evaluation for an M2 rehearsal.
+"""Offline action-error evaluation for M2 checkpoints.
 
-This is not a closed-loop evaluation and not a success-rate claim. It loads a
-checkpoint, predicts an action chunk for held-out frames and compares it with
-the recorded action chunk.
+Two harnesses live here:
+
+- Teacher-forced action error (default, the frozen ``docs/m2/EVAL.md`` v1
+  metric): predict an action chunk for one frame and compare it with the
+  recorded chunk.
+- CLI routing for the shadow-rollout diagnostics implemented in
+  ``rollout.py``.
+
+A teacher-forced run on training-split frames is an overfitting control, not
+an evaluation under EVAL.md. Neither harness is closed-loop control, a success
+rate, an acceptance verdict or a hardware claim.
 """
 
 from __future__ import annotations
@@ -16,9 +24,12 @@ from typing import Any
 
 import numpy as np
 
-from .errors import DatasetError, DependencyError
+from .errors import DatasetError, DependencyError, UsageError
 from .io.hashing import file_sha256
 from .version import __version__
+
+SPLITS = ("held_out", "train")
+SAMPLE_MODES = ("sequential", "uniform")
 
 
 def _version(name: str) -> str:
@@ -28,6 +39,15 @@ def _version(name: str) -> str:
         return importlib.metadata.version(name)
     except Exception:
         return "unknown"
+
+
+def _tool_block() -> dict[str, str]:
+    return {
+        "jcheng_learning": __version__,
+        "lerobot": _version("lerobot"),
+        "torch": _version("torch"),
+        "python": sys.version.split()[0],
+    }
 
 
 def _source_class(val_root: Path) -> str | None:
@@ -42,11 +62,16 @@ def _source_class(val_root: Path) -> str | None:
     return str(value) if value else None
 
 
-def _limitations(source_class: str | None) -> list[str]:
+def _limitations(source_class: str | None, *, split: str = "held_out") -> list[str]:
     items = [
         "Teacher-forced offline action error; not closed-loop control.",
         "No success rate, no hardware and no safety claim.",
     ]
+    if split == "train":
+        items.append(
+            "Training-split frames are an overfitting control, not an evaluation "
+            "under docs/m2/EVAL.md."
+        )
     if source_class == "synthetic":
         items.append(
             "Synthetic training dataset; this is a pipeline rehearsal, not a useful policy."
@@ -71,6 +96,91 @@ def _rename_cameras(sample: dict[str, Any], count: int) -> dict[str, Any]:
     return result
 
 
+def _select_indices(length: int, samples: int, mode: str, seed: int) -> list[int]:
+    """Choose frame indices for an evaluation pass.
+
+    ``sequential`` keeps the historical behaviour (frames 0..n-1) so a rerun of
+    a recorded evaluation reproduces the same sample order. ``uniform`` draws a
+    seeded, sorted, without-replacement subset across the whole split.
+    """
+    if samples < 1:
+        raise UsageError("samples must be positive")
+    if length < 1:
+        raise DatasetError("dataset has no frames")
+    total = min(samples, length)
+    if mode == "sequential":
+        return list(range(total))
+    if mode == "uniform":
+        rng = np.random.default_rng(seed)
+        chosen = rng.choice(length, size=total, replace=False)
+        return sorted(int(index) for index in chosen)
+    raise UsageError(f"unknown sample mode: {mode}")
+
+
+def frame_error_stats(
+    prediction: Any,
+    truth: Any,
+    pad: Any | None = None,
+) -> dict[str, Any]:
+    """Compare a predicted action window with the recorded window.
+
+    ``pad`` marks steps that LeRobot clamped to an episode boundary. Padded
+    steps stay in the legacy ``action_mae`` / ``action_rmse`` numbers so a
+    rerun matches the frozen EVAL.md v1 record, and are excluded from the
+    ``*_valid`` variants used by the diagnostics.
+    """
+    prediction = np.asarray(prediction, dtype=np.float32)
+    truth = np.asarray(truth, dtype=np.float32)
+    if prediction.ndim == 1:
+        prediction = prediction.reshape(1, -1)
+    if truth.ndim == 1:
+        truth = truth.reshape(1, -1)
+    if prediction.ndim != 2 or truth.ndim != 2:
+        raise DatasetError("prediction and truth must be step x dim arrays")
+    if prediction.shape[1] != truth.shape[1]:
+        raise DatasetError(
+            f"action dimension mismatch: prediction {prediction.shape[1]} "
+            f"vs truth {truth.shape[1]}"
+        )
+    steps = min(prediction.shape[0], truth.shape[0])
+    if steps < 1:
+        raise DatasetError("empty action window")
+    if not np.isfinite(prediction).all() or not np.isfinite(truth).all():
+        raise DatasetError("non-finite action values in the comparison window")
+    error = prediction[:steps] - truth[:steps]
+    abs_error = np.abs(error)
+    if pad is None:
+        valid = np.ones(steps, dtype=bool)
+    else:
+        mask = np.asarray(pad, dtype=bool).reshape(-1)[:steps]
+        valid = np.ones(steps, dtype=bool)
+        valid[: mask.size] = ~mask
+    if not valid.any():
+        raise DatasetError("action window has no unpadded step")
+    step_mae = abs_error.mean(axis=1)
+    return {
+        "steps": steps,
+        "action_mae": float(abs_error.mean()),
+        "action_rmse": float(np.sqrt((error**2).mean())),
+        "action_mae_valid": float(abs_error[valid].mean()),
+        "action_rmse_valid": float(np.sqrt((error[valid] ** 2).mean())),
+        "abs_sum": float(abs_error.astype(np.float64).sum()),
+        "abs_count": int(abs_error.size),
+        "abs_sum_valid": float(abs_error[valid].astype(np.float64).sum()),
+        "abs_count_valid": int(abs_error[valid].size),
+        "valid_steps": int(valid.sum()),
+        "padded_steps": int(steps - valid.sum()),
+        "valid_mask": valid.tolist(),
+        "step_mae": step_mae.tolist(),
+        "step_mae_valid": [
+            float(value) if keep else None
+            for value, keep in zip(step_mae.tolist(), valid.tolist())
+        ],
+        "dim_mae": abs_error.mean(axis=0).tolist(),
+        "dim_mae_valid": abs_error[valid].mean(axis=0).tolist(),
+    }
+
+
 def evaluate_checkpoint(
     *,
     checkpoint: Path,
@@ -78,8 +188,16 @@ def evaluate_checkpoint(
     out: Path,
     samples: int = 10,
     seed: int = 0,
+    split: str = "held_out",
+    sample_mode: str = "sequential",
     jsonl_out: Path | None = None,
 ) -> dict[str, Any]:
+    if split not in SPLITS:
+        raise UsageError(f"unknown split: {split}")
+    if sample_mode not in SAMPLE_MODES:
+        raise UsageError(f"unknown sample mode: {sample_mode}")
+    if samples < 1:
+        raise UsageError("samples must be positive")
     try:
         import torch
         from lerobot.datasets.lerobot_dataset import LeRobotDataset
@@ -109,9 +227,14 @@ def evaluate_checkpoint(
     camera_count = len(
         [key for key in info["features"] if key.startswith("observation.images.")]
     )
-    total = min(samples, len(dataset))
+    indices = _select_indices(len(dataset), samples, sample_mode, seed)
+    rmse_frames: list[float] = []
+    rmse_valid_frames: list[float] = []
     per_dim: list[list[float]] = []
-    abs_errors: list[float] = []
+    per_dim_valid: list[list[float]] = []
+    step_values: list[list[float]] = [[] for _ in range(chunk)]
+    abs_sum = abs_count = 0.0
+    abs_sum_valid = abs_count_valid = 0.0
     samples_rows: list[dict[str, Any]] = []
     checkpoint_sha = (
         "sha256:" + file_sha256(Path(checkpoint) / "model.safetensors")
@@ -119,67 +242,79 @@ def evaluate_checkpoint(
         else None
     )
     dataset_info_sha = "sha256:" + file_sha256(Path(val_root) / "meta" / "info.json")
-    for index in range(total):
+    for position, index in enumerate(indices):
         sample = _rename_cameras(dict(dataset[index]), camera_count)
-        ground_truth = sample["action"]
-        infer = {key: value for key, value in sample.items() if key != "action"}
-        batch = preprocess(infer)
+        ground_truth = sample.pop("action")
+        pad = sample.pop("action_is_pad", None)
+        batch = preprocess(sample)
         with torch.inference_mode():
             prediction = postprocess(policy.predict_action_chunk(batch))
         if prediction.ndim == 3:
             prediction = prediction[0]
         prediction = prediction.detach().float().cpu().numpy()
-        truth = np.asarray(ground_truth, dtype=np.float32)
-        if truth.ndim == 3:
-            truth = truth[0]
-        steps = min(prediction.shape[0], truth.shape[0])
-        prediction = prediction[:steps]
-        truth = truth[:steps]
-        error = prediction - truth
-        abs_errors.extend(np.abs(error).reshape(-1).tolist())
-        dim_mae = np.abs(error).mean(axis=0)
+        stats = frame_error_stats(prediction, ground_truth, pad)
+        abs_sum += stats["abs_sum"]
+        abs_count += stats["abs_count"]
+        abs_sum_valid += stats["abs_sum_valid"]
+        abs_count_valid += stats["abs_count_valid"]
+        rmse_frames.append(stats["action_rmse"])
+        rmse_valid_frames.append(stats["action_rmse_valid"])
         if not per_dim:
-            per_dim = [[] for _ in range(dim_mae.size)]
-        for dim, value in enumerate(dim_mae):
-            per_dim[dim].append(float(value))
+            per_dim = [[] for _ in stats["dim_mae"]]
+            per_dim_valid = [[] for _ in stats["dim_mae_valid"]]
+        for dim, value in enumerate(stats["dim_mae"]):
+            per_dim[dim].append(value)
+        for dim, value in enumerate(stats["dim_mae_valid"]):
+            per_dim_valid[dim].append(value)
+        for step, value in enumerate(stats["step_mae"]):
+            if stats["valid_mask"][step]:
+                step_values[step].append(value)
         samples_rows.append(
             {
                 "schema": "jcheng.m2.eval.sample.v1",
-                "sample_id": f"seed{seed}-sample{index:04d}",
-                "sample_index": index,
-                "split": "held_out",
+                "sample_id": f"seed{seed}-sample{position:04d}",
+                "sample_index": int(index),
+                "split": split,
+                "sample_mode": sample_mode,
                 "seed": seed,
-                "steps": steps,
-                "action_dim": int(dim_mae.size),
-                "action_mae_rad": float(np.abs(error).mean()),
-                "action_rmse_rad": float(np.sqrt((error**2).mean())),
+                "steps": stats["steps"],
+                "action_dim": len(stats["dim_mae"]),
+                "action_mae_rad": stats["action_mae"],
+                "action_rmse_rad": stats["action_rmse"],
+                "action_mae_rad_valid": stats["action_mae_valid"],
+                "action_rmse_rad_valid": stats["action_rmse_valid"],
+                "padded_steps": stats["padded_steps"],
                 "checkpoint_sha256": checkpoint_sha,
                 "dataset_info_sha256": dataset_info_sha,
             }
         )
-    if not abs_errors:
+    if not samples_rows:
         raise DatasetError("evaluation produced no samples")
     metrics = {
-        "action_mae": float(np.mean(abs_errors)),
-        "action_rmse": float(
-            np.mean([row["action_rmse_rad"] for row in samples_rows])
-        ),
+        "action_mae": abs_sum / abs_count,
+        "action_rmse": float(np.mean(rmse_frames)),
+        "action_mae_valid": abs_sum_valid / abs_count_valid,
+        "action_rmse_valid": float(np.mean(rmse_valid_frames)),
         "per_dim_mae": [float(np.mean(values)) for values in per_dim],
-        "n_samples": total,
+        "per_dim_mae_valid": [float(np.mean(values)) for values in per_dim_valid],
+        "n_samples": len(samples_rows),
         "chunk_size": chunk,
         "action_dim": len(per_dim),
+        "steps": int(sum(row["steps"] for row in samples_rows)),
+        "valid_steps": int(sum(row["steps"] - row["padded_steps"] for row in samples_rows)),
+        "padded_steps": int(sum(row["padded_steps"] for row in samples_rows)),
+        "mae_by_step": [
+            float(np.mean(values)) if values else None for values in step_values
+        ],
+        "count_by_step": [len(values) for values in step_values],
     }
     source_class = _source_class(Path(val_root))
     payload: dict[str, Any] = {
         "schema": "jcheng.m2.eval.v1",
         "date": datetime.now(timezone.utc).isoformat(),
-        "tool": {
-            "jcheng_learning": __version__,
-            "lerobot": _version("lerobot"),
-            "torch": _version("torch"),
-            "python": sys.version.split()[0],
-        },
+        "tool": _tool_block(),
         "checkpoint": str(checkpoint),
+        "checkpoint_sha256": checkpoint_sha,
         "seed": seed,
         "val_dataset": {
             "root": str(val_root),
@@ -187,9 +322,11 @@ def evaluate_checkpoint(
             "features": sorted(info["features"]),
             "fps": fps,
             "source_class": source_class,
+            "split": split,
+            "sample_mode": sample_mode,
         },
         "metrics": metrics,
-        "limitations": _limitations(source_class),
+        "limitations": _limitations(source_class, split=split),
     }
     out = Path(out)
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -204,6 +341,55 @@ def evaluate_checkpoint(
     return payload
 
 
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="jcheng-eval",
+        description=(
+            "Offline M2 action-error harnesses. The teacher-forced command is the "
+            "EVAL.md v1 metric; rollout is a diagnostic, not acceptance."
+        ),
+    )
+    parser.add_argument("--version", action="version", version=__version__)
+    sub = parser.add_subparsers(dest="command")
+
+    teacher = sub.add_parser(
+        "teacher", help="teacher-forced action error (EVAL.md v1 metric)"
+    )
+    teacher.add_argument("--checkpoint", required=True)
+    teacher.add_argument("--dataset", required=True)
+    teacher.add_argument("--out", required=True)
+    teacher.add_argument("--samples", type=int, default=10)
+    teacher.add_argument("--seed", type=int, default=0)
+    teacher.add_argument("--split", choices=list(SPLITS), default="held_out")
+    teacher.add_argument(
+        "--sample-mode", choices=list(SAMPLE_MODES), default="sequential"
+    )
+    teacher.add_argument("--jsonl", default=None, help="write per-sample JSONL")
+
+    roll = sub.add_parser(
+        "rollout", help="shadow rollout diagnostics (not acceptance)"
+    )
+    roll.add_argument("--checkpoint", required=True)
+    roll.add_argument("--dataset", required=True)
+    roll.add_argument("--out", required=True)
+    roll.add_argument(
+        "--modes", choices=["feedback", "chunked", "both"], default="both"
+    )
+    roll.add_argument("--split", choices=list(SPLITS), default="held_out")
+    roll.add_argument("--seed", type=int, default=0)
+    roll.add_argument("--max-steps", type=int, default=None)
+    roll.add_argument("--jsonl", default=None, help="write per-step JSONL")
+    return parser
+
+
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    """Parse CLI arguments, keeping the flat pre-subcommand form working."""
+    args = list(sys.argv[1:] if argv is None else argv)
+    if args and args[0] not in ("teacher", "rollout", "-h", "--help", "--version"):
+        args = ["teacher", *args]
+    return build_parser().parse_args(args)
+
+
 def _cmd_eval(args: argparse.Namespace) -> int:
     payload = evaluate_checkpoint(
         checkpoint=Path(args.checkpoint),
@@ -211,6 +397,8 @@ def _cmd_eval(args: argparse.Namespace) -> int:
         out=Path(args.out),
         samples=args.samples,
         seed=args.seed,
+        split=args.split,
+        sample_mode=args.sample_mode,
         jsonl_out=Path(args.jsonl) if args.jsonl else None,
     )
     print(json.dumps(payload, indent=2, sort_keys=True))
@@ -218,18 +406,21 @@ def _cmd_eval(args: argparse.Namespace) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="jcheng-eval")
-    parser.add_argument("--version", action="version", version=__version__)
-    parser.add_argument("--checkpoint", required=True)
-    parser.add_argument("--dataset", required=True)
-    parser.add_argument("--out", required=True)
-    parser.add_argument("--samples", type=int, default=10)
-    parser.add_argument("--seed", type=int, default=0)
-    parser.add_argument("--jsonl", default=None, help="write per-sample JSONL")
-    args = parser.parse_args(argv)
+    args = list(sys.argv[1:] if argv is None else argv)
+    if not args:
+        build_parser().print_help()
+        return 2
+    parsed = parse_args(args)
     try:
-        return _cmd_eval(args)
-    except (DatasetError, DependencyError) as exc:
+        if parsed.command == "rollout":
+            from .rollout import rollout_command
+
+            return rollout_command(parsed)
+        if parsed.command is None:
+            build_parser().print_help()
+            return 2
+        return _cmd_eval(parsed)
+    except (DatasetError, DependencyError, UsageError) as exc:
         print(f"{type(exc).__name__}: {exc}", file=sys.stderr)
         return exc.exit_code
 

@@ -245,6 +245,7 @@ def _write_exports(root: Path, work: Path) -> None:
 
 
 def test_reuse_exports_skips_export_and_trains(tmp_path, monkeypatch):
+    pytest.importorskip("lerobot")
     root = _native_own_real(tmp_path)
     config_path = _write_config(tmp_path, _config_payload(root))
     work = tmp_path / "work"
@@ -291,6 +292,7 @@ def test_reuse_exports_skips_export_and_trains(tmp_path, monkeypatch):
 
 
 def test_reuse_exports_rejects_a_different_split(tmp_path):
+    pytest.importorskip("lerobot")
     root = _native_own_real(tmp_path)
     config_path = _write_config(tmp_path, _config_payload(root))
     work = tmp_path / "work"

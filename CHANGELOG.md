@@ -8,12 +8,27 @@ All notable changes to this project are documented here. Format based on
 
 ### Changed
 
+- `jcheng-eval` now takes an explicit `teacher` / `rollout` subcommand. The
+  historical flat form (`jcheng-eval --checkpoint ...`) still routes to
+  `teacher`, so recorded commands keep working.
 - The planned M3 inference wrapper is documented as ROS 2 Jazzy on the
   laptop/container, matching the default host toolchain. The ArmPi robot
   runtime remains Humble and is not the M3 inference target.
 
 ### Added
 
+- M2 shadow-rollout diagnostics: `jcheng-eval rollout` replays a recorded
+  episode with (a) the predicted action fed back as the next state
+  (`feedback`) and (b) open-loop chunks re-anchored at every boundary
+  (`chunked`), emitting `jcheng.m2.rollout.v1` plus per-step JSONL. It is a
+  diagnostic under `docs/m2/DIAGNOSTICS.md`, not the frozen EVAL.md metric.
+- Teacher-forced diagnostics: `--split train|held_out` and
+  `--sample-mode sequential|uniform`, padding-aware `action_mae_valid` /
+  `action_rmse_valid` / `per_dim_mae_valid` fields and a `mae_by_step` curve.
+  The original `action_mae` / `action_rmse` definitions are unchanged, so a
+  rerun stays comparable with the 2026-11-30 formal record.
+- M2 diagnostic evidence (2026-11-30): shadow rollout and the training-split
+  overfitting control in `evidence/20261130_m2-diagnostics/`.
 - Own-real LeRobot v3 import: `jcheng-dataset import --source-class own-real`
   decodes `videos/` streams with the optional `av` extra, converts
   plugin-normalised `m100_100` joints to rad and the gripper to metres, writes
@@ -64,6 +79,12 @@ All notable changes to this project are documented here. Format based on
 - Gradient-accumulation rehearsal: batch 8 × 8 (effective 64), 20 optimizer
   updates = 160 micro-batches; `jcheng-train` now records both counts and
   accepts `--updates`.
+
+### Fixed
+
+- The two `--reuse-exports` tests now skip when the optional `lerobot` extra is
+  absent (the same pattern as the `av` tests), so the test-extra repository gate
+  and CI run without the GPU stack instead of failing on an import.
 
 ## [0.2.0] — 2026-11-26
 

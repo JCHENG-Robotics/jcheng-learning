@@ -58,17 +58,20 @@
 | Accepted training dataset | Complete (2026-11-30): `own-real-piper_x-20261129-000004`, quality `pass` (0 errors, 0 warnings) | `evidence/20261129_m2-formal-entry/own-real-piper_x-20261129-000004.quality.json` |
 | Evaluation protocol pre-registration | Complete (2026-11-26): frozen v1 | `docs/m2/EVAL.md` |
 | Model-artifact and policy-card rules | Complete (2026-11-26): weights outside git, hashed policy card | `evidence/20261126_m2-rehearsal/` |
+| Formal M2 training + held-out eval | Complete (2026-11-30): 8000 micro-batches; `action_mae` 0.1680 rad; benchmark `inconclusive` | `evidence/20261130_m2-formal-train/` |
+| Shadow rollout + overfit diagnostics | Complete (2026-11-30): feedback 0.462 rad; chunked 0.065→0.253 rad; train/holdout 0.76 | `evidence/20261130_m2-diagnostics/` |
 
 ## Next
 
-1. **M2 — run the formal training.** The CLI, config, frozen split and dry-run
-   are ready (`jcheng-train formal --config configs/m2/piper-x-own-real-v1.yaml`).
-   A formal run needs explicit operator authorization and a GPU session; no
-   hardware motion is involved.
-2. **Evaluate the held-out episode.** Run `jcheng-eval` for the learning record;
-   formal acceptance remains in `jcheng-benchmark` with pre-registered suites.
+1. **Register benchmark thresholds.** `m2-action-error-v1` has none, so the
+   verdict stays `inconclusive`; thresholds must be pre-registered before a
+   formal acceptance claim.
+2. **M3 — contract-first inference skeleton.** Interfaces contract, capability
+   domains and a thin Jazzy node with mock tests; the checkpoint is a fixture,
+   not a motion source.
 3. **Keep the split frozen.** A change to the dataset, split or budget needs a
-   new config version and a new train record; do not edit v1 in place.
+   new config version and a new train record; do not edit v1 in place. A v2
+   training run must use a new held-out episode (`ep_0050` is now used).
 
 ## Out of scope
 
