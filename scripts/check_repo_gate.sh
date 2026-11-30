@@ -39,6 +39,7 @@ for f in \
   docs/m2/BENCHMARK-PROPOSAL.md \
   docs/m2/suites/m2-rehearsal-action-error-v1.yaml \
   docs/m2/suites/m2-action-error-v1.yaml \
+  docs/m3/00-PLAN.md \
   pyproject.toml \
   uv.lock \
   src/jcheng_learning/cli.py \

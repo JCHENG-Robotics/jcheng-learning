@@ -109,6 +109,14 @@ Topic and service names are **not** claimed in v0.1.0. They enter
 the same PR. The manifest then moves from `safety.class: offline` to
 `motion_source` with explicit scopes, a bounded rate and a deadman.
 
+A ROS-free core (`src/jcheng_learning/inference/`) now implements the
+fail-closed proposal path: it verifies the pinned artifact hash, rejects stale,
+future or unmeasured observations, bounds the predicted chunk against the
+profile limits and a per-step guard, and returns a proposal object with stable
+refusal codes. It does not publish, subscribe, hold a lease or load the model;
+the ROS 2 wrapper and the contract remain planned. See
+[docs/m3/00-PLAN.md](m3/00-PLAN.md).
+
 ## 5. Invariants
 
 | Invariant | Enforcement |
