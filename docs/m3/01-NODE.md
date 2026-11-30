@@ -1,8 +1,8 @@
-# M3 节点设计 — Jazzy 薄封装（待 v0.5.0 tag）
+# M3 节点设计 — Jazzy 薄封装（契约 v0.5.0 已就绪）
 
-> 状态：**设计，未实现**。ROS-free 核心与 `SkillIntent` 契约已合并，但
-> `jcheng-interfaces` 的 `v0.5.0` tag 尚未创建，learning 仍 pin v0.3.0，
-> `capability.yaml` 仍为 `offline`。本文只记录节点边界与启用顺序。
+> 状态：**设计，未实现**。ROS-free 核心、`SkillIntent` 契约与 `v0.5.0` tag
+> 已完成，learning 已 pin v0.5.0；`capability.yaml` 仍为 `offline`，等本节点
+> 的 PR 在同一个 change 里启用。本文记录节点边界与启用顺序。
 
 ## 1. 目标与非目标
 
@@ -81,7 +81,7 @@ top + left_wrist relay (stamped) ──────────┤
 
 ## 5. 契约启用（tag 之后）
 
-以下改动必须在 `v0.5.0` tag 存在后，作为一个契约 PR 完成：
+以下改动在节点 PR 中完成（`v0.5.0` 契约已就绪）：
 
 1. `capability.yaml`：
    - `contract.interfaces: ">=0.5,<0.6"`，`contract_hash:
@@ -107,7 +107,7 @@ top + left_wrist relay (stamped) ──────────┤
 
 ## 7. 前置与开放问题
 
-- `v0.5.0` tag（Board）。
+- ~~`v0.5.0` tag~~ 已完成（2026-11-30）。
 - `/jcheng/telemetry/state` 的域 42 只读中继（system）。
 - 相机域 42 中继（perception）：压缩/原始、QoS、stamp 语义。
 - 系统 `SkillIntake` 的租约持有者：建议操作员/应用持有，learning 不持租约。

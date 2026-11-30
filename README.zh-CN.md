@@ -2,10 +2,11 @@
 
 **简体中文** | [English](README.md)
 
-> 状态：**实验性**，2026-11-30。版本 0.2.0，pin `jcheng-interfaces` v0.3.0。
+> 状态：**实验性**，2026-11-30。版本 0.2.0，pin `jcheng-interfaces` v0.5.0。
 > M1 离线数据基础设施已完成；M2.0 排练 harness（训练/评估/policy card）、多种子
-> 扫描与隔离环境 68 项回归基线均以 L1 记录。M3 推理 wrapper 计划采用 ROS 2
-> Jazzy（仅设计）。仍然没有策略、没有运行时节点、没有设备访问、没有运动权限。
+> 扫描与隔离环境 68 项回归基线均以 L1 记录。M3 的 ROS-free 推理核心与
+> `SkillIntent` 契约映射已完成；Jazzy 节点尚未实现（`docs/m3/01-NODE.md`）。
+> 仍然没有策略文件、没有运行时节点、没有设备访问、没有运动权限。
 > 本文为英文主文档的中文对照；如有歧义，以英文版为准。
 
 `jcheng-learning` 是 JCHENG 生态的 L3 学习能力。职责是把录制的机器人 episode
@@ -134,7 +135,7 @@ uv run --extra lerobot jcheng-dataset convert /tmp/jcheng-m1/synthetic-armpi_ult
 |---|---|---|
 | 仓库门禁与单元测试通过 | Verified（L0/L1，2026-11-30） | [evidence/20261126_m1/](evidence/20261126_m1/README.md)；118 项测试 |
 | 隔离环境回归基线 | Verified（L1，2026-11-27） | [docs/REGRESSION-20261127.md](docs/REGRESSION-20261127.md)；68 项测试，门禁通过 |
-| 契约 pin `jcheng-interfaces` `>=0.3,<0.4` | Verified（L0，2026-11-29） | `capability.yaml`；`tests/test_contract.py` |
+| 契约 pin `jcheng-interfaces` `>=0.5,<0.6` | Verified（L0，2026-11-30） | `capability.yaml`；`tests/test_contract.py` |
 | M3 ROS-free 推理核心 | Verified（L1，2026-11-30） | 32 项测试；无话题、DDS、租约或模型加载；[docs/m3/00-PLAN.md](docs/m3/00-PLAN.md) |
 | M3 SkillIntent 映射（契约 body） | Verified（L1，2026-11-30） | 18 项测试；把核心提案映射到已合并的 `SkillIntent` body；[docs/m3/01-NODE.md](docs/m3/01-NODE.md) |
 | M3 Jazzy 意图节点 | Unverified | 等待 `v0.5.0` tag 与观测中继；设计见 `docs/m3/01-NODE.md` |

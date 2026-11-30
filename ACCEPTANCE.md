@@ -1,9 +1,10 @@
 # Acceptance report — jcheng-learning
 
 > Status: **pass (L1)** as of 2026-11-30 for v0.2.0, M1 scope, with the
-> `jcheng-interfaces` v0.3.0 pin. Post-M1 M2.0 rehearsal, the multi-seed sweep
+> `jcheng-interfaces` v0.5.0 pin. Post-M1 M2.0 rehearsal, the multi-seed sweep
 > and the isolated 68-test regression baseline are L1 recordings, not a policy
-> or hardware acceptance. The M3 wrapper is a design plan only.
+> or hardware acceptance. The M3 ROS-free core and `SkillIntent` mapping exist;
+> the Jazzy node is not built.
 > Operator: JerichoCheng. Reviewer: pending.
 > Scope: offline dataset schema, native store, validator, CLI, LeRobot v3
 > reader/importer/exporter, synthetic generator, M2.0 rehearsal harness and
@@ -101,7 +102,9 @@ an M1 claim. The M1 counts above remain the 2026-11-26 snapshot.
 
 The 2026-11-27 isolated regression run reproduces the current 68 tests and the
 gate on Python 3.12.3; it adds no M1 or policy claim. The 2026-11-29 v0.3.0 pin
-is a manifest/test change only.
+is a manifest/test change only. The 2026-11-30 v0.5.0 repin adds the
+`SkillIntent` contract; it is also a manifest/test change only, and the
+capability stays `offline` until the node PR enables it.
 
 ## 5. Sign-off
 
