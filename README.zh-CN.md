@@ -2,10 +2,10 @@
 
 **简体中文** | [English](README.md)
 
-> 状态：**实验性**，2026-11-26。版本 0.2.0。
-> M1 离线数据基础设施：仓库定义并校验数据契约，把公开 LeRobot v3 数据集
-> 导入原生存储，并通过官方 LeRobot 写入器导出。仍然没有运行时节点、没有
-> 策略、没有设备访问、没有运动权限。
+> 状态：**实验性**，2026-11-30。版本 0.2.0，pin `jcheng-interfaces` v0.3.0。
+> M1 离线数据基础设施已完成；M2.0 排练 harness（训练/评估/policy card）、多种子
+> 扫描与隔离环境 68 项回归基线均以 L1 记录。M3 推理 wrapper 计划采用 ROS 2
+> Jazzy（仅设计）。仍然没有策略、没有运行时节点、没有设备访问、没有运动权限。
 > 本文为英文主文档的中文对照；如有歧义，以英文版为准。
 
 `jcheng-learning` 是 JCHENG 生态的 L3 学习能力。职责是把录制的机器人 episode
@@ -19,7 +19,7 @@
 | 层级 | L3 能力（`capability.yaml`） |
 | 输入 | 操作员导出的 episode、公开 LeRobot v3 数据集、确定性合成数据 |
 | 输出 | 不可变原生数据集（`jcheng.dataset.v1`）、质量报告、LeRobot v3 导出；M2 起还有模型产物 |
-| 运动权限 | v0.2.0 无（`safety.class: offline`，运行时面为空） |
+| 运动权限 | v0.2.0 无（`safety.class: offline`，运行时面为空）；M3 仅通过契约先行 PR 在域 42 上加入技能意图 |
 | 硬件访问 | `none` |
 | 自有设备 | 无 |
 | 禁止 | 设备访问、厂商话题、`/cmd_vel`、`/move_action`、`ExecuteMotion`、伪造传感器数据、数据集或模型权重入库 |
@@ -48,6 +48,21 @@
 
 设计与冻结的数据契约见 [docs/m1/](docs/m1/00-INDEX.md)。M1 证据见
 [evidence/20261126_m1/](evidence/20261126_m1/README.md)。
+
+## M2/M3 状态
+
+- **M2.0 排练（L1，不是策略）。** `jcheng-train` 包装官方 `lerobot-train`，
+  `jcheng-eval` 计算 teacher-forced 动作误差，policy card 记录 checkpoint 哈希与
+  限制。MVE-0 测得 SmolVLA batch 8 可放入 6 GB（batch 16 OOM）；已记录多种子
+  扫描（0/1/2）与有效 batch 64 的梯度累积排练。尚无策略质量结论；正式 M2 训练
+  与评测协议仍待完成。
+- **M3 计划（仅设计，2026-11-28）。** 推理节点计划为笔记本/容器上的 ROS 2 Jazzy
+  薄包装，核心保持 ROS-free。ArmPi 运行环境仍为 Humble，不是 M3 推理目标。
+  目前没有 wrapper 代码、话题或契约。
+- **回归基线（2026-11-27）。** 隔离的 Python 3.12 venv 用
+  `uv sync --frozen --extra test` 通过 68 项测试与仓库门禁；宿主解释器没有项目
+  依赖。仅 L1，不是 ROS、仿真或硬件验证。见
+  [docs/REGRESSION-20261127.md](docs/REGRESSION-20261127.md)。
 
 ## 仓库布局
 
@@ -117,13 +132,16 @@ uv run --extra lerobot jcheng-dataset convert /tmp/jcheng-m1/synthetic-armpi_ult
 
 | 声明 | 状态 | 证据 |
 |---|---|---|
-| 仓库门禁与单元测试通过 | Verified（L0/L1，2026-11-26） | [evidence/20261126_m1/](evidence/20261126_m1/README.md) |
+| 仓库门禁与单元测试通过 | Verified（L0/L1，2026-11-30） | [evidence/20261126_m1/](evidence/20261126_m1/README.md)；68 项测试 |
+| 隔离环境回归基线 | Verified（L1，2026-11-27） | [docs/REGRESSION-20261127.md](docs/REGRESSION-20261127.md)；68 项测试，门禁通过 |
+| 契约 pin `jcheng-interfaces` `>=0.3,<0.4` | Verified（L0，2026-11-29） | `capability.yaml`；`tests/test_contract.py` |
+| M3 推理 wrapper（Jazzy） | 仅文档（2026-11-28） | `docs/ARCHITECTURE.md` §4；无运行时代码 |
 | M0 scaffold 与准入清单 | Verified（L0/L1，2026-11-26） | `evidence/20261126_scaffold/`；CI run 45733617970 |
 | 原生数据集 schema、校验器与 CLI | Verified（L1，2026-11-26） | `evidence/20261126_m1/`；M1 验收时 65 个测试（当前 68 个，含 M2 harness） |
 | 公开 LeRobot v3 导入与导出 | Verified（L1，2026-11-26） | pusht 206 eps/25,650 frames；SO-101 50 eps/11,939 frames；表格数据 round-trip 完全一致 |
 | 确定性合成转换 | Verified（L1，2026-11-26） | 相同 `root_sha256`；图像像素差 0 |
 | 17 类异常检测 | Verified（L1，2026-11-26） | `evidence/20261126_m1/anomaly-matrix.json` |
-| 离线训练与评估 | Unverified | 未实现（M2） |
+| 正式离线训练与策略质量 | Unverified | 仅 M2.0 排练，无策略质量结论（正式 M2 待完成） |
 | 策略推理意图 | Unverified | 未实现（M3） |
 | 硬件行为 | Unverified | 无 L5 会话；M1/M2 不接触机器人 |
 | M2.0 排练 harness（不是策略） | Verified（L1，2026-11-26） | `evidence/20261126_m2-rehearsal/`；`evidence/20261126_m2-mve0/` |
