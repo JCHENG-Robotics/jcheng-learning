@@ -3,13 +3,15 @@
 > Status: **pass (L1)** as of 2026-11-30 for v0.2.0, M1 scope, with the
 > `jcheng-interfaces` v0.5.0 pin. Post-M1 M2.0 rehearsal, the multi-seed sweep
 > and the isolated 68-test regression baseline are L1 recordings, not a policy
-> or hardware acceptance. The M3 ROS-free core and `SkillIntent` mapping exist;
-> the Jazzy node is not built.
+> or hardware acceptance. The M3 ROS-free core, `SkillIntent` contract and
+> Jazzy node exist; the node publishes intent with no consumer or hardware
+> path.
 > Operator: JerichoCheng. Reviewer: pending.
 > Scope: offline dataset schema, native store, validator, CLI, LeRobot v3
 > reader/importer/exporter, synthetic generator, M2.0 rehearsal harness and
 > evidence.
-> No policy, runtime node, device or motion command exists.
+> No policy, device or motion command exists; the M3 node publishes intent
+> only.
 > No robot was contacted.
 
 ## 1. Gates

@@ -8,18 +8,18 @@
 
 M3 的推理节点计划运行在操作员笔记本/容器（ROS 2 Jazzy，域 42），把观测交给
 策略，发布**意图**；系统层仍是唯一运动来源，负责租约、仲裁、限位、死区和停止
-锁存。本仓库在 M3 第一片只提供 ROS-free 的决策核心：
+锁存。本仓库现在提供 ROS-free 决策核心、`SkillIntent` 映射和 Jazzy 薄节点：
 
-- 没有 ROS 节点、DDS 配置、话题名或服务名；
-- 没有模型加载、torch 或 lerobot 依赖（adapter 由运行时注入）；
-- 没有设备、相机、串口或网络；
-- 不持租约，不调用系统层，不发布任何东西。
+- 节点只发布 intent（域 42），不持租约，不调用系统运动接口，不打开设备；
+- 模型加载与图像解码只在运行时 adapter 里（torch/lerobot 可选）；
+- system `SkillIntake` 与域 42 观测中继不在本仓库，节点输出目前是 inert 的；
+- 没有任何运动路径或硬件声明。
 
-`capability.yaml` 保持 `safety.class: offline`、空 `runtime`。话题与作用域
-必须先在 `jcheng-interfaces` 出现，再在同一个 PR 更新 manifest、本文和
-`docs/ARCHITECTURE.md`。
+`capability.yaml` 已切到 `safety.class: intent_source`、scopes
+`[arm, gripper]`、`max_rate_hz: 5`、`deadman_ms: 500` 和域 42 runtime；契约
+是 `jcheng-interfaces` v0.5.0（hash `d2185f40…`）。
 
-## 2. 第一片交付
+## 2. 交付
 
 `src/jcheng_learning/inference/`：
 
@@ -30,9 +30,12 @@ M3 的推理节点计划运行在操作员笔记本/容器（ROS 2 Jazzy，域 4
 | `core.py` | `InferenceCore.propose(observation, now_ns=...)`：时钟/新鲜度/状态/truth/速率/动作形状/限位/步长检查，产出一个有界提案 |
 | `skill_intent.py` | `build_skill_intent(...)`：把提案映射为 `jcheng_interfaces/msg/SkillIntent.msg` 的 body（关节展平 + 每步 gripper + provenance）；不导入 ROS，18 个测试 |
 
-策略适配器（SmolVLA 真实推理）不在第一片：核心只依赖
-`PolicyLike.predict_chunk(observation) -> steps × dims`，运行时节点负责把
-checkpoint 加载、图像解码和 chunk 输出接进来；测试用 `FakePolicy`。
+`ros2_ws/src/jcheng_learning_inference/`：Jazzy 节点、SmolVLA adapter、参数样例
+和 4 个 ROS 测试（`ros-jazzy` CI）。
+
+策略适配器（SmolVLA 真实推理）在节点侧：核心只依赖
+`PolicyLike.predict_chunk(observation) -> steps × dims`；节点负责 checkpoint
+加载、图像解码和 chunk 输出；测试用 `FakePolicy`。
 
 提案是 `jcheng.learning.intent-proposal.v1` 的纯数据对象：50×7 的绝对关节
 位置（rad）加 gripper（m）、逐步增量时间、速度/时长上限、artifact 哈希、
@@ -47,9 +50,11 @@ profile 版本、观测时间戳和 `clamped` 标记。它**不是**轨迹命令
   `sha256:d2185f4036e1c246c51d916c98c601811b7b9f458abeb770a9f7dab36e972027`，
   版本 **0.5.0**。
 - **`v0.5.0` tag 已创建**（2026-11-30，`ffc2272`）；learning 的 pin 已迁到
-  `>=0.5,<0.6`、hash 同上。`capability.yaml` 仍是 `offline`、runtime 空，等
-  节点 PR 在同一个 change 里启用。
-- 启用步骤见 [01-NODE.md](01-NODE.md)。
+  `>=0.5,<0.6`、hash 同上。
+- 节点已实现并启用 `capability.yaml`（`intent_source`、scopes
+  `[arm, gripper]`、5 Hz、500 ms deadman、域 42、`/jcheng/intent/skill`）。
+  system `SkillIntake` 与域 42 观测中继仍是外部前置，节点输出目前 inert。
+- 细节见 [01-NODE.md](01-NODE.md)。
 
 ## 3. fail-closed 矩阵
 
@@ -112,11 +117,11 @@ profile 版本、观测时间戳和 `clamped` 标记。它**不是**轨迹命令
 
 ## 7. 不做什么
 
-- 不启动 ROS 节点、不加入域 0/41/42/43、不发布话题。
+- 节点只在域 42 发布 intent；不加入域 0/41/43，不发布运动或厂商话题。
 - 不调用系统运动接口、不持租约、不写设备。
-- 不在核心中导入 torch/lerobot，不加载权重。
+- 核心不导入 torch/lerobot；只有运行时 adapter 加载权重。
 - 不把提案写成轨迹、测量或安全保证。
-- 不因为“核心测试通过”就声称 M3 完成或可实机运行。
+- 不因为“核心/节点测试通过”就声称 M3 完成或可实机运行。
 
 ## 8. 证据与命令
 
@@ -126,5 +131,6 @@ python3 -m pytest -q tests/test_m3_skill_intent.py     # 18 tests
 bash scripts/check_repo_gate.sh
 ```
 
-第一片不产生硬件或运行时证据；测试覆盖每个拒绝码、夹紧、步长、提案序列化
-和 `SkillIntent` body 映射。节点设计见 [01-NODE.md](01-NODE.md)。
+ROS 侧由 `ros-jazzy` CI 构建 `jcheng-interfaces` v0.5.0 和节点，并运行
+`colcon test --packages-select jcheng_learning_inference`（4 tests；fake
+policy、mock 话题，无硬件）。节点设计/状态见 [01-NODE.md](01-NODE.md)。

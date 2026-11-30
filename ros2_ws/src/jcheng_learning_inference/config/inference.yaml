@@ -1,0 +1,18 @@
+jcheng_learning_inference:
+  ros__parameters:
+    profile_id: piper_x
+    checkpoint: /opt/jcheng/models/m2-formal-piper-x-v1-20261130/checkpoints/008000/pretrained_model
+    expected_model_sha256: sha256:29de9ffe7a402e113b93d0ac3a0a1452f215b497c5c1067f4f9dfcf355b25ec4
+    model_id: m2-formal-piper-x-v1
+    task: 商品整理
+    state_topic: /jcheng/telemetry/state
+    top_topic: /perception/uplink/top/image_compressed
+    wrist_topic: /perception/uplink/left_wrist/image_compressed
+    device: cuda
+    fps: 30.0
+    max_rate_hz: 5.0
+    observation_age_max_ms: 250.0
+    max_step_rad: 0.1
+    max_gripper_step_m: 0.01
+    chain_id: ""
+    source: jcheng-learning

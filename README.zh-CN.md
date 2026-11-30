@@ -4,9 +4,10 @@
 
 > 状态：**实验性**，2026-11-30。版本 0.2.0，pin `jcheng-interfaces` v0.5.0。
 > M1 离线数据基础设施已完成；M2.0 排练 harness（训练/评估/policy card）、多种子
-> 扫描与隔离环境 68 项回归基线均以 L1 记录。M3 的 ROS-free 推理核心与
-> `SkillIntent` 契约映射已完成；Jazzy 节点尚未实现（`docs/m3/01-NODE.md`）。
-> 仍然没有策略文件、没有运行时节点、没有设备访问、没有运动权限。
+> 扫描与隔离环境 68 项回归基线均以 L1 记录。M3 的 ROS-free 核心、`SkillIntent`
+> 契约与 Jazzy 节点已完成：节点在域 42 发布有界意图，不持租约。system intake 与
+> 域 42 观测中继尚未实现。
+> 仍然没有策略文件、没有设备访问、没有运动权限。
 > 本文为英文主文档的中文对照；如有歧义，以英文版为准。
 
 `jcheng-learning` 是 JCHENG 生态的 L3 学习能力。职责是把录制的机器人 episode
@@ -138,7 +139,7 @@ uv run --extra lerobot jcheng-dataset convert /tmp/jcheng-m1/synthetic-armpi_ult
 | 契约 pin `jcheng-interfaces` `>=0.5,<0.6` | Verified（L0，2026-11-30） | `capability.yaml`；`tests/test_contract.py` |
 | M3 ROS-free 推理核心 | Verified（L1，2026-11-30） | 32 项测试；无话题、DDS、租约或模型加载；[docs/m3/00-PLAN.md](docs/m3/00-PLAN.md) |
 | M3 SkillIntent 映射（契约 body） | Verified（L1，2026-11-30） | 18 项测试；把核心提案映射到已合并的 `SkillIntent` body；[docs/m3/01-NODE.md](docs/m3/01-NODE.md) |
-| M3 Jazzy 意图节点 | Unverified | 等待 `v0.5.0` tag 与观测中继；设计见 `docs/m3/01-NODE.md` |
+| M3 Jazzy 意图节点 | Verified（L1，2026-11-30） | `ros-jazzy` CI：节点 + 观测测试；发布 `/jcheng/intent/skill`，不持租约、无消费者、无硬件；[docs/m3/01-NODE.md](docs/m3/01-NODE.md) |
 | M0 scaffold 与准入清单 | Verified（L0/L1，2026-11-26） | `evidence/20261126_scaffold/`；CI run 45733617970 |
 | 原生数据集 schema、校验器与 CLI | Verified（L1，2026-11-26） | `evidence/20261126_m1/`；M1 验收时 65 个测试（当前 118 个） |
 | 公开 LeRobot v3 导入与导出 | Verified（L1，2026-11-26） | pusht 206 eps/25,650 frames；SO-101 50 eps/11,939 frames；表格数据 round-trip 完全一致 |

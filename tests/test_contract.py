@@ -47,7 +47,7 @@ def test_contract_hash_and_ranges():
     assert contract["contract_hash"] == CONTRACT_HASH
 
 
-def test_safety_is_offline_and_scoped_out():
+def test_safety_is_intent_source():
     safety = MANIFEST["safety"]
     assert set(safety) == {
         "class",
@@ -56,11 +56,11 @@ def test_safety_is_offline_and_scoped_out():
         "max_rate_hz",
         "deadman_ms",
     }
-    assert safety["class"] == "offline"
-    assert safety["scopes"] == []
-    # Required by the v1 schema; vacuous while no intent is produced.
+    assert safety["class"] == "intent_source"
+    assert safety["scopes"] == ["arm", "gripper"]
+    # The node holds no lease; the system requires one for motion admission.
     assert safety["requires_lease"] is True
-    assert safety["max_rate_hz"] == 1
+    assert safety["max_rate_hz"] == 5
     assert safety["deadman_ms"] == 500
 
 
@@ -68,12 +68,16 @@ def test_hardware_access_is_none():
     assert MANIFEST["hardware_access"] == "none"
 
 
-def test_runtime_surface_is_empty():
+def test_runtime_surface_is_the_skill_intent():
     runtime = MANIFEST["runtime"]
     assert set(runtime) == {"ros_domains", "publishes", "subscribes"}
-    assert runtime["ros_domains"] == []
-    assert runtime["publishes"] == []
-    assert runtime["subscribes"] == []
+    assert runtime["ros_domains"] == [42]
+    assert runtime["publishes"] == ["/jcheng/intent/skill"]
+    assert runtime["subscribes"] == [
+        "/jcheng/telemetry/state",
+        "/perception/uplink/top/image_compressed",
+        "/perception/uplink/left_wrist/image_compressed",
+    ]
 
 
 def test_document_set_exists():

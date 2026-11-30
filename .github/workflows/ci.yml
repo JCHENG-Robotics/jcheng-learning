@@ -25,3 +25,37 @@ jobs:
       - name: Repository gate
         shell: bash
         run: bash scripts/check_repo_gate.sh
+
+  ros-jazzy:
+    name: ros-jazzy
+    runs-on: ubuntu-latest
+    container: ros:jazzy-ros-base
+    timeout-minutes: 20
+    steps:
+      - name: Checkout learning
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Checkout interfaces v0.5.0
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: JCHENG-Robotics/jcheng-interfaces
+          ref: v0.5.0
+          path: ws/src/jcheng_interfaces
+      - name: Install Python dependencies
+        shell: bash
+        run: |
+          python3 -m pip install --quiet --no-cache-dir numpy PyYAML Pillow pytest
+          python3 -m pip install --quiet --no-deps -e .
+      - name: Build interfaces and node
+        shell: bash
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          colcon build --base-paths ws/src ros2_ws/src \
+            --packages-select jcheng_interfaces jcheng_learning_inference
+      - name: Test the node
+        shell: bash
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          source install/setup.bash
+          colcon test --packages-select jcheng_learning_inference \
+            --event-handlers console_direct+
+          colcon test-result --verbose

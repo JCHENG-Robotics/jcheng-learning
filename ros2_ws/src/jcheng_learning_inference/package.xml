@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>jcheng_learning_inference</name>
+  <version>0.1.0</version>
+  <description>Thin ROS 2 Jazzy wrapper publishing bounded SkillIntent proposals. No lease and no motion.</description>
+  <maintainer email="chengkewei77@gmail.com">JerichoCheng</maintainer>
+  <license>Proprietary (license review pending; no LICENSE file)</license>
+
+  <depend>rclpy</depend>
+  <depend>std_msgs</depend>
+  <depend>sensor_msgs</depend>
+  <depend>builtin_interfaces</depend>
+  <depend>jcheng_interfaces</depend>
+
+  <test_depend>python3-pytest</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

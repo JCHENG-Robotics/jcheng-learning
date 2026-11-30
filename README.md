@@ -6,10 +6,11 @@
 > `jcheng-interfaces` v0.5.0.
 > M1 offline dataset infrastructure is complete; the M2.0 rehearsal harness
 > (train/eval/policy card), the multi-seed sweep and an isolated 68-test
-> regression baseline are recorded at L1. The M3 ROS-free inference core and
-> the `SkillIntent` contract mapping are in place; the Jazzy node is not built
-> yet (`docs/m3/01-NODE.md`). It still has no policy in the tree, no runtime
-> node, no device access and no motion authority.
+> regression baseline are recorded at L1. The M3 ROS-free core, the
+> `SkillIntent` contract and the Jazzy node are in place: the node publishes
+> bounded intent on domain 42 and holds no lease. The system intake and the
+> domain-42 observation relays are not implemented. It still has no policy in
+> the tree, no device access and no motion authority.
 > English canonical; the Chinese README is a translation.
 
 `jcheng-learning` is the L3 learning capability of the JCHENG ecosystem. Its
@@ -153,7 +154,7 @@ The operator-run compatibility suite is in [compat/](compat/README.md).
 | Contract pin `jcheng-interfaces` `>=0.5,<0.6` | Verified (L0, 2026-11-30) | `capability.yaml`; `tests/test_contract.py` |
 | M3 ROS-free inference core | Verified (L1, 2026-11-30) | 32 tests; no topic, DDS, lease or model load; [docs/m3/00-PLAN.md](docs/m3/00-PLAN.md) |
 | M3 SkillIntent mapping (contract body) | Verified (L1, 2026-11-30) | 18 tests; maps the core proposal to the merged `SkillIntent` body; [docs/m3/01-NODE.md](docs/m3/01-NODE.md) |
-| M3 Jazzy intent node | Unverified | Blocked on the `v0.5.0` tag and the observation relays; design in `docs/m3/01-NODE.md` |
+| M3 Jazzy intent node | Verified (L1, 2026-11-30) | `ros-jazzy` CI: node + observation tests; publishes `/jcheng/intent/skill`, no lease, consumer or hardware; [docs/m3/01-NODE.md](docs/m3/01-NODE.md) |
 | M0 scaffold and admission manifest | Verified (L0/L1, 2026-11-26) | `evidence/20261126_scaffold/`; CI run 45733617970 |
 | Native dataset schema, validator and CLI | Verified (L1, 2026-11-26) | `evidence/20261126_m1/`; 65 tests at M1 acceptance (118 current) |
 | Public LeRobot v3 import and export | Verified (L1, 2026-11-26) | pusht 206 eps/25,650 frames; SO-101 50 eps/11,939 frames; exact tabular round-trip |

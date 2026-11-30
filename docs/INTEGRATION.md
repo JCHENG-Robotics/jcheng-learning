@@ -15,15 +15,16 @@ v0.2.0 it finds:
 | `version` | `0.2.0` | must match `VERSION` |
 | `contract.interfaces` | `>=0.5,<0.6` | pinned contract range |
 | `contract.contract_hash` | `sha256:d2185f40…e972027` | must match the interfaces manifest |
-| `safety.class` | `offline` | no intent source yet |
-| `safety.scopes` | `[]` | no motion scope |
-| `safety.requires_lease` | `true` | required by the schema; vacuous while there is no runtime |
+| `safety.class` | `intent_source` | publishes intent only; no motion authority |
+| `safety.scopes` | `[arm, gripper]` | proposed axes; the system still decides |
+| `safety.requires_lease` | `true` | required by the schema; the node holds no lease, the system requires one for motion |
 | `hardware_access` | `none` | hard boundary |
-| `runtime` | empty | no domain, no topics |
+| `runtime` | domain 42; `/jcheng/intent/skill`; state + two camera relays | the node publishes intent and subscribes to observations |
 
-Because the runtime surface is empty, admission means "no runtime object to
-discover". A future M3 adds the node, the topics and a contract change in the
-same PR. Until then, the system must not assume a learning node exists.
+The runtime surface is the intent publisher only. The system consumer
+(`SkillIntake`) and the domain-42 relays are external; until they exist the
+node's output is inert. The system must not derive motion authority from the
+manifest.
 
 ## 2. Inputs owned by other layers
 
@@ -34,28 +35,32 @@ same PR. Until then, the system must not assume a learning node exists.
 | Camera, depth, TF streams | perception | M3 | advisory only; never reconstructed |
 | Robot and safety state | system | M3 | read-only context for intent generation |
 
-## 3. Planned M3 intent surface
+## 3. M3 intent surface
 
-The inference node will publish **skill intent**, not motion. The exact topic
-and message type do not exist in `jcheng-interfaces` v0.1.0 and are therefore
-not claimed here.
+The Jazzy inference node publishes **skill intent**, not motion. The message
+`jcheng_interfaces/msg/SkillIntent` and the topic `/jcheng/intent/skill` are
+defined in `jcheng-interfaces` v0.5.0; the node lives in
+`ros2_ws/src/jcheng_learning_inference`.
 
-The ROS-free decision core already exists
-([docs/m3/00-PLAN.md](m3/00-PLAN.md)): it verifies the artifact hash, refuses
+The ROS-free decision core
+([docs/m3/00-PLAN.md](m3/00-PLAN.md)) verifies the artifact hash, refuses
 stale, future or unmeasured observations, bounds the predicted chunk and returns
-a proposal object. It publishes and subscribes nothing, holds no lease and loads
-no model; the items below remain open.
+a proposal object. The node maps it to `SkillIntent` and publishes it at a
+bounded rate; it holds no lease, loads the model only in the runtime adapter and
+opens no device.
 
 Contract-first checklist for M3:
 
-1. Add the skill-intent message and any observation agreement to
-   `jcheng-interfaces`; regenerate the manifest and bump the contract.
-2. Update `capability.yaml` to `safety.class: motion_source` with explicit
-   scopes, `max_rate_hz` and `deadman_ms`, and a non-empty `runtime`.
-3. Update this document and `docs/ARCHITECTURE.md` in the same PR.
-4. Prove the mock path (L2/L3): intent is rejected without a lease, dropped on
-   stale input, and clamped by the system layer.
-5. Only then request a supervised hardware session (L5), separately authorized.
+1. ~~Add the skill-intent message to `jcheng-interfaces`; regenerate the
+   manifest and bump the contract.~~ Done in v0.5.0.
+2. ~~Update `capability.yaml` with explicit scopes, `max_rate_hz`,
+   `deadman_ms` and a non-empty `runtime`.~~ Done (`intent_source`).
+3. ~~Update this document and `docs/ARCHITECTURE.md`.~~ Done.
+4. **Open:** prove the mock path (L2/L3): the system `SkillIntake` rejects
+   intent without a lease, drops stale input and clamps limits. The system and
+   the domain-42 relays are external to this repository.
+5. **Open:** only then request a supervised hardware session (L5), separately
+   authorized.
 
 What the system layer must do with learning intent:
 
@@ -96,6 +101,7 @@ What the system layer must do with learning intent:
 | M1 dataset gate | `evidence/20261126_m1/`; 61 tests; synthetic/pusht/SO-101 records |
 | M2 training | reproducible run record and hashed artifact |
 | M3 core (ROS-free) | `tests/test_m3_inference_core.py`; `docs/m3/00-PLAN.md` |
+| M3 Jazzy node | `ros2_ws/src/jcheng_learning_inference/test/test_node.py`; `ros-jazzy` CI; `docs/m3/01-NODE.md` |
 | M3 mock integration | rejection, stale-input and deadman scenarios |
 | M4 hardware | separately authorized L5 session with system limits active |
 
