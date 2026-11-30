@@ -72,7 +72,9 @@ What the system layer must do with learning intent:
 
 ## 4. Lease and failure semantics (M3)
 
-- No valid lease for the declared scope: emit no intent.
+- The learning node holds no lease. The system admits an intent only while an
+  authorized client holds a lease for every proposed axis; otherwise it drops
+  the intent.
 - Observation stream older than the agreed bound: emit no intent; the system's
   deadman stops motion.
 - Model artifact hash mismatch, missing artifact or load failure: refuse to
