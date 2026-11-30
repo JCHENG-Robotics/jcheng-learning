@@ -1,0 +1,60 @@
+{
+  "schema": "jcheng.m3.adapter-smoke.v1",
+  "date": "2026-11-30T10:01:57.014395+00:00",
+  "checkpoint": "/opt/jcheng/models/m2-formal-piper-x-v1-20261130/checkpoints/008000/pretrained_model",
+  "checkpoint_sha256": "sha256:29de9ffe7a402e113b93d0ac3a0a1452f215b497c5c1067f4f9dfcf355b25ec4",
+  "dataset": "/home/jerichocheng/datasets/jcheng-work/m2-formal-20261130/lerobot-val",
+  "dataset_info_sha256": "sha256:7756072a377f28fa19e7e4816a35c3d5db2f28fa8682a3556c32980af33a6276",
+  "frame": 0,
+  "task": "商品整理",
+  "seed": 0,
+  "device": "cuda",
+  "tool": {
+    "torch": "2.15.0",
+    "lerobot": "0.7.0",
+    "numpy": "2.2.6",
+    "python": "3.12.3"
+  },
+  "chunk_size": 50,
+  "prediction_shape": [
+    50,
+    7
+  ],
+  "finite": true,
+  "action_mae_rad": 0.06283866614103317,
+  "action_rmse_rad": 0.1091688945889473,
+  "first_step_mae_rad": 0.03049323335289955,
+  "first_step_prediction": [
+    0.25710850954055786,
+    0.16928428411483765,
+    -0.05908620357513428,
+    0.28512948751449585,
+    0.13291652500629425,
+    0.16821645200252533,
+    0.0005286335945129395
+  ],
+  "first_step_truth": [
+    0.24678954482078552,
+    0.1555437296628952,
+    0.0,
+    0.3010518550872803,
+    0.12075933068990707,
+    0.2699151635169983,
+    0.0
+  ],
+  "state": [
+    0.24675464630126953,
+    0.15515975654125214,
+    0.0,
+    0.30174997448921204,
+    0.12075933068990707,
+    0.2696184515953064,
+    0.00019999999494757503
+  ],
+  "cuda_memory_mib": 926.65673828125,
+  "limitations": [
+    "One recorded held-out frame; this is not an evaluation or acceptance.",
+    "The full teacher-forced record is evidence/20261130_m2-formal-train.",
+    "No robot, DDS, lease or motion path is used."
+  ]
+}

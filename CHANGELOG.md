@@ -8,13 +8,16 @@ All notable changes to this project are documented here. Format based on
 
 ### Added
 
+- `scripts/smoke_skill_adapter.py` + `evidence/20261130_m3-adapter-smoke/`:
+  the runtime SmolVLA adapter on the formal checkpoint and one held-out frame
+  (chunk `(50, 7)`, MAE 0.0628 rad, 927 MiB). Offline, one frame; not an
+  evaluation or acceptance.
 - `jcheng_learning.inference.build_skill_intent`: maps a core proposal to the
   `jcheng_interfaces/msg/SkillIntent.msg` body (arm joints flattened per step,
   per-step gripper, model/profile hashes, observation stamp). It imports no ROS
   or interfaces package, so it is testable before the v0.5.0 tag; 18 tests.
 - `docs/m3/01-NODE.md`: the Jazzy thin-wrapper design, the fail-closed behavior
-  and the post-tag `capability.yaml`/pin changes. No node is built or enabled
-  until `jcheng-interfaces` v0.5.0 is tagged.
+  and the post-tag `capability.yaml`/pin changes.
 
 ### Changed
 
