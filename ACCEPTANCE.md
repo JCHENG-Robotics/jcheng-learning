@@ -1,15 +1,15 @@
 # Acceptance report — jcheng-learning
 
 > Status: **M1 pass (L1) as of 2026-11-26; M2 inconclusive as of 2026-11-30.**
-> Version: v0.2.0, pin `jcheng-interfaces` v0.3.0. Operator: JerichoCheng.
+> Version: v0.2.0, pin `jcheng-interfaces` v0.5.0. Operator: JerichoCheng.
 > Reviewer: pending.
 > M1 scope: offline dataset schema, native store, validator, CLI, LeRobot v3
 > reader/importer/exporter, synthetic generator and evidence.
 > M2 scope: own-real dataset admission, formal 8000-micro-batch training,
 > seed-0 reproducibility rerun, held-out teacher-forced evaluation and the
 > `jcheng-benchmark` replay.
-> M3 scope: ROS-free fail-closed inference core (L1, 32 tests); the Jazzy
-> wrapper is a design plan only, with no topic, lease or model load.
+> M3 scope: ROS-free fail-closed inference core and `SkillIntent` contract
+> mapping (L1, 32 + 18 tests); the Jazzy node is not built.
 > The M2 pipeline, dataset and artifact-hash gates pass at L1. The formal
 > policy-quality gate is `inconclusive` because `m2-action-error-v1` registers
 > no thresholds and the benchmark exits 2. No policy-quality, closed-loop or
@@ -23,7 +23,7 @@
 | Repository gate | `bash scripts/check_repo_gate.sh` | L0 | pass | `evidence/20261126_m1/gate.txt` |
 | Unit/integration tests | `uv run --frozen --extra test python -m pytest -q` | L1 | pass (68 tests, 2026-11-30; 65 at the M1 snapshot) | `evidence/20261126_m1/pytest.txt`; `docs/REGRESSION-20261127.md` |
 | Isolated regression baseline | `uv sync --frozen --extra test` in a `/tmp` venv, then `python -m pytest` + gate | L0/L1 | pass (68 tests, gate OK, 2026-11-27) | `docs/REGRESSION-20261127.md`; `evidence/20261127_regression/summary.txt` |
-| Contract pin (v0.3.0) | `pytest tests/test_contract.py` | L0 | pass | `capability.yaml`; `tests/test_contract.py` |
+| Contract pin (v0.5.0) | `pytest tests/test_contract.py` | L0 | pass | `capability.yaml`; `tests/test_contract.py` |
 | No-hardware static tests | `pytest -q -v tests/test_no_hardware.py` | L0 | pass (4 tests) | `evidence/20261126_m1/no-hardware.txt` |
 | M0 regression | original 13 tests | L0/L1 | pass | `evidence/20261126_m1/pytest.txt` |
 | Synthetic quality | `jcheng-dataset validate` | L1 | pass | `evidence/20261126_m1/synthetic-quality.json` |
@@ -50,7 +50,7 @@
 | No device, vendor topic or motion service exists in the tree | L0 | `tests/test_no_hardware.py`; `no-hardware.txt` |
 | The core path has no torch, ROS, GPU or network dependency | L0/L1 | `pyproject.toml`; core tests; `pytest.txt` |
 | The M0 document set, manifest and CI still pass | L0/L1 | `gate.txt`; `pytest.txt` |
-| The capability pin and contract hash match interfaces v0.3.0 | L0 | `tests/test_contract.py`; `capability.yaml` |
+| The capability pin and contract hash match interfaces v0.5.0 | L0 | `tests/test_contract.py`; `capability.yaml` |
 | The locked dependency set installs with `--frozen` on Python 3.12 and the 68 offline tests pass in an isolated venv | L1 | `docs/REGRESSION-20261127.md` |
 | The M2.0 train/eval harness modules run without torch (rehearsal, not a policy) | L1 | `evidence/20261126_m2-rehearsal/`; 3 harness tests |
 
@@ -143,7 +143,9 @@ hardware evidence; the benchmark verdict remains `inconclusive`. See
 
 The 2026-11-27 isolated regression run reproduces the current 68 tests and the
 gate on Python 3.12.3; it adds no M1 or policy claim. The 2026-11-29 v0.3.0 pin
-is a manifest/test change only.
+is a manifest/test change only. The 2026-11-30 v0.5.0 repin adds the
+`SkillIntent` contract; it is also a manifest/test change only, and the
+capability stays `offline` until the node PR enables it.
 
 ## 5. Sign-off
 

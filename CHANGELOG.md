@@ -23,6 +23,10 @@ All notable changes to this project are documented here. Format based on
 - `jcheng-eval` now takes an explicit `teacher` / `rollout` subcommand. The
   historical flat form (`jcheng-eval --checkpoint ...`) still routes to
   `teacher`, so recorded commands keep working.
+- Adopted `jcheng-interfaces` v0.5.0 (2026-11-30): the capability pin moves to
+  `>=0.5,<0.6` with contract hash `sha256:d2185f40…e972027`, adding the
+  `SkillIntent` message. The manifest stays `offline` with an empty runtime;
+  the node PR enables it. No code or runtime change in this step.
 - Adopted `jcheng-interfaces` v0.3.0 (2026-11-29): the capability pin moves to
   `>=0.3,<0.4` with contract hash `sha256:8bc92d…`, and the contract tests and
   `version.py` constants follow. No code or runtime change.

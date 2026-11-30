@@ -46,10 +46,10 @@ profile 版本、观测时间戳和 `clamped` 标记。它**不是**轨迹命令
   （`ffc2272`）：新增 `SkillIntent.msg`，契约 hash
   `sha256:d2185f4036e1c246c51d916c98c601811b7b9f458abeb770a9f7dab36e972027`，
   版本 **0.5.0**。
-- **`v0.5.0` tag 尚未创建**（release 是 Board 动作）。因此 learning 仍 pin
-  v0.3.0、`capability.yaml` 仍是 `offline`；`build_skill_intent` 不依赖
-  interfaces 包，可以先合并。
-- tag 之后的启用步骤见 [01-NODE.md](01-NODE.md)。
+- **`v0.5.0` tag 已创建**（2026-11-30，`ffc2272`）；learning 的 pin 已迁到
+  `>=0.5,<0.6`、hash 同上。`capability.yaml` 仍是 `offline`、runtime 空，等
+  节点 PR 在同一个 change 里启用。
+- 启用步骤见 [01-NODE.md](01-NODE.md)。
 
 ## 3. fail-closed 矩阵
 
