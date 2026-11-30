@@ -3,12 +3,13 @@
 **English** | [简体中文](README.zh-CN.md)
 
 > Status: **Experimental** as of 2026-11-30. Version 0.2.0, pin
-> `jcheng-interfaces` v0.3.0.
+> `jcheng-interfaces` v0.5.0.
 > M1 offline dataset infrastructure is complete; the M2.0 rehearsal harness
 > (train/eval/policy card), the multi-seed sweep and an isolated 68-test
-> regression baseline are recorded at L1. The M3 inference wrapper is planned
-> on ROS 2 Jazzy (design only). It still has no policy, no runtime node, no
-> device access and no motion authority.
+> regression baseline are recorded at L1. The M3 ROS-free inference core and
+> the `SkillIntent` contract mapping are in place; the Jazzy node is not built
+> yet (`docs/m3/01-NODE.md`). It still has no policy in the tree, no runtime
+> node, no device access and no motion authority.
 > English canonical; the Chinese README is a translation.
 
 `jcheng-learning` is the L3 learning capability of the JCHENG ecosystem. Its
@@ -149,7 +150,7 @@ The operator-run compatibility suite is in [compat/](compat/README.md).
 |---|---|---|
 | Repository gate and unit tests pass | Verified (L0/L1, 2026-11-30) | [evidence/20261126_m1/](evidence/20261126_m1/README.md); 118 tests |
 | Isolated regression baseline | Verified (L1, 2026-11-27) | [docs/REGRESSION-20261127.md](docs/REGRESSION-20261127.md); 68 tests, gate OK |
-| Contract pin `jcheng-interfaces` `>=0.3,<0.4` | Verified (L0, 2026-11-29) | `capability.yaml`; `tests/test_contract.py` |
+| Contract pin `jcheng-interfaces` `>=0.5,<0.6` | Verified (L0, 2026-11-30) | `capability.yaml`; `tests/test_contract.py` |
 | M3 ROS-free inference core | Verified (L1, 2026-11-30) | 32 tests; no topic, DDS, lease or model load; [docs/m3/00-PLAN.md](docs/m3/00-PLAN.md) |
 | M3 SkillIntent mapping (contract body) | Verified (L1, 2026-11-30) | 18 tests; maps the core proposal to the merged `SkillIntent` body; [docs/m3/01-NODE.md](docs/m3/01-NODE.md) |
 | M3 Jazzy intent node | Unverified | Blocked on the `v0.5.0` tag and the observation relays; design in `docs/m3/01-NODE.md` |

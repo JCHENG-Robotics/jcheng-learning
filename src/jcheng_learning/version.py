@@ -7,7 +7,7 @@ distinct from the repository version.
 
 __version__ = "0.2.0"
 
-# Contract hash in force for the JCHENG ecosystem (jcheng-interfaces v0.3.0).
+# Contract hash in force for the JCHENG ecosystem (jcheng-interfaces v0.5.0).
 CONTRACT_HASH = (
-    "sha256:8bc92d18a503ec54db443596eec232b5117f4c6d510f7493d4e107b93a5d3358"
+    "sha256:d2185f4036e1c246c51d916c98c601811b7b9f458abeb770a9f7dab36e972027"
 )
