@@ -3,6 +3,7 @@
 from .artifact import ModelArtifact
 from .core import InferenceCore
 from .models import InferenceSettings, IntentProposal, Observation, PolicyLike
+from .skill_intent import build_skill_intent
 
 __all__ = [
     "InferenceCore",
@@ -11,4 +12,5 @@ __all__ = [
     "ModelArtifact",
     "Observation",
     "PolicyLike",
+    "build_skill_intent",
 ]
