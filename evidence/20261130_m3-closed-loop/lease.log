@@ -1,0 +1,3 @@
+reset: accepted=True state=DISARMED message=safety reset
+arm: armed=True message=armed
+lease: granted=True id=lease-f60bf6d3df69 reason=OK message=lease granted

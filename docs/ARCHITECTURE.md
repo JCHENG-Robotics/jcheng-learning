@@ -106,9 +106,15 @@ robot's Python 3.10 environment). It:
 
 `jcheng-interfaces` v0.5.0 defines the message. `capability.yaml` declares
 `safety.class: intent_source`, scopes `[arm, gripper]`, 5 Hz, a 500 ms deadman
-and the domain-42 runtime topics. The consumer (a system `SkillIntake`) and the
-domain-42 state/camera relays are outside this repository; until they exist the
-node's output is inert and nothing is executed.
+and the domain-42 runtime topics. The consumer (`jcheng_system_core.skill_intake`
+wired into `jcheng_runtime`) and the domain-42 state/camera relays live in
+`jcheng-system` and `jcheng-perception`. The first mock closed loop ran on
+2026-11-30 (L2; simulated plant, no hardware): see
+`evidence/20261130_m3-closed-loop/`. The node itself uses a two-thread
+`MultiThreadedExecutor` with separate subscription/timer callback groups so a
+0.3–2.5 s policy call does not starve the observation callbacks; shutdown drops
+an in-flight intent instead of publishing on a dead context
+(`docs/m3/01-NODE.md` §3.1).
 
 A ROS-free core (`src/jcheng_learning/inference/`) implements the fail-closed
 proposal path: it verifies the pinned artifact hash, rejects stale, future or

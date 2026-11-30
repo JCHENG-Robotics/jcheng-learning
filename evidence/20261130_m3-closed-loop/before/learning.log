@@ -1,0 +1,44 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading  HuggingFaceTB/SmolVLM2-500M-Video-Instruct weights ...
+Loading weights:   0%|          | 0/489 [00:00<?, ?it/s]Loading weights:  51%|█████     | 249/489 [00:00<00:00, 2474.74it/s]Loading weights: 100%|██████████| 489/489 [00:00<00:00, 3042.46it/s]
+[INFO] [1796038190.656520885] [jcheng_learning_inference]: published SkillIntent seq=0 steps=50
+[WARN] [1796038190.661028492] [jcheng_learning_inference]: intent refused: stale_observation: age 850221759 ns > 500000000 ns
+[WARN] [1796038193.433669095] [jcheng_learning_inference]: intent refused: stale_observation: age 563828132 ns > 500000000 ns
+[INFO] [1796038195.900201917] [jcheng_learning_inference]: published SkillIntent seq=17 steps=50
+[INFO] [1796038201.176011223] [jcheng_learning_inference]: published SkillIntent seq=35 steps=50
+[WARN] [1796038201.462389190] [jcheng_learning_inference]: intent refused: step_too_large: step 0 dim 2 delta 0.30776 > 0.3
+[INFO] [1796038206.184173488] [jcheng_learning_inference]: published SkillIntent seq=51 steps=50
+[WARN] [1796038210.623872052] [jcheng_learning_inference]: intent refused: step_too_large: step 13 dim 5 delta 0.334387 > 0.3
+[INFO] [1796038211.217363281] [jcheng_learning_inference]: published SkillIntent seq=66 steps=50
+[WARN] [1796038212.988374393] [jcheng_learning_inference]: intent refused: step_too_large: step 0 dim 2 delta 0.364465 > 0.3
+[INFO] [1796038216.325478446] [jcheng_learning_inference]: published SkillIntent seq=77 steps=50
+[WARN] [1796038218.148086982] [jcheng_learning_inference]: intent refused: step_too_large: step 0 dim 5 delta 0.367404 > 0.3
+Reducing the number of VLM layers to 16 ...
+Loading weights from local directory
+Traceback (most recent call last):
+  File "/home/jerichocheng/.cache/jcheng-e2e/run_learning_node.py", line 25, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/jerichocheng/01_Projects/jcheng-robotics/jcheng-learning/ros2_ws/src/jcheng_learning_inference/jcheng_learning_inference/node.py", line 315, in main
+    rclpy.spin(node)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 247, in spin
+    executor.spin_once()
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 926, in spin_once
+    self._spin_once_impl(timeout_sec)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 918, in _spin_once_impl
+    raise handler.exception()
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/task.py", line 286, in _execute_coroutine_step
+    result = coro.send(None)
+             ^^^^^^^^^^^^^^^
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 592, in handler
+    await call_coroutine()
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 454, in _execute
+    await await_or_execute(tmr.callback)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 115, in await_or_execute
+    return callback(*args)
+           ^^^^^^^^^^^^^^^
+  File "/home/jerichocheng/01_Projects/jcheng-robotics/jcheng-learning/ros2_ws/src/jcheng_learning_inference/jcheng_learning_inference/node.py", line 302, in _tick
+    self._publisher.publish(message)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/publisher.py", line 70, in publish
+    self.__publisher.publish(msg)
+rclpy._rclpy_pybind11.RCLError: Failed to publish: publisher's context is invalid, at ./src/rcl/publisher.c:423
