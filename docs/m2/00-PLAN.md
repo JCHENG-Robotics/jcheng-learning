@@ -167,3 +167,20 @@ M2 不以质量通过关闭。验收记录见
   同一 checkout 中另一执行者的未提交 diagnostics 改动，训练代码未变。
 - 证据：[evidence/20261130_m2-formal-train/](../../evidence/20261130_m2-formal-train/README.md)；
   验收记录：[evidence/20261130_m2-acceptance/](../../evidence/20261130_m2-acceptance/README.md)。
+
+## 9. 诊断分析（2026-11-30）
+
+正式训练后新增两项诊断，协议见 [DIAGNOSTICS.md](DIAGNOSTICS.md)。它们**不属于**
+冻结的 EVAL.md v1，不产生验收结论：
+
+- **A — shadow rollout**（留出 ep_0050，388 步）：`feedback` 模式把预测动作回灌
+  为下一状态，平均 MAE **0.462 rad**；首 10 步 0.079、末 10 步 0.272（3.44×）。
+  `chunked` 模式每 50 步回锚，chunk 内误差从 0.065 增长到 **0.253 rad**（3.9×）。
+  388 步全部有限，未出现 NaN/Inf。
+- **C — 过拟合对照**：训练集随机 388 帧 `action_mae_valid` **0.1333 rad**，
+  留出集 **0.1755 rad**（比值 0.760）；留出集重跑精确复现 0.1680 rad 的正式
+  记录。
+
+证据：[evidence/20261130_m2-diagnostics/](../../evidence/20261130_m2-diagnostics/README.md)。
+结论：checkpoint 可用于离线分析和 M3 fixture，不适合直接闭环运动；下一步是
+benchmark 阈值、M3 契约骨架和新留出集的 v2 训练。

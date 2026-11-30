@@ -61,25 +61,25 @@
 | Accepted training dataset | Complete (2026-11-30): `own-real-piper_x-20261129-000004`, quality `pass` (0 errors, 0 warnings) | `evidence/20261129_m2-formal-entry/own-real-piper_x-20261129-000004.quality.json` |
 | Evaluation protocol pre-registration | Complete (2026-11-26): frozen v1 | `docs/m2/EVAL.md` |
 | Model-artifact and policy-card rules | Complete (2026-11-26): weights outside git, hashed policy card | `evidence/20261126_m2-rehearsal/` |
-| Formal M2 training | Complete (2026-11-30): 8000 micro-batches / 1000 updates, checkpoint `008000` | `evidence/20261130_m2-formal-train/` |
+| Formal M2 training + held-out eval | Complete (2026-11-30): 8000 micro-batches; `action_mae` 0.1680 rad; benchmark `inconclusive` | `evidence/20261130_m2-formal-train/` |
 | Training reproducibility | Verified (L1, 2026-11-30): seed-0 rerun, same record structure, weights bit-identical | `evidence/20261130_m2-acceptance/reproducibility.json` |
-| Held-out evaluation | Complete (L1, 2026-11-30): 388 frames, MAE 0.1680 / RMSE 0.2557 rad | `evidence/20261130_m2-formal-train/eval.json` |
+| Shadow rollout + overfit diagnostics | Complete (2026-11-30): feedback 0.462 rad; chunked 0.065→0.253 rad; train/holdout 0.76 | `evidence/20261130_m2-diagnostics/` |
 | Formal benchmark replay | Inconclusive (2026-11-30): `m2-action-error-v1` has no thresholds; exit 2 | `evidence/20261130_m2-formal-train/benchmark-report.json` |
 
 ## Next
 
-1. **M2 — benchmark gate.** The frozen `m2-action-error-v1` suite has no
-   thresholds, so the current checkpoint cannot be scored as a pre-registered
-   pass. Register thresholds in a **new suite version before the next held-out
-   capture**, then run the benchmark. Do not back-fill a threshold against the
-   2026-11-30 result.
-2. **M2 — close the milestone.** Once a benchmark pass exists, update
-   `ACCEPTANCE.md` and the M2 milestone state. Until then M2 stays In progress
-   and policy quality stays unverified.
-3. **M3 — policy inference intent node.** Define the contract-first intent
-   surface, mock integration and fail-closed behavior; no motion.
-4. **Keep the split frozen.** A change to the dataset, split or budget needs a
-   new config version and a new train record; do not edit v1 in place.
+1. **M2 — benchmark gate.** `m2-action-error-v1` has no thresholds, so the
+   current checkpoint cannot be scored as a pre-registered pass. Register
+   thresholds in a **new suite version before the next held-out capture**, then
+   run the benchmark. Do not back-fill a threshold against the 2026-11-30
+   result. Until a pass exists M2 stays In progress and policy quality stays
+   unverified.
+2. **M3 — contract-first inference skeleton.** Interfaces contract, capability
+   domains and a thin Jazzy node with mock tests; the checkpoint is a fixture,
+   not a motion source.
+3. **Keep the split frozen.** A change to the dataset, split or budget needs a
+   new config version and a new train record; do not edit v1 in place. A v2
+   training run must use a new held-out episode (`ep_0050` is now used).
 
 ## Out of scope
 

@@ -180,15 +180,18 @@ The operator-run compatibility suite is in [compat/](compat/README.md).
 |---|---|---|
 | Repository gate and unit tests pass | Verified (L0/L1, 2026-11-26) | [evidence/20261126_m1/](evidence/20261126_m1/README.md) |
 | M0 scaffold and admission manifest | Verified (L0/L1, 2026-11-26) | `evidence/20261126_scaffold/`; CI run 45733617970 |
-| Native dataset schema, validator and CLI | Verified (L1, 2026-11-26) | `evidence/20261126_m1/`; 65 tests at M1 acceptance (85 current) |
+| Native dataset schema, validator and CLI | Verified (L1, 2026-11-26) | `evidence/20261126_m1/`; 65 tests at M1 acceptance (102 current) |
 | Own-real LeRobot v3 import (video decode, dedup, measurements) | Verified (L1, 2026-11-29) | `tests/test_own_real_import.py`; [evidence/20261129_m2-formal-entry/](evidence/20261129_m2-formal-entry/README.md) |
 | Formal M2 config, frozen split and dry-run | Verified (L1, 2026-11-29) | `tests/test_m2_formal.py`; `configs/m2/piper-x-own-real-v1.yaml`; [evidence/20261129_m2-formal-entry/](evidence/20261129_m2-formal-entry/README.md) |
 | Formal M2 dataset accepted (51 own-real episodes) | Verified (L1, 2026-11-30) | quality `pass`, 0 errors / 0 warnings; `evidence/20261129_m2-formal-entry/own-real-piper_x-20261129-000004.quality.json` |
 | Public LeRobot v3 import and export | Verified (L1, 2026-11-26) | pusht 206 eps/25,650 frames; SO-101 50 eps/11,939 frames; exact tabular round-trip |
 | Deterministic synthetic conversion | Verified (L1, 2026-11-26) | identical `root_sha256`; image pixel diff 0 |
 | 17-case anomaly detection | Verified (L1, 2026-11-26) | `evidence/20261126_m1/anomaly-matrix.json` |
-| Offline training and evaluation | Partially verified (L1, 2026-11-30): formal run + reproducibility + held-out eval; benchmark `inconclusive` (no thresholds) | [evidence/20261130_m2-acceptance/](evidence/20261130_m2-acceptance/README.md) |
+| Formal M2 offline training (own-real, 8000 micro-batches) | Verified (L1, 2026-11-30) | checkpoint `008000`, `model.safetensors` `sha256:29de9ffe…b25ec4`; [evidence/20261130_m2-formal-train/](evidence/20261130_m2-formal-train/README.md) |
+| Teacher-forced held-out action error (ep_0050, 388 frames) | Verified (L1, 2026-11-30) | MAE 0.1680 rad / RMSE 0.2557 rad, exact rerun; benchmark `inconclusive` (no thresholds); [evidence/20261130_m2-formal-train/](evidence/20261130_m2-formal-train/README.md) |
+| M2 training reproducibility (seed-0 rerun) | Verified (L1, 2026-11-30) | same train-record structure and parameters, bit-identical weights; [evidence/20261130_m2-acceptance/](evidence/20261130_m2-acceptance/README.md) |
 | Formal M2 benchmark replay | Inconclusive (L4, 2026-11-30): suite has no thresholds; exit 2 | `evidence/20261130_m2-formal-train/benchmark-report.json` |
+| Shadow rollout and train/holdout overfit diagnostics | Verified (L1, 2026-11-30) | feedback MAE 0.462 rad; chunked 0.065→0.253 rad; train/holdout 0.76; diagnostics only, not acceptance; [evidence/20261130_m2-diagnostics/](evidence/20261130_m2-diagnostics/README.md) |
 | Policy inference intent | Unverified | Not implemented (M3) |
 | Hardware behavior | Unverified | No L5 session; M1/M2 never touch a robot |
 | M2.0 rehearsal harness (not a policy) | Verified (L1, 2026-11-26) | `evidence/20261126_m2-rehearsal/`; `evidence/20261126_m2-mve0/` |

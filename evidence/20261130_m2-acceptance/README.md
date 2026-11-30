@@ -23,7 +23,7 @@ cross-cell transfer.
 | Gate | Command | Level | Result | Evidence |
 |---|---|---|---|---|
 | Repository gate | `bash scripts/check_repo_gate.sh` | L0 | pass | [gate.txt](gate.txt) |
-| Tests | `pytest -q tests` | L1 | pass (85 tests) | [pytest.txt](pytest.txt) |
+| Tests | `pytest -q tests` | L1 | pass (102 tests) | [pytest.txt](pytest.txt) |
 | Dataset admission | `jcheng-dataset validate` | L1 | pass (0 errors / 0 warnings; 51 eps / 25,541 frames) | [quality report](../20261129_m2-formal-entry/own-real-piper_x-20261129-000004.quality.json) |
 | Formal training | `jcheng-train formal --reuse-exports` | L1 | pass (8000 micro-batches / 1000 updates) | [train record](../20261130_m2-formal-train/train-record.json) |
 | Reproducibility rerun | same config, seed and budget, new `--out` | L1 | pass (same record structure; checkpoint weights bit-identical) | [reproducibility.json](reproducibility.json) |

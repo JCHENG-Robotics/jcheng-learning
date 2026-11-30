@@ -88,11 +88,11 @@
 
 ## 4.2 Post-M1 note
 
-M2 harness tests were added after this M1 snapshot. The suite is 85 tests as of
-2026-11-30, including the own-real importer, the formal M2 config checks and the
-`--reuse-exports` path. They exercise the `jcheng-train`/`jcheng-eval` modules
-without torch and are not an M1 claim. The M1 counts above remain the
-2026-11-26 snapshot.
+M2 harness tests were added after this M1 snapshot. The suite is 102 tests as of
+2026-11-30, including the own-real importer, the formal M2 config checks, the
+`--reuse-exports` path and the M2 diagnostics harness. They exercise the
+`jcheng-train`/`jcheng-eval` modules without torch and are not an M1 claim. The
+M1 counts above remain the 2026-11-26 snapshot.
 
 ## 4.3 Post-M1 note — M2 formal training (2026-11-30)
 
@@ -110,6 +110,24 @@ is `action_mae 0.1680 rad` / `action_rmse 0.2557 rad` over all 388 frames.
 Still not verified: a formal `jcheng-benchmark` pass (thresholds unregistered),
 closed-loop behavior and every hardware path (M3/M4). The M2 acceptance record
 is §7.
+
+## 4.4 Post-M1 note — M2 diagnostics (2026-11-30)
+
+The formal `008000` checkpoint was analysed with two offline diagnostics that
+are **not** part of EVAL.md v1 and are not acceptance:
+
+- Shadow rollout on `ep_0050`: with the predicted action fed back as the next
+  state, mean `action_mae` is 0.462 rad (last-10/first-10 steps 3.44x); the
+  chunked open-loop run re-anchors every 50 steps and grows from 0.065 to
+  0.253 rad inside a chunk. All 388 feedback steps stayed finite.
+- Training-split overfitting control: 388 uniform training frames give
+  `action_mae_valid` 0.1333 rad vs 0.1755 rad held out (ratio 0.760). The gap
+  is not uniform across dimensions; this is mild overfitting, not memorisation.
+
+The held-out teacher-forced rerun reproduced `0.1680 rad` exactly. These are
+diagnostics under `docs/m2/DIAGNOSTICS.md`, not a success rate, acceptance or
+hardware evidence; the benchmark verdict remains `inconclusive`. See
+`evidence/20261130_m2-diagnostics/README.md`.
 
 ## 5. Sign-off
 
@@ -142,7 +160,7 @@ against `jcheng-interfaces/schemas/acceptance-report.v1.schema.json`.
 | Gate | Command | Level | Result | Evidence |
 |---|---|---|---|---|
 | Repository gate | `bash scripts/check_repo_gate.sh` | L0 | pass | `evidence/20261130_m2-acceptance/gate.txt` |
-| Tests | `pytest -q tests` | L1 | pass (85 tests) | `evidence/20261130_m2-acceptance/pytest.txt` |
+| Tests | `pytest -q tests` | L1 | pass (102 tests) | `evidence/20261130_m2-acceptance/pytest.txt` |
 | Dataset admission | `jcheng-dataset validate` | L1 | pass (0 errors / 0 warnings; 51 eps / 25,541 frames) | `evidence/20261129_m2-formal-entry/own-real-piper_x-20261129-000004.quality.json` |
 | Formal training | `jcheng-train formal --reuse-exports` | L1 | pass (8000 micro-batches / 1000 updates) | `evidence/20261130_m2-formal-train/train-record.json` |
 | Reproducibility rerun | same config, seed and budget, new `--out` | L1 | pass (same record structure; weights bit-identical) | `evidence/20261130_m2-acceptance/reproducibility.json` |
