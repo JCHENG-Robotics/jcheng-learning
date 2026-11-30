@@ -6,6 +6,16 @@ All notable changes to this project are documented here. Format based on
 
 ## [Unreleased]
 
+### Added
+
+- `jcheng_learning.inference.build_skill_intent`: maps a core proposal to the
+  `jcheng_interfaces/msg/SkillIntent.msg` body (arm joints flattened per step,
+  per-step gripper, model/profile hashes, observation stamp). It imports no ROS
+  or interfaces package, so it is testable before the v0.5.0 tag; 18 tests.
+- `docs/m3/01-NODE.md`: the Jazzy thin-wrapper design, the fail-closed behavior
+  and the post-tag `capability.yaml`/pin changes. No node is built or enabled
+  until `jcheng-interfaces` v0.5.0 is tagged.
+
 ### Changed
 
 - Adopted `jcheng-interfaces` v0.3.0 (2026-11-29): the capability pin moves to

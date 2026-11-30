@@ -28,6 +28,7 @@ M3 的推理节点计划运行在操作员笔记本/容器（ROS 2 Jazzy，域 4
 | `models.py` | `Observation`、`InferenceSettings`、`IntentProposal`、`PolicyLike` 协议、稳定拒绝码 |
 | `artifact.py` | `ModelArtifact.open(path, expected_sha256)`：校验 `model.safetensors` 哈希，失败即拒绝，无 fallback |
 | `core.py` | `InferenceCore.propose(observation, now_ns=...)`：时钟/新鲜度/状态/truth/速率/动作形状/限位/步长检查，产出一个有界提案 |
+| `skill_intent.py` | `build_skill_intent(...)`：把提案映射为 `jcheng_interfaces/msg/SkillIntent.msg` 的 body（关节展平 + 每步 gripper + provenance）；不导入 ROS，18 个测试 |
 
 策略适配器（SmolVLA 真实推理）不在第一片：核心只依赖
 `PolicyLike.predict_chunk(observation) -> steps × dims`，运行时节点负责把
@@ -36,6 +37,19 @@ checkpoint 加载、图像解码和 chunk 输出接进来；测试用 `FakePolic
 提案是 `jcheng.learning.intent-proposal.v1` 的纯数据对象：50×7 的绝对关节
 位置（rad）加 gripper（m）、逐步增量时间、速度/时长上限、artifact 哈希、
 profile 版本、观测时间戳和 `clamped` 标记。它**不是**轨迹命令，也不是测量。
+`build_skill_intent` 只生成契约 body；`std_msgs/Header` 与 `ContractVersion`
+由 Jazzy 节点补齐。
+
+## 2.1 契约状态（2026-11-30）
+
+- `jcheng-interfaces` 提案 PR #25 已合并（`d3a50e1`），IDL PR #26 已合并
+  （`ffc2272`）：新增 `SkillIntent.msg`，契约 hash
+  `sha256:d2185f4036e1c246c51d916c98c601811b7b9f458abeb770a9f7dab36e972027`，
+  版本 **0.5.0**。
+- **`v0.5.0` tag 尚未创建**（release 是 Board 动作）。因此 learning 仍 pin
+  v0.3.0、`capability.yaml` 仍是 `offline`；`build_skill_intent` 不依赖
+  interfaces 包，可以先合并。
+- tag 之后的启用步骤见 [01-NODE.md](01-NODE.md)。
 
 ## 3. fail-closed 矩阵
 
@@ -108,7 +122,9 @@ profile 版本、观测时间戳和 `clamped` 标记。它**不是**轨迹命令
 
 ```bash
 python3 -m pytest -q tests/test_m3_inference_core.py   # 32 tests
+python3 -m pytest -q tests/test_m3_skill_intent.py     # 18 tests
 bash scripts/check_repo_gate.sh
 ```
 
-第一片不产生硬件或运行时证据；测试覆盖每个拒绝码、夹紧、步长与提案序列化。
+第一片不产生硬件或运行时证据；测试覆盖每个拒绝码、夹紧、步长、提案序列化
+和 `SkillIntent` body 映射。节点设计见 [01-NODE.md](01-NODE.md)。

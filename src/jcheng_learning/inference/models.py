@@ -29,6 +29,7 @@ RATE_EXCEEDED = "rate_exceeded"
 POLICY_ERROR = "policy_error"
 INVALID_ACTION = "invalid_action"
 STEP_TOO_LARGE = "step_too_large"
+INVALID_INTENT = "invalid_intent"
 
 
 @dataclass(frozen=True)
@@ -173,6 +174,7 @@ __all__ = [
     "INTENT_SCHEMA",
     "INVALID_ACTION",
     "INVALID_CLOCK",
+    "INVALID_INTENT",
     "INVALID_STATE",
     "FUTURE_OBSERVATION",
     "InferenceSettings",
