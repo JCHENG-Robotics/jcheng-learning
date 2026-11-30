@@ -8,6 +8,15 @@ All notable changes to this project are documented here. Format based on
 
 ### Added
 
+- `evidence/20261130_m3-closed-loop/`: the first mock closed loop
+  (2026-11-30, L2) — sim mock plant (domain 43) → system runtime (domain 42,
+  sim bridge) → this node with the formal checkpoint and `ep_0050` frames →
+  system `SkillIntake`. 16 intents produced 85 bounded `JOINT_STEP` records,
+  all `COMPLETED` and `bus_verified`, with no `stale_observation` refusal and
+  a clean node shutdown. Mock only; not a policy-quality or hardware claim.
+- Three node tests for the executor behavior: subscriptions keep running while
+  the policy blocks, tick callbacks never overlap, and a shutdown during an
+  inference drops the intent instead of publishing on a dead context.
 - `scripts/smoke_skill_adapter.py` + `evidence/20261130_m3-adapter-smoke/`:
   the runtime SmolVLA adapter on the formal checkpoint and one held-out frame
   (chunk `(50, 7)`, MAE 0.0628 rad, 927 MiB). Offline, one frame; not an
@@ -169,6 +178,15 @@ All notable changes to this project are documented here. Format based on
 
 ### Fixed
 
+- Inference node executor (2026-11-30): the node used single-threaded
+  `rclpy.spin`, so a 0.3–0.8 s policy call starved the observation
+  subscriptions, produced `stale_observation` refusals and could publish into a
+  context that SIGINT had already shut down. It now runs a two-thread
+  `MultiThreadedExecutor` with separate callback groups, a consistent snapshot
+  lock, a non-blocking tick lock (no overlapping inferences) and guarded
+  shutdown/publish paths. The timer group is reentrant: a mutually exclusive
+  timer stays ready while its group is busy, so the other executor thread
+  spins and starves the inference thread.
 - The two `--reuse-exports` tests now skip when the optional `lerobot` extra is
   absent (the same pattern as the `av` tests), so the test-extra repository gate
   and CI run without the GPU stack instead of failing on an import.

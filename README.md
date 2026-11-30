@@ -96,8 +96,16 @@ See [evidence/20261130_m2-acceptance/](evidence/20261130_m2-acceptance/README.md
   is a fail-closed proposal path with a pinned-artifact check, observation
   freshness and measured-truth requirements, rate limiting, profile
   joint/gripper bounds and a per-step guard. It starts no node, publishes
-  nothing, holds no lease and loads no model; 32 tests. The thin Jazzy wrapper
-  remains a design plan (`docs/m3/00-PLAN.md`, `docs/m3/01-NODE.md`).
+  nothing, holds no lease and loads no model; 32 tests.
+- **M3 Jazzy intent node and mock closed loop (L1/L2, 2026-11-30).** The thin
+  Jazzy node publishes `/jcheng/intent/skill` on domain 42 (7 ROS tests,
+  including the executor concurrency cases); the runtime adapter smoke loads
+  the formal checkpoint; the first mock closed loop (sim plant → system
+  `SkillIntake`) turned 16 intents into 85 bounded `JOINT_STEP`s, all
+  `COMPLETED`, with no stale observation refusal and a clean node shutdown.
+  Integration only — not policy quality, closed-loop control or hardware. See
+  [docs/m3/01-NODE.md](docs/m3/01-NODE.md) and
+  [evidence/20261130_m3-closed-loop/](evidence/20261130_m3-closed-loop/README.md).
 - **Regression baseline (2026-11-27).** An isolated Python 3.12 venv
   (`uv sync --frozen --extra test`) passes 68 tests and the repository gate;
   the host interpreter has no project dependencies. L1 only, not ROS,
@@ -214,8 +222,9 @@ The operator-run compatibility suite is in [compat/](compat/README.md).
 | M2 `piper_x` profile 1.1.0 (firmware envelope + 2026-11-30 calibration ids) | Verified (L1, 2026-11-30) | `src/jcheng_learning/profiles/piper_x.yaml`; `configs/m2/piper-x-own-real-v1.yaml`; `tests/test_own_real_import.py` |
 | M3 ROS-free inference core | Verified (L1, 2026-11-30) | 32 tests; no topic, DDS, lease or model load; [docs/m3/00-PLAN.md](docs/m3/00-PLAN.md) |
 | M3 SkillIntent mapping (contract body) | Verified (L1, 2026-11-30) | 18 tests; maps the core proposal to the merged `SkillIntent` body; [docs/m3/01-NODE.md](docs/m3/01-NODE.md) |
-| M3 Jazzy intent node | Verified (L1, 2026-11-30) | `ros-jazzy` CI: node + observation tests; publishes `/jcheng/intent/skill`, no lease, consumer or hardware; [docs/m3/01-NODE.md](docs/m3/01-NODE.md) |
+| M3 Jazzy intent node | Verified (L1, 2026-11-30) | `ros-jazzy` CI: 7 node tests incl. executor concurrency; publishes `/jcheng/intent/skill`, no lease or hardware; consumer covered by the L2 row; [docs/m3/01-NODE.md](docs/m3/01-NODE.md) |
 | M3 runtime adapter smoke (formal checkpoint) | Verified (L1, 2026-11-30) | frame 0: `(50, 7)`, MAE 0.0628 rad; one frame, not an evaluation; [evidence/20261130_m3-adapter-smoke/](evidence/20261130_m3-adapter-smoke/README.md) |
+| M3 mock closed loop (intent → system intake) | Verified (L2, 2026-11-30) | sim plant + formal checkpoint + `ep_0050` frames: 16 intents → 85 `JOINT_STEP`s, all `COMPLETED`, 0 stale refusals, clean node shutdown; mock only, not policy quality or hardware; [evidence/20261130_m3-closed-loop/](evidence/20261130_m3-closed-loop/README.md) |
 | M0 scaffold and admission manifest | Verified (L0/L1, 2026-11-26) | `evidence/20261126_scaffold/`; CI run 45733617970 |
 | Native dataset schema, validator and CLI | Verified (L1, 2026-11-26) | `evidence/20261126_m1/`; 65 tests at M1 acceptance (152 collected on current `main`) |
 | Own-real LeRobot v3 import (video decode, dedup, measurements) | Verified (L1, 2026-11-29) | `tests/test_own_real_import.py`; [evidence/20261129_m2-formal-entry/](evidence/20261129_m2-formal-entry/README.md) |
@@ -230,7 +239,7 @@ The operator-run compatibility suite is in [compat/](compat/README.md).
 | Formal M2 benchmark replay | Inconclusive (L4, 2026-11-30): suite has no thresholds; exit 2 | `evidence/20261130_m2-formal-train/benchmark-report.json` |
 | M2 benchmark v2 pre-registration | Complete (2026-11-30): first-step ≤1°; next holdout required | `docs/m2/EVAL-v2.md`; `docs/m2/suites/m2-action-error-v2.yaml` |
 | Shadow rollout and train/holdout overfit diagnostics | Verified (L1, 2026-11-30) | feedback MAE 0.462 rad; chunked 0.065→0.253 rad; train/holdout 0.76; diagnostics only, not acceptance; [evidence/20261130_m2-diagnostics/](evidence/20261130_m2-diagnostics/README.md) |
-| Policy inference intent (runtime) | Partial (L1, 2026-11-30): the node publishes bounded `SkillIntent` on domain 42 and holds no lease; no consumer, camera-key binding, domain-42 relay deployment or hardware | `ros2_ws/src/jcheng_learning_inference/`; [docs/m3/01-NODE.md](docs/m3/01-NODE.md) |
+| Policy inference intent (runtime) | Partially verified (L2, 2026-11-30) | Node, contract, adapter smoke and mock closed loop verified; production domain-42 relay deployment, camera-key binding and hardware Unverified; [evidence/20261130_m3-closed-loop/](evidence/20261130_m3-closed-loop/README.md) |
 | Hardware behavior | Unverified | No L5 session; M1/M2 never touch a robot |
 | M2.0 rehearsal harness (not a policy) | Verified (L1, 2026-11-26) | `evidence/20261126_m2-rehearsal/`; `evidence/20261126_m2-mve0/` |
 | M2 multi-seed stability + suite proposal | Verified (L1, 2026-11-26) | `evidence/20261126_m2-sweep/`; `docs/m2/BENCHMARK-PROPOSAL.md` |

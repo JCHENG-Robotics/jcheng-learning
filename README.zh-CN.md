@@ -81,7 +81,14 @@
 - **M3 ROS-free 推理核心（L1，2026-11-30）。** `jcheng_learning.inference` 是
   fail-closed 提案路径（固定产物校验、观测新鲜度/实测真值要求、限速、关节/
   夹爪边界、逐步 guard），32 项测试；不启动节点、不发布、不持有租约、不加载
-  模型。Jazzy wrapper 仍为设计（`docs/m3/00-PLAN.md`、`docs/m3/01-NODE.md`）。
+  模型。
+- **M3 Jazzy 意图节点与 mock 闭环（L1/L2，2026-11-30）。** 薄 Jazzy 节点在
+  域 42 发布 `/jcheng/intent/skill`（7 个 ROS 测试，含执行器并发用例）；运行时
+  adapter smoke 加载正式 checkpoint；首个 mock 闭环（sim plant → system
+  `SkillIntake`）把 16 个 intent 变成 85 个有界 `JOINT_STEP`，全部
+  `COMPLETED`，无 stale 观测拒绝，节点干净退出。仅集成证据，不是策略质量、
+  闭环控制或硬件声明。见 [docs/m3/01-NODE.md](docs/m3/01-NODE.md) 与
+  [evidence/20261130_m3-closed-loop/](evidence/20261130_m3-closed-loop/README.md)。
 - **回归基线（2026-11-27）。** 隔离的 Python 3.12 venv（`uv sync --frozen
   --extra test`）通过 68 项测试与仓库门禁；宿主解释器没有项目依赖。仅 L1，
   不是 ROS、仿真或硬件验证。见
@@ -193,8 +200,9 @@ uv run jcheng-train formal \
 | 契约 pin `jcheng-interfaces` `>=0.5,<0.6` | Verified（L0，2026-11-30） | `capability.yaml`；`tests/test_contract.py` |
 | M3 ROS-free 推理核心 | Verified（L1，2026-11-30） | 32 项测试；无话题、DDS、租约或模型加载；[docs/m3/00-PLAN.md](docs/m3/00-PLAN.md) |
 | M3 SkillIntent 映射（契约 body） | Verified（L1，2026-11-30） | 18 项测试；把核心提案映射到已合并的 `SkillIntent` body；[docs/m3/01-NODE.md](docs/m3/01-NODE.md) |
-| M3 Jazzy 意图节点 | Verified（L1，2026-11-30） | `ros-jazzy` CI：节点 + 观测测试；发布 `/jcheng/intent/skill`，不持租约、无消费者、无硬件；[docs/m3/01-NODE.md](docs/m3/01-NODE.md) |
+| M3 Jazzy 意图节点 | Verified（L1，2026-11-30） | `ros-jazzy` CI：7 个节点测试（含执行器并发）；发布 `/jcheng/intent/skill`，不持租约、无硬件；消费者见 L2 行；[docs/m3/01-NODE.md](docs/m3/01-NODE.md) |
 | M3 运行时 adapter smoke（正式 checkpoint） | Verified（L1，2026-11-30） | frame 0：`(50, 7)`、MAE 0.0628 rad；单帧，不是评测；[evidence/20261130_m3-adapter-smoke/](evidence/20261130_m3-adapter-smoke/README.md) |
+| M3 mock 闭环（intent → system intake） | Verified（L2，2026-11-30） | sim plant + 正式 checkpoint + `ep_0050` 帧：16 个 intent → 85 个 `JOINT_STEP`，全部 `COMPLETED`，0 个 stale 拒绝，节点干净退出；仅 mock，不是策略质量或硬件声明；[evidence/20261130_m3-closed-loop/](evidence/20261130_m3-closed-loop/README.md) |
 | M0 scaffold 与准入清单 | Verified（L0/L1，2026-11-26） | `evidence/20261126_scaffold/`；CI run 45733617970 |
 | 原生数据集 schema、校验器与 CLI | Verified（L1，2026-11-26） | `evidence/20261126_m1/`；M1 验收时 65 个测试（当前 152 个） |
 | own-real LeRobot v3 导入（视频解码、去重、measurements） | Verified（L1，2026-11-29） | `tests/test_own_real_import.py`；[evidence/20261129_m2-formal-entry/](evidence/20261129_m2-formal-entry/README.md) |
@@ -209,7 +217,7 @@ uv run jcheng-train formal \
 | 正式 M2 benchmark replay | Inconclusive（L4，2026-11-30）：suite 无阈值；exit 2 | `evidence/20261130_m2-formal-train/benchmark-report.json` |
 | M2 benchmark v2 预注册 | Complete（2026-11-30）：首步 ≤1°；需下一次留出集 | `docs/m2/EVAL-v2.md`；`docs/m2/suites/m2-action-error-v2.yaml` |
 | shadow rollout 与训练/留出过拟合诊断 | Verified（L1，2026-11-30） | feedback MAE 0.462 rad；chunked 0.065→0.253 rad；train/holdout 0.76；仅诊断，不是验收；[evidence/20261130_m2-diagnostics/](evidence/20261130_m2-diagnostics/README.md) |
-| 策略推理意图（运行时） | Unverified | 契约与节点未实现（M3）；仅 ROS-free 核心 |
+| 策略推理意图（运行时） | Partially verified（L2，2026-11-30） | 节点、契约与 mock 闭环已验证；生产域 42 中继与部署 Unverified；[evidence/20261130_m3-closed-loop/](evidence/20261130_m3-closed-loop/README.md) |
 | 硬件行为 | Unverified | 无 L5 会话；M1/M2 不接触机器人 |
 | M2.0 排练 harness（不是策略） | Verified（L1，2026-11-26） | `evidence/20261126_m2-rehearsal/`；`evidence/20261126_m2-mve0/` |
 | M2 多 seed 稳定性 + suite 提案 | Verified（L1，2026-11-26） | `evidence/20261126_m2-sweep/`；`docs/m2/BENCHMARK-PROPOSAL.md` |

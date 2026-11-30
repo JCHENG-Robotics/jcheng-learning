@@ -1,0 +1,20 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading  HuggingFaceTB/SmolVLM2-500M-Video-Instruct weights ...
+Loading weights:   0%|          | 0/489 [00:00<?, ?it/s]Loading weights:  51%|█████     | 250/489 [00:00<00:00, 2485.46it/s]Loading weights: 100%|██████████| 489/489 [00:00<00:00, 2902.05it/s]
+[INFO] [1796039536.189903229] [jcheng_learning_inference]: published SkillIntent seq=0 steps=50
+[WARN] [1796039538.940072814] [jcheng_learning_inference]: intent refused: step_too_large: step 0 dim 2 delta 0.491716 > 0.3
+[INFO] [1796039543.547520083] [jcheng_learning_inference]: published SkillIntent seq=1 steps=50
+[INFO] [1796039549.130566530] [jcheng_learning_inference]: published SkillIntent seq=2 steps=50
+[INFO] [1796039555.011384374] [jcheng_learning_inference]: published SkillIntent seq=4 steps=50
+[INFO] [1796039563.411334177] [jcheng_learning_inference]: published SkillIntent seq=5 steps=50
+[INFO] [1796039570.514423703] [jcheng_learning_inference]: published SkillIntent seq=7 steps=50
+[INFO] [1796039577.891653022] [jcheng_learning_inference]: published SkillIntent seq=9 steps=50
+[INFO] [1796039586.245697865] [jcheng_learning_inference]: published SkillIntent seq=13 steps=50
+[WARN] [1796039588.763591343] [jcheng_learning_inference]: intent refused: step_too_large: step 17 dim 2 delta 0.324615 > 0.3
+[INFO] [1796039593.695105524] [jcheng_learning_inference]: published SkillIntent seq=15 steps=50
+[WARN] [1796039596.264193221] [jcheng_learning_inference]: intent refused: step_too_large: step 0 dim 2 delta 0.359086 > 0.3
+Reducing the number of VLM layers to 16 ...
+Loading weights from local directory
+The following exception was never retrieved: cannot use Destroyable because destruction was requested
+The following exception was never retrieved: cannot use Destroyable because destruction was requested
+The following exception was never retrieved: cannot use Destroyable because destruction was requested

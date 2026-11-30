@@ -1,0 +1,17 @@
+19:51:44 plant started pid=2452047
+19:51:45 runtime started pid=2452073
+19:51:47 runtime state is fresh on domain 42
+19:51:48 lease exit=0
+19:51:48 feeder started pid=2452151
+19:52:01 learning started pid=2452287
+19:52:16 first SkillIntent published; running 60s
+19:53:16 runtime evidence lines: 85
+19:53:16 stop learning (pid=2452287)
+19:53:18 learning exit=0
+19:53:18 stop feeder (pid=2452151)
+19:53:20 feeder exit=1
+19:53:20 stop runtime (pid=2452073)
+19:53:20 runtime exit=0
+19:53:20 stop plant (pid=2452047)
+19:53:21 plant exit=0
+19:53:21 done

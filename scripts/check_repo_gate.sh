@@ -59,6 +59,7 @@ for f in \
   evidence/20261126_m2-sweep/README.md \
   evidence/20261126_m2-gradaccum/README.md \
   evidence/20261130_m3-adapter-smoke/README.md \
+  evidence/20261130_m3-closed-loop/README.md \
   .github/workflows/ci.yml
 do
   require_file "$f"

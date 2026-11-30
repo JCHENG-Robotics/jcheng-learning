@@ -1,8 +1,10 @@
-# M3 计划 — 推理意图（第一片：ROS-free 核心）
+# M3 计划 — 推理意图
 
-> 状态：**第一片已实现（2026-11-30）**。它不启动节点、不发布或订阅话题、
-> 不加入 DDS、不持租约、不碰硬件，也不加载模型。M3 的完成条件仍然是
-> `jcheng-interfaces` 契约、`capability.yaml` 变更与 mock 集成，三者都还没做。
+> 状态：**核心、契约、Jazzy 节点与 mock 闭环已实现（2026-11-30）**。核心
+> 本身不启动节点、不发布或订阅话题、不加入 DDS、不持租约、不碰硬件，也不
+> 加载模型；节点在域 42 发布 intent。`jcheng-interfaces` 契约、`capability.yaml`
+> 变更与 mock 集成三项均已完成；生产域 42 中继部署、策略质量与实机仍为
+> open。mock 闭环见 `evidence/20261130_m3-closed-loop/`。
 
 ## 1. 边界
 
@@ -12,7 +14,8 @@ M3 的推理节点计划运行在操作员笔记本/容器（ROS 2 Jazzy，域 4
 
 - 节点只发布 intent（域 42），不持租约，不调用系统运动接口，不打开设备；
 - 模型加载与图像解码只在运行时 adapter 里（torch/lerobot 可选）；
-- system `SkillIntake` 与域 42 观测中继不在本仓库，节点输出目前是 inert 的；
+- system `SkillIntake` 与域 42 观测中继不在本仓库；它们在 `jcheng-system` /
+  `jcheng-perception`，本地 mock 闭环已验证（L2），生产部署仍未验证；
 - 没有任何运动路径或硬件声明。
 
 `capability.yaml` 已切到 `safety.class: intent_source`、scopes
@@ -31,7 +34,7 @@ M3 的推理节点计划运行在操作员笔记本/容器（ROS 2 Jazzy，域 4
 | `skill_intent.py` | `build_skill_intent(...)`：把提案映射为 `jcheng_interfaces/msg/SkillIntent.msg` 的 body（关节展平 + 每步 gripper + provenance）；不导入 ROS，18 个测试 |
 
 `ros2_ws/src/jcheng_learning_inference/`：Jazzy 节点、SmolVLA adapter、参数样例
-和 4 个 ROS 测试（`ros-jazzy` CI）。
+和 7 个 ROS 测试（`ros-jazzy` CI，含执行器并发用例）。
 
 策略适配器（SmolVLA 真实推理）在节点侧：核心只依赖
 `PolicyLike.predict_chunk(observation) -> steps × dims`；节点负责 checkpoint
@@ -53,7 +56,8 @@ profile 版本、观测时间戳和 `clamped` 标记。它**不是**轨迹命令
   `>=0.5,<0.6`、hash 同上。
 - 节点已实现并启用 `capability.yaml`（`intent_source`、scopes
   `[arm, gripper]`、5 Hz、500 ms deadman、域 42、`/jcheng/intent/skill`）。
-  system `SkillIntake` 与域 42 观测中继仍是外部前置，节点输出目前 inert。
+  system `SkillIntake` 与域 42 观测中继已在其他仓库实现，mock 闭环已跑
+  （`evidence/20261130_m3-closed-loop/`）；生产部署仍未验证。
 - 细节见 [01-NODE.md](01-NODE.md)。
 
 ## 3. fail-closed 矩阵
@@ -132,5 +136,5 @@ bash scripts/check_repo_gate.sh
 ```
 
 ROS 侧由 `ros-jazzy` CI 构建 `jcheng-interfaces` v0.5.0 和节点，并运行
-`colcon test --packages-select jcheng_learning_inference`（4 tests；fake
+`colcon test --packages-select jcheng_learning_inference`（7 tests；fake
 policy、mock 话题，无硬件）。节点设计/状态见 [01-NODE.md](01-NODE.md)。

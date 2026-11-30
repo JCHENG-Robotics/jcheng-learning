@@ -8,15 +8,17 @@
 > M2 scope: own-real dataset admission, the `piper_x` 1.1.0 profile
 > calibration fix, formal 8000-micro-batch training, seed-0 reproducibility
 > rerun, held-out teacher-forced evaluation and the `jcheng-benchmark` replay.
-> M3 scope: ROS-free fail-closed inference core, `SkillIntent` mapping, the
-> Jazzy intent node and the one-frame runtime-adapter smoke (L1; the node
-> publishes bounded intent on domain 42 and holds no lease; the system intake
-> and domain-42 relays exist outside this repository without a cell deployment).
+> M3 scope: ROS-free fail-closed inference core, `SkillIntent` contract
+> mapping, the Jazzy intent node, the one-frame runtime-adapter smoke and the
+> mock closed loop (L1/L2; the node publishes bounded intent on domain 42 and
+> holds no lease; the system intake and the domain-42 relays are implemented in
+> `jcheng-system` and `jcheng-perception`, without a cell deployment).
 > The M2 pipeline, dataset and artifact-hash gates pass at L1. The formal
 > policy-quality gate is `inconclusive` because `m2-action-error-v1` registers
-> no thresholds and the benchmark exits 2. No policy-quality, closed-loop or
-> hardware claim is made. No policy, device or motion command exists; the M3
-> node publishes intent only. No robot was contacted.
+> no thresholds and the benchmark exits 2. No policy-quality,
+> closed-loop-control or hardware claim is made. No policy, device or motion
+> command exists; the M3 node publishes intent only and the mock loop executes
+> on a simulated plant. No robot was contacted.
 
 ## 1. Gates
 
@@ -155,6 +157,30 @@ gate on Python 3.12.3; it adds no M1 or policy claim. The 2026-11-29 v0.3.0 pin
 is a manifest/test change only. The 2026-11-30 v0.5.0 repin adds the
 `SkillIntent` contract; it is also a manifest/test change only, and the
 capability stays `offline` until the node PR enables it.
+
+## 4.5 Post-M1 note — M3 mock closed loop (2026-11-30)
+
+The first end-to-end intent path ran locally at L2: a `piper_x` sim mock plant
+(domain 43) → the system runtime on domain 42 with the simulation bridge → this
+repository's Jazzy node with the formal `008000` checkpoint and 240 held-out
+`ep_0050` frames (20 Hz feeder) → the system `SkillIntake` (domain 42). The
+operator helper reset/armed the mock stack and took an exclusive arm lease.
+
+Result: 16 intents produced 85 bounded `JOINT_STEP` records, all `COMPLETED`
+with `bus_verified=true`, over 60 s; the node logged no `stale_observation`
+refusal and exited 0 on SIGINT without a traceback. Three chunks were refused
+by the learning core because an internal step exceeded `max_step_rad=0.3`.
+Before the executor fix, the same topology (single-threaded `rclpy.spin`)
+logged `stale_observation` at 850 ms and 563 ms and the node died with an
+`RCLError` during shutdown; the fix uses a two-thread executor with separate
+callback groups, a snapshot lock and a non-blocking tick lock.
+
+Limitations: the camera frames are an open-loop replay and do not follow the
+simulated arm; the inference latency in this run (4–7 s/chunk on a loaded host)
+is above the system deadman, so each intent contributes about 5 steps before
+the session aborts and the next intent restarts it. This is not policy quality,
+closed-loop control or hardware evidence. See
+`evidence/20261130_m3-closed-loop/README.md`.
 
 ## 5. Sign-off
 

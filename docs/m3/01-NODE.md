@@ -1,10 +1,12 @@
-# M3 节点 — Jazzy 薄封装（已实现，未接消费者）
+# M3 节点 — Jazzy 薄封装（已实现，mock 闭环已跑）
 
 > 状态：**已实现（2026-11-30）**。ROS-free 核心、`SkillIntent` 契约与
 > `v0.5.0` tag 已完成，learning 已 pin v0.5.0；节点在
 > `ros2_ws/src/jcheng_learning_inference`，`capability.yaml` 已切到
-> `intent_source`。system `SkillIntake` 与域 42 观测中继仍未实现，因此节点
-> 发布是 inert 的；没有任何运动路径。
+> `intent_source`。system `SkillIntake` 与域 42 中继已在
+> `jcheng-system`/`jcheng-perception` 实现，本机 mock 闭环已验证（L2，
+> `evidence/20261130_m3-closed-loop/`）；生产部署仍未验证，没有任何实机
+> 运动路径。
 
 ## 1. 目标与非目标
 
@@ -65,6 +67,23 @@ top + left_wrist relay (stamped) ──────────┤
 图像：两路都必须存在且足够新；任一路缺失或超过 `observation_age_max_ms` 就
 不发布。节点不重写 stamp，不做插值或重建。
 
+### 3.1 执行器与并发
+
+`main` 使用两个线程的 `MultiThreadedExecutor`，订阅与推理 tick 分属不同
+callback group：推理（本机 0.3–2.5 s，取决于主机与 GPU）在 tick 线程上运行
+时，订阅线程继续接收并缓存最新的 state 与两路图像；tick 只取一次加锁快照。
+
+- 订阅组是 `MutuallyExclusiveCallbackGroup`，回调只做赋值，串行即可。
+- timer 组是 `ReentrantCallbackGroup` + 非阻塞 `_tick_lock`：tick 运行期间
+  的 timer 事件立即返回，不会排队跑第二次推理。**不能用**
+  `MutuallyExclusiveCallbackGroup`：组忙时 timer 仍保持 ready，另一个
+  executor 线程会在 wait set 上空转并饿死推理线程（本机实测单 tick 从
+  0.3 s 退化到约 10 s）。
+- shutdown：tick 在推理前后检查 `rclpy.ok(context)`，publish 捕获
+  `RCLError`；`main` 捕获 `ExternalShutdownException`/`KeyboardInterrupt`，
+  `executor.shutdown()` 等 in-flight tick 结束后再销毁节点。SIGINT 不再以
+  publish-on-dead-context 的 traceback 退出。
+
 ## 4. fail-closed 行为
 
 | 条件 | 行为 |
@@ -97,24 +116,32 @@ top + left_wrist relay (stamped) ──────────┤
 ## 6. 测试
 
 - 核心 32 个测试、`build_skill_intent` 18 个测试（无 ROS/torch）。
-- 节点 4 个测试（`ros-jazzy` CI，`colcon test`）：用 fake policy 发布一条
-  `SkillIntent`，并覆盖状态按 profile 排序、缺失关节拒绝、最旧 stamp 选择。
+- 节点 7 个测试（`ros-jazzy` CI，`colcon test`）：用 fake policy 发布一条
+  `SkillIntent`，覆盖状态按 profile 排序、缺失关节拒绝、最旧 stamp 选择；
+  并发行为三个测试——推理阻塞期间订阅仍被服务、tick 不重叠、推理中途
+  shutdown 不发布。
 - Adapter smoke（`scripts/smoke_skill_adapter.py`）：正式 checkpoint + ep_0050
   frame 0，输出 `(50, 7)`、MAE 0.0628 rad、CUDA 927 MiB、seed 0；证据
   `evidence/20261130_m3-adapter-smoke/`。单帧，不是评测。
-- mock 集成：系统 `SkillIntake` 的拒绝路径（无租约、hash、seq、deadman、
-  stop latch）；这是 system 仓库的工作。
+- mock 闭环（2026-11-30，L2）：sim mock plant（域 43）→ system runtime
+  （域 42，sim bridge）→ 本节点（正式 checkpoint，ep_0050 帧 feeder）→
+  system `SkillIntake` 的 `JOINT_STEP`。结果与限制见
+  `evidence/20261130_m3-closed-loop/`；这是集成证据，不是策略质量、闭环
+  控制或实机声明。
 - 实机：M4 之后单独授权；本节不授权任何运动。
 
 ## 7. 前置与开放问题
 
 - ~~`v0.5.0` tag~~ 已完成（2026-11-30）。
-- `/jcheng/telemetry/state` 的域 42 只读中继（system）。
-- 相机域 42 中继（perception）：压缩/原始、QoS、stamp 语义。
-- 系统 `SkillIntake` core（PR #58）已完成；runtime subscriber 与 system 的
-  interfaces 0.5.0 迁移仍未做（ecosystem lock 里 applications/studio/teleop
-  仍声明 `>=0.3,<0.4`，锁校验会逐个核对）。
-- 系统 `SkillIntake` 的租约持有者：建议操作员/应用持有，learning 不持租约。
+- ~~`/jcheng/telemetry/state` 的域 42 只读中继~~ 已实现（system，PR #64），
+  尚未在生产拓扑部署；mock 闭环直接用 runtime 的 sim bridge 状态。
+- ~~相机域 42 中继~~ 已实现（perception，PR #26），尚未在生产拓扑部署；
+  压缩/原始、QoS、跨机 stamp 语义仍待实机验证。
+- ~~系统 `SkillIntake` core（PR #58）与 runtime subscriber（PR #62）~~
+  已完成；system 的 interfaces 0.5.0 迁移已完成，其他仓库的锁迁移按原计划
+  继续核对。
+- 系统 `SkillIntake` 的租约持有者：建议操作员/应用持有，learning 不持租约；
+  mock 闭环用 `deadman_required=false` 的测试租约，尚无心跳持有者。
 - **profile 版本**：checkpoint 用 `piper_x` 1.1.0 训练（M2 分支），main 当前
   是 1.0.0；1.0.0 的限位更窄，核心会 clamp。部署前必须把训练 profile 合入
   并核对 `profile_version`/限位，否则 intent 的 profile 与训练不一致。
