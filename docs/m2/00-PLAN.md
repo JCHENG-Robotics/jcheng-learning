@@ -106,7 +106,7 @@ seed 0 重跑得到相同的 `model.safetensors` 哈希与相同评估指标。�
 ```bash
 # 仓库外 venv（门禁会扫描工作树，不扫描已安装包）
 export UV_PROJECT_ENVIRONMENT="$HOME/.cache/jcheng-learning/venv"
-uv sync --frozen --extra test --extra lerobot --extra video
+uv sync --frozen --extra test --extra lerobot --extra video --extra training
 
 # 只校验，不导出、不训练
 uv run jcheng-train formal --config configs/m2/piper-x-own-real-v1.yaml \
@@ -133,6 +133,24 @@ source class 不符、own-real 非 `bus_read`、划分重叠或含未知 episode
 导出目录已存在。训练记录写入配置哈希、冻结划分、两份导出（含
 `meta/info.json` 哈希）和 checkpoint 哈希。
 
-当前状态：**验证型 dry-run 通过（完整 SHA256SUMS 复核），正式训练尚未运行**。
-运行正式训练需要单独的显式授权；训练指标仍不是验收，正式评测由
-`jcheng-benchmark` 按预注册 suite 执行。
+当前状态：**正式训练已于 2026-11-30 完成**（见第 8 节）。训练指标仍不是
+验收，正式评测由 `jcheng-benchmark` 按预注册 suite 执行；`m2-action-error-v1`
+尚未注册阈值，因此 benchmark 结论为 `inconclusive`。
+
+## 8. 正式训练结果（2026-11-30）
+
+- 配置 `configs/m2/piper-x-own-real-v1.yaml`（sha256 `526c8ff4…`），数据集 pin
+  `sha256:262318c9…baf36859`，划分 ep_0000–0049 / ep_0050 与预注册一致。
+- 环境：RTX 3060 Laptop 6 GB；lerobot 0.7.0（`training,smolvla` 额外依赖）、
+  transformers 5.22.2、torch 2.15.0+cu132；`HF_HUB_OFFLINE=1`（基座权重已缓存）。
+- 8000 micro-batches / 1000 optimizer updates，seed 0，1.23 micro-batch/s，
+  6498 s（约 1 h 48 min）；最后记录 loss `0.109`；峰值 3.80 GB。
+- 最终 checkpoint `008000`，`model.safetensors` =
+  `sha256:29de9ffe…b25ec4`；checkpoint 与 policy card 均有哈希，权重在
+  `/opt/jcheng/models/m2-formal-piper-x-v1-20261130/`。
+- 留出 ep_0050 全部 388 帧的 teacher-forced 误差：MAE `0.1680` rad、
+  RMSE `0.2557` rad（7 维、chunk 50）。
+- 两次环境失败（缺 `accelerate`、缺 `transformers`）的 record 原样保留；
+  正式运行用 `--reuse-exports` 复用并校验首轮导出，三份记录的
+  `meta/info.json` 哈希一致。
+- 证据：[evidence/20261130_m2-formal-train/](../../evidence/20261130_m2-formal-train/README.md)。

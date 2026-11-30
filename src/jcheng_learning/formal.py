@@ -5,7 +5,10 @@ dataset identity and root hash, the train/validation episode lists are disjoint
 and every episode exists, and own-real state is measured by a bus read. The
 native dataset is exported into two LeRobot v3 roots with episode selection,
 then ``lerobot-train`` runs with the configured budget. The record captures the
-config hash, the frozen split and both exports.
+config hash, the frozen split and both exports. ``--reuse-exports`` resumes
+after a failed training step: it adopts existing exports only when their
+sidecars and LeRobot metadata match the pinned dataset, split, mode and repo
+id, and marks the record with ``exports.reused``.
 
 No robot, camera, DDS or motion path is touched.
 """
@@ -215,6 +218,61 @@ def _export_block(result: ExportResult) -> dict[str, Any]:
     }
 
 
+def _load_export(
+    root: Path,
+    *,
+    expected_episodes: list[str],
+    expected_frames: int,
+    expected_dataset_id: str,
+    expected_root_sha256: str,
+    expected_repo_id: str,
+    expected_mode: str,
+) -> ExportResult:
+    """Validate an existing LeRobot export for a resumed formal run.
+
+    The two exports cost about an hour for the 51-episode PiPER dataset, so a
+    failed training step must be rerunnable without re-exporting. Reuse is
+    accepted only when the export sidecar and the LeRobot metadata prove the
+    tree came from the pinned dataset, split, mode and repo id.
+    """
+
+    root = Path(root)
+    export_path = root / "jcheng" / "export.json"
+    info_path = root / "meta" / "info.json"
+    for path in (export_path, info_path):
+        if not path.is_file():
+            raise DatasetError(f"cannot reuse export {root}: missing {path.name}")
+    try:
+        export = json.loads(export_path.read_text(encoding="utf-8"))
+        info = json.loads(info_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise DatasetError(f"cannot reuse export {root}: {exc}") from exc
+    source = export.get("source", {})
+    checks = {
+        "source dataset": (source.get("dataset_id"), expected_dataset_id),
+        "source root hash": (source.get("root_sha256"), expected_root_sha256),
+        "repo id": (export.get("repo_id"), expected_repo_id),
+        "mode": (export.get("mode"), expected_mode),
+        "episode list": (list(export.get("episodes", [])), expected_episodes),
+        "episode count": (int(info.get("total_episodes", -1)), len(expected_episodes)),
+        "frame count": (int(info.get("total_frames", -1)), expected_frames),
+    }
+    for label, (actual, expected) in checks.items():
+        if actual != expected:
+            raise DatasetError(
+                f"cannot reuse export {root}: {label} {actual!r} != {expected!r}"
+            )
+    return ExportResult(
+        root=root,
+        dataset_id=expected_dataset_id,
+        episodes=len(expected_episodes),
+        frames=expected_frames,
+        dropped_frames=int(export.get("dropped_frames", 0)),
+        lerobot_version=str(export.get("lerobot_version", "unknown")),
+        episode_ids=tuple(expected_episodes),
+    )
+
+
 def train_formal(
     *,
     config_path: Path,
@@ -223,6 +281,7 @@ def train_formal(
     out: Path,
     verify: bool = True,
     timeout_s: int = 43200,
+    reuse_exports: bool = False,
 ) -> dict[str, Any]:
     """Export the frozen split and run formal M2 training."""
 
@@ -235,31 +294,51 @@ def train_formal(
     config = load_formal_config(config_path)
     work_dir = Path(work_dir)
     out = Path(out)
-    if work_dir.exists() and any(work_dir.iterdir()):
-        raise DatasetError(f"work directory is not empty: {work_dir}")
     mode = config["dataset"].get("export_mode", "images")
     job_name = str(config["training"]["job_name"])
 
-    # ``formal_plan`` already verified the tree when requested; do not re-hash
-    # it twice more inside the two exports.
-    train_export = export_native_dataset(
-        Path(dataset_root),
-        work_dir / "lerobot-train",
-        mode=mode,
-        episodes=plan["split"]["train_episodes"],
-        repo_id=f"local/{job_name}-train",
-        verify=False,
-        validate_source=False,
-    )
-    validation_export = export_native_dataset(
-        Path(dataset_root),
-        work_dir / "lerobot-val",
-        mode=mode,
-        episodes=plan["split"]["validation_episodes"],
-        repo_id=f"local/{job_name}-val",
-        verify=False,
-        validate_source=False,
-    )
+    if reuse_exports:
+        train_export = _load_export(
+            work_dir / "lerobot-train",
+            expected_episodes=plan["split"]["train_episodes"],
+            expected_frames=plan["split"]["train_frames"],
+            expected_dataset_id=plan["dataset"]["dataset_id"],
+            expected_root_sha256=plan["dataset"]["root_sha256"],
+            expected_repo_id=f"local/{job_name}-train",
+            expected_mode=mode,
+        )
+        validation_export = _load_export(
+            work_dir / "lerobot-val",
+            expected_episodes=plan["split"]["validation_episodes"],
+            expected_frames=plan["split"]["validation_frames"],
+            expected_dataset_id=plan["dataset"]["dataset_id"],
+            expected_root_sha256=plan["dataset"]["root_sha256"],
+            expected_repo_id=f"local/{job_name}-val",
+            expected_mode=mode,
+        )
+    else:
+        if work_dir.exists() and any(work_dir.iterdir()):
+            raise DatasetError(f"work directory is not empty: {work_dir}")
+        # ``formal_plan`` already verified the tree when requested; do not
+        # re-hash it twice more inside the two exports.
+        train_export = export_native_dataset(
+            Path(dataset_root),
+            work_dir / "lerobot-train",
+            mode=mode,
+            episodes=plan["split"]["train_episodes"],
+            repo_id=f"local/{job_name}-train",
+            verify=False,
+            validate_source=False,
+        )
+        validation_export = export_native_dataset(
+            Path(dataset_root),
+            work_dir / "lerobot-val",
+            mode=mode,
+            episodes=plan["split"]["validation_episodes"],
+            repo_id=f"local/{job_name}-val",
+            verify=False,
+            validate_source=False,
+        )
 
     training = config["training"]
     run = run_lerobot_train(
@@ -287,6 +366,7 @@ def train_formal(
         "dataset": plan["dataset"],
         "split": plan["split"],
         "exports": {
+            "reused": reuse_exports,
             "train": _export_block(train_export),
             "validation": _export_block(validation_export),
         },

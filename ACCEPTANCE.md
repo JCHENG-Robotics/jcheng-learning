@@ -82,10 +82,27 @@
 
 ## 4.2 Post-M1 note
 
-Three M2 harness tests were added after this M1 snapshot. The suite is 83 tests
-as of 2026-11-29, including the own-real importer and formal M2 config checks.
-They exercise the `jcheng-train`/`jcheng-eval` modules without torch and are not
-an M1 claim. The M1 counts above remain the 2026-11-26 snapshot.
+M2 harness tests were added after this M1 snapshot. The suite is 85 tests as of
+2026-11-30, including the own-real importer, the formal M2 config checks and the
+`--reuse-exports` path. They exercise the `jcheng-train`/`jcheng-eval` modules
+without torch and are not an M1 claim. The M1 counts above remain the
+2026-11-26 snapshot.
+
+## 4.3 Post-M1 note — M2 formal training (2026-11-30)
+
+The formal M2 path is now exercised end to end on own-real data:
+`configs/m2/piper-x-own-real-v1.yaml` over `own-real-piper_x-20261129-000004`
+(50 train episodes / 25,153 frames; held-out `ep_0050` / 388 frames), 8000
+micro-batches (1000 optimizer updates at grad-accum 8), seed 0, on the 6 GB
+RTX 3060. Peak reported memory was 3.80 GB. The final checkpoint is `008000`;
+`model.safetensors` is `sha256:29de9ffe…b25ec4`. Held-out teacher-forced error
+is `action_mae 0.1680 rad` / `action_rmse 0.2557 rad` over all 388 frames.
+`m2-action-error-v1` registers no thresholds, so the benchmark verdict is
+`inconclusive`; this is not an acceptance and no hardware claim applies. See
+`evidence/20261130_m2-formal-train/README.md`.
+
+Still not verified: formal `jcheng-benchmark` acceptance (thresholds
+unregistered), closed-loop behavior and every hardware path (M3/M4).
 
 ## 5. Sign-off
 

@@ -9,8 +9,8 @@ import pytest
 import yaml
 
 from jcheng_learning.errors import DatasetError, UsageError
-from jcheng_learning.formal import formal_plan, load_formal_config
-from jcheng_learning.lerobot.export import _select_episodes
+from jcheng_learning.formal import formal_plan, load_formal_config, train_formal
+from jcheng_learning.lerobot.export import _select_episodes, export_native_dataset
 from jcheng_learning.native import NativeDatasetReader, NativeDatasetWriter
 from jcheng_learning.profiles import load_profile
 from jcheng_learning.provenance import software_block
@@ -219,3 +219,96 @@ def test_episode_selection_order_and_errors(tmp_path):
         _select_episodes(available, ["ep_0000", "ep_0000"])
     with pytest.raises(DatasetError, match="empty"):
         _select_episodes(available, [])
+
+
+def _write_exports(root: Path, work: Path) -> None:
+    """Write the two frozen-split exports without a GPU or images."""
+
+    export_native_dataset(
+        root,
+        work / "lerobot-train",
+        mode="images",
+        episodes=["ep_0000"],
+        repo_id="local/test-formal-train",
+        include_images=False,
+        validate_source=False,
+    )
+    export_native_dataset(
+        root,
+        work / "lerobot-val",
+        mode="images",
+        episodes=["ep_0001"],
+        repo_id="local/test-formal-val",
+        include_images=False,
+        validate_source=False,
+    )
+
+
+def test_reuse_exports_skips_export_and_trains(tmp_path, monkeypatch):
+    root = _native_own_real(tmp_path)
+    config_path = _write_config(tmp_path, _config_payload(root))
+    work = tmp_path / "work"
+    _write_exports(root, work)
+    out = tmp_path / "out"
+    calls: dict = {}
+
+    def fake_run(**kwargs):
+        calls.update(kwargs)
+        checkpoint = (
+            Path(kwargs["out"])
+            / "checkpoints"
+            / f"{kwargs['steps']:06d}"
+            / "pretrained_model"
+        )
+        checkpoint.mkdir(parents=True)
+        (checkpoint / "model.safetensors").write_bytes(b"weights")
+        return {
+            "command": ["lerobot-train"],
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "duration_s": 1.0,
+            "returncode": 0,
+            "error": "",
+            "log": str(Path(kwargs["out"]) / "train.log"),
+            "cameras": ["camera1"],
+            "rename_map": {},
+            "empty_cameras": 1,
+        }
+
+    monkeypatch.setattr("jcheng_learning.formal.run_lerobot_train", fake_run)
+    record = train_formal(
+        config_path=config_path,
+        dataset_root=root,
+        work_dir=work,
+        out=out,
+        reuse_exports=True,
+    )
+    assert record["result"] == "pass"
+    assert record["exports"]["reused"] is True
+    assert record["exports"]["train"]["frames"] == 4
+    assert record["exports"]["validation"]["episodes"] == 1
+    assert calls["steps"] == 80
+    assert calls["train_root"] == work / "lerobot-train"
+
+
+def test_reuse_exports_rejects_a_different_split(tmp_path):
+    root = _native_own_real(tmp_path)
+    config_path = _write_config(tmp_path, _config_payload(root))
+    work = tmp_path / "work"
+    # The train export contains both episodes, which is not the frozen split.
+    export_native_dataset(
+        root,
+        work / "lerobot-train",
+        mode="images",
+        episodes=["ep_0000", "ep_0001"],
+        repo_id="local/test-formal-train",
+        include_images=False,
+        validate_source=False,
+    )
+    with pytest.raises(DatasetError, match="cannot reuse export"):
+        train_formal(
+            config_path=config_path,
+            dataset_root=root,
+            work_dir=work,
+            out=tmp_path / "out",
+            reuse_exports=True,
+        )

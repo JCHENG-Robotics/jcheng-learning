@@ -171,6 +171,7 @@ def _cmd_formal(args: argparse.Namespace) -> int:
         out=Path(args.out),
         verify=not args.no_verify,
         timeout_s=args.timeout_s,
+        reuse_exports=args.reuse_exports,
     )
     print(json.dumps(record, indent=2, sort_keys=True))
     return 0
@@ -205,7 +206,9 @@ def main(argv: list[str] | None = None) -> int:
         "--dataset-root", required=True, help="accepted native dataset root"
     )
     formal.add_argument(
-        "--work-dir", default=None, help="LeRobot export directory (must be empty)"
+        "--work-dir",
+        default=None,
+        help="LeRobot export directory (must be empty unless --reuse-exports)",
     )
     formal.add_argument("--out", default=None, help="artifact directory")
     formal.add_argument(
@@ -220,6 +223,11 @@ def main(argv: list[str] | None = None) -> int:
     )
     formal.add_argument(
         "--timeout-s", type=int, default=43200, help="training timeout (default 12 h)"
+    )
+    formal.add_argument(
+        "--reuse-exports",
+        action="store_true",
+        help="reuse validated LeRobot exports in --work-dir (resume after a failed run)",
     )
     formal.set_defaults(func=_cmd_formal)
     args = parser.parse_args(argv)

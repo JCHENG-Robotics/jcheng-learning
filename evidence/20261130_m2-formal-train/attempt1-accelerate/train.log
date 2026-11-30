@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/jerichocheng/.cache/jcheng-learning/venv/bin/lerobot-train", line 10, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/jerichocheng/.cache/jcheng-learning/venv/lib/python3.12/site-packages/lerobot/scripts/lerobot_train.py", line 1073, in main
+    train()
+  File "/home/jerichocheng/.cache/jcheng-learning/venv/lib/python3.12/site-packages/lerobot/configs/parser.py", line 468, in wrapper_inner
+    response = fn(cfg, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jerichocheng/.cache/jcheng-learning/venv/lib/python3.12/site-packages/lerobot/scripts/lerobot_train.py", line 550, in train
+    require_package("accelerate", extra="training")
+  File "/home/jerichocheng/.cache/jcheng-learning/venv/lib/python3.12/site-packages/lerobot/utils/import_utils.py", line 123, in require_package
+    raise ImportError(
+ImportError: 'accelerate' is required but not installed. Install it with: pip install 'lerobot[training]' (or uv pip install 'lerobot[training]')

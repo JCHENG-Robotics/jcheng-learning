@@ -30,6 +30,19 @@ All notable changes to this project are documented here. Format based on
   validation episode lists. The runner refuses a mismatch, exports both splits
   to LeRobot v3 and writes a train record with the config hash, split, exports
   and checkpoint hashes. `--dry-run` validates without exporting or training.
+- `training` extra: `lerobot[training]==0.7.0`, which supplies `accelerate` and
+  the rest of the official training stack. Without it `lerobot-train` aborts at
+  import after the exports are already written.
+- `jcheng-train formal --reuse-exports`: resume after a failed training step by
+  adopting existing exports, but only when their sidecars and LeRobot metadata
+  match the pinned dataset, split, mode and repo id; the train record marks the
+  run with `exports.reused`.
+- M2 formal training evidence (2026-11-30): `own-real-piper_x-20261129-000004`,
+  8000 micro-batches at grad-accum 8, seed 0, final checkpoint `008000`;
+  held-out `action_mae 0.1680 rad` / `action_rmse 0.2557 rad` over all 388
+  frames. The benchmark verdict is `inconclusive` (no thresholds registered);
+  no policy-quality or hardware claim. See
+  `evidence/20261130_m2-formal-train/`.
 - `configs/m2/piper-x-own-real-v1.yaml`: 50 training episodes plus `ep_0050`
   as the held-out episode over `own-real-piper_x-20261129-000004`, a dedup
   import whose kept frames are re-timed on the 30 fps grid.
