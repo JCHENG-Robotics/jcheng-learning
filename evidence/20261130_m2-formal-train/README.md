@@ -114,6 +114,24 @@ with a 50-step action chunk), seed 0, checkpoint above:
   for this checkpoint is `inconclusive`, not `pass`. The metric above is a
   learning-side record only.
 
+### 6.1 Benchmark harness run
+
+`jcheng-benchmark run` (harness unmodified) consumed the suite spec and
+`samples.jsonl` on 2026-11-30. It reports `result: inconclusive` ("suite
+declares no thresholds; the result is informational") and adds the
+distribution:
+
+| Metric | mean | p50 | p95 | max |
+|---|---|---|---|---|
+| `action_mae_rad` | 0.1680 | 0.1199 | 0.5563 | 0.7383 |
+| `action_rmse_rad` | 0.2557 | 0.1916 | 0.8035 | 0.9896 |
+
+The p95 tail (~0.56 rad MAE) is much larger than the mean, so the mean alone
+would overstate the policy. See [benchmark-report.json](benchmark-report.json)
+and [benchmark-report.md](benchmark-report.md); the report records the dataset
+and suite SHA-256, the operator and the host. Thresholds were never registered,
+so this run cannot become an acceptance — it is informational by design.
+
 ## 7. Limitations
 
 - One operator, one PiPER X cell, one temporal holdout episode; no cross-cell
@@ -136,6 +154,7 @@ with a 50-step action chunk), seed 0, checkpoint above:
 | `train.log` | Full `lerobot-train` log (8000 micro-batches) |
 | `policy-card.json` | Checkpoint hashes, dataset pin, metrics, limitations |
 | `eval.json` / `samples.jsonl` | Evaluation report and per-frame rows |
+| `benchmark-report.json` / `.md` | `jcheng-benchmark` run (inconclusive, informational) |
 | `attempt1-accelerate/`, `attempt2-smolvla/` | Failed-attempt records and logs |
 | `pytest.txt`, `gate.txt` | Test suite and repository gate output |
 | `SHA256SUMS` | Hashes of the files above |
