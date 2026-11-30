@@ -21,6 +21,13 @@ All notable changes to this project are documented here. Format based on
 
 ### Added
 
+- M3 ROS-free inference core (`jcheng_learning.inference`): a fail-closed
+  proposal path with a pinned-artifact check, observation freshness and
+  measured-truth requirements, rate limiting, profile joint/gripper bounds and
+  a per-step guard. Refusals carry stable reason codes; the proposal is a
+  50-step absolute-joint chunk, not a trajectory or a command. It starts no
+  node, publishes nothing, holds no lease and loads no model. 32 tests; see
+  `docs/m3/00-PLAN.md`.
 - Isolated regression baseline: `uv sync --frozen --extra test` in a venv
   outside the repository, pyarrow 24.0.0 and 68 tests passed. The host
   interpreter had no project dependencies; no `pyproject.toml` or `uv.lock`

@@ -132,17 +132,18 @@ uv run --extra lerobot jcheng-dataset convert /tmp/jcheng-m1/synthetic-armpi_ult
 
 | 声明 | 状态 | 证据 |
 |---|---|---|
-| 仓库门禁与单元测试通过 | Verified（L0/L1，2026-11-30） | [evidence/20261126_m1/](evidence/20261126_m1/README.md)；68 项测试 |
+| 仓库门禁与单元测试通过 | Verified（L0/L1，2026-11-30） | [evidence/20261126_m1/](evidence/20261126_m1/README.md)；100 项测试 |
 | 隔离环境回归基线 | Verified（L1，2026-11-27） | [docs/REGRESSION-20261127.md](docs/REGRESSION-20261127.md)；68 项测试，门禁通过 |
 | 契约 pin `jcheng-interfaces` `>=0.3,<0.4` | Verified（L0，2026-11-29） | `capability.yaml`；`tests/test_contract.py` |
-| M3 推理 wrapper（Jazzy） | 仅文档（2026-11-28） | `docs/ARCHITECTURE.md` §4；无运行时代码 |
+| M3 ROS-free 推理核心 | Verified（L1，2026-11-30） | 32 项测试；无话题、DDS、租约或模型加载；[docs/m3/00-PLAN.md](docs/m3/00-PLAN.md) |
+| M3 Jazzy 意图节点 | Unverified | 契约与节点未实现；仅 ROS-free 核心存在 |
 | M0 scaffold 与准入清单 | Verified（L0/L1，2026-11-26） | `evidence/20261126_scaffold/`；CI run 45733617970 |
-| 原生数据集 schema、校验器与 CLI | Verified（L1，2026-11-26） | `evidence/20261126_m1/`；M1 验收时 65 个测试（当前 68 个，含 M2 harness） |
+| 原生数据集 schema、校验器与 CLI | Verified（L1，2026-11-26） | `evidence/20261126_m1/`；M1 验收时 65 个测试（当前 100 个） |
 | 公开 LeRobot v3 导入与导出 | Verified（L1，2026-11-26） | pusht 206 eps/25,650 frames；SO-101 50 eps/11,939 frames；表格数据 round-trip 完全一致 |
 | 确定性合成转换 | Verified（L1，2026-11-26） | 相同 `root_sha256`；图像像素差 0 |
 | 17 类异常检测 | Verified（L1，2026-11-26） | `evidence/20261126_m1/anomaly-matrix.json` |
 | 正式离线训练与策略质量 | Unverified | 仅 M2.0 排练，无策略质量结论（正式 M2 待完成） |
-| 策略推理意图 | Unverified | 未实现（M3） |
+| 策略推理意图（运行时） | Unverified | 契约与节点未实现（M3）；仅 ROS-free 核心 |
 | 硬件行为 | Unverified | 无 L5 会话；M1/M2 不接触机器人 |
 | M2.0 排练 harness（不是策略） | Verified（L1，2026-11-26） | `evidence/20261126_m2-rehearsal/`；`evidence/20261126_m2-mve0/` |
 | M2 多 seed 稳定性 + suite 提案 | Verified（L1，2026-11-26） | `evidence/20261126_m2-sweep/`；`docs/m2/BENCHMARK-PROPOSAL.md` |
