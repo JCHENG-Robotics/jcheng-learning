@@ -4,10 +4,11 @@
 > offline dataset infrastructure is complete and verified at L1. The formal M2
 > run, seed-0 reproducibility rerun and held-out evaluation are recorded; the
 > formal benchmark gate is `inconclusive` because the frozen suite has no
-> thresholds. The M3 ROS-free core, `SkillIntent` contract and Jazzy intent node
-> are in place; the node publishes bounded intent but has no consumer,
-> observation relay or hardware path. No policy-quality claim or hardware
-> access.
+> thresholds. The M3 ROS-free core, `SkillIntent` mapping, Jazzy intent node and
+> a one-frame runtime-adapter smoke are in place; the node publishes bounded
+> intent but has no consumer in this repository, its camera keys are
+> placeholders, and the domain-42 relays exist outside it without a cell
+> deployment. No policy-quality claim or hardware access.
 
 ## Current state
 
@@ -22,12 +23,16 @@
 | Formal M2 CLI, config and frozen split | Complete (2026-11-30): verified dry-run, no training | `configs/m2/piper-x-own-real-v1.yaml`; `tests/test_m2_formal.py`; `evidence/20261129_m2-formal-entry/` |
 | Accepted formal M2 dataset | Complete (2026-11-30): own-real, 51 eps / 25,541 frames, quality `pass` | `evidence/20261129_m2-formal-entry/own-real-piper_x-20261129-000004.quality.json` |
 | M2 formal training and evaluation | Complete (2026-11-30): 8000 micro-batches + held-out eval; rerun weights bit-identical; benchmark `inconclusive` | `evidence/20261130_m2-formal-train/`; `evidence/20261130_m2-acceptance/` |
+| M2 `piper_x` profile calibration fix | Complete (2026-11-30): profile 1.1.0 uses the firmware command envelope (j4 ±100°, j5 ±70°, j6 ±120°) and the 2026-11-30 top/wrist calibration ids | `src/jcheng_learning/profiles/piper_x.yaml`; `configs/m2/piper-x-own-real-v1.yaml`; `tests/test_own_real_import.py` |
 | Isolated environment regression baseline | Complete, L1 (2026-11-27) | `docs/REGRESSION-20261127.md`; 68 tests, gate OK |
 | M3 inference wrapper plan (ROS 2 Jazzy) | Documented (2026-11-28); implemented (2026-11-30) | `docs/ARCHITECTURE.md` §4; `ros2_ws/src/jcheng_learning_inference/` |
 | M3 ROS-free inference core | Complete (2026-11-30): fail-closed proposal path, 32 tests; no topic, DDS, lease or model load | `tests/test_m3_inference_core.py`; `docs/m3/00-PLAN.md` |
+| M3 SkillIntent mapping | Complete (2026-11-30): proposal -> `SkillIntent` body, 18 tests; no ROS or interfaces import | `src/jcheng_learning/inference/skill_intent.py`; `tests/test_m3_skill_intent.py` |
 | M3 Jazzy inference node | Complete (2026-11-30): publishes `/jcheng/intent/skill` on domain 42; no lease, consumer or hardware | `ros2_ws/src/jcheng_learning_inference/`; `docs/m3/01-NODE.md` |
+| M3 runtime adapter smoke | Complete, L1 (2026-11-30): formal checkpoint, one held-out frame, `(50, 7)`, MAE 0.0628 rad; one frame, not an evaluation | `scripts/smoke_skill_adapter.py`; `evidence/20261130_m3-adapter-smoke/` |
 | Contract pin `jcheng-interfaces` `>=0.5,<0.6` | Complete (2026-11-30) | `capability.yaml`; `tests/test_contract.py` |
-| Policy inference intent node | Planned (M3) | — |
+| System intake and domain-42 relay deployment | Not done here (2026-11-30): system intake is mock/local; the state and camera relays are implemented but not deployed on the cell | `jcheng-system` `docs/SKILL-INTAKE.md`; `jcheng-perception` `docs/RELAY.md` |
+| Camera-key binding (`top`/`left_wrist` -> cell sources) | Not started; deployment decision, not a rename | `docs/m3/01-NODE.md` |
 | Hardware acceptance | Not started (M4) | — |
 
 ## Milestones
@@ -83,9 +88,11 @@
    confirm the slot/lever-arm preconditions, then run `jcheng-benchmark`. Do
    not score the 2026-11-30 samples with v2, and do not reuse `ep_0050`. Until
    a pass exists M2 stays In progress and policy quality stays unverified.
-2. **M3 — wrap the ROS-free core.** The intent/observation contract proposals
-   and the fail-closed inference core are in place; the thin Jazzy node,
-   topics, mock tests and capability domains follow. The checkpoint is a
+2. **M3 — close the deployment gap.** The fail-closed core, `SkillIntent`
+   mapping, Jazzy node and one-frame adapter smoke are in place. Next: bind the
+   node's `top`/`left_wrist` camera keys to the PiPER cell sources, deploy the
+   domain-42 state and camera relays, and prove the system intake + lease +
+   deadman path end to end in mock before any hardware. The checkpoint is a
    fixture, not a motion source.
 3. **Keep the split frozen.** A change to the dataset, split or budget needs a
    new config version and a new train record; do not edit v1 in place. A v2

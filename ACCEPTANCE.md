@@ -5,13 +5,13 @@
 > Reviewer: pending.
 > M1 scope: offline dataset schema, native store, validator, CLI, LeRobot v3
 > reader/importer/exporter, synthetic generator and evidence.
-> M2 scope: own-real dataset admission, formal 8000-micro-batch training,
-> seed-0 reproducibility rerun, held-out teacher-forced evaluation and the
-> `jcheng-benchmark` replay.
-> M3 scope: ROS-free fail-closed inference core, `SkillIntent` contract
-> mapping and the Jazzy intent node (L1; the node publishes bounded intent on
-> domain 42, holds no lease; the system intake and observation relays are not
-> implemented).
+> M2 scope: own-real dataset admission, the `piper_x` 1.1.0 profile
+> calibration fix, formal 8000-micro-batch training, seed-0 reproducibility
+> rerun, held-out teacher-forced evaluation and the `jcheng-benchmark` replay.
+> M3 scope: ROS-free fail-closed inference core, `SkillIntent` mapping, the
+> Jazzy intent node and the one-frame runtime-adapter smoke (L1; the node
+> publishes bounded intent on domain 42 and holds no lease; the system intake
+> and domain-42 relays exist outside this repository without a cell deployment).
 > The M2 pipeline, dataset and artifact-hash gates pass at L1. The formal
 > policy-quality gate is `inconclusive` because `m2-action-error-v1` registers
 > no thresholds and the benchmark exits 2. No policy-quality, closed-loop or
@@ -23,9 +23,12 @@
 | Gate | Command | Level | Result | Evidence |
 |---|---|---|---|---|
 | Repository gate | `bash scripts/check_repo_gate.sh` | L0 | pass | `evidence/20261126_m1/gate.txt` |
-| Unit/integration tests | `uv run --frozen --extra test python -m pytest -q` | L1 | pass (68 tests, 2026-11-30; 65 at the M1 snapshot) | `evidence/20261126_m1/pytest.txt`; `docs/REGRESSION-20261127.md` |
+| Unit/integration tests | `uv run --frozen --extra test python -m pytest -q` | L1 | pass (152 passed in the gate environment, 2026-11-30; 148 passed / 4 skipped with the test-only extra, where the optional `lerobot`/`av` are absent) | `tests/`; `docs/REGRESSION-20261127.md` |
 | Isolated regression baseline | `uv sync --frozen --extra test` in a `/tmp` venv, then `python -m pytest` + gate | L0/L1 | pass (68 tests, gate OK, 2026-11-27) | `docs/REGRESSION-20261127.md`; `evidence/20261127_regression/summary.txt` |
 | Contract pin (v0.5.0) | `pytest tests/test_contract.py` | L0 | pass | `capability.yaml`; `tests/test_contract.py` |
+| M3 core/mapping tests | `pytest tests/test_m3_inference_core.py tests/test_m3_skill_intent.py` | L1 | pass (32 + 18 tests) | `tests/`; `docs/m3/00-PLAN.md`; `docs/m3/01-NODE.md` |
+| M3 Jazzy node tests | `ros-jazzy` CI: build `jcheng-interfaces` v0.5.0 + `jcheng_learning_inference`, run node/observation tests | L1 | pass (4 tests) | `.github/workflows/ci.yml`; `ros2_ws/src/jcheng_learning_inference/test/test_node.py` |
+| M3 adapter smoke | `python scripts/smoke_skill_adapter.py --checkpoint ... --dataset ...` | L1 | pass (one frame; `(50, 7)`, MAE 0.0628 rad, 927 MiB) | `evidence/20261130_m3-adapter-smoke/` |
 | No-hardware static tests | `pytest -q -v tests/test_no_hardware.py` | L0 | pass (4 tests) | `evidence/20261126_m1/no-hardware.txt` |
 | M0 regression | original 13 tests | L0/L1 | pass | `evidence/20261126_m1/pytest.txt` |
 | Synthetic quality | `jcheng-dataset validate` | L1 | pass | `evidence/20261126_m1/synthetic-quality.json` |
@@ -60,14 +63,14 @@
 
 | Item | Reason | Risk |
 |---|---|---|
-| Offline training and evaluation | Only the M2.0 rehearsal harness exists; formal M2 training and pre-registered evaluation are pending | No policy or policy-quality metric exists |
-| Inference intent behavior | Not implemented (M3); only a Jazzy wrapper design plan | No runtime surface |
-| M3 wrapper build/runtime | Planned on Jazzy; no code, topic or contract | Jazzy build and mock integration are unverified |
+| Offline training and evaluation | Formal M2 training ran, but `m2-action-error-v1` has no thresholds and the benchmark is `inconclusive` | No policy-quality metric or pass exists |
+| Inference intent behavior | The Jazzy node publishes bounded `SkillIntent` (L1), but there is no consumer in this repository and no cell deployment | Intent delivery to the real system is unverified |
+| M3 end-to-end path | Camera keys are placeholders; the domain-42 state and camera relays are implemented outside this repository but not deployed on the cell | The mock/local path is not a cell integration |
+| M3 adapter output quality | The smoke is one held-out frame, one seed, one checkpoint; flow-matching noise differs from the 388-frame evaluation | 0.0628 rad must not be read as an improvement |
 | Full SO-101 image import | AV1 video was decoded (U1) but the 11,939-frame image import was not run | Image path on real public video is only partially exercised |
 | SO-101 gripper semantics | Public data has no gripper range | Report is `inconclusive`, not pass |
 | Video-mode export | Only image-mode export was run | `videos` mode remains unverified (U7) |
-| 6 GB GPU training | Not attempted | M2 must measure before committing to SmolVLA |
-| Hardware behavior | No session; no inference node | Nothing to validate on the robot |
+| Hardware behavior | No session; the node has no hardware path | Nothing to validate on the robot |
 
 ## 4. Limitations
 
@@ -82,7 +85,9 @@
 - No `LICENSE` file exists; the organization license review is still open.
 - The M2.0 rehearsal is a harness check on synthetic/public data, not a policy
   quality result; the 6 GB GPU measurements only establish a memory envelope.
-- The M3 wrapper is a documented plan on Jazzy; it adds no runtime claim.
+- The M3 wrapper, `SkillIntent` mapping and node are implemented at L1; the
+  adapter smoke is one frame and the domain-42 intake/relay deployment is not
+  claimed.
 - No e-stop, brake, encoder or self-collision model exists on the platform. A
   software stop is not an e-stop.
 - This report is an operator acceptance of M1, not an organization-wide or
@@ -102,11 +107,13 @@
 
 ## 4.2 Post-M1 note
 
-M2 harness tests were added after this M1 snapshot. The suite is 102 tests as of
-2026-11-30, including the own-real importer, the formal M2 config checks, the
-`--reuse-exports` path and the M2 diagnostics harness. They exercise the
-`jcheng-train`/`jcheng-eval` modules without torch and are not an M1 claim. The
-M1 counts above remain the 2026-11-26 snapshot.
+M2 harness tests were added after this M1 snapshot. The suite is 152 tests as of
+2026-11-30: all 152 pass in the gate environment, and 148 pass / 4 skip when
+only the test extra is installed (the skips need the optional `lerobot`/`av`
+extras). It includes the own-real importer, the formal M2 config checks, the
+`--reuse-exports` path, the M2 diagnostics harness and the M3 core/mapping
+tests. They exercise the `jcheng-train`/`jcheng-eval` modules without torch and
+are not an M1 claim. The M1 counts above remain the 2026-11-26 snapshot.
 
 ## 4.3 Post-M1 note — M2 formal training (2026-11-30)
 
@@ -170,9 +177,9 @@ against `jcheng-interfaces/schemas/acceptance-report.v1.schema.json`.
 > and artifact hashes pass at L1; the formal policy-quality gate is
 > `inconclusive` because `m2-action-error-v1` declares no thresholds.
 > Operator: JerichoCheng. Reviewer: pending.
-> Scope: own-real PiPER X dataset, formal 8000-micro-batch run, seed-0
-> reproducibility rerun, held-out teacher-forced evaluation and the
-> `jcheng-benchmark` replay.
+> Scope: own-real PiPER X dataset, the `piper_x` 1.1.0 profile calibration,
+> formal 8000-micro-batch run, seed-0 reproducibility rerun, held-out
+> teacher-forced evaluation and the `jcheng-benchmark` replay.
 > No closed-loop, policy-quality or hardware claim.
 
 ### 7.1 Gates
@@ -186,6 +193,7 @@ against `jcheng-interfaces/schemas/acceptance-report.v1.schema.json`.
 | Reproducibility rerun | same config, seed and budget, new `--out` | L1 | pass (same record structure; weights bit-identical) | `evidence/20261130_m2-acceptance/reproducibility.json` |
 | Held-out evaluation | `jcheng-eval --samples 388 --seed 0` | L1 | pass (388 frames, 7 dims, no NaN/Inf) | `evidence/20261130_m2-formal-train/eval.json` |
 | Benchmark replay | `jcheng-benchmark run --spec docs/m2/suites/m2-action-error-v1.yaml` | L4 | **inconclusive** (exit 2; no thresholds) | `evidence/20261130_m2-formal-train/benchmark-report.json` |
+| Profile calibration | `pytest tests/test_own_real_import.py`; profile/config review | L1 | pass — `piper_x` 1.1.0 firmware envelope and 2026-11-30 top/wrist calibration ids | `src/jcheng_learning/profiles/piper_x.yaml`; `configs/m2/piper-x-own-real-v1.yaml` |
 | No hardware path | `pytest -q tests/test_no_hardware.py` | L0 | pass | `evidence/20261130_m2-acceptance/pytest.txt` |
 
 ### 7.2 Exit conditions (docs/m2/00-PLAN.md §5)
@@ -210,6 +218,7 @@ pre-registered for the next holdout (§7.8); it does not change this result.
 | Claim | Level | Evidence |
 |---|---|---|
 | The accepted own-real dataset is `pass` with 0 errors / 0 warnings and `truth_source=bus_read` | L1 | `evidence/20261129_m2-formal-entry/own-real-piper_x-20261129-000004.quality.json` |
+| The `piper_x` 1.1.0 profile uses the firmware command envelope and the 2026-11-30 top/wrist calibration ids | L1 | `src/jcheng_learning/profiles/piper_x.yaml`; `tests/test_own_real_import.py` |
 | The formal runner refuses a mismatch and records the config hash, frozen split, exports and checkpoint hashes | L1 | `evidence/20261130_m2-formal-train/train-record.json`; `tests/test_m2_formal.py` |
 | 8000 micro-batches / 1000 optimizer updates at seed 0 completed; checkpoint `008000` is hashed | L1 | `evidence/20261130_m2-formal-train/train-record.json` |
 | A seed-0 rerun reproduced the same train-record structure and parameters, with bit-identical weights | L1 | `evidence/20261130_m2-acceptance/reproducibility.json` |
@@ -260,3 +269,39 @@ declared 0.12 × 0.10 m shelf slot, a 10 mm per-side margin and a 0.6 m
 effective lever arm; it does not use the 2026-11-30 result. The suite must not
 be run against the 2026-11-30 samples, and `ep_0050` must not be reused. A
 benchmark pass on the new holdout is still required to close M2.
+
+## 8. M3 acceptance — inference intent (2026-11-30)
+
+> Result: **partial / L1**. The ROS-free core, `SkillIntent` mapping, Jazzy
+> node and one-frame runtime-adapter smoke are implemented and tested; the
+> system intake, domain-42 relays and camera-key binding are external and not
+> deployed on the cell. No consumer, lease, hardware or motion path exists in
+> this repository.
+
+### 8.1 Gates
+
+| Gate | Command | Level | Result | Evidence |
+|---|---|---|---|---|
+| ROS-free core | `pytest tests/test_m3_inference_core.py` | L1 | pass (32 tests) | `tests/test_m3_inference_core.py`; `docs/m3/00-PLAN.md` |
+| `SkillIntent` mapping | `pytest tests/test_m3_skill_intent.py` | L1 | pass (18 tests) | `tests/test_m3_skill_intent.py`; `docs/m3/01-NODE.md` |
+| Jazzy node | CI `ros-jazzy`: build interfaces v0.5.0 + node; node/observation tests | L1 | pass (4 tests) | `.github/workflows/ci.yml`; `ros2_ws/src/jcheng_learning_inference/test/` |
+| Adapter smoke | `scripts/smoke_skill_adapter.py` on the formal checkpoint | L1 | pass — `(50, 7)`, finite, MAE 0.0628 rad, 927 MiB, seed 0 | `evidence/20261130_m3-adapter-smoke/smoke.json` |
+| No hardware path | static tests; node publishes intent only | L0 | pass | `tests/test_no_hardware.py`; `ros2_ws/src/jcheng_learning_inference/` |
+
+### 8.2 Verified claims (M3)
+
+| Claim | Level | Evidence |
+|---|---|---|
+| The core fails closed on stale/future clocks, unmeasured state, rate overrun, malformed/non-finite chunks, missing limits and per-step jumps | L1 | `tests/test_m3_inference_core.py`; 32 tests |
+| A proposal maps to a bounded `SkillIntent` body with model/profile hashes, observation stamp and idempotency key | L1 | `tests/test_m3_skill_intent.py`; 18 tests |
+| The node assembles state plus two camera frames and publishes `/jcheng/intent/skill` on domain 42 without a lease or device | L1 | `ros2_ws/src/jcheng_learning_inference/`; CI `ros-jazzy` |
+| The runtime SmolVLA adapter loads the formal checkpoint and produces a finite 50x7 chunk on one held-out frame | L1 (one frame) | `evidence/20261130_m3-adapter-smoke/` |
+
+### 8.3 Not verified (M3)
+
+| Item | Reason | Risk |
+|---|---|---|
+| Intent delivery to the system | No consumer in this repository; the system intake is mock/local | The cell closed loop is unverified |
+| Domain-42 relays | Implemented in `jcheng-system`/`jcheng-perception`; not deployed on the cell | The node's real inputs do not exist yet |
+| Camera-key binding | `top`/`left_wrist` are placeholders, not the cell sources | A deployment decision, not a rename |
+| Adapter output quality | One frame, one seed, one checkpoint | Not a distribution or success-rate claim |

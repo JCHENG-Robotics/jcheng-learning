@@ -19,6 +19,15 @@ All notable changes to this project are documented here. Format based on
 - `docs/m3/01-NODE.md`: the Jazzy thin-wrapper design, the fail-closed behavior
   and the post-tag `capability.yaml`/pin changes.
 
+### Fixed
+
+- M2 profile calibration (2026-11-30): `piper_x` profile 1.1.0 now carries the
+  two capture cameras with the 2026-11-30 calibration ids
+  (`calib_piper_top_20261130`, `calib_flange_left_wrist_20261130`) and uses the
+  firmware command envelope (j4 ±100°, j5 ±70°, j6 ±120°) instead of the
+  narrower/wider URDF limits that rejected valid own-real data. The formal M2
+  config, own-real importer and tests follow; no policy or hardware change.
+
 ### Changed
 
 - M2 setup instructions now install the `training` extra; without it
