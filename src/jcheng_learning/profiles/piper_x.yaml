@@ -51,7 +51,7 @@ cameras:
     height: 480
     encoding: rgb8
     frame_id: camera_color_optical_frame
-    calibration_id: calib_piper_top_20261129
+    calibration_id: calib_piper_top_20261130
     required: true
     rate_hz: 30.0
   - key: left_wrist
@@ -60,7 +60,7 @@ cameras:
     height: 480
     encoding: rgb8
     frame_id: camera_optical_measured
-    calibration_id: calib_piper_left_wrist_20261129
+    calibration_id: calib_flange_left_wrist_20261130
     required: true
     rate_hz: 30.0
 
