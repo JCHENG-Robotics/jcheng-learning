@@ -185,12 +185,13 @@ uv run jcheng-train formal \
 
 | 声明 | 状态 | 证据 |
 |---|---|---|
-| 仓库门禁与单元测试通过 | Verified（L0/L1，2026-11-30） | [evidence/20261126_m1/](evidence/20261126_m1/README.md)；118 项测试 |
+| 仓库门禁与单元测试通过 | Verified（L0/L1，2026-11-30） | [evidence/20261126_m1/](evidence/20261126_m1/README.md)；148 项测试 |
 | 隔离环境回归基线 | Verified（L1，2026-11-27） | [docs/REGRESSION-20261127.md](docs/REGRESSION-20261127.md)；68 项测试，门禁通过 |
 | 契约 pin `jcheng-interfaces` `>=0.5,<0.6` | Verified（L0，2026-11-30） | `capability.yaml`；`tests/test_contract.py` |
 | M3 ROS-free 推理核心 | Verified（L1，2026-11-30） | 32 项测试；无话题、DDS、租约或模型加载；[docs/m3/00-PLAN.md](docs/m3/00-PLAN.md) |
 | M3 SkillIntent 映射（契约 body） | Verified（L1，2026-11-30） | 18 项测试；把核心提案映射到已合并的 `SkillIntent` body；[docs/m3/01-NODE.md](docs/m3/01-NODE.md) |
 | M3 Jazzy 意图节点 | Verified（L1，2026-11-30） | `ros-jazzy` CI：节点 + 观测测试；发布 `/jcheng/intent/skill`，不持租约、无消费者、无硬件；[docs/m3/01-NODE.md](docs/m3/01-NODE.md) |
+| M3 运行时 adapter smoke（正式 checkpoint） | Verified（L1，2026-11-30） | frame 0：`(50, 7)`、MAE 0.0628 rad；单帧，不是评测；[evidence/20261130_m3-adapter-smoke/](evidence/20261130_m3-adapter-smoke/README.md) |
 | M0 scaffold 与准入清单 | Verified（L0/L1，2026-11-26） | `evidence/20261126_scaffold/`；CI run 45733617970 |
 | 原生数据集 schema、校验器与 CLI | Verified（L1，2026-11-26） | `evidence/20261126_m1/`；M1 验收时 65 个测试（当前 152 个） |
 | own-real LeRobot v3 导入（视频解码、去重、measurements） | Verified（L1，2026-11-29） | `tests/test_own_real_import.py`；[evidence/20261129_m2-formal-entry/](evidence/20261129_m2-formal-entry/README.md) |

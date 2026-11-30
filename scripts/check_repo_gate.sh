@@ -52,11 +52,13 @@ for f in \
   tests/test_contract.py \
   tests/test_no_hardware.py \
   scripts/check_repo_gate.sh \
+  scripts/smoke_skill_adapter.py \
   evidence/20261126_scaffold/README.md \
   evidence/20261126_m1/README.md \
   evidence/20261126_m2-rehearsal/README.md \
   evidence/20261126_m2-sweep/README.md \
   evidence/20261126_m2-gradaccum/README.md \
+  evidence/20261130_m3-adapter-smoke/README.md \
   .github/workflows/ci.yml
 do
   require_file "$f"

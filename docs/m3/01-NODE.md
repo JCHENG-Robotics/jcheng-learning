@@ -99,6 +99,9 @@ top + left_wrist relay (stamped) ──────────┤
 - 核心 32 个测试、`build_skill_intent` 18 个测试（无 ROS/torch）。
 - 节点 4 个测试（`ros-jazzy` CI，`colcon test`）：用 fake policy 发布一条
   `SkillIntent`，并覆盖状态按 profile 排序、缺失关节拒绝、最旧 stamp 选择。
+- Adapter smoke（`scripts/smoke_skill_adapter.py`）：正式 checkpoint + ep_0050
+  frame 0，输出 `(50, 7)`、MAE 0.0628 rad、CUDA 927 MiB、seed 0；证据
+  `evidence/20261130_m3-adapter-smoke/`。单帧，不是评测。
 - mock 集成：系统 `SkillIntake` 的拒绝路径（无租约、hash、seq、deadman、
   stop latch）；这是 system 仓库的工作。
 - 实机：M4 之后单独授权；本节不授权任何运动。
@@ -108,6 +111,9 @@ top + left_wrist relay (stamped) ──────────┤
 - ~~`v0.5.0` tag~~ 已完成（2026-11-30）。
 - `/jcheng/telemetry/state` 的域 42 只读中继（system）。
 - 相机域 42 中继（perception）：压缩/原始、QoS、stamp 语义。
+- 系统 `SkillIntake` core（PR #58）已完成；runtime subscriber 与 system 的
+  interfaces 0.5.0 迁移仍未做（ecosystem lock 里 applications/studio/teleop
+  仍声明 `>=0.3,<0.4`，锁校验会逐个核对）。
 - 系统 `SkillIntake` 的租约持有者：建议操作员/应用持有，learning 不持租约。
 - **profile 版本**：checkpoint 用 `piper_x` 1.1.0 训练（M2 分支），main 当前
   是 1.0.0；1.0.0 的限位更窄，核心会 clamp。部署前必须把训练 profile 合入
