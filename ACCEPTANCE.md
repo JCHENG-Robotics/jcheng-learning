@@ -8,13 +8,15 @@
 > M2 scope: own-real dataset admission, formal 8000-micro-batch training,
 > seed-0 reproducibility rerun, held-out teacher-forced evaluation and the
 > `jcheng-benchmark` replay.
-> M3 scope: ROS-free fail-closed inference core and `SkillIntent` contract
-> mapping (L1, 32 + 18 tests); the Jazzy node is not built.
+> M3 scope: ROS-free fail-closed inference core, `SkillIntent` contract
+> mapping and the Jazzy intent node (L1; the node publishes bounded intent on
+> domain 42, holds no lease; the system intake and observation relays are not
+> implemented).
 > The M2 pipeline, dataset and artifact-hash gates pass at L1. The formal
 > policy-quality gate is `inconclusive` because `m2-action-error-v1` registers
 > no thresholds and the benchmark exits 2. No policy-quality, closed-loop or
-> hardware claim is made. No robot was contacted; no device, DDS domain, lease
-> or motion path exists.
+> hardware claim is made. No policy, device or motion command exists; the M3
+> node publishes intent only. No robot was contacted.
 
 ## 1. Gates
 

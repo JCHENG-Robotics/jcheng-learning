@@ -2,11 +2,11 @@
 # jcheng-learning is an L3 capability: datasets, offline training and policy
 # inference (JCHENG-Robotics/.github docs/repo-taxonomy.md, layer L3).
 #
-# v0.1.0 is offline-only. It has no runtime node, publishes no topic, opens no
-# device and consumes no contract at runtime yet. The empty runtime surface is
-# deliberate: a planned capability must not claim a topic it does not serve.
-# From M3 the inference node publishes skill intent on domain 42 and this file
-# gains scopes, topics and a motion_source class through a contract-first PR.
+# M3 enables the intent_source surface: the Jazzy node publishes a bounded
+# SkillIntent proposal on domain 42. The node holds no lease, commands no
+# motion and opens no device; the system lease, deadman, limits and stop latch
+# still decide. The SkillIntake consumer and the domain-42 observation relays
+# are outside this repository.
 schema_version: 1
 name: jcheng-learning
 version: 0.2.0
@@ -15,15 +15,18 @@ contract:
   contract_hash: "sha256:d2185f4036e1c246c51d916c98c601811b7b9f458abeb770a9f7dab36e972027"
   system_api: ">=0.1,<0.2"
 safety:
-  class: offline
-  scopes: []
-  # Required by capability-manifest.v1.schema.json. It is vacuous in v0.1.0
-  # because no intent is produced; it becomes binding at M3.
+  class: intent_source
+  scopes: [arm, gripper]
+  # Required by capability-manifest.v1.schema.json. The node holds no lease;
+  # the system still requires one for any motion admission.
   requires_lease: true
-  max_rate_hz: 1
+  max_rate_hz: 5
   deadman_ms: 500
 hardware_access: none
 runtime:
-  ros_domains: []
-  publishes: []
-  subscribes: []
+  ros_domains: [42]
+  publishes: ["/jcheng/intent/skill"]
+  subscribes:
+    - "/jcheng/telemetry/state"
+    - "/perception/uplink/top/image_compressed"
+    - "/perception/uplink/left_wrist/image_compressed"

@@ -92,30 +92,30 @@ commit, seed and dependency set are recorded. Evaluation is defined before a
 model is promoted; a metric that was not in the protocol is reported as
 exploratory, not as acceptance.
 
-## 4. Inference plane (M3, planned)
+## 4. Inference plane (M3, implemented)
 
-The inference node will be a thin ROS 2 Jazzy wrapper around a ROS-free core
-(the ArmPi runtime is Humble; M3 inference is planned for the laptop/container,
-not the robot's Python 3.10 environment).
-It will:
+The inference node is a thin ROS 2 Jazzy wrapper around a ROS-free core (the
+ArmPi runtime is Humble; M3 inference runs on the laptop/container, not the
+robot's Python 3.10 environment). It:
 
-- subscribe to observation streams owned by perception and the system layer;
-- load a model artifact by hash from `/opt/jcheng/models/`;
-- publish skill **intent** on domain 42 for the system layer;
-- hold no lease of its own and command no motion.
+- subscribes to the system state (`/jcheng/telemetry/state`) and the two
+  compressed camera relays;
+- loads a model artifact by hash from `/opt/jcheng/models/`;
+- publishes a bounded `SkillIntent` on `/jcheng/intent/skill` (domain 42);
+- holds no lease of its own and commands no motion.
 
-Topic and service names are **not** claimed in v0.1.0. They enter
-`jcheng-interfaces` first, then `capability.yaml` and this document change in
-the same PR. The manifest then moves from `safety.class: offline` to
-`motion_source` with explicit scopes, a bounded rate and a deadman.
+`jcheng-interfaces` v0.5.0 defines the message. `capability.yaml` declares
+`safety.class: intent_source`, scopes `[arm, gripper]`, 5 Hz, a 500 ms deadman
+and the domain-42 runtime topics. The consumer (a system `SkillIntake`) and the
+domain-42 state/camera relays are outside this repository; until they exist the
+node's output is inert and nothing is executed.
 
-A ROS-free core (`src/jcheng_learning/inference/`) now implements the
-fail-closed proposal path: it verifies the pinned artifact hash, rejects stale,
-future or unmeasured observations, bounds the predicted chunk against the
-profile limits and a per-step guard, and returns a proposal object with stable
-refusal codes. It does not publish, subscribe, hold a lease or load the model;
-the ROS 2 wrapper and the contract remain planned. See
-[docs/m3/00-PLAN.md](m3/00-PLAN.md).
+A ROS-free core (`src/jcheng_learning/inference/`) implements the fail-closed
+proposal path: it verifies the pinned artifact hash, rejects stale, future or
+unmeasured observations, bounds the predicted chunk against the profile limits
+and a per-step guard, and returns a proposal object with stable refusal codes.
+It does not publish, subscribe, hold a lease or load the model. See
+[docs/m3/00-PLAN.md](m3/00-PLAN.md) and [docs/m3/01-NODE.md](m3/01-NODE.md).
 
 ## 5. Invariants
 
