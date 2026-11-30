@@ -8,6 +8,13 @@ All notable changes to this project are documented here. Format based on
 
 ### Changed
 
+- Adopted `jcheng-interfaces` v0.3.0 (2026-11-29): the capability pin moves to
+  `>=0.3,<0.4` with contract hash `sha256:8bc92d…`, and the contract tests and
+  `version.py` constants follow. No code or runtime change.
+- Documentation sync (2026-11-30): README, ROADMAP and ACCEPTANCE now record
+  the v0.3.0 pin, the M2.0 rehearsal status, the M3 Jazzy wrapper plan and the
+  2026-11-27 isolated regression baseline (68 tests). No code or evidence
+  change.
 - The planned M3 inference wrapper is documented as ROS 2 Jazzy on the
   laptop/container, matching the default host toolchain. The ArmPi robot
   runtime remains Humble and is not the M3 inference target.

@@ -1,7 +1,10 @@
 # jcheng-learning roadmap
 
-> Status: **v0.2.0** as of 2026-11-26. M1 offline dataset infrastructure is
-> complete and verified at L1. No runtime node, policy or hardware access.
+> Status: **v0.2.0** as of 2026-11-30, pin `jcheng-interfaces` v0.3.0. M1
+> offline dataset infrastructure is complete and verified at L1; the M2.0
+> rehearsal harness, multi-seed sweep and an isolated regression baseline are
+> recorded. The M3 wrapper is planned on ROS 2 Jazzy (design only). No runtime
+> node, policy or hardware access.
 
 ## Current state
 
@@ -13,6 +16,9 @@
 | Validator, quality report and CLI | Complete (M1, 2026-11-26) | `src/jcheng_learning/validate/`; `evidence/20261126_m1/` |
 | LeRobot v3 reader, importer and exporter | Complete (M1, 2026-11-26) | pusht 206 eps/25,650 frames; SO-101 50 eps/11,939 frames; exact tabular round-trip |
 | M2.0 rehearsal harness (train/eval/policy card) | Complete (2026-11-26) | `evidence/20261126_m2-rehearsal/` |
+| Isolated environment regression baseline | Complete, L1 (2026-11-27) | `docs/REGRESSION-20261127.md`; 68 tests, gate OK |
+| M3 inference wrapper plan (ROS 2 Jazzy) | Documented (2026-11-28) | `docs/ARCHITECTURE.md` §4; no code |
+| Contract pin `jcheng-interfaces` `>=0.3,<0.4` | Complete (2026-11-29) | `capability.yaml`; `tests/test_contract.py` |
 | M2 formal training and evaluation | Planned | — |
 | Policy inference intent node | Planned (M3) | — |
 | Hardware acceptance | Not started (M4) | — |
@@ -24,7 +30,7 @@
 | M0 | Repository scaffold and admission manifest | Complete (2026-11-26) | The document set, gate and CI `learning-gate` pass; the manifest claims no runtime surface | `evidence/20261126_scaffold/`; CI run 45733617970 |
 | M1 | Offline dataset infrastructure | Complete (2026-11-26) | Schema, adapters, validator, action-space mapping, provenance, offline pipeline and CLI are implemented; synthetic, pusht and SO-101 round-trips are recorded; no robot access | `evidence/20261126_m1/` |
 | M2 | Offline training and evaluation | In progress (M2.0 rehearsal) | A reproducible training run on external data with fixed seeds, an evaluation protocol and a hashed model artifact; no hardware | `evidence/20261126_m2-mve0/`; `evidence/20261126_m2-rehearsal/` |
-| M3 | Policy inference intent node | Planned | A contract-first intent surface exists in `jcheng-interfaces`; mock integration proves lease, deadman and fail-closed behavior; no motion | — |
+| M3 | Policy inference intent node | Planned; wrapper design documented on Jazzy (2026-11-28) | A contract-first intent surface exists in `jcheng-interfaces`; mock integration proves lease, deadman and fail-closed behavior; no motion | `docs/ARCHITECTURE.md` §4 |
 | M4 | Supervised hardware acceptance | Planned | Every motion session is separately authorized; the system layer applies limits and the stop latch; L5 evidence is recorded | — |
 
 ## M1 scope (delivered)
@@ -80,8 +86,8 @@
 
 ## Dependencies
 
-- `jcheng-interfaces` `>=0.2,<0.3`; contract hash
-  `sha256:afca22a42f7163e0351d185d5a8577b0b51f2f3da4b92278f161a4a7d2c35b1c`.
+- `jcheng-interfaces` `>=0.3,<0.4`; contract hash
+  `sha256:8bc92d18a503ec54db443596eec232b5117f4c6d510f7493d4e107b93a5d3358`.
 - `jcheng-system` API `>=0.1,<0.2` from M3; the system layer remains the only
   origin of motion.
 - LeRobot `0.7.0` / dataset `v3.0` for the optional compatibility path; the core

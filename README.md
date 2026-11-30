@@ -2,11 +2,13 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-> Status: **Experimental** as of 2026-11-26. Version 0.2.0.
-> M1 offline dataset infrastructure: the repository defines and validates the
-> dataset contract, converts public LeRobot v3 datasets to the native store and
-> exports the native store through the official LeRobot writer. It still has no
-> runtime node, no policy, no device access and no motion authority.
+> Status: **Experimental** as of 2026-11-30. Version 0.2.0, pin
+> `jcheng-interfaces` v0.3.0.
+> M1 offline dataset infrastructure is complete; the M2.0 rehearsal harness
+> (train/eval/policy card), the multi-seed sweep and an isolated 68-test
+> regression baseline are recorded at L1. The M3 inference wrapper is planned
+> on ROS 2 Jazzy (design only). It still has no policy, no runtime node, no
+> device access and no motion authority.
 > English canonical; the Chinese README is a translation.
 
 `jcheng-learning` is the L3 learning capability of the JCHENG ecosystem. Its
@@ -22,7 +24,7 @@ motion itself and never bypasses `jcheng-system`.
 | Layer | L3 capability (`capability.yaml`) |
 | Inputs | Recorded episodes exported by an operator, public LeRobot v3 datasets, deterministic synthetic data |
 | Outputs | Immutable native datasets (`jcheng.dataset.v1`), quality reports, LeRobot v3 exports, and model artifacts from M2 |
-| Motion authority | None in v0.2.0 (`safety.class: offline`, empty runtime surface) |
+| Motion authority | None in v0.2.0 (`safety.class: offline`, empty runtime surface); M3 adds skill intent on domain 42 only through a contract-first PR |
 | Hardware access | `none` |
 | Owned devices | none |
 | Forbidden | device access, vendor topics, `/cmd_vel`, `/move_action`, `ExecuteMotion`, fabricated sensor data, datasets or model weights in git |
@@ -56,6 +58,25 @@ before anything moves.
 
 The design and the frozen data contract are in [docs/m1/](docs/m1/00-INDEX.md).
 M1 evidence is in [evidence/20261126_m1/](evidence/20261126_m1/README.md).
+
+## M2/M3 status
+
+- **M2.0 rehearsal (L1, not a policy).** `jcheng-train` wraps the official
+  `lerobot-train`, `jcheng-eval` computes teacher-forced action error, and a
+  policy card records checkpoint hashes and limitations. MVE-0 measured that
+  SmolVLA batch 8 fits 6 GB (batch 16 OOM); a multi-seed sweep (0/1/2) and an
+  effective-batch-64 gradient-accumulation rehearsal are recorded. There is no
+  policy-quality claim yet; formal M2 training and the evaluation protocol are
+  pending.
+- **M3 plan (design only, 2026-11-28).** The inference node is planned as a
+  thin ROS 2 Jazzy wrapper around a ROS-free core on the laptop/container. The
+  ArmPi runtime stays Humble and is not the M3 inference target. No wrapper
+  code, topic or contract exists yet.
+- **Regression baseline (2026-11-27).** An isolated Python 3.12 venv with
+  `uv sync --frozen --extra test` passes 68 tests and the repository gate; the
+  host interpreter had no project dependencies. This is L1 only, not ROS,
+  simulation or hardware validation. See
+  [docs/REGRESSION-20261127.md](docs/REGRESSION-20261127.md).
 
 ## Repository layout
 
@@ -126,13 +147,16 @@ The operator-run compatibility suite is in [compat/](compat/README.md).
 
 | Claim | Status | Evidence |
 |---|---|---|
-| Repository gate and unit tests pass | Verified (L0/L1, 2026-11-26) | [evidence/20261126_m1/](evidence/20261126_m1/README.md) |
+| Repository gate and unit tests pass | Verified (L0/L1, 2026-11-30) | [evidence/20261126_m1/](evidence/20261126_m1/README.md); 68 tests |
+| Isolated regression baseline | Verified (L1, 2026-11-27) | [docs/REGRESSION-20261127.md](docs/REGRESSION-20261127.md); 68 tests, gate OK |
+| Contract pin `jcheng-interfaces` `>=0.3,<0.4` | Verified (L0, 2026-11-29) | `capability.yaml`; `tests/test_contract.py` |
+| M3 inference wrapper (Jazzy) | Documented only (2026-11-28) | `docs/ARCHITECTURE.md` §4; no runtime code |
 | M0 scaffold and admission manifest | Verified (L0/L1, 2026-11-26) | `evidence/20261126_scaffold/`; CI run 45733617970 |
 | Native dataset schema, validator and CLI | Verified (L1, 2026-11-26) | `evidence/20261126_m1/`; 65 tests at M1 acceptance (68 current, including M2 harness) |
 | Public LeRobot v3 import and export | Verified (L1, 2026-11-26) | pusht 206 eps/25,650 frames; SO-101 50 eps/11,939 frames; exact tabular round-trip |
 | Deterministic synthetic conversion | Verified (L1, 2026-11-26) | identical `root_sha256`; image pixel diff 0 |
 | 17-case anomaly detection | Verified (L1, 2026-11-26) | `evidence/20261126_m1/anomaly-matrix.json` |
-| Offline training and evaluation | Unverified | Not implemented (M2) |
+| Offline training and policy quality | Unverified | M2.0 rehearsal only; no policy-quality claim (formal M2 pending) |
 | Policy inference intent | Unverified | Not implemented (M3) |
 | Hardware behavior | Unverified | No L5 session; M1/M2 never touch a robot |
 | M2.0 rehearsal harness (not a policy) | Verified (L1, 2026-11-26) | `evidence/20261126_m2-rehearsal/`; `evidence/20261126_m2-mve0/` |
