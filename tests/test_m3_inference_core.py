@@ -112,7 +112,7 @@ def test_proposal_is_bounded_and_serializable(tmp_path):
     assert proposal.max_velocity_rad_s == pytest.approx(3.0)
     payload = proposal.as_dict()
     assert json.loads(json.dumps(payload))["schema"] == INTENT_SCHEMA
-    assert payload["profile"] == {"id": "piper_x", "version": "1.0.0"}
+    assert payload["profile"] == {"id": "piper_x", "version": "1.1.0"}
 
 
 def test_clamps_and_preserves_raw(tmp_path):

@@ -1,0 +1,67 @@
+{
+  "dataset": {
+    "path": "/home/jerichocheng/01_Projects/jcheng-robotics/jcheng-learning/evidence/20261130_m2-formal-train/samples.jsonl",
+    "samples": 388,
+    "sha256": "0c5575131759ac6dfff61c4dd9accbaa9b5dd6a4ed59731e4a0d0c4b5d23d0f7",
+    "trials": null
+  },
+  "generated_at": "2026-11-30T03:47:46Z",
+  "host": "RTX 3060 laptop",
+  "limitations": [
+    "Thresholds must be registered here before the held-out data is collected.",
+    "Empty thresholds make the benchmark result inconclusive, not pass.",
+    "own-real data must have state.truth_source=bus_read.",
+    "No hardware motion, closed-loop success or safety claim.",
+    "The dataset is an external recording identified by SHA-256; the report does not verify how it was captured.",
+    "A benchmark threshold is a project gate, not a safety certification."
+  ],
+  "metrics": {
+    "action_mae_rad": {
+      "count": 388,
+      "declared_aggregate": "mean",
+      "kind": "scalar",
+      "max": 0.7382704615592957,
+      "mean": 0.16799572725137024,
+      "min": 0.03035849891602993,
+      "p50": 0.11991903930902481,
+      "p95": 0.5562885999679565,
+      "source": "action_mae_rad",
+      "unit": "rad"
+    },
+    "action_rmse_rad": {
+      "count": 388,
+      "declared_aggregate": "mean",
+      "kind": "scalar",
+      "max": 0.9896214008331299,
+      "mean": 0.2557268961687985,
+      "min": 0.04265085607767105,
+      "p50": 0.19157855212688446,
+      "p95": 0.8035102486610413,
+      "source": "action_rmse_rad",
+      "unit": "rad"
+    }
+  },
+  "notes": [
+    "Formal M2 checkpoint 008000 (model.safetensors sha256:29de9ffe...b25ec4), dataset own-real-piper_x-20261129-000004 root_sha256:262318c9..., eval seed 0, 388 held-out frames. Empty thresholds -> inconclusive by suite design; not an acceptance."
+  ],
+  "operator": "JerichoCheng",
+  "report_kind": "benchmark-report",
+  "result": "inconclusive",
+  "result_reason": "suite declares no thresholds; the result is informational",
+  "schema_version": 1,
+  "suite": {
+    "data_source": "recorded",
+    "description": "Formal offline action-error suite for an ArmPi policy. Input is one JSONL row per held-out frame, produced by jcheng-eval with a fixed inference seed and a checkpoint whose SHA-256 is recorded. Teacher-forced only; no success rate.",
+    "id": "m2-action-error-v1",
+    "level": "L4",
+    "min_samples": 30,
+    "path": "/home/jerichocheng/01_Projects/jcheng-robotics/jcheng-learning/docs/m2/suites/m2-action-error-v1.yaml",
+    "sha256": "2f9f1237d6de82a7c6104d058a68c77501090fe11a89b320afe96e8b83a5e2d2",
+    "title": "ArmPi held-out action error (recorded)"
+  },
+  "thresholds": [],
+  "tool": {
+    "name": "jcheng-benchmark",
+    "version": "0.1.0"
+  }
+}

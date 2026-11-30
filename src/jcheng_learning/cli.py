@@ -13,6 +13,7 @@ from pathlib import Path
 
 from .errors import DatasetError, InconclusiveError, JchengError, UsageError
 from .lerobot import import_lerobot_v3
+from .lerobot.own_real import import_own_real_v3
 from .lerobot.export import export_native_dataset
 from .native.reader import NativeDatasetReader
 from .profiles import list_profiles, load_profile
@@ -156,19 +157,51 @@ def _cmd_report(args: argparse.Namespace) -> int:
 def _cmd_import(args: argparse.Namespace) -> int:
     if args.format != "lerobot":
         raise UsageError("only --format lerobot is implemented in S3")
-    root, digest = import_lerobot_v3(
-        source=Path(args.source),
-        profile_id=args.profile,
-        source_class=args.source_class,
-        out=Path(args.out),
-        repo_id=args.repo_id,
-        revision=args.revision,
-        license=args.license,
-        public=args.public,
-        include_images=not args.no_images,
-        created_at=args.created_at,
-        dataset_id=args.dataset_id,
-    )
+    if args.source_class == "own-real":
+        calibration = None
+        if args.calibration:
+            payload = json.loads(
+                Path(args.calibration).read_text(encoding="utf-8")
+            )
+            if not isinstance(payload, dict):
+                raise UsageError(
+                    "--calibration must be a JSON object of joint ranges"
+                )
+            calibration = {
+                str(name): (float(value[0]), float(value[1]))
+                for name, value in payload.items()
+            }
+        root, digest = import_own_real_v3(
+            source=Path(args.source),
+            profile_id=args.profile,
+            out=Path(args.out),
+            operator_session_id=args.operator_session_id or "",
+            authorization_ref=args.authorization_ref or "",
+            license=args.license,
+            consent=args.consent,
+            calibration_deg=calibration,
+            gripper_stroke_m=args.gripper_stroke_m,
+            task_override=args.task,
+            outcome=args.outcome,
+            include_images=not args.no_images,
+            dedup_images=args.dedup_images,
+            created_at=args.created_at,
+            dataset_id=args.dataset_id,
+        )
+    else:
+        root, digest = import_lerobot_v3(
+            source=Path(args.source),
+            profile_id=args.profile,
+            source_class=args.source_class,
+            out=Path(args.out),
+            repo_id=args.repo_id,
+            revision=args.revision,
+            license=args.license,
+            public=args.public,
+            include_images=not args.no_images,
+            created_at=args.created_at,
+            dataset_id=args.dataset_id,
+        )
     print(f"dataset: {root}")
     print(f"root_sha256: {digest}")
     return 0
@@ -181,12 +214,18 @@ def _cmd_convert(args: argparse.Namespace) -> int:
     fps = int(reader.manifest["timing"]["nominal_fps"])
     if args.fps is not None and args.fps != fps:
         raise UsageError(f"--fps {args.fps} != dataset fps {fps}; resampling is not implemented")
+    episodes = (
+        [item.strip() for item in args.episodes.split(",") if item.strip()]
+        if args.episodes
+        else None
+    )
     result = export_native_dataset(
         Path(args.dataset),
         Path(args.out),
         mode=args.mode,
         include_images=not args.no_images,
         sample_policy=args.sample_policy,
+        episodes=episodes,
     )
     print(f"export: {result.root}")
     print(
@@ -240,15 +279,27 @@ def _build_parser() -> argparse.ArgumentParser:
     import_cmd.add_argument("source")
     import_cmd.add_argument("--format", choices=["lerobot"], default="lerobot")
     import_cmd.add_argument("--profile", required=True)
-    import_cmd.add_argument("--source-class", choices=["public-real", "simulation"], required=True)
+    import_cmd.add_argument("--source-class", choices=["public-real", "simulation", "own-real"], required=True)
     import_cmd.add_argument("--out", required=True)
     import_cmd.add_argument("--repo-id", default=None)
     import_cmd.add_argument("--revision", default=None)
     import_cmd.add_argument("--license", default=None)
     import_cmd.add_argument("--public", action="store_true")
     import_cmd.add_argument("--no-images", action="store_true")
+    import_cmd.add_argument(
+        "--dedup-images",
+        action="store_true",
+        help="drop a source frame when any camera repeats the previous kept image",
+    )
     import_cmd.add_argument("--created-at", default=None)
     import_cmd.add_argument("--dataset-id", default=None)
+    import_cmd.add_argument("--operator-session-id", default=None)
+    import_cmd.add_argument("--authorization-ref", default=None)
+    import_cmd.add_argument("--calibration", default=None)
+    import_cmd.add_argument("--gripper-stroke-m", type=float, default=0.0995)
+    import_cmd.add_argument("--consent", default=None)
+    import_cmd.add_argument("--task", default=None)
+    import_cmd.add_argument("--outcome", choices=["success", "failure", "unknown", "aborted"], default="unknown")
     import_cmd.set_defaults(func=_cmd_import)
 
     convert = subparsers.add_parser("convert", help="export a native dataset to LeRobot v3")
@@ -259,6 +310,11 @@ def _build_parser() -> argparse.ArgumentParser:
     convert.add_argument("--fps", type=int, default=None)
     convert.add_argument("--sample-policy", choices=["strict", "hold"], default="strict")
     convert.add_argument("--no-images", action="store_true")
+    convert.add_argument(
+        "--episodes",
+        default=None,
+        help="comma-separated episode ids to export; default is every episode",
+    )
     convert.set_defaults(func=_cmd_convert)
 
     report = subparsers.add_parser("report", help="render a quality report")

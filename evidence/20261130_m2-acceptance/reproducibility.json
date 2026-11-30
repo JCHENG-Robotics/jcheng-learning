@@ -1,0 +1,62 @@
+{
+  "allowed_differences": [
+    "started_at",
+    "duration_s",
+    "git_commit",
+    "git_dirty",
+    "output_dir"
+  ],
+  "checkpoint_files_differing": [
+    "train_config.json"
+  ],
+  "checks": {
+    "checkpoint_file_set_equal": true,
+    "checkpoint_files_equal": false,
+    "checkpoint_files_equal_excluding_train_config": true,
+    "command_equal_after_normalizing_output_dir": true,
+    "config_block_equal": true,
+    "dataset_block_equal": true,
+    "exports_equal": true,
+    "model_safetensors_equal": true,
+    "record_schema_equal": true,
+    "record_top_level_keys_equal": true,
+    "split_block_equal": true,
+    "training_parameters_equal": true
+  },
+  "date": "2026-11-30",
+  "expected_differing_files": {
+    "train_config.json": "records the output directory and timestamps; the weights and processor files are bit-identical"
+  },
+  "first_run": {
+    "duration_s": 6498.117,
+    "git_commit": "5a17dafe551deeef3f9b38061b839a92f7f77068",
+    "git_dirty": true,
+    "model_safetensors_sha256": "sha256:29de9ffe7a402e113b93d0ac3a0a1452f215b497c5c1067f4f9dfcf355b25ec4",
+    "record": "evidence/20261130_m2-formal-train/train-record.json",
+    "started_at": "2026-11-30T01:36:36.000664+00:00"
+  },
+  "note": "Exit condition 2 requires the rerun to produce the same train-record structure with fixed seed, batch, steps and dependencies; wall-clock time and timestamps may differ. A bit-identical checkpoint is reported separately and is not required by the condition.",
+  "rerun": {
+    "duration_s": 6503.513,
+    "git_commit": "b1c2dbc32e3fb6f714be6bbbf302da7e752e740f",
+    "git_dirty": true,
+    "model_safetensors_sha256": "sha256:29de9ffe7a402e113b93d0ac3a0a1452f215b497c5c1067f4f9dfcf355b25ec4",
+    "record": "evidence/20261130_m2-acceptance/rerun-train-record.json",
+    "started_at": "2026-11-30T03:48:08.935147+00:00"
+  },
+  "schema": "jcheng.m2.reproducibility.v1",
+  "training_parameter_checks": {
+    "batch_size": true,
+    "effective_batch_size": true,
+    "empty_cameras": true,
+    "grad_accum": true,
+    "job_name": true,
+    "micro_steps": true,
+    "optimizer_steps": true,
+    "policy_path": true,
+    "rename_map": true,
+    "returncode": true,
+    "seed": true,
+    "steps": true
+  }
+}

@@ -1,0 +1,863 @@
+{
+  "checks": [
+    {
+      "counts": {},
+      "id": "DQ-I01",
+      "message": "",
+      "samples": [],
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "counts": {},
+      "id": "DQ-I02",
+      "message": "",
+      "samples": [],
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "counts": {},
+      "id": "DQ-I03",
+      "message": "",
+      "samples": [],
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "counts": {},
+      "id": "DQ-I04",
+      "message": "",
+      "samples": [],
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "counts": {},
+      "id": "DQ-I05",
+      "message": "",
+      "samples": [],
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "counts": {},
+      "id": "DQ-I06",
+      "message": "",
+      "samples": [],
+      "severity": "warning",
+      "status": "pass"
+    },
+    {
+      "counts": {},
+      "id": "DQ-I07",
+      "message": "",
+      "samples": [],
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "counts": {},
+      "id": "DQ-I08",
+      "message": "",
+      "samples": [],
+      "severity": "warning",
+      "status": "pass"
+    },
+    {
+      "counts": {},
+      "id": "DQ-I09",
+      "message": "native images; no video",
+      "samples": [],
+      "severity": "error",
+      "status": "skip"
+    },
+    {
+      "counts": {},
+      "id": "DQ-J01",
+      "message": "",
+      "samples": [],
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "counts": {
+        "occurrences": 51
+      },
+      "id": "DQ-J02",
+      "message": "",
+      "samples": [],
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "counts": {},
+      "id": "DQ-J03",
+      "message": "",
+      "samples": [],
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "counts": {
+        "occurrences": 51
+      },
+      "id": "DQ-J04",
+      "message": "",
+      "samples": [],
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "counts": {
+        "occurrences": 51
+      },
+      "id": "DQ-J05",
+      "message": "",
+      "samples": [],
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "counts": {
+        "occurrences": 51
+      },
+      "id": "DQ-J06",
+      "message": "",
+      "samples": [],
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "counts": {},
+      "id": "DQ-J07",
+      "message": "",
+      "samples": [],
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "counts": {
+        "occurrences": 51
+      },
+      "id": "DQ-J08",
+      "message": "",
+      "samples": [],
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "counts": {
+        "occurrences": 51
+      },
+      "id": "DQ-J09",
+      "message": "",
+      "samples": [],
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "counts": {},
+      "id": "DQ-M01",
+      "message": "",
+      "samples": [],
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "counts": {},
+      "id": "DQ-M02",
+      "message": "",
+      "samples": [],
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "counts": {},
+      "id": "DQ-M03",
+      "message": "",
+      "samples": [],
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "counts": {},
+      "id": "DQ-M04",
+      "message": "",
+      "samples": [],
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "counts": {},
+      "id": "DQ-M05",
+      "message": "",
+      "samples": [],
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "counts": {
+        "episodes": 51,
+        "frames": 25541
+      },
+      "id": "DQ-M06",
+      "message": "",
+      "samples": [],
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "counts": {},
+      "id": "DQ-M07",
+      "message": "",
+      "samples": [],
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "counts": {},
+      "id": "DQ-M08",
+      "message": "",
+      "samples": [],
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "counts": {},
+      "id": "DQ-P01",
+      "message": "",
+      "samples": [],
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "counts": {},
+      "id": "DQ-P02",
+      "message": "",
+      "samples": [],
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "counts": {
+        "entries": 1
+      },
+      "id": "DQ-P03",
+      "message": "",
+      "samples": [],
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "counts": {},
+      "id": "DQ-P04",
+      "message": "",
+      "samples": [],
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "counts": {},
+      "id": "DQ-P05",
+      "message": "",
+      "samples": [],
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "counts": {},
+      "id": "DQ-P06",
+      "message": "",
+      "samples": [],
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "counts": {},
+      "id": "DQ-P07",
+      "message": "",
+      "samples": [],
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "counts": {},
+      "id": "DQ-T01",
+      "message": "",
+      "samples": [],
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "counts": {},
+      "id": "DQ-T02",
+      "message": "",
+      "samples": [],
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "counts": {},
+      "id": "DQ-T03",
+      "message": "",
+      "samples": [],
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "counts": {
+        "occurrences": 51
+      },
+      "id": "DQ-T04",
+      "message": "ep_0000: jitter 33.334 ms",
+      "samples": [],
+      "severity": "warning",
+      "status": "fail"
+    },
+    {
+      "counts": {},
+      "id": "DQ-T05",
+      "message": "",
+      "samples": [],
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "counts": {},
+      "id": "DQ-T06",
+      "message": "",
+      "samples": [],
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "counts": {
+        "occurrences": 51
+      },
+      "id": "DQ-T07",
+      "message": "",
+      "samples": [],
+      "severity": "warning",
+      "status": "pass"
+    },
+    {
+      "counts": {
+        "occurrences": 51
+      },
+      "id": "DQ-T08",
+      "message": "",
+      "samples": [],
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "counts": {},
+      "id": "DQ-V01",
+      "message": "",
+      "samples": [],
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "counts": {},
+      "id": "DQ-V02",
+      "message": "",
+      "samples": [],
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "counts": {},
+      "id": "DQ-V03",
+      "message": "",
+      "samples": [],
+      "severity": "warning",
+      "status": "pass"
+    },
+    {
+      "counts": {},
+      "id": "DQ-V04",
+      "message": "no velocity feature in v1",
+      "samples": [],
+      "severity": "warning",
+      "status": "skip"
+    },
+    {
+      "counts": {},
+      "id": "DQ-V05",
+      "message": "",
+      "samples": [],
+      "severity": "warning",
+      "status": "pass"
+    },
+    {
+      "counts": {},
+      "id": "DQ-V06",
+      "message": "",
+      "samples": [],
+      "severity": "error",
+      "status": "pass"
+    },
+    {
+      "counts": {},
+      "id": "DQ-X01",
+      "message": "no split declaration in v1",
+      "samples": [],
+      "severity": "error",
+      "status": "skip"
+    },
+    {
+      "counts": {},
+      "id": "DQ-X02",
+      "message": "",
+      "samples": [],
+      "severity": "warning",
+      "status": "pass"
+    },
+    {
+      "counts": {},
+      "id": "DQ-X03",
+      "message": "no declared aggregate stats in v1",
+      "samples": [],
+      "severity": "error",
+      "status": "skip"
+    },
+    {
+      "counts": {},
+      "id": "DQ-X04",
+      "message": "export round-trip is a separate check",
+      "samples": [],
+      "severity": "error",
+      "status": "skip"
+    },
+    {
+      "counts": {
+        "occurrences": 51
+      },
+      "id": "DQ-X05",
+      "message": "",
+      "samples": [],
+      "severity": "warning",
+      "status": "pass"
+    },
+    {
+      "counts": {
+        "occurrences": 51
+      },
+      "id": "DQ-X06",
+      "message": "",
+      "samples": [],
+      "severity": "error",
+      "status": "pass"
+    }
+  ],
+  "dataset": {
+    "id": "own-real-piper_x-20261129-000003",
+    "profile_id": "piper_x",
+    "profile_sha256": "sha256:52794a8af18b52882b90f9800869ba5cbd80c8ef271192b96f37f7f247e6d6e5",
+    "root_sha256": "sha256:4ab926a4cea35a27d41b7013cfe62436656f6b1f162c1edf6a04b0ceecddae13",
+    "source_class": "own-real"
+  },
+  "episodes": [
+    {
+      "digest": "a754d8bd0ceb728064bd4e24ee5a093e2ae596557f2c0512f220ce55a78b106d",
+      "duration_s": 17.033333333333335,
+      "frames": 511,
+      "id": "ep_0000",
+      "images": 1022
+    },
+    {
+      "digest": "54e9a8db43c9044d85ad64bcd79049af3631f9ab7bd1003269429eb806342d20",
+      "duration_s": 14.1,
+      "frames": 423,
+      "id": "ep_0001",
+      "images": 846
+    },
+    {
+      "digest": "d9d01fd758d6f6cdcf43ad23eaed7df20484183e23991510ea6a52183ba3879d",
+      "duration_s": 15.866666666666667,
+      "frames": 476,
+      "id": "ep_0002",
+      "images": 952
+    },
+    {
+      "digest": "9d6493d89bde13c435d2e875836531896096570789e08ec31fd9be5fc38116aa",
+      "duration_s": 12.933333333333334,
+      "frames": 388,
+      "id": "ep_0003",
+      "images": 776
+    },
+    {
+      "digest": "94736d3689920676b9badb274dd8c653225da9702bfd2ce79d08d706d917ca07",
+      "duration_s": 17.8,
+      "frames": 534,
+      "id": "ep_0004",
+      "images": 1068
+    },
+    {
+      "digest": "b3345f1598888ff93a5c4f2241c921cbaae5feced6bc74f538214b3e1f5ef72c",
+      "duration_s": 17.833333333333332,
+      "frames": 535,
+      "id": "ep_0005",
+      "images": 1070
+    },
+    {
+      "digest": "e9a87de26798f917f91208c1ca99daf35768089da86f86ff04516c710a0cba5b",
+      "duration_s": 17.866666666666667,
+      "frames": 536,
+      "id": "ep_0006",
+      "images": 1072
+    },
+    {
+      "digest": "5e54f5388c28f773932b6f02f192e033559a22f1b79aa15fdb05804022006606",
+      "duration_s": 17.1,
+      "frames": 513,
+      "id": "ep_0007",
+      "images": 1026
+    },
+    {
+      "digest": "a845a66f87547058593ee18642437b6ed41aa018a05cea798d2fb95ec99510d3",
+      "duration_s": 15.8,
+      "frames": 474,
+      "id": "ep_0008",
+      "images": 948
+    },
+    {
+      "digest": "bd2be1da700b11085dc819bc9993ae14a79669c05400c00ea04f85e89ea8d439",
+      "duration_s": 15.566666666666666,
+      "frames": 467,
+      "id": "ep_0009",
+      "images": 934
+    },
+    {
+      "digest": "b95af6128b56e0764fb678805d99a652df791206beed18c1df3882c446078e6f",
+      "duration_s": 15.366666666666667,
+      "frames": 461,
+      "id": "ep_0010",
+      "images": 922
+    },
+    {
+      "digest": "276a7def770caeafc9e1aca0995a773a758137f7e926c37ee36395fb94316712",
+      "duration_s": 20.866666666666667,
+      "frames": 626,
+      "id": "ep_0011",
+      "images": 1252
+    },
+    {
+      "digest": "eddbbb22e99cc9bba2e0011ffd39e673c81bf1f226d08eebea2f65ae3aee68dc",
+      "duration_s": 15.466666666666667,
+      "frames": 464,
+      "id": "ep_0012",
+      "images": 928
+    },
+    {
+      "digest": "048877280a9b27b9d9e1033ee688f4933146f4087466fb49a94fbd024b995605",
+      "duration_s": 15.266666666666667,
+      "frames": 458,
+      "id": "ep_0013",
+      "images": 916
+    },
+    {
+      "digest": "d0e54cf256f8939f2227eed2e1c6103b7d32db212863369d50b4f78298dae4cb",
+      "duration_s": 16.7,
+      "frames": 501,
+      "id": "ep_0014",
+      "images": 1002
+    },
+    {
+      "digest": "4871cf9f3ecfe6915e8b5e890639ba5092f372dde6f8ed99168d83b470467f30",
+      "duration_s": 16.533333333333335,
+      "frames": 496,
+      "id": "ep_0015",
+      "images": 992
+    },
+    {
+      "digest": "0951b29cd4da4a96f8dbfa4007460a175fc20be9f9aed777a628ed230f74a93e",
+      "duration_s": 17.333333333333332,
+      "frames": 520,
+      "id": "ep_0016",
+      "images": 1040
+    },
+    {
+      "digest": "b1b518c7fd141579b48a9ce4187653be68806f0ea16d62c8831b1d4b6b51d44d",
+      "duration_s": 17.666666666666668,
+      "frames": 530,
+      "id": "ep_0017",
+      "images": 1060
+    },
+    {
+      "digest": "42c0a8eb3c2403b6e8c88381c247cde88224cfe788c0d36f649032a2133ea14b",
+      "duration_s": 17.766666666666666,
+      "frames": 533,
+      "id": "ep_0018",
+      "images": 1066
+    },
+    {
+      "digest": "a00b5203914bdab7dc161e3e8a3bfd895c97a5849a8eeea1629a350d064b51e5",
+      "duration_s": 20.4,
+      "frames": 612,
+      "id": "ep_0019",
+      "images": 1224
+    },
+    {
+      "digest": "65e26953ac7d6896577bac1260ecae91b474aa52a6e03528643af382ffeecc44",
+      "duration_s": 18.033333333333335,
+      "frames": 541,
+      "id": "ep_0020",
+      "images": 1082
+    },
+    {
+      "digest": "5c6c6df076faf5d46de348ed298fd25835d67e72ebe6cb682c618752147222b5",
+      "duration_s": 18.866666666666667,
+      "frames": 566,
+      "id": "ep_0021",
+      "images": 1132
+    },
+    {
+      "digest": "02d8aafda02163ae0f3bb2ebf015523e9794b3e7f237092a879cd477446a4836",
+      "duration_s": 16.533333333333335,
+      "frames": 496,
+      "id": "ep_0022",
+      "images": 992
+    },
+    {
+      "digest": "8e2d220a910ce2971cd3718c4357a7e96d2d62e9eb7a4842d097407b491a1d59",
+      "duration_s": 17.733333333333334,
+      "frames": 532,
+      "id": "ep_0023",
+      "images": 1064
+    },
+    {
+      "digest": "4df92cc5f84a94aae642a7fac2d217abe4bfa7acbacad52ab5d7ec6952b4f160",
+      "duration_s": 18.466666666666665,
+      "frames": 554,
+      "id": "ep_0024",
+      "images": 1108
+    },
+    {
+      "digest": "a611efeee2b0a2b17915fa9172e5b513f02ee70bf0c5e04305e3f267daef95a0",
+      "duration_s": 19.033333333333335,
+      "frames": 571,
+      "id": "ep_0025",
+      "images": 1142
+    },
+    {
+      "digest": "87f8612aac4ca9de45dd9d531730899f9b3def1ade467f23eb064274af8d4916",
+      "duration_s": 18.966666666666665,
+      "frames": 569,
+      "id": "ep_0026",
+      "images": 1138
+    },
+    {
+      "digest": "b86ee55a3b749c5ea8bae645c37549d105d0f8c3d882c53456ab000a0884c1d8",
+      "duration_s": 12.566666666666666,
+      "frames": 377,
+      "id": "ep_0027",
+      "images": 754
+    },
+    {
+      "digest": "4e83030f97002505501196443b99f2a766e4f2bbc222124b7faa6d95fca7ba31",
+      "duration_s": 16.733333333333334,
+      "frames": 502,
+      "id": "ep_0028",
+      "images": 1004
+    },
+    {
+      "digest": "d92569f0615c7f32b2f2817343701f4a2b329b1249ddce4c0ddf283e80e6edc1",
+      "duration_s": 16.133333333333333,
+      "frames": 484,
+      "id": "ep_0029",
+      "images": 968
+    },
+    {
+      "digest": "35a957365bd054fe0f005d70c403b76494f5f8ca754659cade5a459eb5cc0620",
+      "duration_s": 13.933333333333334,
+      "frames": 418,
+      "id": "ep_0030",
+      "images": 836
+    },
+    {
+      "digest": "c1746698a72538565d9947eb35dcad25b8c3bef0e7d12a1646a8e2441d2e0b93",
+      "duration_s": 15.866666666666667,
+      "frames": 476,
+      "id": "ep_0031",
+      "images": 952
+    },
+    {
+      "digest": "5d8724d47e4eff55b4354fa41769b5d724db13fb65796adc7bef6c4456d115fd",
+      "duration_s": 15.566666666666666,
+      "frames": 467,
+      "id": "ep_0032",
+      "images": 934
+    },
+    {
+      "digest": "c1eafce5a8cc60855e08abd27be86632c7d8df03ae6e732c0fd3a0110850b4e2",
+      "duration_s": 16.566666666666666,
+      "frames": 497,
+      "id": "ep_0033",
+      "images": 994
+    },
+    {
+      "digest": "0481c65cc542e218f20062ac29ba0c1d8bfeacdfd579e4e390c264eef4c28ba5",
+      "duration_s": 12.933333333333334,
+      "frames": 388,
+      "id": "ep_0034",
+      "images": 776
+    },
+    {
+      "digest": "bf60bb6b5be923fede908461e55a321f6b4f9a37dc6c0164cdec03f8e69c1a76",
+      "duration_s": 15.833333333333334,
+      "frames": 475,
+      "id": "ep_0035",
+      "images": 950
+    },
+    {
+      "digest": "a7b32fa9e53fd8ece2c999b804420d68a0b7c4e6d6c55607ed127b5990fc3b8c",
+      "duration_s": 21.866666666666667,
+      "frames": 656,
+      "id": "ep_0036",
+      "images": 1312
+    },
+    {
+      "digest": "556b075df907ff038cee317b30ee26f84ccd72d17640b10e1754f74cd9f40074",
+      "duration_s": 15.266666666666667,
+      "frames": 458,
+      "id": "ep_0037",
+      "images": 916
+    },
+    {
+      "digest": "ec60c92fc418fd8a807a75c471753703961403695f60b81839e93b4ac8c63f08",
+      "duration_s": 18.3,
+      "frames": 549,
+      "id": "ep_0038",
+      "images": 1098
+    },
+    {
+      "digest": "02995553933e129129ce7d75344c0abdcf04b7042fcae51391844444a3541104",
+      "duration_s": 24.333333333333332,
+      "frames": 730,
+      "id": "ep_0039",
+      "images": 1460
+    },
+    {
+      "digest": "75749e148dfadf290c953ecf8ca5ea4637313737c236ff12909d485e0c640036",
+      "duration_s": 19.7,
+      "frames": 591,
+      "id": "ep_0040",
+      "images": 1182
+    },
+    {
+      "digest": "e7e52744c8e133e311c7ab896110ec517448bd3b13f6fc18b6773815ca074494",
+      "duration_s": 18.833333333333332,
+      "frames": 565,
+      "id": "ep_0041",
+      "images": 1130
+    },
+    {
+      "digest": "a2e6b1057851f335ef59b7a4440996d300ef211b973f2c4a9ba0fc2dcffd33c6",
+      "duration_s": 14.133333333333333,
+      "frames": 424,
+      "id": "ep_0042",
+      "images": 848
+    },
+    {
+      "digest": "f369959fcf7d0f290267f8d12822c41e3783b8dc94f852862925280564af0353",
+      "duration_s": 17.366666666666667,
+      "frames": 521,
+      "id": "ep_0043",
+      "images": 1042
+    },
+    {
+      "digest": "1310556c530a8fa83720376a52cc77514fe2172bf035370fc99232c5986d5d3c",
+      "duration_s": 15.833333333333334,
+      "frames": 475,
+      "id": "ep_0044",
+      "images": 950
+    },
+    {
+      "digest": "bd86fa38e2fae18d9a0206ba02d72c37bb2a7b8d3599402a46eaf68ab3c9139e",
+      "duration_s": 13.933333333333334,
+      "frames": 418,
+      "id": "ep_0045",
+      "images": 836
+    },
+    {
+      "digest": "42348c72fcb963263813c567ee7445d97f02463366dd0a0b8e2a07dcdd043e72",
+      "duration_s": 14.3,
+      "frames": 429,
+      "id": "ep_0046",
+      "images": 858
+    },
+    {
+      "digest": "0f8c9ceeec848e5af07046a91862138d2603b767310718aa782fac44112c8ff6",
+      "duration_s": 13.366666666666667,
+      "frames": 401,
+      "id": "ep_0047",
+      "images": 802
+    },
+    {
+      "digest": "a7c363b39f8c3e923fa8ceef5daa164f18eddadb49ac28ae6e75a12135d26688",
+      "duration_s": 15.533333333333333,
+      "frames": 466,
+      "id": "ep_0048",
+      "images": 932
+    },
+    {
+      "digest": "2f94b244461e87a211d2ee7c22eda725dcd2d8bd53304812d134172b82577f09",
+      "duration_s": 16.633333333333333,
+      "frames": 499,
+      "id": "ep_0049",
+      "images": 998
+    },
+    {
+      "digest": "e82ed6da0bae26d56bbee64d44edcf8f3fc9efeb5784922429d8fbfbd89e674a",
+      "duration_s": 12.933333333333334,
+      "frames": 388,
+      "id": "ep_0050",
+      "images": 776
+    }
+  ],
+  "features": {
+    "action": {
+      "count": 178787,
+      "max": 2.56582596774094,
+      "mean": 0.18374865330779241,
+      "min": -2.494005639726601,
+      "q01": -1.7998299618968747,
+      "q99": 2.1165956792932867,
+      "std": 0.7307569033894648
+    },
+    "observation.state": {
+      "count": 178787,
+      "max": 2.565180197781915,
+      "mean": 0.18415228128857034,
+      "min": -2.494599065254401,
+      "q01": -1.7825745651823992,
+      "q99": 2.1165258711832133,
+      "std": 0.7286561584656516
+    }
+  },
+  "limitations": [],
+  "run": {
+    "deterministic": true,
+    "duration_s": 491.454,
+    "started_at": "2026-11-29T15:52:33.911629+00:00"
+  },
+  "schema": "jcheng.dataset-quality-report.v1",
+  "summary": {
+    "checks": 53,
+    "errors": 0,
+    "inconclusive": 0,
+    "result": "degraded",
+    "skipped": 5,
+    "usable_for_training": false,
+    "warnings": 1
+  },
+  "tool": {
+    "git_commit": "f12a52278315a97546746df5a5a54f3b90bc63e6",
+    "lock_sha256": "sha256:a866bfd19d1750faba90b51dd0d7b93e2ce720d1f78b66617a9deec54ba013e7",
+    "name": "jcheng-dataset",
+    "version": "0.2.0"
+  }
+}

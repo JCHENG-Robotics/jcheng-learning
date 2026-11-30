@@ -27,6 +27,9 @@ video = [
 lerobot = [
     "lerobot[dataset]==0.7.0",
 ]
+training = [
+    "lerobot[training,smolvla]==0.7.0",
+]
 
 [project.scripts]
 jcheng-dataset = "jcheng_learning.cli:main"

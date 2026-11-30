@@ -1,17 +1,23 @@
 schema: jcheng.learning.robot_adapter.v1
 id: piper_x
-version: "1.0.0"
+version: "1.1.0"
 display_name: Piper X
 
+# Joint limits are the vendor firmware command envelope (R38, piper_sdk
+# 0.6.2): j1 +/-150 deg, j2 0..180 deg, j3 -170..0 deg, j4 +/-100 deg,
+# j5 +/-70 deg, j6 +/-120 deg. The earlier URDF values (+/-89 deg on j4/j5,
+# +/-165 deg on j6) are narrower or wider than what the firmware accepts and
+# rejected valid own-real data; the firmware envelope is the runtime command
+# authority. The arm geometry itself is still not measured here.
 has_gripper: true
 dof: 6
 joints:
   - {name: joint1, index: 0, type: revolute, unit: rad, lower: -2.6179938, upper: 2.6179938, role: joint1}
   - {name: joint2, index: 1, type: revolute, unit: rad, lower: 0.0,        upper: 3.1415926, role: joint2}
   - {name: joint3, index: 2, type: revolute, unit: rad, lower: -2.9670597, upper: 0.0,       role: joint3}
-  - {name: joint4, index: 3, type: revolute, unit: rad, lower: -1.553343,  upper: 1.553343,  role: joint4}
-  - {name: joint5, index: 4, type: revolute, unit: rad, lower: -1.553343,  upper: 1.553343,  role: joint5}
-  - {name: joint6, index: 5, type: revolute, unit: rad, lower: -2.88,      upper: 2.88,      role: joint6}
+  - {name: joint4, index: 3, type: revolute, unit: rad, lower: -1.7453293, upper: 1.7453293, role: joint4}
+  - {name: joint5, index: 4, type: revolute, unit: rad, lower: -1.2217305, upper: 1.2217305, role: joint5}
+  - {name: joint6, index: 5, type: revolute, unit: rad, lower: -2.0943951, upper: 2.0943951, role: joint6}
 
 gripper:
   name: gripper
@@ -38,7 +44,25 @@ action_spaces:
     gripper: {name: gripper, space: linear}
     limits_known: true
 
-cameras: []
+cameras:
+  - key: top
+    role: external
+    width: 640
+    height: 480
+    encoding: rgb8
+    frame_id: camera_color_optical_frame
+    calibration_id: calib_piper_top_20261130
+    required: true
+    rate_hz: 30.0
+  - key: left_wrist
+    role: wrist
+    width: 640
+    height: 480
+    encoding: rgb8
+    frame_id: camera_optical_measured
+    calibration_id: calib_flange_left_wrist_20261130
+    required: true
+    rate_hz: 30.0
 
 capabilities:
   mobile_base: false

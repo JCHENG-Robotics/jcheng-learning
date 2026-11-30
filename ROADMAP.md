@@ -1,11 +1,12 @@
 # jcheng-learning roadmap
 
 > Status: **v0.2.0** as of 2026-11-30, pin `jcheng-interfaces` v0.5.0. M1
-> offline dataset infrastructure is complete and verified at L1; the M2.0
-> rehearsal harness, multi-seed sweep and an isolated regression baseline are
-> recorded. The M3 ROS-free core and `SkillIntent` mapping are in place; the
-> Jazzy node is planned. No runtime
-> node, policy or hardware access.
+> offline dataset infrastructure is complete and verified at L1. The formal M2
+> run, seed-0 reproducibility rerun and held-out evaluation are recorded; the
+> formal benchmark gate is `inconclusive` because the frozen suite has no
+> thresholds. The M3 ROS-free core and `SkillIntent` mapping are in place; the
+> Jazzy node is planned. No runtime node, policy-quality claim or hardware
+> access.
 
 ## Current state
 
@@ -17,11 +18,13 @@
 | Validator, quality report and CLI | Complete (M1, 2026-11-26) | `src/jcheng_learning/validate/`; `evidence/20261126_m1/` |
 | LeRobot v3 reader, importer and exporter | Complete (M1, 2026-11-26) | pusht 206 eps/25,650 frames; SO-101 50 eps/11,939 frames; exact tabular round-trip |
 | M2.0 rehearsal harness (train/eval/policy card) | Complete (2026-11-26) | `evidence/20261126_m2-rehearsal/` |
+| Formal M2 CLI, config and frozen split | Complete (2026-11-30): verified dry-run, no training | `configs/m2/piper-x-own-real-v1.yaml`; `tests/test_m2_formal.py`; `evidence/20261129_m2-formal-entry/` |
+| Accepted formal M2 dataset | Complete (2026-11-30): own-real, 51 eps / 25,541 frames, quality `pass` | `evidence/20261129_m2-formal-entry/own-real-piper_x-20261129-000004.quality.json` |
+| M2 formal training and evaluation | Complete (2026-11-30): 8000 micro-batches + held-out eval; rerun weights bit-identical; benchmark `inconclusive` | `evidence/20261130_m2-formal-train/`; `evidence/20261130_m2-acceptance/` |
 | Isolated environment regression baseline | Complete, L1 (2026-11-27) | `docs/REGRESSION-20261127.md`; 68 tests, gate OK |
 | M3 inference wrapper plan (ROS 2 Jazzy) | Documented (2026-11-28) | `docs/ARCHITECTURE.md` §4; no node yet |
 | M3 ROS-free inference core | Complete (2026-11-30): fail-closed proposal path, 32 tests; no topic, DDS, lease or model load | `tests/test_m3_inference_core.py`; `docs/m3/00-PLAN.md` |
 | Contract pin `jcheng-interfaces` `>=0.5,<0.6` | Complete (2026-11-30) | `capability.yaml`; `tests/test_contract.py` |
-| M2 formal training and evaluation | Planned | — |
 | Policy inference intent node | Planned (M3) | — |
 | Hardware acceptance | Not started (M4) | — |
 
@@ -31,7 +34,7 @@
 |---|---|---|---|---|
 | M0 | Repository scaffold and admission manifest | Complete (2026-11-26) | The document set, gate and CI `learning-gate` pass; the manifest claims no runtime surface | `evidence/20261126_scaffold/`; CI run 45733617970 |
 | M1 | Offline dataset infrastructure | Complete (2026-11-26) | Schema, adapters, validator, action-space mapping, provenance, offline pipeline and CLI are implemented; synthetic, pusht and SO-101 round-trips are recorded; no robot access | `evidence/20261126_m1/` |
-| M2 | Offline training and evaluation | In progress (M2.0 rehearsal) | A reproducible training run on external data with fixed seeds, an evaluation protocol and a hashed model artifact; no hardware | `evidence/20261126_m2-mve0/`; `evidence/20261126_m2-rehearsal/` |
+| M2 | Offline training and evaluation | In progress (formal run complete; benchmark gate inconclusive) | A reproducible training run on external data with fixed seeds, an evaluation protocol and a hashed model artifact; no hardware | `evidence/20261126_m2-mve0/`; `evidence/20261126_m2-rehearsal/`; `evidence/20261130_m2-formal-train/`; `evidence/20261130_m2-acceptance/` |
 | M3 | Policy inference intent node | In progress: ROS-free core and `SkillIntent` contract complete (2026-11-30); Jazzy node pending | A contract-first intent surface exists in `jcheng-interfaces`; mock integration proves lease, deadman and fail-closed behavior; no motion | `docs/ARCHITECTURE.md` §4; `docs/m3/00-PLAN.md`; `docs/m3/01-NODE.md` |
 | M4 | Supervised hardware acceptance | Planned | Every motion session is separately authorized; the system layer applies limits and the stop latch; L5 evidence is recorded | — |
 
@@ -60,25 +63,31 @@
 | M2 multi-seed stability | Complete (2026-11-26): seeds 0/1/2, fixed eval seed | `evidence/20261126_m2-sweep/` |
 | Benchmark suite proposal | Proposed (2026-11-26): draft L1/L4 suites validate with the benchmark loader | `docs/m2/BENCHMARK-PROPOSAL.md` |
 | Effective batch 64 on 6 GB | Complete (2026-11-26): batch 8 × accum 8, 20 updates, 3.75 GB | `evidence/20261126_m2-gradaccum/` |
-| own-real state-truth decision | Pending operator decision | — |
-| Evaluation protocol pre-registration | Pending | — |
-| Model-artifact and policy-card rules | Pending | — |
+| own-real state-truth decision | Complete (2026-11-29): `measured` + `bus_read` importer; duplicate images require `--dedup-images` | `src/jcheng_learning/lerobot/own_real.py`; `tests/test_own_real_import.py` |
+| Accepted training dataset | Complete (2026-11-30): `own-real-piper_x-20261129-000004`, quality `pass` (0 errors, 0 warnings) | `evidence/20261129_m2-formal-entry/own-real-piper_x-20261129-000004.quality.json` |
+| Evaluation protocol pre-registration | Complete (2026-11-26): frozen v1 | `docs/m2/EVAL.md` |
+| Model-artifact and policy-card rules | Complete (2026-11-26): weights outside git, hashed policy card | `evidence/20261126_m2-rehearsal/` |
+| Formal M2 training + held-out eval | Complete (2026-11-30): 8000 micro-batches; `action_mae` 0.1680 rad; benchmark `inconclusive` | `evidence/20261130_m2-formal-train/` |
+| Training reproducibility | Verified (L1, 2026-11-30): seed-0 rerun, same record structure, weights bit-identical | `evidence/20261130_m2-acceptance/reproducibility.json` |
+| Shadow rollout + overfit diagnostics | Complete (2026-11-30): feedback 0.462 rad; chunked 0.065→0.253 rad; train/holdout 0.76 | `evidence/20261130_m2-diagnostics/` |
+| Formal benchmark replay | Inconclusive (2026-11-30): `m2-action-error-v1` has no thresholds; exit 2 | `evidence/20261130_m2-formal-train/benchmark-report.json` |
+| Benchmark v2 pre-registration | Complete (2026-11-30): first-step MAE ≤1°; applies to the next holdout only | `docs/m2/EVAL-v2.md`; `docs/m2/suites/m2-action-error-v2.yaml` |
 
 ## Next
 
-1. **M2 — offline training and evaluation.** Reproducible training configuration,
-   seed control, artifact hashing and an evaluation protocol on the operator
-   laptop. Start from the measured batch-8 envelope; no hardware.
-2. **Decide the training data.** Pick the first accepted dataset (source class,
-   `state.truth`, profile) and decide whether own-real recordings are in scope;
-   `state.truth=commanded` is degraded and cannot be presented as measured.
-3. **Pre-register the evaluation protocol.** Metrics, held-out episodes,
-   thresholds and failure semantics before any training run; formal evaluation
-   remains in `jcheng-benchmark`.
-4. **M3 — contract first.** Propose the intent/observation contract in
-   `jcheng-interfaces` and update `capability.yaml` in the same PR. The ROS-free
-   core is ready as the reference behavior; the node, topics and mock
-   integration follow.
+1. **M2 — run the v2 benchmark on a new holdout.** `m2-action-error-v2`
+   pre-registers a first-step action-MAE gate of ≤1° (`0.017453 rad`) that
+   applies only to a new holdout. Capture with per-session authorization,
+   confirm the slot/lever-arm preconditions, then run `jcheng-benchmark`. Do
+   not score the 2026-11-30 samples with v2, and do not reuse `ep_0050`. Until
+   a pass exists M2 stays In progress and policy quality stays unverified.
+2. **M3 — wrap the ROS-free core.** The intent/observation contract proposals
+   and the fail-closed inference core are in place; the thin Jazzy node,
+   topics, mock tests and capability domains follow. The checkpoint is a
+   fixture, not a motion source.
+3. **Keep the split frozen.** A change to the dataset, split or budget needs a
+   new config version and a new train record; do not edit v1 in place. A v2
+   training run must use a new held-out episode (`ep_0050` is now used).
 
 ## Out of scope
 
