@@ -65,15 +65,16 @@
 | Training reproducibility | Verified (L1, 2026-11-30): seed-0 rerun, same record structure, weights bit-identical | `evidence/20261130_m2-acceptance/reproducibility.json` |
 | Shadow rollout + overfit diagnostics | Complete (2026-11-30): feedback 0.462 rad; chunked 0.065→0.253 rad; train/holdout 0.76 | `evidence/20261130_m2-diagnostics/` |
 | Formal benchmark replay | Inconclusive (2026-11-30): `m2-action-error-v1` has no thresholds; exit 2 | `evidence/20261130_m2-formal-train/benchmark-report.json` |
+| Benchmark v2 pre-registration | Complete (2026-11-30): first-step MAE ≤1°; applies to the next holdout only | `docs/m2/EVAL-v2.md`; `docs/m2/suites/m2-action-error-v2.yaml` |
 
 ## Next
 
-1. **M2 — benchmark gate.** `m2-action-error-v1` has no thresholds, so the
-   current checkpoint cannot be scored as a pre-registered pass. Register
-   thresholds in a **new suite version before the next held-out capture**, then
-   run the benchmark. Do not back-fill a threshold against the 2026-11-30
-   result. Until a pass exists M2 stays In progress and policy quality stays
-   unverified.
+1. **M2 — run the v2 benchmark on a new holdout.** `m2-action-error-v2`
+   pre-registers a first-step action-MAE gate of ≤1° (`0.017453 rad`) that
+   applies only to a new holdout. Capture with per-session authorization,
+   confirm the slot/lever-arm preconditions, then run `jcheng-benchmark`. Do
+   not score the 2026-11-30 samples with v2, and do not reuse `ep_0050`. Until
+   a pass exists M2 stays In progress and policy quality stays unverified.
 2. **M3 — contract-first inference skeleton.** Interfaces contract, capability
    domains and a thin Jazzy node with mock tests; the checkpoint is a fixture,
    not a motion source.

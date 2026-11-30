@@ -75,6 +75,10 @@ M1 evidence is in [evidence/20261126_m1/](evidence/20261126_m1/README.md).
 - **Benchmark.** `jcheng-benchmark` ran `m2-action-error-v1` and returned
   `inconclusive` (exit 2) because the frozen suite has no thresholds. Policy
   quality is unverified; M2 is not closed by a quality pass.
+- **Next gate (pre-registered).** `m2-action-error-v2` gates the first-step
+  (`chunk step 0`) action MAE at ≤1° (`0.017453 rad`), derived from the
+  declared shelf-slot geometry. It does not apply to the 2026-11-30 samples; a
+  new holdout capture and benchmark run are required.
 
 See [evidence/20261130_m2-acceptance/](evidence/20261130_m2-acceptance/README.md).
 
@@ -191,6 +195,7 @@ The operator-run compatibility suite is in [compat/](compat/README.md).
 | Teacher-forced held-out action error (ep_0050, 388 frames) | Verified (L1, 2026-11-30) | MAE 0.1680 rad / RMSE 0.2557 rad, exact rerun; benchmark `inconclusive` (no thresholds); [evidence/20261130_m2-formal-train/](evidence/20261130_m2-formal-train/README.md) |
 | M2 training reproducibility (seed-0 rerun) | Verified (L1, 2026-11-30) | same train-record structure and parameters, bit-identical weights; [evidence/20261130_m2-acceptance/](evidence/20261130_m2-acceptance/README.md) |
 | Formal M2 benchmark replay | Inconclusive (L4, 2026-11-30): suite has no thresholds; exit 2 | `evidence/20261130_m2-formal-train/benchmark-report.json` |
+| M2 benchmark v2 pre-registration | Complete (2026-11-30): first-step ≤1°; next holdout required | `docs/m2/EVAL-v2.md`; `docs/m2/suites/m2-action-error-v2.yaml` |
 | Shadow rollout and train/holdout overfit diagnostics | Verified (L1, 2026-11-30) | feedback MAE 0.462 rad; chunked 0.065→0.253 rad; train/holdout 0.76; diagnostics only, not acceptance; [evidence/20261130_m2-diagnostics/](evidence/20261130_m2-diagnostics/README.md) |
 | Policy inference intent | Unverified | Not implemented (M3) |
 | Hardware behavior | Unverified | No L5 session; M1/M2 never touch a robot |

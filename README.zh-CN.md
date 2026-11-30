@@ -65,6 +65,9 @@
 - **Benchmark**：`jcheng-benchmark` 运行 `m2-action-error-v1`，结果为
   `inconclusive`（exit 2），因为冻结 suite 没有阈值。策略质量未验证，
   M2 不以质量通过关闭。
+- **下一门禁（已预注册）**：`m2-action-error-v2` 以首步（chunk step 0）
+  动作 MAE ≤1°（0.017453 rad）作为下一次留出集的门禁，依据声明的槽位
+  几何推导；不适用于 2026-11-30 的样本，需要重新采集并运行 benchmark。
 
 见 [evidence/20261130_m2-acceptance/](evidence/20261130_m2-acceptance/README.md)。
 
@@ -179,6 +182,7 @@ uv run jcheng-train formal \
 | 留出集 teacher-forced 动作误差（ep_0050，388 帧） | Verified（L1，2026-11-30） | MAE 0.1680 rad / RMSE 0.2557 rad，重跑精确复现；benchmark 无阈值 → `inconclusive`；[evidence/20261130_m2-formal-train/](evidence/20261130_m2-formal-train/README.md) |
 | M2 训练可复现性（seed-0 重跑） | Verified（L1，2026-11-30） | train-record 结构与参数一致，权重逐位相同；[evidence/20261130_m2-acceptance/](evidence/20261130_m2-acceptance/README.md) |
 | 正式 M2 benchmark replay | Inconclusive（L4，2026-11-30）：suite 无阈值；exit 2 | `evidence/20261130_m2-formal-train/benchmark-report.json` |
+| M2 benchmark v2 预注册 | Complete（2026-11-30）：首步 ≤1°；需下一次留出集 | `docs/m2/EVAL-v2.md`；`docs/m2/suites/m2-action-error-v2.yaml` |
 | shadow rollout 与训练/留出过拟合诊断 | Verified（L1，2026-11-30） | feedback MAE 0.462 rad；chunked 0.065→0.253 rad；train/holdout 0.76；仅诊断，不是验收；[evidence/20261130_m2-diagnostics/](evidence/20261130_m2-diagnostics/README.md) |
 | 策略推理意图 | Unverified | 未实现（M3） |
 | 硬件行为 | Unverified | 无 L5 会话；M1/M2 不接触机器人 |

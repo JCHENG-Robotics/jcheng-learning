@@ -233,6 +233,7 @@ def evaluate_checkpoint(
     per_dim: list[list[float]] = []
     per_dim_valid: list[list[float]] = []
     step_values: list[list[float]] = [[] for _ in range(chunk)]
+    first_step_values: list[float] = []
     abs_sum = abs_count = 0.0
     abs_sum_valid = abs_count_valid = 0.0
     samples_rows: list[dict[str, Any]] = []
@@ -253,6 +254,11 @@ def evaluate_checkpoint(
             prediction = prediction[0]
         prediction = prediction.detach().float().cpu().numpy()
         stats = frame_error_stats(prediction, ground_truth, pad)
+        if not stats["valid_mask"][0]:
+            raise DatasetError(
+                "chunk step 0 is padded; the first-step metric is undefined"
+            )
+        first_step_values.append(float(stats["step_mae"][0]))
         abs_sum += stats["abs_sum"]
         abs_count += stats["abs_count"]
         abs_sum_valid += stats["abs_sum_valid"]
@@ -281,6 +287,7 @@ def evaluate_checkpoint(
                 "action_dim": len(stats["dim_mae"]),
                 "action_mae_rad": stats["action_mae"],
                 "action_rmse_rad": stats["action_rmse"],
+                "action_mae_first_step_rad": float(stats["step_mae"][0]),
                 "action_mae_rad_valid": stats["action_mae_valid"],
                 "action_rmse_rad_valid": stats["action_rmse_valid"],
                 "padded_steps": stats["padded_steps"],
@@ -293,6 +300,7 @@ def evaluate_checkpoint(
     metrics = {
         "action_mae": abs_sum / abs_count,
         "action_rmse": float(np.mean(rmse_frames)),
+        "action_mae_first_step": float(np.mean(first_step_values)),
         "action_mae_valid": abs_sum_valid / abs_count_valid,
         "action_rmse_valid": float(np.mean(rmse_valid_frames)),
         "per_dim_mae": [float(np.mean(values)) for values in per_dim],

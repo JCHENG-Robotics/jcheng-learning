@@ -206,6 +206,8 @@ def test_teacher_eval_padding_aware_metrics(monkeypatch, tmp_path):
     assert metrics["padded_steps"] == 1
     assert metrics["action_mae"] == pytest.approx(6.0 / 16.0)
     assert metrics["action_mae_valid"] == pytest.approx(6.0 / 14.0)
+    assert metrics["action_mae_first_step"] == pytest.approx(0.0)
+    assert metrics["action_mae_first_step"] == metrics["mae_by_step"][0]
     assert metrics["mae_by_step"][0] == pytest.approx(0.0)
     assert metrics["mae_by_step"][1] == pytest.approx(1.0)
     assert metrics["action_dim"] == 2
@@ -222,3 +224,6 @@ def test_teacher_eval_padding_aware_metrics(monkeypatch, tmp_path):
     rows = (tmp_path / "eval.jsonl").read_text(encoding="utf-8").splitlines()
     assert len(rows) == 4
     assert all(json.loads(row)["split"] == "train" for row in rows)
+    assert all(
+        "action_mae_first_step_rad" in json.loads(row) for row in rows
+    )

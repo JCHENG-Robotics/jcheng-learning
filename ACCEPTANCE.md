@@ -182,7 +182,8 @@ against `jcheng-interfaces/schemas/acceptance-report.v1.schema.json`.
 Overall: **inconclusive**. Condition 4 cannot be repaired after the fact: the
 held-out episode was captured on 2026-11-29 and the metric was visible on
 2026-11-30, so a threshold registered now would violate `EVAL.md` and the
-benchmark protocol. M2 is not closed by a policy-quality pass.
+benchmark protocol. M2 is not closed by a policy-quality pass. A v2 suite is
+pre-registered for the next holdout (§7.8); it does not change this result.
 
 ### 7.3 Verified claims (M2)
 
@@ -229,3 +230,13 @@ benchmark protocol. M2 is not closed by a policy-quality pass.
 `evidence/20261130_m2-acceptance/acceptance-report.json` validates against
 `jcheng-interfaces/schemas/acceptance-report.v1.schema.json`; the overall
 result is `inconclusive`.
+
+### 7.8 Next pre-registration (v2)
+
+`docs/m2/EVAL-v2.md` and `docs/m2/suites/m2-action-error-v2.yaml` register a
+first-step (`chunk step 0`) action-MAE gate of ≤1°
+(`0.017453292519943295 rad`) for the **next** holdout. The derivation uses the
+declared 0.12 × 0.10 m shelf slot, a 10 mm per-side margin and a 0.6 m
+effective lever arm; it does not use the 2026-11-30 result. The suite must not
+be run against the 2026-11-30 samples, and `ep_0050` must not be reused. A
+benchmark pass on the new holdout is still required to close M2.
