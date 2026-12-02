@@ -5,6 +5,8 @@ from __future__ import annotations
 
 import json
 import os
+
+import numpy as np
 from pathlib import Path
 
 HXI = Path(__file__).resolve().parents[1]
@@ -44,8 +46,23 @@ def main() -> int:
     hxm_findings = load(HXM / "data/findings.json", [])
 
     e02_rows = []
-    for r in e02.get("aggregate", []):
-        e02_rows.append([r["model"], r["chunk"], r["seeds"], f"{r['h_last_mean']:.5f}", f"{r['h_last_std']:.5f}"])
+    groups = {}
+    for r in e02.get("results", []):
+        groups.setdefault((r["model"], r["chunk"]), []).append(r)
+    for (model, chunk), rs in sorted(groups.items()):
+        def hval(rec, h):
+            hz = rec["test"]["mae_by_horizon"]
+            return hz[h - 1] if h <= len(hz) else None
+        def mean_std(h):
+            v = [x for x in (hval(r, h) for r in rs) if x is not None]
+            if not v:
+                return None
+            return sum(v) / len(v), (float(np.std(v, ddof=1)) if len(v) > 1 else 0.0)
+        cells = []
+        for h in (8, 16, 32):
+            ms = mean_std(h)
+            cells.append("–" if ms is None else f"{ms[0]:.5f}±{ms[1]:.5f}")
+        e02_rows.append([model, chunk, len(rs), *cells])
     e03_rows = []
     for name, v in (e03.get("results") or {}).items():
         e03_rows.append([name, v["test"]["mae"], v["cross_session"]["mae"],
@@ -65,7 +82,7 @@ def main() -> int:
          "evidence": "PR #28; debt candidates, no auto-registration",
          "condition": "owner confirms TD ids"},
         {"item": "residual action model", "repo": "jcheng-learning", "decision": "INCUBATE",
-         "evidence": f"E02 h8 TCN {fmt(e02.get('aggregate', [{}])[0].get('h_last_mean') if e02.get('aggregate') else None)}; still behind CV",
+         "evidence": "E02: loses h8/h16; teacher-forced h32 win (0.0987 vs CV 0.1146); AR rollout worse",
          "condition": "multi-horizon/rollout only; no closed loop"},
         {"item": "ACT visual policy", "repo": "jcheng-learning", "decision": "INCUBATE",
          "evidence": "E03 full-session run; underfit, visual contribution not established",
@@ -109,10 +126,12 @@ def main() -> int:
 
 ## HXM-E02 residual action learning (cross-session, test 0826)
 
-{table(['model', 'chunk', 'seeds', 'mean MAE at horizon', 'std'], e02_rows) if e02_rows else '_pending_'}
+{table(['model', 'chunk', 'seeds', 'h8 mean±std', 'h16 mean±std', 'h32 mean±std'], e02_rows) if e02_rows else '_pending_'}
 
-CV baseline at h8 = **0.01774**, h16 = **0.04696**. The residual models do not beat
-constant velocity at any horizon.
+CV baseline: h8 **0.01774**, h16 **0.04696**, h32 **0.11456**. Residual models
+lose at h8/h16; the c32 TCN wins teacher-forced h32 (0.0987 vs 0.1146) but its
+autoregressive rollout is worse (h32 0.198, h100 0.513). The win is
+horizon-specific and does not survive feedback.
 
 ## HXM-E03 visual policy controls
 
@@ -183,8 +202,10 @@ does not write datasets, load policies or register executable skills. Tests:
 ## 4. HXM-E02 residual action learning
 
 Residual TCN and residual MLP at h8/h16/h32, three seeds, same cross-session
-split. **The residual models do not beat constant velocity at any horizon.**
-Negative result preserved; see [EXPERIMENT_LEADERBOARD.md](EXPERIMENT_LEADERBOARD.md).
+split. The models lose at h8/h16; the c32 TCN wins **teacher-forced** h32
+(0.0987 vs CV 0.1146), but its autoregressive rollout is worse. This is a narrow
+horizon-specific result, not a robust neural advantage. Negative evidence is
+preserved; see [EXPERIMENT_LEADERBOARD.md](EXPERIMENT_LEADERBOARD.md).
 
 ## 5. HXM-E03 visual policy learning
 
@@ -226,6 +247,26 @@ without its stated condition.
 - operator-side: `$HXM_OPERATOR_ROOT/artifacts/{{e02,e03,e04,phase4}}/`
 """
     (HXI / "INTEGRATION_REPORT.md").write_text(md)
+    import hashlib
+    entries = []
+    for path in sorted(HXI.rglob("*")):
+        if not path.is_file() or path.name == "artifacts_manifest.json":
+            continue
+        if "__pycache__" in path.parts or path.suffix == ".pyc":
+            continue
+        h = hashlib.sha256(path.read_bytes()).hexdigest()
+        entries.append({"path": str(path.relative_to(HXI)), "bytes": path.stat().st_size, "sha256": h})
+    external = []
+    for sub in ["artifacts/e02", "artifacts/e03", "artifacts/e04", "artifacts/phase4/act-0826-full", "cache/k27"]:
+        base = Path(os.environ.get("HXM_OPERATOR_ROOT", ".")) / sub
+        if base.exists():
+            external.append({"path": f"$HXM_OPERATOR_ROOT/{sub}",
+                             "bytes": sum(f.stat().st_size for f in base.rglob("*") if f.is_file())})
+    (HXI / "artifacts_manifest.json").write_text(json.dumps({
+        "schema": "jcheng.hxm.integration-artifacts.v1", "run": "HXI-20261203",
+        "repository_artifacts": entries, "operator_side_artifacts": external,
+        "raw_data": {"path": "$HXM_RAW_ROOT", "read_only": True, "redistribution": "none"},
+    }, indent=2) + "\n")
     (HXI / "NEXT_ACTIONS.md").write_text("""# Next actions — HXI-20261203
 
 ## P0
@@ -234,10 +275,11 @@ without its stated condition.
 3. Review/merge Learning PR (experience pipeline + run evidence).
 
 ## P1
-1. Run a converged ACT experiment (loss plateau, not a fixed step count) on the
-   full 0826-200 session, then evaluate on 180–199 and 0902.
-2. Try a constrained residual/SE(3) action model only if it beats CV at h8 with
-   the same split; otherwise stop.
+1. Run ACT to a real loss plateau on 0826-200 ep 0–179, then evaluate on
+   180–199 and 0902; the current extended run is budget-limited, not converged.
+2. The residual TCN only shows a teacher-forced h32 win (0.0986 vs CV 0.1146);
+   it loses at h8/h16 and its autoregressive rollout is worse. Do not scale the
+   model without a closed-loop protocol.
 3. Measure AR5 signs/zeros/unit and the cell/tool frame before any retarget claim.
 
 ## P2

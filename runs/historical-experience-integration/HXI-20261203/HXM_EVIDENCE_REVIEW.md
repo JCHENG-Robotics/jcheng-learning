@@ -47,9 +47,9 @@ a visual-contribution claim; that is a limitation, not a data-integrity failure.
 - **Runtime:** rebuilt the 16-joint test fixture independently, replayed the
   0826 episode, and reproduced START_STATE, RATE_LIMITED, soft terminal,
   duplicate-key and rewind behavior.
-- **IK:** confirmed the 180° transform was selected on episode 0 only and that
-  the six evaluation episodes are disjoint; recomputed the reported position
-  errors from the saved evidence.
+- **IK:** confirmed the transform-selection episode and the six evaluation
+  episodes are disjoint and read the saved position metrics. The IK solver was
+  **not** re-run in this review; the E04 SE(3) run adds the orientation check.
 - **Artifacts:** recomputed SHA-256 for every manifest entry.
 
 ## 3. Review findings

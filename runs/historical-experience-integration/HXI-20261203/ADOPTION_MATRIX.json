@@ -35,7 +35,7 @@
       "item": "residual action model",
       "repo": "jcheng-learning",
       "decision": "INCUBATE",
-      "evidence": "E02 h8 TCN n/a; still behind CV",
+      "evidence": "E02: loses h8/h16; teacher-forced h32 win (0.0987 vs CV 0.1146); AR rollout worse",
       "condition": "multi-horizon/rollout only; no closed loop"
     },
     {

@@ -14,7 +14,7 @@
 | cameras | front, wrist_left, wrist_right (640×480 AV1) |
 | action | 16-D absolute command target; chunk 8 |
 | model | ACT, ResNet-18 backbone, 52 M parameters, 3.1 GB at batch 4 |
-| training | 12,000 steps, batch 4, lr 1e-5 |
+| training | extended run (up to 12,000 steps), batch 4, lr 1e-5 |
 
 The split is episode-held-out; `180–199` are not in the ACT training config.
 
@@ -27,17 +27,17 @@ Same split, no images. `state_only_mlp` uses the current command cache;
 |---|---|---|---|---|
 | state-only MLP | 0.03068 | 0.02434 | 0.03793 | 0.02979 |
 | action-history MLP | **0.01370** | **0.01187** | **0.01866** | **0.01621** |
-| ACT (2500-step HXM baseline) | 0.0742 | 0.0941 | not evaluated | not evaluated |
+| ACT 2500-step reference (34 episodes, different split) | 0.0742 | 0.0941 | not evaluated | not evaluated |
 
 The action-history model is the strongest no-vision control. The command cache is
 also highly informative; a visual policy must beat both, not just a mean action.
 
 ## 3. ACT full-session run
 
-The 12,000-step run is the E03 attempt to move beyond the underfit 2500-step
+The extended run is the E03 attempt to move beyond the underfit 2500-step
 baseline. Convergence and held-out results are recorded in
-`data/act_full_eval.json` and the training log. If the loss has not plateaued,
-the run is reported as **not converged**, not as a policy.
+`data/act_full_eval.json` and `figures/e03/act_training.png`. If the loss has not
+plateaued, the run is reported as **not converged**, not as a policy.
 
 ## 4. Left/right data distribution
 

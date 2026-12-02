@@ -2,10 +2,19 @@
 
 ## HXM-E02 residual action learning (cross-session, test 0826)
 
-_pending_
+| model | chunk | seeds | h8 mean±std | h16 mean±std | h32 mean±std |
+|---|---|---|---|---|---|
+| residual_mlp | 8 | 3 | 0.02264±0.00009 | – | – |
+| residual_mlp | 16 | 3 | 0.02483±0.00013 | 0.05125±0.00059 | – |
+| residual_mlp | 32 | 3 | 0.02953±0.00203 | 0.05706±0.00241 | 0.10528±0.00193 |
+| residual_tcn | 8 | 3 | 0.02066±0.00020 | – | – |
+| residual_tcn | 16 | 3 | 0.02446±0.00108 | 0.04930±0.00134 | – |
+| residual_tcn | 32 | 3 | 0.02870±0.00027 | 0.05392±0.00024 | 0.09855±0.00088 |
 
-CV baseline at h8 = **0.01774**, h16 = **0.04696**. The residual models do not beat
-constant velocity at any horizon.
+CV baseline: h8 **0.01774**, h16 **0.04696**, h32 **0.11456**. Residual models
+lose at h8/h16; the c32 TCN wins teacher-forced h32 (0.0987 vs 0.1146) but its
+autoregressive rollout is worse (h32 0.198, h100 0.513). The win is
+horizon-specific and does not survive feedback.
 
 ## HXM-E03 visual policy controls
 

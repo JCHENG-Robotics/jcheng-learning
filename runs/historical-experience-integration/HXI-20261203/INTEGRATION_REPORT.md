@@ -61,8 +61,10 @@ does not write datasets, load policies or register executable skills. Tests:
 ## 4. HXM-E02 residual action learning
 
 Residual TCN and residual MLP at h8/h16/h32, three seeds, same cross-session
-split. **The residual models do not beat constant velocity at any horizon.**
-Negative result preserved; see [EXPERIMENT_LEADERBOARD.md](EXPERIMENT_LEADERBOARD.md).
+split. The models lose at h8/h16; the c32 TCN wins **teacher-forced** h32
+(0.0987 vs CV 0.1146), but its autoregressive rollout is worse. This is a narrow
+horizon-specific result, not a robust neural advantage. Negative evidence is
+preserved; see [EXPERIMENT_LEADERBOARD.md](EXPERIMENT_LEADERBOARD.md).
 
 ## 5. HXM-E03 visual policy learning
 
