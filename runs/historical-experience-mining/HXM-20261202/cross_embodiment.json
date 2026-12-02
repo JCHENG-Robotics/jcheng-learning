@@ -1,0 +1,719 @@
+{
+  "schema": "jcheng.hxm.cross-embodiment.v1",
+  "identity": {
+    "k27": "7 joints per arm from the 2026-08/09 teleop export",
+    "inference": "the profile names K27 'dual AR5'; joint counts and the observed envelopes are consistent with the official AR5L/AR5R URDFs, but the physical identity is NOT verified"
+  },
+  "truth": "all TCP poses are URDF model poses; no sign, zero-offset or cell calibration is verified",
+  "workspace": {
+    "left_ar5_model": {
+      "min": [
+        -0.2127,
+        0.215,
+        -0.1353
+      ],
+      "max": [
+        0.5878,
+        0.6832,
+        0.5158
+      ],
+      "span": [
+        0.8006,
+        0.4682,
+        0.6511
+      ],
+      "p05": [
+        -0.0641,
+        0.2841,
+        -0.0067
+      ],
+      "p95": [
+        0.4071,
+        0.6792,
+        0.3227
+      ]
+    },
+    "right_ar5_model": {
+      "min": [
+        -0.1309,
+        -0.6833,
+        -0.2041
+      ],
+      "max": [
+        0.5833,
+        -0.1747,
+        0.4939
+      ],
+      "span": [
+        0.7141,
+        0.5086,
+        0.6979
+      ],
+      "p05": [
+        -0.0342,
+        -0.6797,
+        0.0249
+      ],
+      "p95": [
+        0.4988,
+        -0.2919,
+        0.326
+      ]
+    },
+    "piper_x_uniform_model": {
+      "min": [
+        -0.6287,
+        -0.657,
+        -0.2848
+      ],
+      "max": [
+        0.6525,
+        0.6545,
+        0.7898
+      ],
+      "span": [
+        1.2812,
+        1.3115,
+        1.0746
+      ],
+      "p05": [
+        -0.3387,
+        -0.4458,
+        -0.1356
+      ],
+      "p95": [
+        0.4264,
+        0.4471,
+        0.714
+      ]
+    },
+    "ar5_right_points_inside_piper_bbox_frac": 0.8792346082196821
+  },
+  "joint_compatibility": {
+    "raw_k27_right_j1_6_outside_piper_limits_frac": [
+      0.0,
+      0.0,
+      1.0,
+      0.4035,
+      0.0,
+      0.0
+    ],
+    "raw_any_joint_outside_frac": 1.0,
+    "velocity_above_piper_profile_1p5_rad_s_frac": [
+      0.0012,
+      0.0008,
+      0.0009,
+      0.013,
+      0.001,
+      0.0017
+    ],
+    "velocity_above_frac_any": 0.01403091010735035,
+    "k27_j7_share_of_arm_path": 0.07117388397455215,
+    "k27_j7_std_rad": 0.27991393208503723,
+    "range_normalisation_scale": [
+      3.5294,
+      5.0847,
+      1.824,
+      1.5266,
+      4.2755,
+      6.4082
+    ],
+    "piper_profile_limits": [
+      [
+        -2.6179938,
+        2.6179938
+      ],
+      [
+        0.0,
+        3.1415926
+      ],
+      [
+        -2.9670597,
+        0.0
+      ],
+      [
+        -1.553343,
+        1.553343
+      ],
+      [
+        -1.553343,
+        1.553343
+      ],
+      [
+        -2.88,
+        2.88
+      ]
+    ]
+  },
+  "ik_retargeting": {
+    "method": "damped least squares (scipy least_squares, 0.02 joint regulariser), position-only target, relative AR5 TCP displacement from the first frame",
+    "episodes": [
+      {
+        "episode": "k27-20260827-0828-bewtr-200/ep_0000",
+        "frames": 132,
+        "pos_err_m_p50": 0.2647269384906594,
+        "pos_err_m_p95": 0.40787200151354847,
+        "pos_err_m_max": 0.4209871694700051,
+        "converged_lt_5mm_frac": 0.08333333333333333,
+        "joint_limit_hit_frames": 0,
+        "max_step_rad": 0.5299574386259125,
+        "max_step_rad_p95": 0.05066743292574263
+      },
+      {
+        "episode": "k27-20260827-0828-bewtr-200/ep_0001",
+        "frames": 109,
+        "pos_err_m_p50": 0.133399427781107,
+        "pos_err_m_p95": 0.38061829233883154,
+        "pos_err_m_max": 0.40453390120569005,
+        "converged_lt_5mm_frac": 0.11926605504587157,
+        "joint_limit_hit_frames": 0,
+        "max_step_rad": 0.41211718149522625,
+        "max_step_rad_p95": 0.06658426632121858
+      },
+      {
+        "episode": "k27-20260827-0828-bewtr-200/ep_0002",
+        "frames": 116,
+        "pos_err_m_p50": 0.23831699192013217,
+        "pos_err_m_p95": 0.36423496299084734,
+        "pos_err_m_max": 0.3769155084728262,
+        "converged_lt_5mm_frac": 0.10344827586206896,
+        "joint_limit_hit_frames": 0,
+        "max_step_rad": 0.5019748714422261,
+        "max_step_rad_p95": 0.08142041567691166
+      },
+      {
+        "episode": "k27-20260827-0828-bewtr-200/ep_0003",
+        "frames": 124,
+        "pos_err_m_p50": 0.24202000391047068,
+        "pos_err_m_p95": 0.37081743981778326,
+        "pos_err_m_max": 0.3856605206067676,
+        "converged_lt_5mm_frac": 0.0967741935483871,
+        "joint_limit_hit_frames": 0,
+        "max_step_rad": 0.36804008441243274,
+        "max_step_rad_p95": 0.06979756864781489
+      },
+      {
+        "episode": "k27-20260827-0828-bewtr-200/ep_0004",
+        "frames": 136,
+        "pos_err_m_p50": 0.21759578007341532,
+        "pos_err_m_p95": 0.3244734279420145,
+        "pos_err_m_max": 0.33896897679283594,
+        "converged_lt_5mm_frac": 0.09558823529411764,
+        "joint_limit_hit_frames": 0,
+        "max_step_rad": 0.3413268976951116,
+        "max_step_rad_p95": 0.06246085518269838
+      },
+      {
+        "episode": "k27-20260827-0828-bewtr-200/ep_0005",
+        "frames": 136,
+        "pos_err_m_p50": 0.22248557089816487,
+        "pos_err_m_p95": 0.3352116609792074,
+        "pos_err_m_max": 0.34833625889179315,
+        "converged_lt_5mm_frac": 0.08823529411764706,
+        "joint_limit_hit_frames": 0,
+        "max_step_rad": 0.3348924278325405,
+        "max_step_rad_p95": 0.05587652503613125
+      },
+      {
+        "episode": "k27-20260827-0828-bewtr-200/ep_0006",
+        "frames": 153,
+        "pos_err_m_p50": 0.2394758844110899,
+        "pos_err_m_p95": 0.35179299527192415,
+        "pos_err_m_max": 0.3608430533423589,
+        "converged_lt_5mm_frac": 0.0784313725490196,
+        "joint_limit_hit_frames": 0,
+        "max_step_rad": 0.32962686775156325,
+        "max_step_rad_p95": 0.043353244949273124
+      },
+      {
+        "episode": "k27-20260827-0828-bewtr-200/ep_0007",
+        "frames": 144,
+        "pos_err_m_p50": 0.23030991040511603,
+        "pos_err_m_p95": 0.34781096248035415,
+        "pos_err_m_max": 0.3599579183871521,
+        "converged_lt_5mm_frac": 0.0763888888888889,
+        "joint_limit_hit_frames": 0,
+        "max_step_rad": 0.33623707849257345,
+        "max_step_rad_p95": 0.052247070271574
+      },
+      {
+        "episode": "k27-20260827-0828-bewtr-200/ep_0008",
+        "frames": 123,
+        "pos_err_m_p50": 0.2693243665884692,
+        "pos_err_m_p95": 0.4048484445567316,
+        "pos_err_m_max": 0.41997766165945805,
+        "converged_lt_5mm_frac": 0.08943089430894309,
+        "joint_limit_hit_frames": 0,
+        "max_step_rad": 0.3463109451676858,
+        "max_step_rad_p95": 0.055320556776546764
+      },
+      {
+        "episode": "k27-20260827-0828-bewtr-200/ep_0009",
+        "frames": 123,
+        "pos_err_m_p50": 0.211511414021617,
+        "pos_err_m_p95": 0.4088450001076371,
+        "pos_err_m_max": 0.4353233609568845,
+        "converged_lt_5mm_frac": 0.0975609756097561,
+        "joint_limit_hit_frames": 0,
+        "max_step_rad": 0.3501098071444346,
+        "max_step_rad_p95": 0.05319579841377181
+      },
+      {
+        "episode": "k27-20260827-0828-bewtr-200/ep_0010",
+        "frames": 102,
+        "pos_err_m_p50": 0.24445989052671385,
+        "pos_err_m_p95": 0.35645190490446355,
+        "pos_err_m_max": 0.368495657364942,
+        "converged_lt_5mm_frac": 0.09803921568627451,
+        "joint_limit_hit_frames": 0,
+        "max_step_rad": 0.4977580864822335,
+        "max_step_rad_p95": 0.09436495099350119
+      },
+      {
+        "episode": "k27-20260827-0828-bewtr-200/ep_0011",
+        "frames": 115,
+        "pos_err_m_p50": 0.2357500255491382,
+        "pos_err_m_p95": 0.34451844597199166,
+        "pos_err_m_max": 0.3591402120651355,
+        "converged_lt_5mm_frac": 0.10434782608695652,
+        "joint_limit_hit_frames": 0,
+        "max_step_rad": 0.42965716194863424,
+        "max_step_rad_p95": 0.07862023421545976
+      }
+    ],
+    "median_pos_err_m": 0.2370335087346352,
+    "mean_converged_lt_5mm": 0.09423704669427203,
+    "orientation_retargeted": false,
+    "caveat": "model-to-model only; K27 joint signs/zero offsets and the cell calibration are unverified"
+  },
+  "device_matrix": {
+    "k27_dual_ar5": {
+      "dof_per_arm": 7,
+      "arms": 2,
+      "gripper": "normalized 0..1, no metric stroke",
+      "kinematics_source": "learning profile + inferred AR5 identity (unverified)",
+      "runtime_profile": "none; learning adapter only"
+    },
+    "rokae.ar5l": {
+      "dof": 7,
+      "gripper": "none in the device profile",
+      "joint_limits": "official URDF/manual",
+      "verified": false,
+      "note": "official URDF, no unit measured"
+    },
+    "rokae.ar5r": {
+      "dof": 7,
+      "gripper": "none in the device profile",
+      "joint_limits": "official URDF/manual",
+      "verified": false,
+      "note": "official URDF, no unit measured"
+    },
+    "agilex.piper-x": {
+      "dof": 6,
+      "gripper": "parallel prismatic 0..0.0995 m",
+      "joint_limits": "simulation URDF + system profile",
+      "verified": false,
+      "note": "Orin unit partially verified; registered limits are vendor data"
+    },
+    "hiwonder.armpi-ultra": {
+      "dof": 5,
+      "gripper": "bus servo",
+      "joint_limits": "vendor/site profile",
+      "verified": false,
+      "note": "frozen baseline; outside this transfer"
+    }
+  },
+  "candidate_skill_mapping": [
+    {
+      "skill_id": "MP-001",
+      "dominant_arm": "right",
+      "gripper_event": "static",
+      "semantic_tag": "free-space transport-like (no gripper event, sustained travel)",
+      "k27_dual_ar5": "native",
+      "ar5_single": "native",
+      "piper_x": "candidate (6-DoF, position-only, j7 dropped)",
+      "transfer_confidence": "low",
+      "blockers": [
+        "unverified K27 joint sign/zero",
+        "no cell calibration",
+        "PiPER has 6 DoF vs 7",
+        "gripper normalised vs metric"
+      ]
+    },
+    {
+      "skill_id": "MP-002",
+      "dominant_arm": "left",
+      "gripper_event": "open",
+      "semantic_tag": "release-like (gripper opens with little arm travel)",
+      "k27_dual_ar5": "native",
+      "ar5_single": "native",
+      "piper_x": "not direct (wrong arm / 6-DoF)",
+      "transfer_confidence": "none",
+      "blockers": [
+        "unverified K27 joint sign/zero",
+        "no cell calibration",
+        "PiPER has 6 DoF vs 7",
+        "gripper normalised vs metric"
+      ]
+    },
+    {
+      "skill_id": "MP-003",
+      "dominant_arm": "right",
+      "gripper_event": "close",
+      "semantic_tag": "grasp-like (gripper closes with little arm travel)",
+      "k27_dual_ar5": "native",
+      "ar5_single": "native",
+      "piper_x": "candidate (6-DoF, position-only, j7 dropped)",
+      "transfer_confidence": "low",
+      "blockers": [
+        "unverified K27 joint sign/zero",
+        "no cell calibration",
+        "PiPER has 6 DoF vs 7",
+        "gripper normalised vs metric"
+      ]
+    },
+    {
+      "skill_id": "MP-004",
+      "dominant_arm": "both",
+      "gripper_event": "static",
+      "semantic_tag": "free-space transport-like (no gripper event, sustained travel)",
+      "k27_dual_ar5": "native",
+      "ar5_single": "needs both arms",
+      "piper_x": "not direct (wrong arm / 6-DoF)",
+      "transfer_confidence": "none",
+      "blockers": [
+        "unverified K27 joint sign/zero",
+        "no cell calibration",
+        "PiPER has 6 DoF vs 7",
+        "gripper normalised vs metric"
+      ]
+    },
+    {
+      "skill_id": "MP-005",
+      "dominant_arm": "right",
+      "gripper_event": "close",
+      "semantic_tag": null,
+      "k27_dual_ar5": "native",
+      "ar5_single": "native",
+      "piper_x": "candidate (6-DoF, position-only, j7 dropped)",
+      "transfer_confidence": "low",
+      "blockers": [
+        "unverified K27 joint sign/zero",
+        "no cell calibration",
+        "PiPER has 6 DoF vs 7",
+        "gripper normalised vs metric"
+      ]
+    },
+    {
+      "skill_id": "MP-006",
+      "dominant_arm": "right",
+      "gripper_event": "open",
+      "semantic_tag": null,
+      "k27_dual_ar5": "native",
+      "ar5_single": "native",
+      "piper_x": "candidate (6-DoF, position-only, j7 dropped)",
+      "transfer_confidence": "low",
+      "blockers": [
+        "unverified K27 joint sign/zero",
+        "no cell calibration",
+        "PiPER has 6 DoF vs 7",
+        "gripper normalised vs metric"
+      ]
+    },
+    {
+      "skill_id": "MP-007",
+      "dominant_arm": "both",
+      "gripper_event": "static",
+      "semantic_tag": "free-space transport-like (no gripper event, sustained travel)",
+      "k27_dual_ar5": "native",
+      "ar5_single": "needs both arms",
+      "piper_x": "not direct (wrong arm / 6-DoF)",
+      "transfer_confidence": "none",
+      "blockers": [
+        "unverified K27 joint sign/zero",
+        "no cell calibration",
+        "PiPER has 6 DoF vs 7",
+        "gripper normalised vs metric"
+      ]
+    },
+    {
+      "skill_id": "MP-008",
+      "dominant_arm": "left",
+      "gripper_event": "static",
+      "semantic_tag": "free-space transport-like (no gripper event, sustained travel)",
+      "k27_dual_ar5": "native",
+      "ar5_single": "native",
+      "piper_x": "not direct (wrong arm / 6-DoF)",
+      "transfer_confidence": "none",
+      "blockers": [
+        "unverified K27 joint sign/zero",
+        "no cell calibration",
+        "PiPER has 6 DoF vs 7",
+        "gripper normalised vs metric"
+      ]
+    },
+    {
+      "skill_id": "MP-009",
+      "dominant_arm": "both",
+      "gripper_event": "static",
+      "semantic_tag": "free-space transport-like (no gripper event, sustained travel)",
+      "k27_dual_ar5": "native",
+      "ar5_single": "needs both arms",
+      "piper_x": "not direct (wrong arm / 6-DoF)",
+      "transfer_confidence": "none",
+      "blockers": [
+        "unverified K27 joint sign/zero",
+        "no cell calibration",
+        "PiPER has 6 DoF vs 7",
+        "gripper normalised vs metric"
+      ]
+    },
+    {
+      "skill_id": "MP-010",
+      "dominant_arm": "right",
+      "gripper_event": "open",
+      "semantic_tag": null,
+      "k27_dual_ar5": "native",
+      "ar5_single": "native",
+      "piper_x": "candidate (6-DoF, position-only, j7 dropped)",
+      "transfer_confidence": "low",
+      "blockers": [
+        "unverified K27 joint sign/zero",
+        "no cell calibration",
+        "PiPER has 6 DoF vs 7",
+        "gripper normalised vs metric"
+      ]
+    },
+    {
+      "skill_id": "MP-011",
+      "dominant_arm": "right",
+      "gripper_event": "open",
+      "semantic_tag": "release-like (gripper opens with little arm travel)",
+      "k27_dual_ar5": "native",
+      "ar5_single": "native",
+      "piper_x": "candidate (6-DoF, position-only, j7 dropped)",
+      "transfer_confidence": "low",
+      "blockers": [
+        "unverified K27 joint sign/zero",
+        "no cell calibration",
+        "PiPER has 6 DoF vs 7",
+        "gripper normalised vs metric"
+      ]
+    },
+    {
+      "skill_id": "MP-012",
+      "dominant_arm": "right",
+      "gripper_event": "static",
+      "semantic_tag": "free-space transport-like (no gripper event, sustained travel)",
+      "k27_dual_ar5": "native",
+      "ar5_single": "native",
+      "piper_x": "candidate (6-DoF, position-only, j7 dropped)",
+      "transfer_confidence": "low",
+      "blockers": [
+        "unverified K27 joint sign/zero",
+        "no cell calibration",
+        "PiPER has 6 DoF vs 7",
+        "gripper normalised vs metric"
+      ]
+    },
+    {
+      "skill_id": "MP-013",
+      "dominant_arm": "right",
+      "gripper_event": "open",
+      "semantic_tag": null,
+      "k27_dual_ar5": "native",
+      "ar5_single": "native",
+      "piper_x": "candidate (6-DoF, position-only, j7 dropped)",
+      "transfer_confidence": "low",
+      "blockers": [
+        "unverified K27 joint sign/zero",
+        "no cell calibration",
+        "PiPER has 6 DoF vs 7",
+        "gripper normalised vs metric"
+      ]
+    },
+    {
+      "skill_id": "MP-014",
+      "dominant_arm": "both",
+      "gripper_event": "close",
+      "semantic_tag": "grasp-like (gripper closes with little arm travel)",
+      "k27_dual_ar5": "native",
+      "ar5_single": "needs both arms",
+      "piper_x": "not direct (wrong arm / 6-DoF)",
+      "transfer_confidence": "none",
+      "blockers": [
+        "unverified K27 joint sign/zero",
+        "no cell calibration",
+        "PiPER has 6 DoF vs 7",
+        "gripper normalised vs metric"
+      ]
+    },
+    {
+      "skill_id": "MP-015",
+      "dominant_arm": "right",
+      "gripper_event": "static",
+      "semantic_tag": "free-space transport-like (no gripper event, sustained travel)",
+      "k27_dual_ar5": "native",
+      "ar5_single": "native",
+      "piper_x": "candidate (6-DoF, position-only, j7 dropped)",
+      "transfer_confidence": "low",
+      "blockers": [
+        "unverified K27 joint sign/zero",
+        "no cell calibration",
+        "PiPER has 6 DoF vs 7",
+        "gripper normalised vs metric"
+      ]
+    },
+    {
+      "skill_id": "MP-016",
+      "dominant_arm": "both",
+      "gripper_event": "static",
+      "semantic_tag": "free-space transport-like (no gripper event, sustained travel)",
+      "k27_dual_ar5": "native",
+      "ar5_single": "needs both arms",
+      "piper_x": "not direct (wrong arm / 6-DoF)",
+      "transfer_confidence": "none",
+      "blockers": [
+        "unverified K27 joint sign/zero",
+        "no cell calibration",
+        "PiPER has 6 DoF vs 7",
+        "gripper normalised vs metric"
+      ]
+    },
+    {
+      "skill_id": "MP-017",
+      "dominant_arm": "both",
+      "gripper_event": "static",
+      "semantic_tag": "free-space transport-like (no gripper event, sustained travel)",
+      "k27_dual_ar5": "native",
+      "ar5_single": "needs both arms",
+      "piper_x": "not direct (wrong arm / 6-DoF)",
+      "transfer_confidence": "none",
+      "blockers": [
+        "unverified K27 joint sign/zero",
+        "no cell calibration",
+        "PiPER has 6 DoF vs 7",
+        "gripper normalised vs metric"
+      ]
+    },
+    {
+      "skill_id": "MP-018",
+      "dominant_arm": "left",
+      "gripper_event": "open",
+      "semantic_tag": null,
+      "k27_dual_ar5": "native",
+      "ar5_single": "native",
+      "piper_x": "not direct (wrong arm / 6-DoF)",
+      "transfer_confidence": "none",
+      "blockers": [
+        "unverified K27 joint sign/zero",
+        "no cell calibration",
+        "PiPER has 6 DoF vs 7",
+        "gripper normalised vs metric"
+      ]
+    },
+    {
+      "skill_id": "MP-019",
+      "dominant_arm": "left",
+      "gripper_event": "static",
+      "semantic_tag": "free-space transport-like (no gripper event, sustained travel)",
+      "k27_dual_ar5": "native",
+      "ar5_single": "native",
+      "piper_x": "not direct (wrong arm / 6-DoF)",
+      "transfer_confidence": "none",
+      "blockers": [
+        "unverified K27 joint sign/zero",
+        "no cell calibration",
+        "PiPER has 6 DoF vs 7",
+        "gripper normalised vs metric"
+      ]
+    },
+    {
+      "skill_id": "MP-020",
+      "dominant_arm": "both",
+      "gripper_event": "static",
+      "semantic_tag": "free-space transport-like (no gripper event, sustained travel)",
+      "k27_dual_ar5": "native",
+      "ar5_single": "needs both arms",
+      "piper_x": "not direct (wrong arm / 6-DoF)",
+      "transfer_confidence": "none",
+      "blockers": [
+        "unverified K27 joint sign/zero",
+        "no cell calibration",
+        "PiPER has 6 DoF vs 7",
+        "gripper normalised vs metric"
+      ]
+    },
+    {
+      "skill_id": "MP-021",
+      "dominant_arm": "left",
+      "gripper_event": "close",
+      "semantic_tag": null,
+      "k27_dual_ar5": "native",
+      "ar5_single": "native",
+      "piper_x": "not direct (wrong arm / 6-DoF)",
+      "transfer_confidence": "none",
+      "blockers": [
+        "unverified K27 joint sign/zero",
+        "no cell calibration",
+        "PiPER has 6 DoF vs 7",
+        "gripper normalised vs metric"
+      ]
+    },
+    {
+      "skill_id": "MP-022",
+      "dominant_arm": "left",
+      "gripper_event": "static",
+      "semantic_tag": "free-space transport-like (no gripper event, sustained travel)",
+      "k27_dual_ar5": "native",
+      "ar5_single": "native",
+      "piper_x": "not direct (wrong arm / 6-DoF)",
+      "transfer_confidence": "none",
+      "blockers": [
+        "unverified K27 joint sign/zero",
+        "no cell calibration",
+        "PiPER has 6 DoF vs 7",
+        "gripper normalised vs metric"
+      ]
+    },
+    {
+      "skill_id": "MP-023",
+      "dominant_arm": "left",
+      "gripper_event": "static",
+      "semantic_tag": "free-space transport-like (no gripper event, sustained travel)",
+      "k27_dual_ar5": "native",
+      "ar5_single": "native",
+      "piper_x": "not direct (wrong arm / 6-DoF)",
+      "transfer_confidence": "none",
+      "blockers": [
+        "unverified K27 joint sign/zero",
+        "no cell calibration",
+        "PiPER has 6 DoF vs 7",
+        "gripper normalised vs metric"
+      ]
+    },
+    {
+      "skill_id": "MP-024",
+      "dominant_arm": "right",
+      "gripper_event": "static",
+      "semantic_tag": "free-space transport-like (no gripper event, sustained travel)",
+      "k27_dual_ar5": "native",
+      "ar5_single": "native",
+      "piper_x": "candidate (6-DoF, position-only, j7 dropped)",
+      "transfer_confidence": "low",
+      "blockers": [
+        "unverified K27 joint sign/zero",
+        "no cell calibration",
+        "PiPER has 6 DoF vs 7",
+        "gripper normalised vs metric"
+      ]
+    }
+  ],
+  "blockers": [
+    "K27 joint sign/zero offsets and the AR5 identity are unverified",
+    "no cell calibration for either arm pair",
+    "PiPER X is 6-DoF and cannot reproduce a 7-DoF redundancy or orientation",
+    "gripper is normalized 0..1 with no metric stroke in K27, metric in PiPER",
+    "no real-robot authorization for any transfer (offline only)"
+  ]
+}

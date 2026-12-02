@@ -1,0 +1,305 @@
+{
+  "method": "standardised episode features + IsolationForest(contamination=0.02); reasons are explanatory only",
+  "flagged": 20,
+  "top": [
+    {
+      "episode": "k27-20260812-dualarm-123/ep_0051",
+      "task": "dual arm manipulation",
+      "score": 0.5981,
+      "reasons": [
+        "48 source gaps >100ms",
+        "high jerk",
+        "high peak speed"
+      ],
+      "n_frames": 515,
+      "jerk_rms": 232.0217,
+      "speed_max": 6.0512,
+      "gaps_gt_100ms": 48
+    },
+    {
+      "episode": "k27-20260817-coke-29/ep_0026",
+      "task": "Take a 500ml bottle of Coca-Cola from the shelf",
+      "score": 0.5964,
+      "reasons": [],
+      "n_frames": 528,
+      "jerk_rms": 81.8646,
+      "speed_max": 2.7291,
+      "gaps_gt_100ms": 0
+    },
+    {
+      "episode": "k27-20260812-dualarm-123/ep_0034",
+      "task": "dual arm manipulation",
+      "score": 0.5953,
+      "reasons": [
+        "44 source gaps >100ms",
+        "high jerk",
+        "high peak speed"
+      ],
+      "n_frames": 461,
+      "jerk_rms": 233.0724,
+      "speed_max": 4.5333,
+      "gaps_gt_100ms": 44
+    },
+    {
+      "episode": "k27-20260817-coke-29/ep_0016",
+      "task": "Take a 500ml bottle of Coca-Cola from the shelf",
+      "score": 0.5931,
+      "reasons": [],
+      "n_frames": 878,
+      "jerk_rms": 61.0113,
+      "speed_max": 2.5551,
+      "gaps_gt_100ms": 0
+    },
+    {
+      "episode": "k27-20260812-dualarm-123/ep_0039",
+      "task": "dual arm manipulation",
+      "score": 0.5926,
+      "reasons": [
+        "35 source gaps >100ms",
+        "high jerk",
+        "high peak speed"
+      ],
+      "n_frames": 415,
+      "jerk_rms": 209.4874,
+      "speed_max": 4.2293,
+      "gaps_gt_100ms": 35
+    },
+    {
+      "episode": "k27-20260817-coke-29/ep_0023",
+      "task": "Take a 500ml bottle of Coca-Cola from the shelf",
+      "score": 0.5918,
+      "reasons": [],
+      "n_frames": 849,
+      "jerk_rms": 63.5272,
+      "speed_max": 2.7251,
+      "gaps_gt_100ms": 0
+    },
+    {
+      "episode": "k27-20260812-dualarm-123/ep_0026",
+      "task": "dual arm manipulation",
+      "score": 0.5863,
+      "reasons": [
+        "47 source gaps >100ms",
+        "high jerk"
+      ],
+      "n_frames": 476,
+      "jerk_rms": 191.3618,
+      "speed_max": 3.8871,
+      "gaps_gt_100ms": 47
+    },
+    {
+      "episode": "k27-20260812-dualarm-123/ep_0121",
+      "task": "dual arm manipulation",
+      "score": 0.5837,
+      "reasons": [
+        "59 source gaps >100ms",
+        "high jerk",
+        "high peak speed"
+      ],
+      "n_frames": 647,
+      "jerk_rms": 206.6415,
+      "speed_max": 4.7643,
+      "gaps_gt_100ms": 59
+    },
+    {
+      "episode": "k27-20260814-coke-17/ep_0004",
+      "task": "Take a 500ml bottle of Coca-Cola from the shelf",
+      "score": 0.5805,
+      "reasons": [],
+      "n_frames": 832,
+      "jerk_rms": 62.8209,
+      "speed_max": 2.9764,
+      "gaps_gt_100ms": 0
+    },
+    {
+      "episode": "k27-20260817-coke-29/ep_0027",
+      "task": "Take a 500ml bottle of Coca-Cola from the shelf",
+      "score": 0.5786,
+      "reasons": [],
+      "n_frames": 554,
+      "jerk_rms": 80.9139,
+      "speed_max": 2.751,
+      "gaps_gt_100ms": 0
+    },
+    {
+      "episode": "k27-20260812-dualarm-123/ep_0050",
+      "task": "dual arm manipulation",
+      "score": 0.5783,
+      "reasons": [
+        "59 source gaps >100ms",
+        "high jerk",
+        "high peak speed"
+      ],
+      "n_frames": 570,
+      "jerk_rms": 210.2495,
+      "speed_max": 6.914,
+      "gaps_gt_100ms": 59
+    },
+    {
+      "episode": "k27-20260812-dualarm-123/ep_0111",
+      "task": "dual arm manipulation",
+      "score": 0.5771,
+      "reasons": [
+        "48 source gaps >100ms",
+        "high jerk",
+        "high peak speed"
+      ],
+      "n_frames": 553,
+      "jerk_rms": 205.9572,
+      "speed_max": 4.3526,
+      "gaps_gt_100ms": 48
+    },
+    {
+      "episode": "k27-20260817-coke-29/ep_0018",
+      "task": "Take a 500ml bottle of Coca-Cola from the shelf",
+      "score": 0.5765,
+      "reasons": [],
+      "n_frames": 683,
+      "jerk_rms": 73.1454,
+      "speed_max": 2.8447,
+      "gaps_gt_100ms": 0
+    },
+    {
+      "episode": "k27-20260812-dualarm-123/ep_0031",
+      "task": "dual arm manipulation",
+      "score": 0.5757,
+      "reasons": [
+        "39 source gaps >100ms",
+        "high jerk"
+      ],
+      "n_frames": 436,
+      "jerk_rms": 206.8457,
+      "speed_max": 3.4485,
+      "gaps_gt_100ms": 39
+    },
+    {
+      "episode": "k27-20260812-dualarm-123/ep_0104",
+      "task": "dual arm manipulation",
+      "score": 0.5757,
+      "reasons": [
+        "unusually long"
+      ],
+      "n_frames": 973,
+      "jerk_rms": 49.4335,
+      "speed_max": 1.7961,
+      "gaps_gt_100ms": 0
+    },
+    {
+      "episode": "k27-20260812-dualarm-123/ep_0060",
+      "task": "dual arm manipulation",
+      "score": 0.5748,
+      "reasons": [
+        "51 source gaps >100ms",
+        "high jerk",
+        "high peak speed"
+      ],
+      "n_frames": 497,
+      "jerk_rms": 221.025,
+      "speed_max": 4.3905,
+      "gaps_gt_100ms": 51
+    },
+    {
+      "episode": "k27-20260817-coke-29/ep_0024",
+      "task": "Take a 500ml bottle of Coca-Cola from the shelf",
+      "score": 0.5733,
+      "reasons": [],
+      "n_frames": 643,
+      "jerk_rms": 71.6271,
+      "speed_max": 3.5039,
+      "gaps_gt_100ms": 0
+    },
+    {
+      "episode": "k27-20260812-dualarm-123/ep_0061",
+      "task": "dual arm manipulation",
+      "score": 0.5723,
+      "reasons": [
+        "53 source gaps >100ms",
+        "high jerk"
+      ],
+      "n_frames": 517,
+      "jerk_rms": 182.6533,
+      "speed_max": 3.4342,
+      "gaps_gt_100ms": 53
+    },
+    {
+      "episode": "k27-20260812-dualarm-123/ep_0043",
+      "task": "dual arm manipulation",
+      "score": 0.5718,
+      "reasons": [
+        "18 source gaps >100ms"
+      ],
+      "n_frames": 566,
+      "jerk_rms": 156.3906,
+      "speed_max": 3.4065,
+      "gaps_gt_100ms": 18
+    },
+    {
+      "episode": "k27-20260812-dualarm-123/ep_0023",
+      "task": "dual arm manipulation",
+      "score": 0.5711,
+      "reasons": [
+        "45 source gaps >100ms"
+      ],
+      "n_frames": 505,
+      "jerk_rms": 158.4932,
+      "speed_max": 2.8949,
+      "gaps_gt_100ms": 45
+    },
+    {
+      "episode": "k27-20260812-dualarm-123/ep_0108",
+      "task": "dual arm manipulation",
+      "score": 0.5692,
+      "reasons": [
+        "unusually long"
+      ],
+      "n_frames": 1146,
+      "jerk_rms": 54.8268,
+      "speed_max": 2.2597,
+      "gaps_gt_100ms": 0
+    },
+    {
+      "episode": "k27-20260812-dualarm-123/ep_0054",
+      "task": "dual arm manipulation",
+      "score": 0.5683,
+      "reasons": [
+        "21 source gaps >100ms"
+      ],
+      "n_frames": 557,
+      "jerk_rms": 158.2422,
+      "speed_max": 3.9019,
+      "gaps_gt_100ms": 21
+    },
+    {
+      "episode": "k27-20260815-dualarm-117/ep_0051",
+      "task": "dual arm manipulation",
+      "score": 0.5681,
+      "reasons": [],
+      "n_frames": 774,
+      "jerk_rms": 54.6704,
+      "speed_max": 2.4205,
+      "gaps_gt_100ms": 0
+    },
+    {
+      "episode": "k27-20260812-dualarm-123/ep_0042",
+      "task": "dual arm manipulation",
+      "score": 0.5669,
+      "reasons": [
+        "50 source gaps >100ms"
+      ],
+      "n_frames": 551,
+      "jerk_rms": 172.9512,
+      "speed_max": 3.1876,
+      "gaps_gt_100ms": 50
+    },
+    {
+      "episode": "k27-20260817-coke-29/ep_0020",
+      "task": "Take a 500ml bottle of Coca-Cola from the shelf",
+      "score": 0.5663,
+      "reasons": [],
+      "n_frames": 612,
+      "jerk_rms": 72.3242,
+      "speed_max": 3.0856,
+      "gaps_gt_100ms": 0
+    }
+  ]
+}

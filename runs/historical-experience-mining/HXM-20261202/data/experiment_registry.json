@@ -1,0 +1,191 @@
+{
+  "schema": "jcheng.hxm.experiment-registry.v1",
+  "run_id": "HXM-20261202",
+  "experiments": [
+    {
+      "id": "E00",
+      "name": "corpus audit and integrity",
+      "phase": 0,
+      "status": "completed",
+      "artifacts": [
+        "data/dataset_inventory.json",
+        "data/dataset_quality_report.json",
+        "DATASET_AUDIT.md"
+      ]
+    },
+    {
+      "id": "E01",
+      "name": "motion statistics, embeddings, anomalies, near-duplicates",
+      "phase": 1,
+      "status": "completed",
+      "artifacts": [
+        "data/motion_statistics.json",
+        "data/anomalies.json",
+        "data/near_duplicates.json",
+        "MOTION_INTELLIGENCE_REPORT.md"
+      ]
+    },
+    {
+      "id": "E02",
+      "name": "primitive segmentation and clustering",
+      "phase": 2,
+      "status": "completed",
+      "artifacts": [
+        "data/motion_primitive_library.json",
+        "data/segments.parquet",
+        "MOTION_PRIMITIVE_DISCOVERY.md"
+      ]
+    },
+    {
+      "id": "E03",
+      "name": "action-sequence baselines and neural sweep",
+      "phase": 3,
+      "status": "completed",
+      "artifacts": [
+        "data/action_learning.json",
+        "data/leaderboard.csv",
+        "ACTION_LEARNING_REPORT.md"
+      ]
+    },
+    {
+      "id": "E04",
+      "name": "visual recovery and ACT baseline",
+      "phase": 4,
+      "status": "completed",
+      "artifacts": [
+        "data/visual_recovery.json",
+        "data/act_eval.json",
+        "VISUAL_DATASET_RECOVERY.md"
+      ]
+    },
+    {
+      "id": "E05",
+      "name": "runtime stress with historical trajectories",
+      "phase": 5,
+      "status": "completed",
+      "artifacts": [
+        "data/runtime_stress.json",
+        "data/failure_catalog.json",
+        "RUNTIME_STRESS_REPORT.md"
+      ]
+    },
+    {
+      "id": "E06",
+      "name": "cross-embodiment FK and joint compatibility",
+      "phase": 6,
+      "status": "completed",
+      "artifacts": [
+        "data/cross_embodiment.json",
+        "CROSS_EMBODIMENT_FEASIBILITY.md"
+      ]
+    },
+    {
+      "id": "E07",
+      "name": "frame-alignment retarget refinement",
+      "phase": 6,
+      "status": "completed",
+      "artifacts": [
+        "data/retarget_refinement.json",
+        "figures/transfer/frame_search.png"
+      ]
+    },
+    {
+      "id": "E08",
+      "name": "report, dashboard and manifest assembly",
+      "phase": 7,
+      "status": "running",
+      "artifacts": [
+        "OVERNIGHT_REPORT.md",
+        "dashboard.html",
+        "artifacts_manifest.json"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "HXM-F01",
+      "status": "VERIFIED",
+      "title": "The 978-episode / 565,253-frame K27 corpus re-verifies exactly against the native manifest"
+    },
+    {
+      "id": "HXM-F02",
+      "status": "VERIFIED",
+      "title": "Every episode is single-gripper; no episode uses both grippers"
+    },
+    {
+      "id": "HXM-F03",
+      "status": "VERIFIED",
+      "title": "All 30 GB / 19.25 h of AV1 video exists, decodes, and matches LeRobot episode metadata"
+    },
+    {
+      "id": "HXM-F04",
+      "status": "VERIFIED",
+      "title": "The state channel is a command cache, not a measured joint state"
+    },
+    {
+      "id": "HXM-F05",
+      "status": "VERIFIED",
+      "title": "The corpus is smooth but highly redundant in time; episode-level near-duplicates are rare"
+    },
+    {
+      "id": "HXM-F06",
+      "status": "PROMISING",
+      "title": "A stable 24-primitive candidate vocabulary with a strong transition grammar"
+    },
+    {
+      "id": "HXM-F07",
+      "status": "VERIFIED",
+      "title": "Primitive usage drifts across sessions"
+    },
+    {
+      "id": "HXM-F08",
+      "status": "REJECTED",
+      "title": "Neural sequence models do not beat constant velocity on this cross-session protocol"
+    },
+    {
+      "id": "HXM-F08b",
+      "status": "PROMISING",
+      "title": "Residual (delta) prediction improves the neural models but still trails constant velocity"
+    },
+    {
+      "id": "HXM-F09",
+      "status": "VERIFIED",
+      "title": "Raw 25 Hz teleop frames violate the 0.08 rad start-distance rule; the arbiter defaults to 20 commands/s"
+    },
+    {
+      "id": "HXM-F10",
+      "status": "VERIFIED",
+      "title": "A RATE_LIMITED stream frame is a soft rejection; finish() can still report COMPLETED"
+    },
+    {
+      "id": "HXM-F11",
+      "status": "VERIFIED",
+      "title": "stream() does not de-duplicate frames and does not enforce frame order"
+    },
+    {
+      "id": "HXM-F12",
+      "status": "VERIFIED",
+      "title": "Lease expiry, lease revoke, operator stop and stale measured state terminate and latch correctly"
+    },
+    {
+      "id": "HXM-F13",
+      "status": "VERIFIED",
+      "title": "K27 is model-consistent with dual AR5, but the physical identity is not verified"
+    },
+    {
+      "id": "HXM-F14",
+      "status": "PROMISING",
+      "title": "A 180-degree base-frame alignment turns a 23 cm IK failure into sub-millimetre position tracking"
+    },
+    {
+      "id": "HXM-F15",
+      "status": "BLOCKED",
+      "title": "Absolute pose, orientation, gripper and 7th-joint transfer remain blocked"
+    },
+    {
+      "id": "HXM-F16",
+      "status": "INCONCLUSIVE",
+      "title": "The ACT visual pipeline works end-to-end, but the 2500-step baseline is underfit and does not beat persistence"
+    }
+  ]
+}

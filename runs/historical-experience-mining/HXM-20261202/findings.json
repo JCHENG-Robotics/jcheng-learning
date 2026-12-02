@@ -1,0 +1,197 @@
+[
+  {
+    "id": "HXM-F01",
+    "phase": 0,
+    "status": "VERIFIED",
+    "title": "The 978-episode / 565,253-frame K27 corpus re-verifies exactly against the native manifest",
+    "evidence": [
+      "data/dataset_inventory.json",
+      "data/dataset_quality_report.json"
+    ],
+    "detail": "8 datasets, 978 episodes, 565253 frames, 6.281 h; 0 NaN/Inf, 0 exact duplicate actions, 0 duplicate consecutive frames, 0 envelope violations; every frame count matches the native SHA manifest.",
+    "recommendation": "Adopt as the canonical corpus inventory"
+  },
+  {
+    "id": "HXM-F02",
+    "phase": 0,
+    "status": "VERIFIED",
+    "title": "Every episode is single-gripper; no episode uses both grippers",
+    "evidence": [
+      "data/motion_statistics.json"
+    ],
+    "detail": "130 left-gripper episodes, 848 right-gripper episodes, 0 dual-grasp episodes. Early sessions alternate arms; 0818 onward uses only the right gripper.",
+    "recommendation": "Adopt the corrected task characterisation; stop calling the corpus bimanual-grasp data"
+  },
+  {
+    "id": "HXM-F03",
+    "phase": 4,
+    "status": "VERIFIED",
+    "title": "All 30 GB / 19.25 h of AV1 video exists, decodes, and matches LeRobot episode metadata",
+    "evidence": [
+      "data/visual_recovery.json"
+    ],
+    "detail": "155 files, 3 cameras, 640x480 @25 fps; header frame counts and durations equal the episode metadata; LeRobot v3 loads each dataset directly with video features.",
+    "recommendation": "Adopt the raw LeRobot export as the visual dataset of record; no 30-40 h PNG materialisation is needed"
+  },
+  {
+    "id": "HXM-F04",
+    "phase": 0,
+    "status": "VERIFIED",
+    "title": "The state channel is a command cache, not a measured joint state",
+    "evidence": [
+      "data/dataset_audit.md"
+    ],
+    "detail": "state.truth=commanded, truth_source=command_cache; action-state median gap is 1.3-5.7 mrad. All kinematic results are command-target results; no physical accuracy or dynamics claim is supportable.",
+    "recommendation": "Adopt as a hard evidence-class constraint in every downstream report"
+  },
+  {
+    "id": "HXM-F05",
+    "phase": 1,
+    "status": "VERIFIED",
+    "title": "The corpus is smooth but highly redundant in time; episode-level near-duplicates are rare",
+    "evidence": [
+      "data/motion_statistics.json",
+      "data/near_duplicates.json"
+    ],
+    "detail": "Global |velocity| p95=0.396 rad/s, p99=1.168; rest frames only 9% median; 4 near-duplicate pairs at the DTW p1 threshold, all adjacent retries in one session.",
+    "recommendation": "Incubate as split hygiene: keep adjacent retry pairs in the same split"
+  },
+  {
+    "id": "HXM-F06",
+    "phase": 2,
+    "status": "PROMISING",
+    "title": "A stable 24-primitive candidate vocabulary with a strong transition grammar",
+    "evidence": [
+      "data/motion_primitive_library.json",
+      "figures/primitives/primitive_transitions.png"
+    ],
+    "detail": "10,527 segments / 24 KMeans clusters, stability ARI 0.859; right grasp-like -> transport 0.65, transport -> further transport 0.70, left release -> right reach 0.51. Semantic tags remain low-confidence and candidate-only.",
+    "recommendation": "Incubate; do not register any primitive as an executable production skill"
+  },
+  {
+    "id": "HXM-F07",
+    "phase": 2,
+    "status": "VERIFIED",
+    "title": "Primitive usage drifts across sessions",
+    "evidence": [
+      "data/motion_primitive_library.json"
+    ],
+    "detail": "MP-011/MP-014/MP-021 appear only in the early dual-arm sessions; MP-015/MP-017/MP-020 are almost entirely late right-arm sessions. A single stationary skill vocabulary is not supported.",
+    "recommendation": "Incubate session-aware primitive models; re-estimate the vocabulary per deployment cohort"
+  },
+  {
+    "id": "HXM-F08",
+    "phase": 3,
+    "status": "REJECTED",
+    "title": "Neural sequence models do not beat constant velocity on this cross-session protocol",
+    "evidence": [
+      "data/leaderboard.csv",
+      "data/action_learning.json"
+    ],
+    "detail": "Ridge one-step MAE 0.0023 rad; constant-velocity h1 0.00133 / h8 0.01774 beats every neural model, including the best absolute TCN-c8 (h1 0.00559 / h8 0.02170) and the residual TCN-c8 (h1 0.00347 / h8 0.02077). At 100-step rollout, ZOH 0.280 and CV 0.344 are more stable than the neural rollout tested (1.545 for MLP-c1).",
+    "recommendation": "Reject the superiority claim at this data scale; keep the residual result as the strongest neural follow-up"
+  },
+  {
+    "id": "HXM-F08b",
+    "phase": 3,
+    "status": "PROMISING",
+    "title": "Residual (delta) prediction improves the neural models but still trails constant velocity",
+    "evidence": [
+      "data/leaderboard.csv",
+      "data/action_learning.json"
+    ],
+    "detail": "Residual TCN-c8: h1 0.00347 / h8 0.02077 vs absolute TCN-c8 0.00559 / 0.02170 (-38% h1, -4% h8). CV remains 0.00133 / 0.01774. The residual parameterisation is the right direction but does not yet beat persistence/velocity.",
+    "recommendation": "Incubate; combine residual targets with a stronger sequence model and a session-aware split before another large sweep"
+  },
+  {
+    "id": "HXM-F09",
+    "phase": 5,
+    "status": "VERIFIED",
+    "title": "Raw 25 Hz teleop frames violate the 0.08 rad start-distance rule; the arbiter defaults to 20 commands/s",
+    "evidence": [
+      "data/runtime_stress.json"
+    ],
+    "detail": "7 of 8 probed episodes reject their largest 25 Hz step (0.083-0.118 rad); 88.7% of all episodes contain at least one step >0.08 rad. The default MotionArbiter cap is 20 commands/s, so 25 Hz is 25% over and 100 Hz is 5x over.",
+    "recommendation": "Adopt an explicit producer contract: interpolate/time-scale and pace <=19 Hz, or make the cap a reviewed profile setting"
+  },
+  {
+    "id": "HXM-F10",
+    "phase": 5,
+    "status": "VERIFIED",
+    "title": "A RATE_LIMITED stream frame is a soft rejection; finish() can still report COMPLETED",
+    "evidence": [
+      "data/runtime_stress.json",
+      "data/failure_catalog.json"
+    ],
+    "detail": "The 21st command in a 1 s window returns REJECTED/RATE_LIMITED, the active motion survives, a later frame is accepted, and finish() returns COMPLETED. A dropped frame in an otherwise COMPLETED motion is invisible to the producer.",
+    "recommendation": "Incubate a fix: make a rejected stream frame terminal, or surface dropped-frame counts in the terminal result; add a red/green test"
+  },
+  {
+    "id": "HXM-F11",
+    "phase": 5,
+    "status": "VERIFIED",
+    "title": "stream() does not de-duplicate frames and does not enforce frame order",
+    "evidence": [
+      "data/runtime_stress.json"
+    ],
+    "detail": "An identical replay and a same-idempotency-key/different-payload frame are both accepted (4 bus frames); a forward skip and a one-frame rewind are both accepted when each step stays inside the limits.",
+    "recommendation": "Incubate frame-level sequence/idempotency semantics before exposing stream() to a producer"
+  },
+  {
+    "id": "HXM-F12",
+    "phase": 5,
+    "status": "VERIFIED",
+    "title": "Lease expiry, lease revoke, operator stop and stale measured state terminate and latch correctly",
+    "evidence": [
+      "data/runtime_stress.json"
+    ],
+    "detail": "LEASE_EXPIRED at frame 6, LEASE_REVOKED/SAFETY_STOP_LATCHED/STATE_STALE all ABORTED with stop_latched=true; session underrun and hold-without-ack become MOTION_OUTCOME_UNKNOWN; fault becomes FAULT.",
+    "recommendation": "Adopt these as regression cases for the runtime gate"
+  },
+  {
+    "id": "HXM-F13",
+    "phase": 6,
+    "status": "VERIFIED",
+    "title": "K27 is model-consistent with dual AR5, but the physical identity is not verified",
+    "evidence": [
+      "data/cross_embodiment.json"
+    ],
+    "detail": "7 joints per arm; all observed actions stay inside the official AR5 envelopes; the profile names K27 dual AR5. No serial, sign, zero offset or cell calibration confirms the identity.",
+    "recommendation": "Defer identity claim until a unit measurement; use 'model-consistent with AR5'"
+  },
+  {
+    "id": "HXM-F14",
+    "phase": 6,
+    "status": "PROMISING",
+    "title": "A 180-degree base-frame alignment turns a 23 cm IK failure into sub-millimetre position tracking",
+    "evidence": [
+      "data/retarget_refinement.json",
+      "figures/transfer/frame_search.png"
+    ],
+    "detail": "Identity-frame median IK error 0.2304 m; 180-degree yaw alignment 0.000027 m with 100% of held-out frames <5 mm. Position-only, model-to-model; orientation is not constrained.",
+    "recommendation": "Incubate the frame convention as a hypothesis; it is not a calibrated transfer"
+  },
+  {
+    "id": "HXM-F15",
+    "phase": 6,
+    "status": "BLOCKED",
+    "title": "Absolute pose, orientation, gripper and 7th-joint transfer remain blocked",
+    "evidence": [
+      "data/cross_embodiment.json"
+    ],
+    "detail": "K27 right j3 is 100% outside PiPER limits and j4 40% outside before sign/zero mapping; j7 carries 7.1% of arm path length and 0.28 rad std; K27 gripper is normalised with no metric stroke; no calibration exists for either arm pair.",
+    "recommendation": "Block any real retargeting claim; require a measured sign/zero calibration and a cell frame"
+  },
+  {
+    "id": "HXM-F16",
+    "phase": 4,
+    "status": "INCONCLUSIVE",
+    "title": "The ACT visual pipeline works end-to-end, but the 2500-step baseline is underfit and does not beat persistence",
+    "evidence": [
+      "data/act_eval.json",
+      "data/visual_recovery.json"
+    ],
+    "detail": "ACT MAE 0.0742 rad in-distribution vs state-copy 0.0164 / ZOH 0.0025 / CV 0.0010; cross-session 0.0941 vs state-copy 0.0145 / ZOH 0.0022 / CV 0.0008. The command cache nearly determines the label, so the visual contribution cannot be isolated from an underfit run; no task-success claim.",
+    "recommendation": "Incubate; train to convergence and evaluate closed-loop only under separate authorization"
+  }
+]

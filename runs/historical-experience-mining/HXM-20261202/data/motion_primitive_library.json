@@ -1,0 +1,1871 @@
+{
+  "schema": "jcheng.hxm.motion-primitive-library.v1",
+  "status": "candidate-only; not registered as executable skills",
+  "truth": "derived from teleop command targets; no measured-joint claim",
+  "method": {
+    "segmentation": {
+      "chosen": "PELT l2, pen=15, min_size=10 (0.4 s) + gripper-event boundaries",
+      "alternatives_considered": [
+        "PELT rbf",
+        "fixed windows",
+        "rest-threshold segmentation"
+      ],
+      "why": "teleop rarely pauses (rest frames 9% median), so rest-only segmentation under-segments; PELT l2 finds direction changes and gripper events anchor semantic boundaries",
+      "penalty_calibration": {
+        "5": 13.0,
+        "10": 10.5,
+        "20": 7.5,
+        "40": 6.0,
+        "80": 5.0
+      }
+    },
+    "clustering": {
+      "chosen": "KMeans(k=24)",
+      "kmeans_best_k": 24,
+      "kmeans_silhouette": 0.1649,
+      "hdbscan_clusters": 6,
+      "hdbscan_noise_fraction": 0.7334,
+      "hdbscan_silhouette": -0.042,
+      "stability": {
+        "metric": "ARI across 10 KMeans restarts",
+        "mean": 0.8594641617677004,
+        "min": 0.8145055178807138
+      }
+    },
+    "embedding": {
+      "pca_trustworthiness": 0.7474350285886247,
+      "umap_trustworthiness": 0.967573582104524,
+      "note": "UMAP on PCA-32 segment features; trustworthiness on 10-NN"
+    },
+    "counts": {
+      "segments": 10527,
+      "clusters": 24,
+      "noise": 0
+    }
+  },
+  "primitives": [
+    {
+      "skill_id": "MP-001",
+      "status": "candidate",
+      "cluster_method": "KMeans(k=24)",
+      "instances": 1240,
+      "frequency": 0.1178,
+      "mean_duration_s": 3.795,
+      "median_duration_s": 3.76,
+      "mean_path_len": 1.7424,
+      "mean_speed": 0.3121,
+      "direction_consistency": 0.7086,
+      "dominant_arm": "right",
+      "gripper_event": "static",
+      "semantic_tag": "free-space transport-like (no gripper event, sustained travel)",
+      "semantic_confidence": "low",
+      "bimanual_fraction": 0.3086,
+      "action_dims_used": 16,
+      "source_datasets": {
+        "k27-20260812-dualarm-123": 249,
+        "k27-20260819-0826-cumulative-181": 217,
+        "k27-20260815-dualarm-117": 190,
+        "k27-20260827-0831-cumulative-226": 190,
+        "k27-20260827-0828-bewtr-200": 162,
+        "k27-20260818-coke-sprite-102": 134,
+        "k27-20260817-coke-29": 61,
+        "k27-20260814-coke-17": 37
+      },
+      "representative_segment": "k27-20260827-0831-cumulative-226/ep_0035@15.00-17.48",
+      "sources_sample": [
+        "k27-20260812-dualarm-123/ep_0000@12.00-16.96",
+        "k27-20260812-dualarm-123/ep_0002@6.40-8.88",
+        "k27-20260812-dualarm-123/ep_0002@9.68-14.20",
+        "k27-20260812-dualarm-123/ep_0002@20.20-22.60",
+        "k27-20260812-dualarm-123/ep_0003@6.24-11.52",
+        "k27-20260812-dualarm-123/ep_0003@11.92-13.80",
+        "k27-20260812-dualarm-123/ep_0004@9.20-12.68",
+        "k27-20260812-dualarm-123/ep_0005@0.00-2.00",
+        "k27-20260812-dualarm-123/ep_0005@4.00-7.88",
+        "k27-20260812-dualarm-123/ep_0005@8.68-13.24",
+        "k27-20260812-dualarm-123/ep_0006@4.00-7.56",
+        "k27-20260812-dualarm-123/ep_0006@8.04-11.52"
+      ],
+      "top_successors": [
+        [
+          "MP-003",
+          537
+        ],
+        [
+          "MP-002",
+          154
+        ],
+        [
+          "MP-014",
+          139
+        ],
+        [
+          "MP-012",
+          49
+        ],
+        [
+          "MP-010",
+          40
+        ]
+      ],
+      "stability": {
+        "metric": "ARI across 10 KMeans restarts",
+        "mean": 0.8594641617677004,
+        "min": 0.8145055178807138
+      },
+      "applicable_devices": [
+        "jcr-mmr-002 (K27 dual AR5, 7-DoF per arm)"
+      ],
+      "known_limits": [
+        "derived from teleop command targets, not measured joint motion",
+        "joint-space only; no task-frame or object semantics",
+        "candidate primitive, not a registered production skill"
+      ]
+    },
+    {
+      "skill_id": "MP-002",
+      "status": "candidate",
+      "cluster_method": "KMeans(k=24)",
+      "instances": 1087,
+      "frequency": 0.1033,
+      "mean_duration_s": 0.486,
+      "median_duration_s": 0.4,
+      "mean_path_len": 0.6287,
+      "mean_speed": 1.1589,
+      "direction_consistency": 0.9457,
+      "dominant_arm": "left",
+      "gripper_event": "open",
+      "semantic_tag": "release-like (gripper opens with little arm travel)",
+      "semantic_confidence": "low",
+      "bimanual_fraction": 0.1882,
+      "action_dims_used": 16,
+      "source_datasets": {
+        "k27-20260827-0831-cumulative-226": 225,
+        "k27-20260827-0828-bewtr-200": 207,
+        "k27-20260819-0826-cumulative-181": 182,
+        "k27-20260812-dualarm-123": 166,
+        "k27-20260815-dualarm-117": 142,
+        "k27-20260818-coke-sprite-102": 99,
+        "k27-20260817-coke-29": 41,
+        "k27-20260814-coke-17": 25
+      },
+      "representative_segment": "k27-20260819-0826-cumulative-181/ep_0088@6.92-7.32",
+      "sources_sample": [
+        "k27-20260812-dualarm-123/ep_0000@9.44-10.00",
+        "k27-20260812-dualarm-123/ep_0000@28.60-30.20",
+        "k27-20260812-dualarm-123/ep_0001@9.72-10.20",
+        "k27-20260812-dualarm-123/ep_0001@25.72-26.12",
+        "k27-20260812-dualarm-123/ep_0002@8.88-9.28",
+        "k27-20260812-dualarm-123/ep_0002@9.28-9.68",
+        "k27-20260812-dualarm-123/ep_0002@24.64-25.28",
+        "k27-20260812-dualarm-123/ep_0002@25.28-26.48",
+        "k27-20260812-dualarm-123/ep_0003@5.76-6.24",
+        "k27-20260812-dualarm-123/ep_0003@19.00-19.44",
+        "k27-20260812-dualarm-123/ep_0003@19.44-19.96",
+        "k27-20260812-dualarm-123/ep_0004@5.80-6.20"
+      ],
+      "top_successors": [
+        [
+          "MP-006",
+          547
+        ],
+        [
+          "MP-001",
+          132
+        ],
+        [
+          "MP-003",
+          108
+        ],
+        [
+          "MP-013",
+          54
+        ],
+        [
+          "MP-010",
+          51
+        ]
+      ],
+      "stability": {
+        "metric": "ARI across 10 KMeans restarts",
+        "mean": 0.8594641617677004,
+        "min": 0.8145055178807138
+      },
+      "applicable_devices": [
+        "jcr-mmr-002 (K27 dual AR5, 7-DoF per arm)"
+      ],
+      "known_limits": [
+        "derived from teleop command targets, not measured joint motion",
+        "joint-space only; no task-frame or object semantics",
+        "candidate primitive, not a registered production skill"
+      ]
+    },
+    {
+      "skill_id": "MP-003",
+      "status": "candidate",
+      "cluster_method": "KMeans(k=24)",
+      "instances": 1077,
+      "frequency": 0.1023,
+      "mean_duration_s": 0.477,
+      "median_duration_s": 0.4,
+      "mean_path_len": 0.5609,
+      "mean_speed": 1.1467,
+      "direction_consistency": 0.9585,
+      "dominant_arm": "right",
+      "gripper_event": "close",
+      "semantic_tag": "grasp-like (gripper closes with little arm travel)",
+      "semantic_confidence": "low",
+      "bimanual_fraction": 0.0732,
+      "action_dims_used": 16,
+      "source_datasets": {
+        "k27-20260827-0831-cumulative-226": 235,
+        "k27-20260827-0828-bewtr-200": 208,
+        "k27-20260819-0826-cumulative-181": 203,
+        "k27-20260815-dualarm-117": 135,
+        "k27-20260812-dualarm-123": 132,
+        "k27-20260818-coke-sprite-102": 99,
+        "k27-20260817-coke-29": 43,
+        "k27-20260814-coke-17": 22
+      },
+      "representative_segment": "k27-20260827-0828-bewtr-200/ep_0080@13.36-13.80",
+      "sources_sample": [
+        "k27-20260812-dualarm-123/ep_0000@16.96-17.36",
+        "k27-20260812-dualarm-123/ep_0000@30.20-30.60",
+        "k27-20260812-dualarm-123/ep_0001@15.00-15.40",
+        "k27-20260812-dualarm-123/ep_0001@28.28-28.68",
+        "k27-20260812-dualarm-123/ep_0002@26.48-26.88",
+        "k27-20260812-dualarm-123/ep_0003@11.52-11.92",
+        "k27-20260812-dualarm-123/ep_0003@19.96-20.36",
+        "k27-20260812-dualarm-123/ep_0004@12.68-13.08",
+        "k27-20260812-dualarm-123/ep_0004@24.56-25.00",
+        "k27-20260812-dualarm-123/ep_0005@13.24-13.64",
+        "k27-20260812-dualarm-123/ep_0005@25.32-25.72",
+        "k27-20260812-dualarm-123/ep_0005@25.72-26.12"
+      ],
+      "top_successors": [
+        [
+          "MP-005",
+          704
+        ],
+        [
+          "MP-001",
+          83
+        ],
+        [
+          "MP-010",
+          41
+        ],
+        [
+          "MP-012",
+          40
+        ],
+        [
+          "MP-024",
+          35
+        ]
+      ],
+      "stability": {
+        "metric": "ARI across 10 KMeans restarts",
+        "mean": 0.8594641617677004,
+        "min": 0.8145055178807138
+      },
+      "applicable_devices": [
+        "jcr-mmr-002 (K27 dual AR5, 7-DoF per arm)"
+      ],
+      "known_limits": [
+        "derived from teleop command targets, not measured joint motion",
+        "joint-space only; no task-frame or object semantics",
+        "candidate primitive, not a registered production skill"
+      ]
+    },
+    {
+      "skill_id": "MP-004",
+      "status": "candidate",
+      "cluster_method": "KMeans(k=24)",
+      "instances": 914,
+      "frequency": 0.0868,
+      "mean_duration_s": 1.47,
+      "median_duration_s": 1.4,
+      "mean_path_len": 2.8841,
+      "mean_speed": 1.1346,
+      "direction_consistency": 0.6142,
+      "dominant_arm": "both",
+      "gripper_event": "static",
+      "semantic_tag": "free-space transport-like (no gripper event, sustained travel)",
+      "semantic_confidence": "low",
+      "bimanual_fraction": 0.5691,
+      "action_dims_used": 16,
+      "source_datasets": {
+        "k27-20260827-0831-cumulative-226": 231,
+        "k27-20260827-0828-bewtr-200": 226,
+        "k27-20260819-0826-cumulative-181": 183,
+        "k27-20260815-dualarm-117": 109,
+        "k27-20260818-coke-sprite-102": 97,
+        "k27-20260817-coke-29": 28,
+        "k27-20260812-dualarm-123": 25,
+        "k27-20260814-coke-17": 15
+      },
+      "representative_segment": "k27-20260827-0831-cumulative-226/ep_0064@0.00-1.60",
+      "sources_sample": [
+        "k27-20260812-dualarm-123/ep_0003@0.00-1.60",
+        "k27-20260812-dualarm-123/ep_0006@0.00-2.20",
+        "k27-20260812-dualarm-123/ep_0008@0.00-3.00",
+        "k27-20260812-dualarm-123/ep_0010@0.00-2.20",
+        "k27-20260812-dualarm-123/ep_0015@0.00-2.00",
+        "k27-20260812-dualarm-123/ep_0029@0.00-1.80",
+        "k27-20260812-dualarm-123/ep_0031@0.00-1.80",
+        "k27-20260812-dualarm-123/ep_0032@0.00-1.80",
+        "k27-20260812-dualarm-123/ep_0037@0.00-1.80",
+        "k27-20260812-dualarm-123/ep_0040@0.00-1.40",
+        "k27-20260812-dualarm-123/ep_0045@0.00-2.20",
+        "k27-20260812-dualarm-123/ep_0068@0.00-2.00"
+      ],
+      "top_successors": [
+        [
+          "MP-007",
+          257
+        ],
+        [
+          "MP-015",
+          228
+        ],
+        [
+          "MP-017",
+          216
+        ],
+        [
+          "MP-018",
+          162
+        ],
+        [
+          "MP-012",
+          8
+        ]
+      ],
+      "stability": {
+        "metric": "ARI across 10 KMeans restarts",
+        "mean": 0.8594641617677004,
+        "min": 0.8145055178807138
+      },
+      "applicable_devices": [
+        "jcr-mmr-002 (K27 dual AR5, 7-DoF per arm)"
+      ],
+      "known_limits": [
+        "derived from teleop command targets, not measured joint motion",
+        "joint-space only; no task-frame or object semantics",
+        "candidate primitive, not a registered production skill"
+      ]
+    },
+    {
+      "skill_id": "MP-005",
+      "status": "candidate",
+      "cluster_method": "KMeans(k=24)",
+      "instances": 767,
+      "frequency": 0.0729,
+      "mean_duration_s": 2.207,
+      "median_duration_s": 2.2,
+      "mean_path_len": 2.9435,
+      "mean_speed": 0.7778,
+      "direction_consistency": 0.7033,
+      "dominant_arm": "right",
+      "gripper_event": "close",
+      "semantic_tag": null,
+      "semantic_confidence": "none",
+      "bimanual_fraction": 0.3555,
+      "action_dims_used": 16,
+      "source_datasets": {
+        "k27-20260827-0831-cumulative-226": 226,
+        "k27-20260827-0828-bewtr-200": 202,
+        "k27-20260819-0826-cumulative-181": 154,
+        "k27-20260818-coke-sprite-102": 100,
+        "k27-20260812-dualarm-123": 38,
+        "k27-20260815-dualarm-117": 33,
+        "k27-20260817-coke-29": 8,
+        "k27-20260814-coke-17": 6
+      },
+      "representative_segment": "k27-20260827-0828-bewtr-200/ep_0154@14.68-17.00",
+      "sources_sample": [
+        "k27-20260812-dualarm-123/ep_0000@17.36-20.40",
+        "k27-20260812-dualarm-123/ep_0001@15.40-18.40",
+        "k27-20260812-dualarm-123/ep_0002@14.20-17.00",
+        "k27-20260812-dualarm-123/ep_0004@13.08-15.60",
+        "k27-20260812-dualarm-123/ep_0005@13.64-16.20",
+        "k27-20260812-dualarm-123/ep_0006@11.92-17.00",
+        "k27-20260812-dualarm-123/ep_0007@16.24-18.40",
+        "k27-20260812-dualarm-123/ep_0008@14.28-16.60",
+        "k27-20260812-dualarm-123/ep_0009@16.60-18.40",
+        "k27-20260812-dualarm-123/ep_0010@12.36-14.00",
+        "k27-20260812-dualarm-123/ep_0012@12.44-14.60",
+        "k27-20260812-dualarm-123/ep_0013@15.28-17.20"
+      ],
+      "top_successors": [
+        [
+          "MP-016",
+          200
+        ],
+        [
+          "MP-020",
+          188
+        ],
+        [
+          "MP-012",
+          152
+        ],
+        [
+          "MP-022",
+          107
+        ],
+        [
+          "MP-007",
+          88
+        ]
+      ],
+      "stability": {
+        "metric": "ARI across 10 KMeans restarts",
+        "mean": 0.8594641617677004,
+        "min": 0.8145055178807138
+      },
+      "applicable_devices": [
+        "jcr-mmr-002 (K27 dual AR5, 7-DoF per arm)"
+      ],
+      "known_limits": [
+        "derived from teleop command targets, not measured joint motion",
+        "joint-space only; no task-frame or object semantics",
+        "candidate primitive, not a registered production skill"
+      ]
+    },
+    {
+      "skill_id": "MP-006",
+      "status": "candidate",
+      "cluster_method": "KMeans(k=24)",
+      "instances": 614,
+      "frequency": 0.0583,
+      "mean_duration_s": 3.933,
+      "median_duration_s": 3.76,
+      "mean_path_len": 2.0977,
+      "mean_speed": 0.3658,
+      "direction_consistency": 0.7069,
+      "dominant_arm": "right",
+      "gripper_event": "open",
+      "semantic_tag": null,
+      "semantic_confidence": "none",
+      "bimanual_fraction": 0.1906,
+      "action_dims_used": 16,
+      "source_datasets": {
+        "k27-20260827-0831-cumulative-226": 195,
+        "k27-20260827-0828-bewtr-200": 176,
+        "k27-20260819-0826-cumulative-181": 96,
+        "k27-20260818-coke-sprite-102": 58,
+        "k27-20260812-dualarm-123": 47,
+        "k27-20260815-dualarm-117": 22,
+        "k27-20260817-coke-29": 14,
+        "k27-20260814-coke-17": 6
+      },
+      "representative_segment": "k27-20260827-0831-cumulative-226/ep_0168@8.28-12.04",
+      "sources_sample": [
+        "k27-20260812-dualarm-123/ep_0000@10.00-12.00",
+        "k27-20260812-dualarm-123/ep_0001@10.20-15.00",
+        "k27-20260812-dualarm-123/ep_0001@26.12-28.28",
+        "k27-20260812-dualarm-123/ep_0004@6.20-9.20",
+        "k27-20260812-dualarm-123/ep_0007@7.92-11.40",
+        "k27-20260812-dualarm-123/ep_0008@8.60-13.88",
+        "k27-20260812-dualarm-123/ep_0010@7.44-11.88",
+        "k27-20260812-dualarm-123/ep_0011@6.28-7.60",
+        "k27-20260812-dualarm-123/ep_0012@7.20-11.88",
+        "k27-20260812-dualarm-123/ep_0013@9.00-11.00",
+        "k27-20260812-dualarm-123/ep_0014@8.92-11.00",
+        "k27-20260812-dualarm-123/ep_0017@5.56-7.00"
+      ],
+      "top_successors": [
+        [
+          "MP-001",
+          326
+        ],
+        [
+          "MP-003",
+          269
+        ],
+        [
+          "MP-005",
+          14
+        ],
+        [
+          "MP-010",
+          4
+        ],
+        [
+          "MP-016",
+          1
+        ]
+      ],
+      "stability": {
+        "metric": "ARI across 10 KMeans restarts",
+        "mean": 0.8594641617677004,
+        "min": 0.8145055178807138
+      },
+      "applicable_devices": [
+        "jcr-mmr-002 (K27 dual AR5, 7-DoF per arm)"
+      ],
+      "known_limits": [
+        "derived from teleop command targets, not measured joint motion",
+        "joint-space only; no task-frame or object semantics",
+        "candidate primitive, not a registered production skill"
+      ]
+    },
+    {
+      "skill_id": "MP-007",
+      "status": "candidate",
+      "cluster_method": "KMeans(k=24)",
+      "instances": 599,
+      "frequency": 0.0569,
+      "mean_duration_s": 1.754,
+      "median_duration_s": 1.6,
+      "mean_path_len": 3.0474,
+      "mean_speed": 1.0601,
+      "direction_consistency": 0.7746,
+      "dominant_arm": "both",
+      "gripper_event": "static",
+      "semantic_tag": "free-space transport-like (no gripper event, sustained travel)",
+      "semantic_confidence": "low",
+      "bimanual_fraction": 0.8452,
+      "action_dims_used": 16,
+      "source_datasets": {
+        "k27-20260812-dualarm-123": 231,
+        "k27-20260819-0826-cumulative-181": 109,
+        "k27-20260815-dualarm-117": 100,
+        "k27-20260827-0828-bewtr-200": 76,
+        "k27-20260827-0831-cumulative-226": 29,
+        "k27-20260817-coke-29": 21,
+        "k27-20260818-coke-sprite-102": 20,
+        "k27-20260814-coke-17": 13
+      },
+      "representative_segment": "k27-20260812-dualarm-123/ep_0016@2.20-4.40",
+      "sources_sample": [
+        "k27-20260812-dualarm-123/ep_0000@0.00-2.20",
+        "k27-20260812-dualarm-123/ep_0000@2.20-4.00",
+        "k27-20260812-dualarm-123/ep_0001@0.00-2.40",
+        "k27-20260812-dualarm-123/ep_0001@2.40-4.60",
+        "k27-20260812-dualarm-123/ep_0002@0.00-2.20",
+        "k27-20260812-dualarm-123/ep_0002@2.20-6.40",
+        "k27-20260812-dualarm-123/ep_0003@1.60-3.00",
+        "k27-20260812-dualarm-123/ep_0004@0.00-2.40",
+        "k27-20260812-dualarm-123/ep_0004@2.40-5.80",
+        "k27-20260812-dualarm-123/ep_0005@2.00-4.00",
+        "k27-20260812-dualarm-123/ep_0006@2.20-4.00",
+        "k27-20260812-dualarm-123/ep_0007@0.00-2.40"
+      ],
+      "top_successors": [
+        [
+          "MP-002",
+          99
+        ],
+        [
+          "MP-011",
+          95
+        ],
+        [
+          "MP-018",
+          47
+        ],
+        [
+          "MP-015",
+          45
+        ],
+        [
+          "MP-016",
+          40
+        ]
+      ],
+      "stability": {
+        "metric": "ARI across 10 KMeans restarts",
+        "mean": 0.8594641617677004,
+        "min": 0.8145055178807138
+      },
+      "applicable_devices": [
+        "jcr-mmr-002 (K27 dual AR5, 7-DoF per arm)"
+      ],
+      "known_limits": [
+        "derived from teleop command targets, not measured joint motion",
+        "joint-space only; no task-frame or object semantics",
+        "candidate primitive, not a registered production skill"
+      ]
+    },
+    {
+      "skill_id": "MP-008",
+      "status": "candidate",
+      "cluster_method": "KMeans(k=24)",
+      "instances": 430,
+      "frequency": 0.0408,
+      "mean_duration_s": 2.858,
+      "median_duration_s": 2.8,
+      "mean_path_len": 2.3432,
+      "mean_speed": 0.5066,
+      "direction_consistency": 0.4704,
+      "dominant_arm": "left",
+      "gripper_event": "static",
+      "semantic_tag": "free-space transport-like (no gripper event, sustained travel)",
+      "semantic_confidence": "low",
+      "bimanual_fraction": 0.3175,
+      "action_dims_used": 16,
+      "source_datasets": {
+        "k27-20260827-0831-cumulative-226": 157,
+        "k27-20260819-0826-cumulative-181": 89,
+        "k27-20260827-0828-bewtr-200": 83,
+        "k27-20260818-coke-sprite-102": 61,
+        "k27-20260815-dualarm-117": 15,
+        "k27-20260817-coke-29": 14,
+        "k27-20260812-dualarm-123": 9,
+        "k27-20260814-coke-17": 2
+      },
+      "representative_segment": "k27-20260827-0828-bewtr-200/ep_0048@18.80-21.48",
+      "sources_sample": [
+        "k27-20260812-dualarm-123/ep_0003@20.36-23.96",
+        "k27-20260812-dualarm-123/ep_0024@20.80-23.80",
+        "k27-20260812-dualarm-123/ep_0027@18.20-20.00",
+        "k27-20260812-dualarm-123/ep_0053@18.56-20.52",
+        "k27-20260812-dualarm-123/ep_0057@24.72-27.16",
+        "k27-20260812-dualarm-123/ep_0073@23.60-26.68",
+        "k27-20260812-dualarm-123/ep_0080@20.48-23.88",
+        "k27-20260812-dualarm-123/ep_0113@25.60-28.00",
+        "k27-20260812-dualarm-123/ep_0119@32.72-35.52",
+        "k27-20260814-coke-17/ep_0004@11.00-17.16",
+        "k27-20260814-coke-17/ep_0008@20.80-21.72",
+        "k27-20260815-dualarm-117/ep_0039@21.80-25.24"
+      ],
+      "top_successors": [
+        [
+          "MP-014",
+          11
+        ],
+        [
+          "MP-002",
+          6
+        ],
+        [
+          "MP-011",
+          4
+        ],
+        [
+          "MP-019",
+          3
+        ],
+        [
+          "MP-021",
+          2
+        ]
+      ],
+      "stability": {
+        "metric": "ARI across 10 KMeans restarts",
+        "mean": 0.8594641617677004,
+        "min": 0.8145055178807138
+      },
+      "applicable_devices": [
+        "jcr-mmr-002 (K27 dual AR5, 7-DoF per arm)"
+      ],
+      "known_limits": [
+        "derived from teleop command targets, not measured joint motion",
+        "joint-space only; no task-frame or object semantics",
+        "candidate primitive, not a registered production skill"
+      ]
+    },
+    {
+      "skill_id": "MP-009",
+      "status": "candidate",
+      "cluster_method": "KMeans(k=24)",
+      "instances": 346,
+      "frequency": 0.0329,
+      "mean_duration_s": 1.916,
+      "median_duration_s": 1.7,
+      "mean_path_len": 3.0687,
+      "mean_speed": 0.9784,
+      "direction_consistency": 0.7164,
+      "dominant_arm": "both",
+      "gripper_event": "static",
+      "semantic_tag": "free-space transport-like (no gripper event, sustained travel)",
+      "semantic_confidence": "low",
+      "bimanual_fraction": 0.7854,
+      "action_dims_used": 16,
+      "source_datasets": {
+        "k27-20260812-dualarm-123": 131,
+        "k27-20260815-dualarm-117": 98,
+        "k27-20260819-0826-cumulative-181": 66,
+        "k27-20260814-coke-17": 21,
+        "k27-20260817-coke-29": 21,
+        "k27-20260827-0828-bewtr-200": 5,
+        "k27-20260827-0831-cumulative-226": 4
+      },
+      "representative_segment": "k27-20260812-dualarm-123/ep_0106@32.80-33.40",
+      "sources_sample": [
+        "k27-20260812-dualarm-123/ep_0000@24.00-28.60",
+        "k27-20260812-dualarm-123/ep_0003@17.40-19.00",
+        "k27-20260812-dualarm-123/ep_0005@19.80-22.40",
+        "k27-20260812-dualarm-123/ep_0010@5.40-7.04",
+        "k27-20260812-dualarm-123/ep_0010@17.20-20.12",
+        "k27-20260812-dualarm-123/ep_0019@16.80-19.72",
+        "k27-20260812-dualarm-123/ep_0020@21.00-23.60",
+        "k27-20260812-dualarm-123/ep_0021@17.40-19.00",
+        "k27-20260812-dualarm-123/ep_0022@17.80-20.28",
+        "k27-20260812-dualarm-123/ep_0023@14.80-16.96",
+        "k27-20260812-dualarm-123/ep_0025@18.40-20.60",
+        "k27-20260812-dualarm-123/ep_0025@20.60-22.16"
+      ],
+      "top_successors": [
+        [
+          "MP-011",
+          110
+        ],
+        [
+          "MP-002",
+          72
+        ],
+        [
+          "MP-001",
+          21
+        ],
+        [
+          "MP-007",
+          8
+        ],
+        [
+          "MP-019",
+          6
+        ]
+      ],
+      "stability": {
+        "metric": "ARI across 10 KMeans restarts",
+        "mean": 0.8594641617677004,
+        "min": 0.8145055178807138
+      },
+      "applicable_devices": [
+        "jcr-mmr-002 (K27 dual AR5, 7-DoF per arm)"
+      ],
+      "known_limits": [
+        "derived from teleop command targets, not measured joint motion",
+        "joint-space only; no task-frame or object semantics",
+        "candidate primitive, not a registered production skill"
+      ]
+    },
+    {
+      "skill_id": "MP-010",
+      "status": "candidate",
+      "cluster_method": "KMeans(k=24)",
+      "instances": 324,
+      "frequency": 0.0308,
+      "mean_duration_s": 3.856,
+      "median_duration_s": 3.8,
+      "mean_path_len": 2.363,
+      "mean_speed": 0.4045,
+      "direction_consistency": 0.6342,
+      "dominant_arm": "right",
+      "gripper_event": "open",
+      "semantic_tag": null,
+      "semantic_confidence": "none",
+      "bimanual_fraction": 0.4445,
+      "action_dims_used": 16,
+      "source_datasets": {
+        "k27-20260819-0826-cumulative-181": 66,
+        "k27-20260815-dualarm-117": 61,
+        "k27-20260827-0828-bewtr-200": 58,
+        "k27-20260812-dualarm-123": 51,
+        "k27-20260827-0831-cumulative-226": 38,
+        "k27-20260817-coke-29": 19,
+        "k27-20260818-coke-sprite-102": 19,
+        "k27-20260814-coke-17": 12
+      },
+      "representative_segment": "k27-20260827-0828-bewtr-200/ep_0151@11.00-15.32",
+      "sources_sample": [
+        "k27-20260812-dualarm-123/ep_0000@30.60-37.68",
+        "k27-20260812-dualarm-123/ep_0001@28.68-32.56",
+        "k27-20260812-dualarm-123/ep_0002@26.88-30.88",
+        "k27-20260812-dualarm-123/ep_0004@25.00-27.76",
+        "k27-20260812-dualarm-123/ep_0005@26.12-29.16",
+        "k27-20260812-dualarm-123/ep_0006@22.08-25.60",
+        "k27-20260812-dualarm-123/ep_0008@25.36-28.12",
+        "k27-20260812-dualarm-123/ep_0009@27.20-30.24",
+        "k27-20260812-dualarm-123/ep_0010@22.04-25.60",
+        "k27-20260812-dualarm-123/ep_0011@19.52-22.40",
+        "k27-20260812-dualarm-123/ep_0012@23.72-26.72",
+        "k27-20260812-dualarm-123/ep_0014@26.52-29.80"
+      ],
+      "top_successors": [
+        [
+          "MP-001",
+          123
+        ],
+        [
+          "MP-002",
+          108
+        ],
+        [
+          "MP-011",
+          22
+        ],
+        [
+          "MP-014",
+          11
+        ],
+        [
+          "MP-006",
+          7
+        ]
+      ],
+      "stability": {
+        "metric": "ARI across 10 KMeans restarts",
+        "mean": 0.8594641617677004,
+        "min": 0.8145055178807138
+      },
+      "applicable_devices": [
+        "jcr-mmr-002 (K27 dual AR5, 7-DoF per arm)"
+      ],
+      "known_limits": [
+        "derived from teleop command targets, not measured joint motion",
+        "joint-space only; no task-frame or object semantics",
+        "candidate primitive, not a registered production skill"
+      ]
+    },
+    {
+      "skill_id": "MP-011",
+      "status": "candidate",
+      "cluster_method": "KMeans(k=24)",
+      "instances": 321,
+      "frequency": 0.0305,
+      "mean_duration_s": 0.567,
+      "median_duration_s": 0.44,
+      "mean_path_len": 0.8551,
+      "mean_speed": 1.2294,
+      "direction_consistency": 0.8838,
+      "dominant_arm": "right",
+      "gripper_event": "open",
+      "semantic_tag": "release-like (gripper opens with little arm travel)",
+      "semantic_confidence": "low",
+      "bimanual_fraction": 0.2187,
+      "action_dims_used": 16,
+      "source_datasets": {
+        "k27-20260812-dualarm-123": 151,
+        "k27-20260815-dualarm-117": 117,
+        "k27-20260817-coke-29": 36,
+        "k27-20260814-coke-17": 17
+      },
+      "representative_segment": "k27-20260815-dualarm-117/ep_0039@19.48-19.92",
+      "sources_sample": [
+        "k27-20260812-dualarm-123/ep_0020@7.84-8.40",
+        "k27-20260812-dualarm-123/ep_0020@25.24-25.64",
+        "k27-20260812-dualarm-123/ep_0020@25.64-26.32",
+        "k27-20260812-dualarm-123/ep_0021@6.80-7.20",
+        "k27-20260812-dualarm-123/ep_0021@19.00-20.88",
+        "k27-20260812-dualarm-123/ep_0022@6.60-7.00",
+        "k27-20260812-dualarm-123/ep_0022@20.28-21.64",
+        "k27-20260812-dualarm-123/ep_0023@4.88-5.36",
+        "k27-20260812-dualarm-123/ep_0023@16.96-17.44",
+        "k27-20260812-dualarm-123/ep_0024@7.84-8.24",
+        "k27-20260812-dualarm-123/ep_0024@23.80-24.32",
+        "k27-20260812-dualarm-123/ep_0025@6.52-6.92"
+      ],
+      "top_successors": [
+        [
+          "MP-001",
+          107
+        ],
+        [
+          "MP-014",
+          74
+        ],
+        [
+          "MP-010",
+          53
+        ],
+        [
+          "MP-009",
+          5
+        ],
+        [
+          "MP-023",
+          3
+        ]
+      ],
+      "stability": {
+        "metric": "ARI across 10 KMeans restarts",
+        "mean": 0.8594641617677004,
+        "min": 0.8145055178807138
+      },
+      "applicable_devices": [
+        "jcr-mmr-002 (K27 dual AR5, 7-DoF per arm)"
+      ],
+      "known_limits": [
+        "derived from teleop command targets, not measured joint motion",
+        "joint-space only; no task-frame or object semantics",
+        "candidate primitive, not a registered production skill"
+      ]
+    },
+    {
+      "skill_id": "MP-012",
+      "status": "candidate",
+      "cluster_method": "KMeans(k=24)",
+      "instances": 301,
+      "frequency": 0.0286,
+      "mean_duration_s": 2.1,
+      "median_duration_s": 1.6,
+      "mean_path_len": 4.6732,
+      "mean_speed": 1.3296,
+      "direction_consistency": 0.6072,
+      "dominant_arm": "right",
+      "gripper_event": "static",
+      "semantic_tag": "free-space transport-like (no gripper event, sustained travel)",
+      "semantic_confidence": "low",
+      "bimanual_fraction": 0.8277,
+      "action_dims_used": 16,
+      "source_datasets": {
+        "k27-20260815-dualarm-117": 93,
+        "k27-20260819-0826-cumulative-181": 93,
+        "k27-20260812-dualarm-123": 61,
+        "k27-20260817-coke-29": 24,
+        "k27-20260827-0828-bewtr-200": 10,
+        "k27-20260818-coke-sprite-102": 9,
+        "k27-20260814-coke-17": 8,
+        "k27-20260827-0831-cumulative-226": 3
+      },
+      "representative_segment": "k27-20260819-0826-cumulative-181/ep_0011@12.20-14.20",
+      "sources_sample": [
+        "k27-20260812-dualarm-123/ep_0000@20.40-24.00",
+        "k27-20260812-dualarm-123/ep_0001@18.40-22.00",
+        "k27-20260812-dualarm-123/ep_0002@17.00-20.20",
+        "k27-20260812-dualarm-123/ep_0003@13.80-17.40",
+        "k27-20260812-dualarm-123/ep_0004@15.60-18.60",
+        "k27-20260812-dualarm-123/ep_0005@16.20-19.80",
+        "k27-20260812-dualarm-123/ep_0007@18.40-22.20",
+        "k27-20260812-dualarm-123/ep_0008@16.60-20.00",
+        "k27-20260812-dualarm-123/ep_0009@18.40-22.80",
+        "k27-20260812-dualarm-123/ep_0010@14.00-17.20",
+        "k27-20260812-dualarm-123/ep_0011@11.20-16.00",
+        "k27-20260812-dualarm-123/ep_0012@14.60-18.20"
+      ],
+      "top_successors": [
+        [
+          "MP-009",
+          192
+        ],
+        [
+          "MP-008",
+          26
+        ],
+        [
+          "MP-016",
+          24
+        ],
+        [
+          "MP-019",
+          19
+        ],
+        [
+          "MP-001",
+          10
+        ]
+      ],
+      "stability": {
+        "metric": "ARI across 10 KMeans restarts",
+        "mean": 0.8594641617677004,
+        "min": 0.8145055178807138
+      },
+      "applicable_devices": [
+        "jcr-mmr-002 (K27 dual AR5, 7-DoF per arm)"
+      ],
+      "known_limits": [
+        "derived from teleop command targets, not measured joint motion",
+        "joint-space only; no task-frame or object semantics",
+        "candidate primitive, not a registered production skill"
+      ]
+    },
+    {
+      "skill_id": "MP-013",
+      "status": "candidate",
+      "cluster_method": "KMeans(k=24)",
+      "instances": 291,
+      "frequency": 0.0276,
+      "mean_duration_s": 4.915,
+      "median_duration_s": 4.72,
+      "mean_path_len": 2.9573,
+      "mean_speed": 0.3601,
+      "direction_consistency": 0.6219,
+      "dominant_arm": "right",
+      "gripper_event": "open",
+      "semantic_tag": null,
+      "semantic_confidence": "none",
+      "bimanual_fraction": 0.5244,
+      "action_dims_used": 16,
+      "source_datasets": {
+        "k27-20260827-0828-bewtr-200": 104,
+        "k27-20260827-0831-cumulative-226": 101,
+        "k27-20260815-dualarm-117": 36,
+        "k27-20260818-coke-sprite-102": 28,
+        "k27-20260819-0826-cumulative-181": 14,
+        "k27-20260817-coke-29": 5,
+        "k27-20260814-coke-17": 2,
+        "k27-20260812-dualarm-123": 1
+      },
+      "representative_segment": "k27-20260827-0831-cumulative-226/ep_0153@4.40-9.36",
+      "sources_sample": [
+        "k27-20260812-dualarm-123/ep_0038@0.00-1.80",
+        "k27-20260814-coke-17/ep_0009@19.40-21.20",
+        "k27-20260814-coke-17/ep_0015@19.40-21.48",
+        "k27-20260815-dualarm-117/ep_0018@4.40-5.88",
+        "k27-20260815-dualarm-117/ep_0019@4.80-10.60",
+        "k27-20260815-dualarm-117/ep_0020@3.08-7.00",
+        "k27-20260815-dualarm-117/ep_0020@19.20-20.80",
+        "k27-20260815-dualarm-117/ep_0023@4.44-11.60",
+        "k27-20260815-dualarm-117/ep_0030@4.00-11.20",
+        "k27-20260815-dualarm-117/ep_0055@19.80-23.56",
+        "k27-20260815-dualarm-117/ep_0057@3.60-9.60",
+        "k27-20260815-dualarm-117/ep_0058@3.48-7.60"
+      ],
+      "top_successors": [
+        [
+          "MP-002",
+          174
+        ],
+        [
+          "MP-001",
+          64
+        ],
+        [
+          "MP-010",
+          19
+        ],
+        [
+          "MP-006",
+          18
+        ],
+        [
+          "MP-007",
+          4
+        ]
+      ],
+      "stability": {
+        "metric": "ARI across 10 KMeans restarts",
+        "mean": 0.8594641617677004,
+        "min": 0.8145055178807138
+      },
+      "applicable_devices": [
+        "jcr-mmr-002 (K27 dual AR5, 7-DoF per arm)"
+      ],
+      "known_limits": [
+        "derived from teleop command targets, not measured joint motion",
+        "joint-space only; no task-frame or object semantics",
+        "candidate primitive, not a registered production skill"
+      ]
+    },
+    {
+      "skill_id": "MP-014",
+      "status": "candidate",
+      "cluster_method": "KMeans(k=24)",
+      "instances": 285,
+      "frequency": 0.0271,
+      "mean_duration_s": 0.476,
+      "median_duration_s": 0.4,
+      "mean_path_len": 0.6576,
+      "mean_speed": 1.2276,
+      "direction_consistency": 0.954,
+      "dominant_arm": "both",
+      "gripper_event": "close",
+      "semantic_tag": "grasp-like (gripper closes with little arm travel)",
+      "semantic_confidence": "low",
+      "bimanual_fraction": 0.2015,
+      "action_dims_used": 16,
+      "source_datasets": {
+        "k27-20260812-dualarm-123": 131,
+        "k27-20260815-dualarm-117": 108,
+        "k27-20260817-coke-29": 30,
+        "k27-20260814-coke-17": 16
+      },
+      "representative_segment": "k27-20260812-dualarm-123/ep_0038@21.16-21.60",
+      "sources_sample": [
+        "k27-20260812-dualarm-123/ep_0020@13.60-14.00",
+        "k27-20260812-dualarm-123/ep_0020@26.32-26.80",
+        "k27-20260812-dualarm-123/ep_0020@26.80-27.60",
+        "k27-20260812-dualarm-123/ep_0021@21.68-22.08",
+        "k27-20260812-dualarm-123/ep_0022@11.36-11.76",
+        "k27-20260812-dualarm-123/ep_0022@21.64-22.04",
+        "k27-20260812-dualarm-123/ep_0023@9.16-9.64",
+        "k27-20260812-dualarm-123/ep_0023@17.92-18.36",
+        "k27-20260812-dualarm-123/ep_0024@13.36-13.80",
+        "k27-20260812-dualarm-123/ep_0024@25.04-25.44",
+        "k27-20260812-dualarm-123/ep_0025@12.24-12.64",
+        "k27-20260812-dualarm-123/ep_0025@23.12-23.52"
+      ],
+      "top_successors": [
+        [
+          "MP-021",
+          172
+        ],
+        [
+          "MP-001",
+          28
+        ],
+        [
+          "MP-008",
+          13
+        ],
+        [
+          "MP-004",
+          7
+        ],
+        [
+          "MP-023",
+          6
+        ]
+      ],
+      "stability": {
+        "metric": "ARI across 10 KMeans restarts",
+        "mean": 0.8594641617677004,
+        "min": 0.8145055178807138
+      },
+      "applicable_devices": [
+        "jcr-mmr-002 (K27 dual AR5, 7-DoF per arm)"
+      ],
+      "known_limits": [
+        "derived from teleop command targets, not measured joint motion",
+        "joint-space only; no task-frame or object semantics",
+        "candidate primitive, not a registered production skill"
+      ]
+    },
+    {
+      "skill_id": "MP-015",
+      "status": "candidate",
+      "cluster_method": "KMeans(k=24)",
+      "instances": 274,
+      "frequency": 0.026,
+      "mean_duration_s": 3.766,
+      "median_duration_s": 3.6,
+      "mean_path_len": 4.3256,
+      "mean_speed": 0.6446,
+      "direction_consistency": 0.5419,
+      "dominant_arm": "right",
+      "gripper_event": "static",
+      "semantic_tag": "free-space transport-like (no gripper event, sustained travel)",
+      "semantic_confidence": "low",
+      "bimanual_fraction": 0.7891,
+      "action_dims_used": 16,
+      "source_datasets": {
+        "k27-20260827-0831-cumulative-226": 122,
+        "k27-20260827-0828-bewtr-200": 80,
+        "k27-20260819-0826-cumulative-181": 67,
+        "k27-20260812-dualarm-123": 5
+      },
+      "representative_segment": "k27-20260827-0831-cumulative-226/ep_0055@1.40-5.00",
+      "sources_sample": [
+        "k27-20260812-dualarm-123/ep_0001@4.60-9.72",
+        "k27-20260812-dualarm-123/ep_0003@3.00-5.76",
+        "k27-20260812-dualarm-123/ep_0008@6.20-8.16",
+        "k27-20260812-dualarm-123/ep_0074@3.80-5.92",
+        "k27-20260812-dualarm-123/ep_0081@2.20-5.20",
+        "k27-20260819-0826-cumulative-181/ep_0084@1.80-6.20",
+        "k27-20260819-0826-cumulative-181/ep_0088@2.40-6.92",
+        "k27-20260819-0826-cumulative-181/ep_0095@2.00-7.00",
+        "k27-20260819-0826-cumulative-181/ep_0096@2.00-6.24",
+        "k27-20260819-0826-cumulative-181/ep_0098@2.20-6.08",
+        "k27-20260819-0826-cumulative-181/ep_0100@2.60-6.72",
+        "k27-20260819-0826-cumulative-181/ep_0101@2.20-6.52"
+      ],
+      "top_successors": [
+        [
+          "MP-001",
+          134
+        ],
+        [
+          "MP-002",
+          64
+        ],
+        [
+          "MP-010",
+          57
+        ],
+        [
+          "MP-006",
+          11
+        ],
+        [
+          "MP-013",
+          8
+        ]
+      ],
+      "stability": {
+        "metric": "ARI across 10 KMeans restarts",
+        "mean": 0.8594641617677004,
+        "min": 0.8145055178807138
+      },
+      "applicable_devices": [
+        "jcr-mmr-002 (K27 dual AR5, 7-DoF per arm)"
+      ],
+      "known_limits": [
+        "derived from teleop command targets, not measured joint motion",
+        "joint-space only; no task-frame or object semantics",
+        "candidate primitive, not a registered production skill"
+      ]
+    },
+    {
+      "skill_id": "MP-016",
+      "status": "candidate",
+      "cluster_method": "KMeans(k=24)",
+      "instances": 272,
+      "frequency": 0.0258,
+      "mean_duration_s": 1.554,
+      "median_duration_s": 1.4,
+      "mean_path_len": 4.3797,
+      "mean_speed": 1.4248,
+      "direction_consistency": 0.7519,
+      "dominant_arm": "both",
+      "gripper_event": "static",
+      "semantic_tag": "free-space transport-like (no gripper event, sustained travel)",
+      "semantic_confidence": "low",
+      "bimanual_fraction": 0.9388,
+      "action_dims_used": 16,
+      "source_datasets": {
+        "k27-20260827-0831-cumulative-226": 112,
+        "k27-20260827-0828-bewtr-200": 70,
+        "k27-20260819-0826-cumulative-181": 62,
+        "k27-20260812-dualarm-123": 21,
+        "k27-20260817-coke-29": 6,
+        "k27-20260818-coke-sprite-102": 1
+      },
+      "representative_segment": "k27-20260827-0831-cumulative-226/ep_0070@22.40-23.60",
+      "sources_sample": [
+        "k27-20260812-dualarm-123/ep_0001@22.00-25.72",
+        "k27-20260812-dualarm-123/ep_0002@22.60-24.64",
+        "k27-20260812-dualarm-123/ep_0004@18.60-20.80",
+        "k27-20260812-dualarm-123/ep_0005@22.40-24.12",
+        "k27-20260812-dualarm-123/ep_0006@17.00-20.00",
+        "k27-20260812-dualarm-123/ep_0007@22.20-25.40",
+        "k27-20260812-dualarm-123/ep_0008@20.00-23.60",
+        "k27-20260812-dualarm-123/ep_0009@22.80-25.36",
+        "k27-20260812-dualarm-123/ep_0011@16.00-18.60",
+        "k27-20260812-dualarm-123/ep_0012@18.20-21.60",
+        "k27-20260812-dualarm-123/ep_0013@21.40-24.76",
+        "k27-20260812-dualarm-123/ep_0014@20.80-23.00"
+      ],
+      "top_successors": [
+        [
+          "MP-008",
+          239
+        ],
+        [
+          "MP-002",
+          20
+        ],
+        [
+          "MP-019",
+          5
+        ],
+        [
+          "MP-022",
+          2
+        ],
+        [
+          "MP-001",
+          2
+        ]
+      ],
+      "stability": {
+        "metric": "ARI across 10 KMeans restarts",
+        "mean": 0.8594641617677004,
+        "min": 0.8145055178807138
+      },
+      "applicable_devices": [
+        "jcr-mmr-002 (K27 dual AR5, 7-DoF per arm)"
+      ],
+      "known_limits": [
+        "derived from teleop command targets, not measured joint motion",
+        "joint-space only; no task-frame or object semantics",
+        "candidate primitive, not a registered production skill"
+      ]
+    },
+    {
+      "skill_id": "MP-017",
+      "status": "candidate",
+      "cluster_method": "KMeans(k=24)",
+      "instances": 229,
+      "frequency": 0.0218,
+      "mean_duration_s": 2.833,
+      "median_duration_s": 2.8,
+      "mean_path_len": 5.2214,
+      "mean_speed": 0.8784,
+      "direction_consistency": 0.5909,
+      "dominant_arm": "both",
+      "gripper_event": "static",
+      "semantic_tag": "free-space transport-like (no gripper event, sustained travel)",
+      "semantic_confidence": "low",
+      "bimanual_fraction": 0.961,
+      "action_dims_used": 16,
+      "source_datasets": {
+        "k27-20260827-0828-bewtr-200": 106,
+        "k27-20260827-0831-cumulative-226": 100,
+        "k27-20260819-0826-cumulative-181": 18,
+        "k27-20260815-dualarm-117": 5
+      },
+      "representative_segment": "k27-20260827-0831-cumulative-226/ep_0140@1.20-3.80",
+      "sources_sample": [
+        "k27-20260815-dualarm-117/ep_0017@1.60-3.20",
+        "k27-20260815-dualarm-117/ep_0022@2.40-4.04",
+        "k27-20260815-dualarm-117/ep_0023@1.80-3.84",
+        "k27-20260815-dualarm-117/ep_0024@1.80-3.92",
+        "k27-20260815-dualarm-117/ep_0025@1.80-4.52",
+        "k27-20260819-0826-cumulative-181/ep_0081@2.00-5.20",
+        "k27-20260819-0826-cumulative-181/ep_0083@1.40-4.40",
+        "k27-20260819-0826-cumulative-181/ep_0086@1.20-4.20",
+        "k27-20260819-0826-cumulative-181/ep_0087@1.60-4.40",
+        "k27-20260819-0826-cumulative-181/ep_0090@1.80-6.56",
+        "k27-20260819-0826-cumulative-181/ep_0091@1.40-5.00",
+        "k27-20260819-0826-cumulative-181/ep_0092@1.40-4.52"
+      ],
+      "top_successors": [
+        [
+          "MP-013",
+          188
+        ],
+        [
+          "MP-001",
+          14
+        ],
+        [
+          "MP-010",
+          12
+        ],
+        [
+          "MP-002",
+          11
+        ],
+        [
+          "MP-018",
+          4
+        ]
+      ],
+      "stability": {
+        "metric": "ARI across 10 KMeans restarts",
+        "mean": 0.8594641617677004,
+        "min": 0.8145055178807138
+      },
+      "applicable_devices": [
+        "jcr-mmr-002 (K27 dual AR5, 7-DoF per arm)"
+      ],
+      "known_limits": [
+        "derived from teleop command targets, not measured joint motion",
+        "joint-space only; no task-frame or object semantics",
+        "candidate primitive, not a registered production skill"
+      ]
+    },
+    {
+      "skill_id": "MP-018",
+      "status": "candidate",
+      "cluster_method": "KMeans(k=24)",
+      "instances": 225,
+      "frequency": 0.0214,
+      "mean_duration_s": 1.985,
+      "median_duration_s": 1.8,
+      "mean_path_len": 3.8584,
+      "mean_speed": 1.113,
+      "direction_consistency": 0.7257,
+      "dominant_arm": "left",
+      "gripper_event": "open",
+      "semantic_tag": null,
+      "semantic_confidence": "none",
+      "bimanual_fraction": 0.8733,
+      "action_dims_used": 16,
+      "source_datasets": {
+        "k27-20260818-coke-sprite-102": 105,
+        "k27-20260819-0826-cumulative-181": 49,
+        "k27-20260812-dualarm-123": 23,
+        "k27-20260827-0828-bewtr-200": 17,
+        "k27-20260817-coke-29": 13,
+        "k27-20260814-coke-17": 7,
+        "k27-20260827-0831-cumulative-226": 7,
+        "k27-20260815-dualarm-117": 4
+      },
+      "representative_segment": "k27-20260818-coke-sprite-102/ep_0091@1.40-2.88",
+      "sources_sample": [
+        "k27-20260812-dualarm-123/ep_0000@4.00-9.44",
+        "k27-20260812-dualarm-123/ep_0011@2.20-5.84",
+        "k27-20260812-dualarm-123/ep_0012@3.60-6.72",
+        "k27-20260812-dualarm-123/ep_0019@2.60-6.20",
+        "k27-20260812-dualarm-123/ep_0066@4.20-9.20",
+        "k27-20260812-dualarm-123/ep_0067@3.80-7.84",
+        "k27-20260812-dualarm-123/ep_0068@3.60-6.88",
+        "k27-20260812-dualarm-123/ep_0069@2.40-5.36",
+        "k27-20260812-dualarm-123/ep_0070@2.20-5.36",
+        "k27-20260812-dualarm-123/ep_0071@3.80-7.20",
+        "k27-20260812-dualarm-123/ep_0072@3.80-6.60",
+        "k27-20260812-dualarm-123/ep_0075@4.80-8.36"
+      ],
+      "top_successors": [
+        [
+          "MP-002",
+          174
+        ],
+        [
+          "MP-006",
+          12
+        ],
+        [
+          "MP-013",
+          10
+        ],
+        [
+          "MP-019",
+          8
+        ],
+        [
+          "MP-023",
+          4
+        ]
+      ],
+      "stability": {
+        "metric": "ARI across 10 KMeans restarts",
+        "mean": 0.8594641617677004,
+        "min": 0.8145055178807138
+      },
+      "applicable_devices": [
+        "jcr-mmr-002 (K27 dual AR5, 7-DoF per arm)"
+      ],
+      "known_limits": [
+        "derived from teleop command targets, not measured joint motion",
+        "joint-space only; no task-frame or object semantics",
+        "candidate primitive, not a registered production skill"
+      ]
+    },
+    {
+      "skill_id": "MP-019",
+      "status": "candidate",
+      "cluster_method": "KMeans(k=24)",
+      "instances": 223,
+      "frequency": 0.0212,
+      "mean_duration_s": 2.381,
+      "median_duration_s": 2.32,
+      "mean_path_len": 3.2981,
+      "mean_speed": 0.8044,
+      "direction_consistency": 0.5212,
+      "dominant_arm": "left",
+      "gripper_event": "static",
+      "semantic_tag": "free-space transport-like (no gripper event, sustained travel)",
+      "semantic_confidence": "low",
+      "bimanual_fraction": 0.3689,
+      "action_dims_used": 16,
+      "source_datasets": {
+        "k27-20260827-0828-bewtr-200": 87,
+        "k27-20260827-0831-cumulative-226": 69,
+        "k27-20260818-coke-sprite-102": 35,
+        "k27-20260819-0826-cumulative-181": 17,
+        "k27-20260815-dualarm-117": 12,
+        "k27-20260814-coke-17": 2,
+        "k27-20260812-dualarm-123": 1
+      },
+      "representative_segment": "k27-20260827-0828-bewtr-200/ep_0194@19.80-22.60",
+      "sources_sample": [
+        "k27-20260812-dualarm-123/ep_0017@17.56-20.68",
+        "k27-20260814-coke-17/ep_0007@24.20-30.72",
+        "k27-20260814-coke-17/ep_0010@18.72-19.92",
+        "k27-20260815-dualarm-117/ep_0022@22.60-24.36",
+        "k27-20260815-dualarm-117/ep_0024@16.40-17.84",
+        "k27-20260815-dualarm-117/ep_0028@18.60-20.64",
+        "k27-20260815-dualarm-117/ep_0029@19.80-21.60",
+        "k27-20260815-dualarm-117/ep_0060@19.80-21.96",
+        "k27-20260815-dualarm-117/ep_0062@20.20-22.80",
+        "k27-20260815-dualarm-117/ep_0064@20.60-21.68",
+        "k27-20260815-dualarm-117/ep_0069@16.60-18.40",
+        "k27-20260815-dualarm-117/ep_0089@19.80-23.64"
+      ],
+      "top_successors": [
+        [
+          "MP-002",
+          10
+        ],
+        [
+          "MP-007",
+          3
+        ],
+        [
+          "MP-003",
+          2
+        ],
+        [
+          "MP-023",
+          1
+        ]
+      ],
+      "stability": {
+        "metric": "ARI across 10 KMeans restarts",
+        "mean": 0.8594641617677004,
+        "min": 0.8145055178807138
+      },
+      "applicable_devices": [
+        "jcr-mmr-002 (K27 dual AR5, 7-DoF per arm)"
+      ],
+      "known_limits": [
+        "derived from teleop command targets, not measured joint motion",
+        "joint-space only; no task-frame or object semantics",
+        "candidate primitive, not a registered production skill"
+      ]
+    },
+    {
+      "skill_id": "MP-020",
+      "status": "candidate",
+      "cluster_method": "KMeans(k=24)",
+      "instances": 214,
+      "frequency": 0.0203,
+      "mean_duration_s": 1.478,
+      "median_duration_s": 1.4,
+      "mean_path_len": 5.4773,
+      "mean_speed": 1.6786,
+      "direction_consistency": 0.6939,
+      "dominant_arm": "both",
+      "gripper_event": "static",
+      "semantic_tag": "free-space transport-like (no gripper event, sustained travel)",
+      "semantic_confidence": "low",
+      "bimanual_fraction": 0.968,
+      "action_dims_used": 16,
+      "source_datasets": {
+        "k27-20260827-0828-bewtr-200": 108,
+        "k27-20260827-0831-cumulative-226": 93,
+        "k27-20260819-0826-cumulative-181": 12,
+        "k27-20260815-dualarm-117": 1
+      },
+      "representative_segment": "k27-20260827-0831-cumulative-226/ep_0127@17.00-18.60",
+      "sources_sample": [
+        "k27-20260815-dualarm-117/ep_0075@17.20-19.24",
+        "k27-20260819-0826-cumulative-181/ep_0091@21.80-23.40",
+        "k27-20260819-0826-cumulative-181/ep_0097@25.40-26.60",
+        "k27-20260819-0826-cumulative-181/ep_0098@17.00-18.60",
+        "k27-20260819-0826-cumulative-181/ep_0111@17.80-18.80",
+        "k27-20260819-0826-cumulative-181/ep_0131@17.00-19.00",
+        "k27-20260819-0826-cumulative-181/ep_0132@19.80-22.00",
+        "k27-20260819-0826-cumulative-181/ep_0133@15.40-17.00",
+        "k27-20260819-0826-cumulative-181/ep_0134@16.80-18.60",
+        "k27-20260819-0826-cumulative-181/ep_0136@19.40-21.60",
+        "k27-20260819-0826-cumulative-181/ep_0137@18.00-19.80",
+        "k27-20260819-0826-cumulative-181/ep_0173@16.80-17.80"
+      ],
+      "top_successors": [
+        [
+          "MP-019",
+          139
+        ],
+        [
+          "MP-008",
+          35
+        ],
+        [
+          "MP-023",
+          35
+        ],
+        [
+          "MP-009",
+          3
+        ],
+        [
+          "MP-002",
+          1
+        ]
+      ],
+      "stability": {
+        "metric": "ARI across 10 KMeans restarts",
+        "mean": 0.8594641617677004,
+        "min": 0.8145055178807138
+      },
+      "applicable_devices": [
+        "jcr-mmr-002 (K27 dual AR5, 7-DoF per arm)"
+      ],
+      "known_limits": [
+        "derived from teleop command targets, not measured joint motion",
+        "joint-space only; no task-frame or object semantics",
+        "candidate primitive, not a registered production skill"
+      ]
+    },
+    {
+      "skill_id": "MP-021",
+      "status": "candidate",
+      "cluster_method": "KMeans(k=24)",
+      "instances": 192,
+      "frequency": 0.0182,
+      "mean_duration_s": 3.26,
+      "median_duration_s": 2.84,
+      "mean_path_len": 2.2263,
+      "mean_speed": 0.4928,
+      "direction_consistency": 0.5301,
+      "dominant_arm": "left",
+      "gripper_event": "close",
+      "semantic_tag": null,
+      "semantic_confidence": "none",
+      "bimanual_fraction": 0.3281,
+      "action_dims_used": 16,
+      "source_datasets": {
+        "k27-20260812-dualarm-123": 92,
+        "k27-20260815-dualarm-117": 61,
+        "k27-20260817-coke-29": 26,
+        "k27-20260814-coke-17": 13
+      },
+      "representative_segment": "k27-20260815-dualarm-117/ep_0043@14.68-17.00",
+      "sources_sample": [
+        "k27-20260812-dualarm-123/ep_0020@14.00-16.80",
+        "k27-20260812-dualarm-123/ep_0021@11.48-14.20",
+        "k27-20260812-dualarm-123/ep_0021@22.08-24.28",
+        "k27-20260812-dualarm-123/ep_0022@11.76-13.80",
+        "k27-20260812-dualarm-123/ep_0022@22.04-24.72",
+        "k27-20260812-dualarm-123/ep_0023@9.64-11.20",
+        "k27-20260812-dualarm-123/ep_0023@18.36-20.20",
+        "k27-20260812-dualarm-123/ep_0024@13.80-16.00",
+        "k27-20260812-dualarm-123/ep_0024@25.44-30.08",
+        "k27-20260812-dualarm-123/ep_0026@9.92-12.20",
+        "k27-20260812-dualarm-123/ep_0026@17.76-19.04",
+        "k27-20260812-dualarm-123/ep_0028@13.76-17.80"
+      ],
+      "top_successors": [
+        [
+          "MP-022",
+          47
+        ],
+        [
+          "MP-012",
+          46
+        ],
+        [
+          "MP-009",
+          12
+        ],
+        [
+          "MP-001",
+          3
+        ],
+        [
+          "MP-011",
+          3
+        ]
+      ],
+      "stability": {
+        "metric": "ARI across 10 KMeans restarts",
+        "mean": 0.8594641617677004,
+        "min": 0.8145055178807138
+      },
+      "applicable_devices": [
+        "jcr-mmr-002 (K27 dual AR5, 7-DoF per arm)"
+      ],
+      "known_limits": [
+        "derived from teleop command targets, not measured joint motion",
+        "joint-space only; no task-frame or object semantics",
+        "candidate primitive, not a registered production skill"
+      ]
+    },
+    {
+      "skill_id": "MP-022",
+      "status": "candidate",
+      "cluster_method": "KMeans(k=24)",
+      "instances": 181,
+      "frequency": 0.0172,
+      "mean_duration_s": 2.251,
+      "median_duration_s": 1.6,
+      "mean_path_len": 3.6485,
+      "mean_speed": 1.151,
+      "direction_consistency": 0.6331,
+      "dominant_arm": "left",
+      "gripper_event": "static",
+      "semantic_tag": "free-space transport-like (no gripper event, sustained travel)",
+      "semantic_confidence": "low",
+      "bimanual_fraction": 0.6512,
+      "action_dims_used": 16,
+      "source_datasets": {
+        "k27-20260818-coke-sprite-102": 89,
+        "k27-20260812-dualarm-123": 51,
+        "k27-20260827-0831-cumulative-226": 12,
+        "k27-20260815-dualarm-117": 11,
+        "k27-20260814-coke-17": 8,
+        "k27-20260817-coke-29": 5,
+        "k27-20260819-0826-cumulative-181": 3,
+        "k27-20260827-0828-bewtr-200": 2
+      },
+      "representative_segment": "k27-20260818-coke-sprite-102/ep_0069@10.80-11.80",
+      "sources_sample": [
+        "k27-20260812-dualarm-123/ep_0004@20.80-23.00",
+        "k27-20260812-dualarm-123/ep_0015@25.20-28.28",
+        "k27-20260812-dualarm-123/ep_0020@16.80-21.00",
+        "k27-20260812-dualarm-123/ep_0022@13.80-17.80",
+        "k27-20260812-dualarm-123/ep_0023@11.20-14.80",
+        "k27-20260812-dualarm-123/ep_0024@16.00-20.80",
+        "k27-20260812-dualarm-123/ep_0025@15.20-18.40",
+        "k27-20260812-dualarm-123/ep_0026@12.20-14.40",
+        "k27-20260812-dualarm-123/ep_0030@17.60-22.20",
+        "k27-20260812-dualarm-123/ep_0032@13.80-16.60",
+        "k27-20260812-dualarm-123/ep_0038@13.80-16.80",
+        "k27-20260812-dualarm-123/ep_0041@14.60-17.60"
+      ],
+      "top_successors": [
+        [
+          "MP-009",
+          66
+        ],
+        [
+          "MP-008",
+          51
+        ],
+        [
+          "MP-019",
+          35
+        ],
+        [
+          "MP-002",
+          7
+        ],
+        [
+          "MP-013",
+          5
+        ]
+      ],
+      "stability": {
+        "metric": "ARI across 10 KMeans restarts",
+        "mean": 0.8594641617677004,
+        "min": 0.8145055178807138
+      },
+      "applicable_devices": [
+        "jcr-mmr-002 (K27 dual AR5, 7-DoF per arm)"
+      ],
+      "known_limits": [
+        "derived from teleop command targets, not measured joint motion",
+        "joint-space only; no task-frame or object semantics",
+        "candidate primitive, not a registered production skill"
+      ]
+    },
+    {
+      "skill_id": "MP-023",
+      "status": "candidate",
+      "cluster_method": "KMeans(k=24)",
+      "instances": 76,
+      "frequency": 0.0072,
+      "mean_duration_s": 2.937,
+      "median_duration_s": 2.54,
+      "mean_path_len": 3.5253,
+      "mean_speed": 0.734,
+      "direction_consistency": 0.5133,
+      "dominant_arm": "left",
+      "gripper_event": "static",
+      "semantic_tag": "free-space transport-like (no gripper event, sustained travel)",
+      "semantic_confidence": "low",
+      "bimanual_fraction": 0.4066,
+      "action_dims_used": 16,
+      "source_datasets": {
+        "k27-20260827-0828-bewtr-200": 40,
+        "k27-20260819-0826-cumulative-181": 13,
+        "k27-20260815-dualarm-117": 11,
+        "k27-20260812-dualarm-123": 5,
+        "k27-20260817-coke-29": 3,
+        "k27-20260818-coke-sprite-102": 3,
+        "k27-20260827-0831-cumulative-226": 1
+      },
+      "representative_segment": "k27-20260827-0828-bewtr-200/ep_0178@18.60-21.28",
+      "sources_sample": [
+        "k27-20260812-dualarm-123/ep_0029@7.56-13.40",
+        "k27-20260812-dualarm-123/ep_0038@6.96-10.92",
+        "k27-20260812-dualarm-123/ep_0087@2.40-6.20",
+        "k27-20260812-dualarm-123/ep_0092@5.00-9.28",
+        "k27-20260812-dualarm-123/ep_0099@4.20-8.44",
+        "k27-20260815-dualarm-117/ep_0035@24.20-28.88",
+        "k27-20260815-dualarm-117/ep_0042@24.40-28.56",
+        "k27-20260815-dualarm-117/ep_0065@19.60-20.92",
+        "k27-20260815-dualarm-117/ep_0068@18.60-20.28",
+        "k27-20260815-dualarm-117/ep_0078@20.40-22.28",
+        "k27-20260815-dualarm-117/ep_0084@22.56-26.12",
+        "k27-20260815-dualarm-117/ep_0085@24.80-29.04"
+      ],
+      "top_successors": [
+        [
+          "MP-002",
+          8
+        ],
+        [
+          "MP-008",
+          2
+        ],
+        [
+          "MP-001",
+          2
+        ],
+        [
+          "MP-021",
+          1
+        ],
+        [
+          "MP-014",
+          1
+        ]
+      ],
+      "stability": {
+        "metric": "ARI across 10 KMeans restarts",
+        "mean": 0.8594641617677004,
+        "min": 0.8145055178807138
+      },
+      "applicable_devices": [
+        "jcr-mmr-002 (K27 dual AR5, 7-DoF per arm)"
+      ],
+      "known_limits": [
+        "derived from teleop command targets, not measured joint motion",
+        "joint-space only; no task-frame or object semantics",
+        "candidate primitive, not a registered production skill"
+      ]
+    },
+    {
+      "skill_id": "MP-024",
+      "status": "candidate",
+      "cluster_method": "KMeans(k=24)",
+      "instances": 45,
+      "frequency": 0.0043,
+      "mean_duration_s": 4.116,
+      "median_duration_s": 3.92,
+      "mean_path_len": 2.0561,
+      "mean_speed": 0.3192,
+      "direction_consistency": 0.3106,
+      "dominant_arm": "right",
+      "gripper_event": "static",
+      "semantic_tag": "free-space transport-like (no gripper event, sustained travel)",
+      "semantic_confidence": "low",
+      "bimanual_fraction": 0.1435,
+      "action_dims_used": 16,
+      "source_datasets": {
+        "k27-20260815-dualarm-117": 36,
+        "k27-20260814-coke-17": 4,
+        "k27-20260817-coke-29": 4,
+        "k27-20260812-dualarm-123": 1
+      },
+      "representative_segment": "k27-20260815-dualarm-117/ep_0069@21.20-25.08",
+      "sources_sample": [
+        "k27-20260812-dualarm-123/ep_0094@2.20-5.00",
+        "k27-20260814-coke-17/ep_0012@24.80-28.08",
+        "k27-20260814-coke-17/ep_0013@26.00-29.24",
+        "k27-20260814-coke-17/ep_0014@23.24-27.40",
+        "k27-20260814-coke-17/ep_0016@23.52-26.68",
+        "k27-20260815-dualarm-117/ep_0019@28.20-33.04",
+        "k27-20260815-dualarm-117/ep_0020@24.40-30.76",
+        "k27-20260815-dualarm-117/ep_0021@23.00-27.64",
+        "k27-20260815-dualarm-117/ep_0028@22.20-26.00",
+        "k27-20260815-dualarm-117/ep_0030@29.20-34.04",
+        "k27-20260815-dualarm-117/ep_0061@24.00-27.60",
+        "k27-20260815-dualarm-117/ep_0063@23.80-28.36"
+      ],
+      "top_successors": [
+        [
+          "MP-001",
+          2
+        ],
+        [
+          "MP-007",
+          1
+        ]
+      ],
+      "stability": {
+        "metric": "ARI across 10 KMeans restarts",
+        "mean": 0.8594641617677004,
+        "min": 0.8145055178807138
+      },
+      "applicable_devices": [
+        "jcr-mmr-002 (K27 dual AR5, 7-DoF per arm)"
+      ],
+      "known_limits": [
+        "derived from teleop command targets, not measured joint motion",
+        "joint-space only; no task-frame or object semantics",
+        "candidate primitive, not a registered production skill"
+      ]
+    }
+  ]
+}

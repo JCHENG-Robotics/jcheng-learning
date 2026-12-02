@@ -1,0 +1,540 @@
+{
+  "video": {
+    "files": 155,
+    "decodable_header": 155,
+    "total_bytes": 29962388078,
+    "total_hours": 19.252,
+    "by_camera": {
+      "front": {
+        "files": 58,
+        "hours": 6.417
+      },
+      "wrist_left": {
+        "files": 47,
+        "hours": 6.417
+      },
+      "wrist_right": {
+        "files": 50,
+        "hours": 6.417
+      }
+    },
+    "resolutions": [
+      [
+        640,
+        480
+      ]
+    ],
+    "codecs": [
+      "libdav1d"
+    ],
+    "fps": [
+      25.0
+    ]
+  },
+  "coverage": {
+    "k27-20260812-dualarm-123": {
+      "episodes_with_video_mapping_all_cameras": 123,
+      "episodes": 123,
+      "frames_from_video_meta": 85337
+    },
+    "k27-20260814-coke-17": {
+      "episodes_with_video_mapping_all_cameras": 17,
+      "episodes": 17,
+      "frames_from_video_meta": 12170
+    },
+    "k27-20260815-dualarm-117": {
+      "episodes_with_video_mapping_all_cameras": 117,
+      "episodes": 117,
+      "frames_from_video_meta": 79176
+    },
+    "k27-20260817-coke-29": {
+      "episodes_with_video_mapping_all_cameras": 29,
+      "episodes": 29,
+      "frames_from_video_meta": 17885
+    },
+    "k27-20260818-coke-sprite-102": {
+      "episodes_with_video_mapping_all_cameras": 102,
+      "episodes": 102,
+      "frames_from_video_meta": 52076
+    },
+    "k27-20260819-0826-cumulative-181": {
+      "episodes_with_video_mapping_all_cameras": 181,
+      "episodes": 181,
+      "frames_from_video_meta": 86972
+    },
+    "k27-20260827-0828-bewtr-200": {
+      "episodes_with_video_mapping_all_cameras": 200,
+      "episodes": 200,
+      "frames_from_video_meta": 121531
+    },
+    "k27-20260827-0831-cumulative-226": {
+      "episodes_with_video_mapping_all_cameras": 226,
+      "episodes": 226,
+      "frames_from_video_meta": 122399
+    }
+  },
+  "lerobot_loadable": true,
+  "load_audit": {
+    "datasets": [
+      {
+        "dataset": "0813-120-fix",
+        "episodes": 123,
+        "frames": 85337,
+        "fps": 25,
+        "tasks": 1,
+        "cameras": [
+          "observation.images.front",
+          "observation.images.wrist_left",
+          "observation.images.wrist_right"
+        ],
+        "last_item_shapes": {
+          "observation.state": [
+            16
+          ],
+          "action": [
+            16
+          ],
+          "source.timestamp_ms": [],
+          "source.alignment_error_ms": [
+            7
+          ],
+          "timestamp": [],
+          "frame_index": [],
+          "episode_index": [],
+          "index": [],
+          "task_index": [],
+          "observation.images.front": [
+            3,
+            480,
+            640
+          ],
+          "observation.images.wrist_left": [
+            3,
+            480,
+            640
+          ],
+          "observation.images.wrist_right": [
+            3,
+            480,
+            640
+          ]
+        },
+        "loadable": true
+      },
+      {
+        "dataset": "0813-40-raw",
+        "loadable": false,
+        "error": "[Errno 101] Network is unreachable"
+      },
+      {
+        "dataset": "0814-16",
+        "episodes": 17,
+        "frames": 12170,
+        "fps": 25,
+        "tasks": 1,
+        "cameras": [
+          "observation.images.front",
+          "observation.images.wrist_left",
+          "observation.images.wrist_right"
+        ],
+        "last_item_shapes": {
+          "observation.state": [
+            16
+          ],
+          "action": [
+            16
+          ],
+          "source.timestamp_ms": [],
+          "source.alignment_error_ms": [
+            7
+          ],
+          "timestamp": [],
+          "frame_index": [],
+          "episode_index": [],
+          "index": [],
+          "task_index": [],
+          "observation.images.front": [
+            3,
+            480,
+            640
+          ],
+          "observation.images.wrist_left": [
+            3,
+            480,
+            640
+          ],
+          "observation.images.wrist_right": [
+            3,
+            480,
+            640
+          ]
+        },
+        "loadable": true
+      },
+      {
+        "dataset": "0815",
+        "episodes": 117,
+        "frames": 79176,
+        "fps": 25,
+        "tasks": 1,
+        "cameras": [
+          "observation.images.front",
+          "observation.images.wrist_left",
+          "observation.images.wrist_right"
+        ],
+        "last_item_shapes": {
+          "observation.state": [
+            16
+          ],
+          "action": [
+            16
+          ],
+          "source.timestamp_ms": [],
+          "source.alignment_error_ms": [
+            7
+          ],
+          "timestamp": [],
+          "frame_index": [],
+          "episode_index": [],
+          "index": [],
+          "task_index": [],
+          "observation.images.front": [
+            3,
+            480,
+            640
+          ],
+          "observation.images.wrist_left": [
+            3,
+            480,
+            640
+          ],
+          "observation.images.wrist_right": [
+            3,
+            480,
+            640
+          ]
+        },
+        "loadable": true
+      },
+      {
+        "dataset": "0817",
+        "episodes": 29,
+        "frames": 17885,
+        "fps": 25,
+        "tasks": 1,
+        "cameras": [
+          "observation.images.front",
+          "observation.images.wrist_left",
+          "observation.images.wrist_right"
+        ],
+        "last_item_shapes": {
+          "observation.state": [
+            16
+          ],
+          "action": [
+            16
+          ],
+          "source.timestamp_ms": [],
+          "source.alignment_error_ms": [
+            7
+          ],
+          "timestamp": [],
+          "frame_index": [],
+          "episode_index": [],
+          "index": [],
+          "task_index": [],
+          "observation.images.front": [
+            3,
+            480,
+            640
+          ],
+          "observation.images.wrist_left": [
+            3,
+            480,
+            640
+          ],
+          "observation.images.wrist_right": [
+            3,
+            480,
+            640
+          ]
+        },
+        "loadable": true
+      },
+      {
+        "dataset": "0818",
+        "episodes": 102,
+        "frames": 52076,
+        "fps": 25,
+        "tasks": 2,
+        "cameras": [
+          "observation.images.front",
+          "observation.images.wrist_left",
+          "observation.images.wrist_right"
+        ],
+        "last_item_shapes": {
+          "observation.state": [
+            16
+          ],
+          "action": [
+            16
+          ],
+          "source.timestamp_ms": [],
+          "source.alignment_error_ms": [
+            7
+          ],
+          "timestamp": [],
+          "frame_index": [],
+          "episode_index": [],
+          "index": [],
+          "task_index": [],
+          "observation.images.front": [
+            3,
+            480,
+            640
+          ],
+          "observation.images.wrist_left": [
+            3,
+            480,
+            640
+          ],
+          "observation.images.wrist_right": [
+            3,
+            480,
+            640
+          ]
+        },
+        "loadable": true
+      },
+      {
+        "dataset": "0826",
+        "episodes": 181,
+        "frames": 86972,
+        "fps": 25,
+        "tasks": 4,
+        "cameras": [
+          "observation.images.front",
+          "observation.images.wrist_left",
+          "observation.images.wrist_right"
+        ],
+        "last_item_shapes": {
+          "observation.state": [
+            16
+          ],
+          "action": [
+            16
+          ],
+          "source.timestamp_ms": [],
+          "source.alignment_error_ms": [
+            7
+          ],
+          "timestamp": [],
+          "frame_index": [],
+          "episode_index": [],
+          "index": [],
+          "task_index": [],
+          "observation.images.front": [
+            3,
+            480,
+            640
+          ],
+          "observation.images.wrist_left": [
+            3,
+            480,
+            640
+          ],
+          "observation.images.wrist_right": [
+            3,
+            480,
+            640
+          ]
+        },
+        "loadable": true
+      },
+      {
+        "dataset": "0826-200",
+        "episodes": 200,
+        "frames": 121531,
+        "fps": 25,
+        "tasks": 1,
+        "cameras": [
+          "observation.images.front",
+          "observation.images.wrist_left",
+          "observation.images.wrist_right"
+        ],
+        "last_item_shapes": {
+          "observation.state": [
+            16
+          ],
+          "action": [
+            16
+          ],
+          "source.timestamp_ms": [],
+          "source.alignment_error_ms": [
+            7
+          ],
+          "timestamp": [],
+          "frame_index": [],
+          "episode_index": [],
+          "index": [],
+          "task_index": [],
+          "observation.images.front": [
+            3,
+            480,
+            640
+          ],
+          "observation.images.wrist_left": [
+            3,
+            480,
+            640
+          ],
+          "observation.images.wrist_right": [
+            3,
+            480,
+            640
+          ]
+        },
+        "loadable": true
+      },
+      {
+        "dataset": "0902",
+        "episodes": 226,
+        "frames": 122399,
+        "fps": 25,
+        "tasks": 3,
+        "cameras": [
+          "observation.images.front",
+          "observation.images.wrist_left",
+          "observation.images.wrist_right"
+        ],
+        "last_item_shapes": {
+          "observation.state": [
+            16
+          ],
+          "action": [
+            16
+          ],
+          "source.timestamp_ms": [],
+          "source.alignment_error_ms": [
+            7
+          ],
+          "timestamp": [],
+          "frame_index": [],
+          "episode_index": [],
+          "index": [],
+          "task_index": [],
+          "observation.images.front": [
+            3,
+            480,
+            640
+          ],
+          "observation.images.wrist_left": [
+            3,
+            480,
+            640
+          ],
+          "observation.images.wrist_right": [
+            3,
+            480,
+            640
+          ]
+        },
+        "loadable": true
+      }
+    ]
+  },
+  "truth": "commanded state; no measured joints",
+  "act": {
+    "checkpoint": "$HXM_OPERATOR_ROOT/artifacts/phase4/act-0826-40ep/checkpoints/last/pretrained_model",
+    "protocol": "ACT current observation -> current action; baselines use past actions (different information set)",
+    "truth": "offline teleop command target, not closed-loop task success",
+    "in_distribution": {
+      "dataset": "0826-200",
+      "episodes": [
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49
+      ],
+      "samples": 120,
+      "act_mae": 0.07419104874134064,
+      "act_per_joint_mae": [
+        0.05922999978065491,
+        0.04004000127315521,
+        0.04715000092983246,
+        0.10119999945163727,
+        0.05297999829053879,
+        0.03956000134348869,
+        0.0611100010573864,
+        0.0948299989104271,
+        0.07686000317335129,
+        0.11879000067710876,
+        0.1014299988746643,
+        0.08085999637842178,
+        0.07044000178575516,
+        0.13387000560760498,
+        0.0,
+        0.1087300032377243
+      ],
+      "act_left_mae": 0.057322971522808075,
+      "act_right_mae": 0.08317729085683823,
+      "act_gripper_mae": 0.10177745670080185,
+      "state_copy_mae": 0.016361337155103683,
+      "zoh_mae": 0.00254093948751688,
+      "cv_mae": 0.000953841779846698,
+      "act_beats_state_copy": false,
+      "act_beats_zoh": false,
+      "act_beats_cv": false
+    },
+    "cross_session": {
+      "dataset": "0902",
+      "episodes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "samples": 108,
+      "act_mae": 0.09407853335142136,
+      "act_per_joint_mae": [
+        0.08117999881505966,
+        0.04653000086545944,
+        0.08525999635457993,
+        0.1099499985575676,
+        0.0640299990773201,
+        0.04924999922513962,
+        0.08799000084400177,
+        0.19142000377178192,
+        0.08077999949455261,
+        0.1264200061559677,
+        0.1743900030851364,
+        0.07924000173807144,
+        0.07614000141620636,
+        0.13339999318122864,
+        0.0,
+        0.11928000301122665
+      ],
+      "act_left_mae": 0.07488370686769485,
+      "act_right_mae": 0.09576666355133057,
+      "act_gripper_mae": 0.15535195171833038,
+      "state_copy_mae": 0.014451694674789906,
+      "zoh_mae": 0.002226048381999135,
+      "cv_mae": 0.0007983063696883619,
+      "act_beats_state_copy": false,
+      "act_beats_zoh": false,
+      "act_beats_cv": false
+    }
+  }
+}
