@@ -21,6 +21,7 @@ from ..errors import DatasetError
 from ..io.hashing import read_sha256sums, root_hash, verify_sha256sums
 from ..io.image import read_rgb
 from ..io.jsonl import read_jsonl
+from ..io.paths import resolve_member, safe_component
 from ..io.yaml_io import load_yaml
 from ..native.writer import _profile_sha256
 from ..profiles import Profile, load_profile
@@ -333,9 +334,26 @@ class Validator:
         _check(self.checks, "DQ-M06", "pass", counts={"episodes": len(episodes), "frames": total})
 
     # -------------------------------------------------------------- episodes
-    def _check_episode(self, entry: dict[str, Any]) -> None:
-        episode_id = str(entry["id"])
-        directory = self.root / "episodes" / episode_id
+    def _checked_episode_dir(self, raw_id: str) -> tuple[Path, str] | None:
+        try:
+            episode_id = safe_component(raw_id, "episode id")
+            return resolve_member(self.root / "episodes", episode_id), episode_id
+        except DatasetError as exc:
+            _check(self.checks, "DQ-M02", "fail", f"episode {raw_id}: {exc}")
+            return None
+
+    def _checked_image_path(
+        self, directory: Path, path_value: str, where: str
+    ) -> Path | None:
+        try:
+            return resolve_member(directory, path_value)
+        except DatasetError as exc:
+            _check(self.checks, "DQ-M05", "fail", f"{where}: {exc}")
+            return None
+
+    def _read_episode_meta(
+        self, episode_id: str, directory: Path, entry: dict[str, Any]
+    ) -> tuple[dict[str, Any], list[dict[str, Any]]] | None:
         meta_path = directory / "meta.json"
         frames_path = directory / "frames.jsonl"
         if not meta_path.is_file() or not frames_path.is_file():
@@ -345,12 +363,12 @@ class Validator:
                 "fail",
                 f"episode {episode_id}: missing meta.json/frames.jsonl",
             )
-            return
+            return None
         try:
             meta = json.loads(meta_path.read_text(encoding="utf-8"))
         except json.JSONDecodeError as exc:
             _check(self.checks, "DQ-M02", "fail", f"{episode_id}: {exc}")
-            return
+            return None
         frames = [frame for _, frame in read_jsonl(frames_path)]
         if len(frames) != int(entry.get("frames", -1)):
             _check(
@@ -366,6 +384,18 @@ class Validator:
                 "fail",
                 f"{episode_id}: {len(frames)} frames, meta says {meta.get('frames')}",
             )
+        return meta, frames
+
+    def _check_episode(self, entry: dict[str, Any]) -> None:
+        raw_id = str(entry["id"])
+        checked = self._checked_episode_dir(raw_id)
+        if checked is None:
+            return
+        directory, episode_id = checked
+        read = self._read_episode_meta(episode_id, directory, entry)
+        if read is None:
+            return
+        meta, frames = read
         if len(frames) < 2 or len(frames) > 100000:
             _check(self.checks, "DQ-X06", "fail", f"{episode_id}: frame count {len(frames)}")
         else:
@@ -620,7 +650,9 @@ class Validator:
                 if not isinstance(path_value, str) or path_value.startswith("/"):
                     _check(self.checks, "DQ-M05", "fail", f"{where}: absolute image path")
                     continue
-                path = directory / path_value
+                path = self._checked_image_path(directory, path_value, where)
+                if path is None:
+                    continue
                 if not path.is_file():
                     _check(self.checks, "DQ-I02", "fail", f"{where}: missing {path_value}")
                     continue
@@ -682,6 +714,19 @@ class Validator:
         )
 
     # ------------------------------------------------------------ provenance
+    def _has_measurements(self) -> bool:
+        for entry in self.manifest.get("episodes", []):
+            try:
+                episode_dir = resolve_member(
+                    self.root / "episodes",
+                    safe_component(str(entry["id"]), "episode id"),
+                )
+            except DatasetError:
+                continue
+            if (episode_dir / "measurements.jsonl").is_file():
+                return True
+        return False
+
     def _check_provenance(self) -> None:
         prov = self.provenance
         source_class = self.manifest.get("source_class")
@@ -746,10 +791,7 @@ class Validator:
             _check(self.checks, "DQ-P03", "pass", counts={"entries": len(transformations)})
 
         if source_class == "own-real" and _get(self.manifest, "state", "truth_source") == "bus_read":
-            if not any(
-                (self.root / "episodes" / e["id"] / "measurements.jsonl").is_file()
-                for e in self.manifest.get("episodes", [])
-            ):
+            if not self._has_measurements():
                 _check(self.checks, "DQ-P02", "fail", "bus_read without measurements.jsonl")
 
     # ----------------------------------------------------------------- cross
