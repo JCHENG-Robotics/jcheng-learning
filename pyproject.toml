@@ -24,6 +24,9 @@ test = [
 video = [
     "av==15.1.0",
 ]
+experience = [
+    "scikit-learn==1.9.1",
+]
 lerobot = [
     "lerobot[dataset]==0.7.0",
 ]
