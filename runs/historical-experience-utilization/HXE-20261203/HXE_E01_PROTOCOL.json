@@ -1,0 +1,69 @@
+{
+  "schema": "jcheng.hxe.vision-contribution-protocol.v1",
+  "protocol_id": "HXE-E01",
+  "registered_at": "2026-12-03T07:30:00+08:00",
+  "status": "pre-registered; frozen before training",
+  "question": "Does visual input carry task-relevant information beyond the command state and action history?",
+  "data": {
+    "object_semantics": {
+      "train": "K27 0826, stratified episode split: every 4th episode of each shared class held out",
+      "in_distribution_test": "K27 0826, the held-out every-4th episodes of BE WTR/Coca-Cola/Sprite",
+      "cross_session_test": "K27 0902 episodes 0-19",
+      "labels": "task object (BE WTR / Coca-Cola / Sprite / lemon tea); lemon tea is absent from the test sessions and is excluded from the closed-set comparison",
+      "sample_scheme": "8 evenly spaced frames per episode, front camera, 64x64"
+    },
+    "action_and_events": {
+      "train": "K27 0826-200 episodes 0-179",
+      "in_distribution_test": "K27 0826-200 episodes 180-199",
+      "cross_session_test": "K27 0902 episodes 0-19",
+      "input": "front + wrist_left images at 64x64 plus current 16-D state",
+      "target": "next 8 actions (8x16)",
+      "sample_scheme": "8 evenly spaced frames per episode"
+    }
+  },
+  "conditions": [
+    "vision: images + state",
+    "no_vision: current state only",
+    "shuffled_vision: images permuted across samples + state",
+    "action_history: past 10 actions only"
+  ],
+  "models": {
+    "vision": "small CNN shared per camera, 64x64, concatenated with state, 8-step action head",
+    "no_vision": "MLP on current 16-D state",
+    "shuffled_vision": "same CNN as vision, image batch permuted",
+    "action_history": "MLP on 10x16 past actions",
+    "object_classifier": "small CNN on front 64x64, 3-class closed set"
+  },
+  "metrics": {
+    "primary": [
+      "object macro-F1 (normal vs shuffled vs majority)",
+      "action MAE at horizon 8",
+      "gripper-event macro-F1 (open/close/none from the next 8 actions)",
+      "arm-selection accuracy (which arm moves more in the next 8 frames)"
+    ],
+    "secondary": [
+      "action MAE at horizon 1",
+      "motion-direction accuracy",
+      "inference latency"
+    ],
+    "reporting": "mean and std over seeds; no single-seed claim; no task-success claim"
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "decision_rule": {
+    "vision_matters": "normal vision beats both shuffled vision and no-vision on at least one primary semantic/event metric with non-overlapping seed ranges",
+    "vision_not_established": "otherwise",
+    "never": "do not interpret offline MAE as real-robot task success"
+  },
+  "truth": "K27 state is a command cache; object labels are task strings, not measured success",
+  "amendments": [
+    {
+      "at": "2026-12-03T07:38:00+08:00",
+      "reason": "episodes 141-180 are all lemon tea, which is excluded from the closed set; a stratified every-4th-episode split preserves the three shared classes",
+      "no_model_had_been_trained": true
+    }
+  ]
+}

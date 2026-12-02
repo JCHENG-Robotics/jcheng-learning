@@ -1,0 +1,47 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><title>HXE-20261203</title>
+<style>
+:root{--bg:#0b1020;--card:#141b31;--ink:#e8edf7;--muted:#93a0bb;--good:#5fd18f;--bad:#ff7b7b;--warn:#ffc857;--accent:#6ea8fe}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{padding:34px 44px 18px;background:linear-gradient(135deg,#122048,#0b1020);border-bottom:1px solid #233052}
+h1{margin:0 0 6px;font-size:29px}h2{margin:30px 0 10px;font-size:21px;color:#cfdcff}main{padding:0 44px 60px;max-width:1400px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid #233052;border-radius:12px;padding:16px}.kpi{font-size:26px;font-weight:700;color:#fff}.muted{color:var(--muted)}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid #233052;border-radius:10px;overflow:hidden;margin:10px 0 18px}
+th,td{padding:8px 10px;border-bottom:1px solid #1e2946;text-align:left;font-size:13px}th{color:#aebde0;background:#10172b}
+figure{margin:12px 0 24px;background:var(--card);border:1px solid #233052;border-radius:12px;padding:10px}figure img{width:100%;border-radius:8px;display:block}figcaption{color:var(--muted);font-size:12px;padding-top:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:900px){.two{grid-template-columns:1fr}main,header{padding-left:18px;padding-right:18px}}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600}.ADOPT{background:#123a26;color:var(--good)}.INCUBATE{background:#3a3212;color:var(--warn)}.DEFER{background:#333;color:#ccc}.REJECT{background:#3a1a1a;color:var(--bad)}
+code{background:#0e1528;padding:1px 5px;border-radius:4px}
+</style></head><body><header><h1>Historical Experience Utilization 01</h1>
+<div class=muted>HXE-20261203 · offline · no real-robot motion · no external upload</div></header><main>
+<h2>At a glance</h2><div class=grid>
+<div class=card><div class=muted>prior PRs merged</div><div class=kpi>4 / 5</div><div class=muted>research #31 open</div></div>
+<div class=card><div class=muted>cross-dataset</div><div class=kpi>2</div><div class=muted>PiPER 51 eps · K27 181 eps</div></div>
+<div class=card><div class=muted>regression full</div><div class=kpi>32/32</div><div class=muted>nominal COMPLETED, 5.476 s</div></div>
+<div class=card><div class=muted>vision object F1</div><div class=kpi>0.557</div><div class=muted>shuffled 0.178</div></div>
+<div class=card><div class=muted>vision action h8</div><div class=kpi>0.1206</div><div class=muted>no-vision 0.0666</div></div>
+<div class=card><div class=muted>PiPER mainline</div><div class=kpi>offline</div><div class=muted>place not seated · no motion</div></div>
+</div>
+<h2>Cross-dataset pipeline</h2>
+<div class=two><figure><img src="figures/task_a_comparison.png"><figcaption>PiPER X vs K27 workload and segment counts</figcaption></figure>
+<figure><img src="figures/task_a_path.png"><figcaption>Dimensionless path amount</figcaption></figure></div>
+<table><thead><tr><th>source</th><th>eps/frames</th><th>truth</th><th>segments/ep</th><th>normalised speed p95</th></tr></thead><tbody>
+<tr><td>PiPER X</td><td>51/25541</td><td>measured</td><td>19.1</td><td>0.647</td></tr>
+<tr><td>K27 0826</td><td>181/86791</td><td>commanded</td><td>17.9</td><td>0.417</td></tr>
+</tbody></table>
+<h2>Vision ablation</h2>
+<table><thead><tr><th>condition</th><th>MAE h1</th><th>MAE h8</th><th>gripper F1</th></tr></thead><tbody><tr><td>action_history</td><td>0.0677</td><td>0.0787</td><td>0.404</td></tr><tr><td>no_vision</td><td>0.0526</td><td>0.0666</td><td>0.426</td></tr><tr><td>shuffled_vision</td><td>0.1224</td><td>0.1266</td><td>0.338</td></tr><tr><td>vision</td><td>0.1147</td><td>0.1206</td><td>0.299</td></tr></tbody></table>
+<p class=muted>Object semantics in-session: normal 0.556 vs shuffled 0.178 (majority 0.178); cross-session 0.133 = majority (no transfer). Action: vision h8 0.121 vs no-vision 0.066 and action-history 0.079; shuffled 0.127; shuffled-eval does not degrade. Vision carries product identity in-session but no usable action/gripper advantage at this scale; arm accuracy is non-informative (all right).</p>
+<div class=two><figure><img src="figures/e01_object_test.png"><figcaption>Object macro-F1, in-distribution</figcaption></figure>
+<figure><img src="figures/e01_mae_h8.png"><figcaption>Action MAE at horizon 8 by condition</figcaption></figure></div>
+<h2>Adoption</h2>
+<table><thead><tr><th>item</th><th>repo</th><th>decision</th></tr></thead><tbody><tr><td>experience pipeline (merged)</td><td>jcheng-learning</td><td><span class='badge ADOPT'>ADOPT</span></td></tr><tr><td>K27 + PiPER cross-dataset validation</td><td>jcheng-learning</td><td><span class='badge ADOPT'>ADOPT</span></td></tr><tr><td>historical regression harness</td><td>jcheng-system</td><td><span class='badge ADOPT'>ADOPT</span></td></tr><tr><td>PiPER jaw offset + mainline status</td><td>jcheng-system</td><td><span class='badge ADOPT'>ADOPT</span></td></tr><tr><td>vision contribution protocol</td><td>jcheng-learning</td><td><span class='badge INCUBATE'>INCUBATE</span></td></tr><tr><td>visual policy / ACT</td><td>jcheng-learning</td><td><span class='badge INCUBATE'>INCUBATE</span></td></tr><tr><td>candidate motion primitives</td><td>jcheng-learning</td><td><span class='badge INCUBATE'>INCUBATE</span></td></tr><tr><td>PiPER place closed loop</td><td>jcheng-system</td><td><span class='badge DEFER'>DEFER</span></td></tr><tr><td>PiPER 10-20 Hz servo</td><td>jcheng-perception</td><td><span class='badge DEFER'>DEFER</span></td></tr><tr><td>collision / AR5 calibration</td><td>jcheng-devices</td><td><span class='badge DEFER'>DEFER</span></td></tr><tr><td>raw historical replay without resampling</td><td>jcheng-system</td><td><span class='badge REJECT'>REJECT</span></td></tr><tr><td>vision superiority claim</td><td>jcheng-learning</td><td><span class='badge DEFER'>DEFER</span></td></tr></tbody></table>
+<h2>Reports</h2>
+<ul><li><a href="UTILIZATION_REPORT.md">UTILIZATION_REPORT.md</a></li>
+<li><a href="CROSS_DATASET_VALIDATION.md">CROSS_DATASET_VALIDATION.md</a></li>
+<li><a href="HISTORICAL_REGRESSION_REPORT.md">HISTORICAL_REGRESSION_REPORT.md</a></li>
+<li><a href="VISUAL_CONTRIBUTION_REPORT.md">VISUAL_CONTRIBUTION_REPORT.md</a></li>
+<li><a href="MAINLINE_READINESS.md">MAINLINE_READINESS.md</a></li>
+<li><a href="NEXT_ACTIONS.md">NEXT_ACTIONS.md</a></li></ul>
+<p class=muted>All figures/tables from real run artifacts. K27 state is a command cache; no physical accuracy or task-success claim.</p>
+</main></body></html>

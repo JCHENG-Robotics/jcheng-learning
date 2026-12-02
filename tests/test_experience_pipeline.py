@@ -34,6 +34,7 @@ def test_audit_dataset_counts_and_truth(dataset) -> None:
     assert audit["episodes"]["frames"] == 90
     assert audit["state"]["truth"] == "measured"
     assert audit["source_class"] == "synthetic"
+    assert audit["cameras"], "camera keys must come from the manifest"
     assert audit["limitations"]
 
 

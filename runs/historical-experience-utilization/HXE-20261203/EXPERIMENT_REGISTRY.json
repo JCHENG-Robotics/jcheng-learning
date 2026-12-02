@@ -1,0 +1,26 @@
+{
+  "schema": "jcheng.hxe.experiment-registry.v1",
+  "run": "HXE-20261203",
+  "experiments": [
+    {
+      "id": "HXE-A",
+      "name": "cross-dataset pipeline validation",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "HXE-B",
+      "name": "historical regression suite",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "HXE-C",
+      "name": "vision contribution",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "HXE-D",
+      "name": "PiPER mainline readiness",
+      "status": "COMPLETED"
+    }
+  ]
+}

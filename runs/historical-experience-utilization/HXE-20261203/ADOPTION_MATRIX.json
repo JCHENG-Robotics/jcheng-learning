@@ -1,0 +1,78 @@
+{
+  "schema": "jcheng.hxe.adoption-matrix.v1",
+  "run": "HXE-20261203",
+  "items": [
+    {
+      "item": "experience pipeline (merged)",
+      "repo": "jcheng-learning",
+      "decision": "ADOPT",
+      "evidence": "PR #27 merged; 213 tests; runs on K27 and PiPER unchanged"
+    },
+    {
+      "item": "K27 + PiPER cross-dataset validation",
+      "repo": "jcheng-learning",
+      "decision": "ADOPT",
+      "evidence": "51 PiPER eps/25,541 frames and 181 K27 eps audited by the same API; no schema change"
+    },
+    {
+      "item": "historical regression harness",
+      "repo": "jcheng-system",
+      "decision": "ADOPT",
+      "evidence": "PR #140; smoke/regression/full all nominal COMPLETED; not a gate"
+    },
+    {
+      "item": "PiPER jaw offset + mainline status",
+      "repo": "jcheng-system",
+      "decision": "ADOPT",
+      "evidence": "PR #141; offset test; status doc; no motion"
+    },
+    {
+      "item": "vision contribution protocol",
+      "repo": "jcheng-learning",
+      "decision": "INCUBATE",
+      "evidence": "Object semantics in-session: normal 0.556 vs shuffled 0.178 (majority 0.178); cross-session 0.133 = majority (no transfer). Action: vision h8 0.121 vs no-vision 0.066 and action-history 0.079; shuffled 0.127; shuffled-eval does not degrade. Vision carries product identity in-session but no usable action/gripper advantage at this scale; arm accuracy is non-informative (all right)."
+    },
+    {
+      "item": "visual policy / ACT",
+      "repo": "jcheng-learning",
+      "decision": "INCUBATE",
+      "evidence": "HXI-E03 3k-step ACT underfit; visual contribution not established"
+    },
+    {
+      "item": "candidate motion primitives",
+      "repo": "jcheng-learning",
+      "decision": "INCUBATE",
+      "evidence": "candidate-only; not an execution registry"
+    },
+    {
+      "item": "PiPER place closed loop",
+      "repo": "jcheng-system",
+      "decision": "DEFER",
+      "evidence": "place not seated; tray shift; slip unobserved"
+    },
+    {
+      "item": "PiPER 10-20 Hz servo",
+      "repo": "jcheng-perception",
+      "decision": "DEFER",
+      "evidence": "5 Hz fused client; 10-20 Hz blocked on state path/latency"
+    },
+    {
+      "item": "collision / AR5 calibration",
+      "repo": "jcheng-devices",
+      "decision": "DEFER",
+      "evidence": "no verified collision model; AR5 signs/zeros unverified"
+    },
+    {
+      "item": "raw historical replay without resampling",
+      "repo": "jcheng-system",
+      "decision": "REJECT",
+      "evidence": "0.08 rad rule; 88.7% episodes contain a larger 25 Hz step"
+    },
+    {
+      "item": "vision superiority claim",
+      "repo": "jcheng-learning",
+      "decision": "DEFER",
+      "evidence": "small pre-registered sample; no task-success protocol"
+    }
+  ]
+}
