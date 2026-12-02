@@ -8,6 +8,13 @@ All notable changes to this project are documented here. Format based on
 
 ### Added
 
+- Legacy K27 dual-arm import (A17, 2026-12-02): the `k27_dual_arm` 16-dim
+  profile (14 joints + two normalized grippers), `import-legacy-k27` CLI and
+  `lerobot/legacy_k27.py`. It normalises both 2026-08/09 name/layout variants
+  (`arm_left_joint_01` interleaved and `left_arm_joint_1` grouped) by semantic
+  name, declares `commanded`/`command_cache` truth, and optionally decodes the
+  three AV1 streams with duplicate-image dedup. 7 tests; real 0813 ep0 and
+  0826 ep74 slices pass validation. `docs/LEGACY-K27.md`.
 - Observation-bound refill envelope (R8b, 2026-12-02):
   `jcheng_learning.refill` adds `RefillEnvelope` (`observation_id`,
   `event_generation`, `observation_stamp_ns`, `horizon_ms`, `steps`,

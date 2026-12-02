@@ -13,6 +13,7 @@ from pathlib import Path
 
 from .errors import DatasetError, InconclusiveError, JchengError, UsageError
 from .lerobot import import_lerobot_v3
+from .lerobot.legacy_k27 import import_legacy_k27_v3
 from .lerobot.own_real import import_own_real_v3
 from .lerobot.export import export_native_dataset
 from .native.reader import NativeDatasetReader
@@ -207,6 +208,30 @@ def _cmd_import(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_import_legacy_k27(args: argparse.Namespace) -> int:
+    root, digest = import_legacy_k27_v3(
+        source=Path(args.source),
+        out=Path(args.out),
+        profile_id=args.profile,
+        dataset_id=args.dataset_id,
+        include_images=args.images,
+        dedup_images=args.dedup_images,
+        drop_startup_frames=args.drop_startup_frames,
+        episodes=args.episodes,
+        max_episodes=args.max_episodes,
+        task_override=args.task,
+        operator_session_id=args.operator_session_id,
+        authorization_ref=args.authorization_ref,
+        catalog_dataset_id=args.catalog_dataset_id,
+        license=args.license,
+        consent=args.consent,
+        created_at=args.created_at,
+    )
+    print(f"dataset: {root}")
+    print(f"root_sha256: {digest}")
+    return 0
+
+
 def _cmd_convert(args: argparse.Namespace) -> int:
     if args.to != "lerobot":
         raise UsageError("only --to lerobot is implemented")
@@ -301,6 +326,37 @@ def _build_parser() -> argparse.ArgumentParser:
     import_cmd.add_argument("--task", default=None)
     import_cmd.add_argument("--outcome", choices=["success", "failure", "unknown", "aborted"], default="unknown")
     import_cmd.set_defaults(func=_cmd_import)
+
+    legacy = subparsers.add_parser(
+        "import-legacy-k27",
+        help="import a 2026-08/09 K27 dual-arm LeRobot v3 export into the native store",
+    )
+    legacy.add_argument("source")
+    legacy.add_argument("--out", required=True)
+    legacy.add_argument("--profile", default="k27_dual_arm")
+    legacy.add_argument("--dataset-id", default=None)
+    legacy.add_argument("--images", action="store_true", help="decode the three video streams to PNG")
+    legacy.add_argument(
+        "--dedup-images",
+        action="store_true",
+        help="drop a frame when any camera repeats the previous kept image",
+    )
+    legacy.add_argument(
+        "--drop-startup-frames",
+        type=int,
+        default=0,
+        help="drop N leading frames per episode (teleop startup transients)",
+    )
+    legacy.add_argument("--episodes", default=None, help="comma list/ranges, e.g. 0,2,5-7")
+    legacy.add_argument("--max-episodes", type=int, default=None)
+    legacy.add_argument("--task", default=None)
+    legacy.add_argument("--operator-session-id", default="legacy-k27-2026-08")
+    legacy.add_argument("--authorization-ref", default="A17-olddatasets-2026-12-02")
+    legacy.add_argument("--catalog-dataset-id", default=None)
+    legacy.add_argument("--license", default="owner-authorized")
+    legacy.add_argument("--consent", default="not-recorded")
+    legacy.add_argument("--created-at", default=None)
+    legacy.set_defaults(func=_cmd_import_legacy_k27)
 
     convert = subparsers.add_parser("convert", help="export a native dataset to LeRobot v3")
     convert.add_argument("dataset")

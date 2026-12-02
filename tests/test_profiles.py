@@ -2,7 +2,7 @@ from jcheng_learning.profiles import list_profiles, load_profile
 
 
 def test_profile_set():
-    assert list_profiles() == ["armpi_ultra", "gate2_arm", "piper_x", "probe_2d", "pusht_2d", "so101_follower"]
+    assert list_profiles() == ["armpi_ultra", "gate2_arm", "k27_dual_arm", "piper_x", "probe_2d", "pusht_2d", "so101_follower"]
 
 
 def test_armpi_profile():
