@@ -13,6 +13,7 @@ from ..errors import DatasetError
 from ..io.hashing import root_hash, verify_sha256sums
 from ..io.image import read_rgb
 from ..io.jsonl import read_jsonl
+from ..io.paths import resolve_member, safe_component
 from ..io.yaml_io import load_yaml
 
 
@@ -31,7 +32,12 @@ class Episode:
             raise DatasetError(
                 f"episode {self.episode_id} frame {frame_index}: no camera {camera!r}"
             ) from exc
-        return self.directory / rel
+        if not isinstance(rel, str):
+            raise DatasetError(
+                f"episode {self.episode_id} frame {frame_index}: "
+                f"camera {camera!r} path must be a string"
+            )
+        return resolve_member(self.directory, rel)
 
     def image(self, frame_index: int, camera: str) -> np.ndarray:
         return read_rgb(self.image_path(frame_index, camera))
@@ -77,8 +83,8 @@ class NativeDatasetReader:
         if not isinstance(episodes, list) or not episodes:
             raise DatasetError("manifest has no episodes")
         for entry in episodes:
-            episode_id = str(entry["id"])
-            directory = self.root / "episodes" / episode_id
+            episode_id = safe_component(str(entry["id"]), "episode id")
+            directory = resolve_member(self.root / "episodes", episode_id)
             meta_path = directory / "meta.json"
             if not meta_path.is_file():
                 raise DatasetError(f"missing episode metadata: {meta_path}")

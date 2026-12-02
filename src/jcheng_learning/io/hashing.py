@@ -13,6 +13,7 @@ import hashlib
 from pathlib import Path
 
 from ..errors import DatasetError
+from .paths import resolve_member, validate_member_ref
 
 SUMS_NAME = "SHA256SUMS"
 _CHUNK = 1024 * 1024
@@ -70,6 +71,10 @@ def read_sha256sums(path: Path) -> dict[str, str]:
         digest, rel = parts
         if len(digest) != 64 or any(ch not in "0123456789abcdef" for ch in digest):
             raise DatasetError(f"{path.name}:{number}: invalid sha256")
+        try:
+            validate_member_ref(rel)
+        except DatasetError as exc:
+            raise DatasetError(f"{path.name}:{number}: {exc}") from exc
         if rel in result:
             raise DatasetError(f"{path.name}:{number}: duplicate path {rel}")
         result[rel] = digest
@@ -83,7 +88,11 @@ def verify_sha256sums(root: Path, *, require_complete: bool = True) -> list[str]
     problems: list[str] = []
     sums = read_sha256sums(root / SUMS_NAME)
     for rel, expected in sums.items():
-        path = root / rel
+        try:
+            path = resolve_member(root, rel)
+        except DatasetError as exc:
+            problems.append(f"invalid dataset member {rel}: {exc}")
+            continue
         if not path.is_file():
             problems.append(f"missing file: {rel}")
             continue
@@ -92,7 +101,12 @@ def verify_sha256sums(root: Path, *, require_complete: bool = True) -> list[str]
             problems.append(f"hash mismatch: {rel}")
     if require_complete:
         covered = set(sums)
-        for path in _payload_files(root):
+        try:
+            payload_files = _payload_files(root)
+        except DatasetError as exc:
+            problems.append(str(exc))
+            payload_files = []
+        for path in payload_files:
             rel = path.relative_to(root).as_posix()
             if rel not in covered:
                 problems.append(f"file not covered by {SUMS_NAME}: {rel}")
