@@ -6,8 +6,11 @@
 > M1 离线数据基础设施已完成；正式 M2 训练产出了带哈希的 SmolVLA checkpoint、
 > 权重逐位相同的 seed-0 可复现重跑，以及留出集 teacher-forced 评估。正式
 > benchmark 门禁为 `inconclusive`（suite 无阈值），因此不作策略质量声明。
-> M3 的 ROS-free 核心、`SkillIntent` 契约与 Jazzy 意图节点已完成：节点在
-> 域 42 发布有界意图，不持租约；system intake 与域 42 观测中继尚未实现。
+> `piper_x` profile 为 1.1.0，采用固件命令包络与 2026-11-30 顶视/腕部标定 id。
+> M3 的 ROS-free 核心、`SkillIntent` 映射、Jazzy 意图节点与单帧运行时适配器
+> 烟测已完成：节点在域 42 发布有界意图，不持租约；system intake 与域 42 观测
+> 中继已分别在本仓库之外的 system（mock/本机）与 perception（中继）落地，但
+> 尚未在单元上部署，节点相机 key 仍是占位名。
 > 仍然没有策略文件、没有设备访问、没有运动权限。
 > 本文为英文主文档的中文对照；如有歧义，以英文版为准。
 
