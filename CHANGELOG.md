@@ -8,6 +8,12 @@ All notable changes to this project are documented here. Format based on
 
 ### Added
 
+- `jcheng_learning.lerobot.event_stream` (D15, 2026-12-02): a ROS-free
+  canonical episode event-stream consumer ported from A16 / ERCS S1–S2.
+  Strict `+1` sequences, idempotent duplicates, `fsync`-before-ACK, atomic
+  pending/confirmed state, partial-tail repair, append-crash re-ACK, remote-ACK
+  reconciliation and Dataset-OFF journal-only mode. 14 mock-transport tests;
+  no K27 connection, no ROS, no motion authority. `docs/event-stream.md`.
 - `evidence/20261130_m3-closed-loop/`: the first mock closed loop
   (2026-11-30, L2) — sim mock plant (domain 43) → system runtime (domain 42,
   sim bridge) → this node with the formal checkpoint and `ep_0050` frames →
