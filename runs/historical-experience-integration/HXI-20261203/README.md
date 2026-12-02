@@ -23,7 +23,7 @@ robot, no DDS, no external upload.
 - `jcheng-ops` #28 — HXM review + debt candidates.
 - `jcheng-research` #31 — research report.
 - `jcheng-benchmark` #8 — K27 action-error suite proposal.
-- `jcheng-learning` — experience pipeline + this run (PR opened with this branch).
+- `jcheng-learning` #27 — experience pipeline + this run.
 
 ## Truth boundary
 
