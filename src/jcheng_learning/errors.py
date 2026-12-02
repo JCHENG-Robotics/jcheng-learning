@@ -48,3 +48,25 @@ class InferenceRefused(JchengError):
     def __init__(self, reason: str, detail: str = "") -> None:
         self.reason = reason
         super().__init__(f"{reason}: {detail}" if detail else reason)
+
+
+class EventStreamError(JchengError):
+    """A canonical episode event stream failed; fail closed."""
+
+    exit_code = 6
+
+
+class EventStreamProtocolError(EventStreamError):
+    """Sequence gap, conflicting duplicate, or malformed transport payload."""
+
+
+class EventStreamTransportError(EventStreamError):
+    """The remote stream is unreachable or rejected an operation."""
+
+
+class EventStreamEpisodeMismatch(EventStreamError):
+    """The local state or journal belongs to a different episode."""
+
+
+class EventStreamCursorError(EventStreamError):
+    """Local journal and durable state disagree beyond safe recovery."""
