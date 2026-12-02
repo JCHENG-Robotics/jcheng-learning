@@ -2,12 +2,17 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-> Status: **Experimental** as of 2026-11-30. Version 0.2.0, pin
+> Status: **Experimental** as of 2026-12-02. Version 0.2.0, pin
 > `jcheng-interfaces` v0.5.0.
 > M1 offline dataset infrastructure is complete; the formal M2 run produced a
 > hashed SmolVLA checkpoint, a seed-0 reproducibility rerun with bit-identical
 > weights and a held-out teacher-forced evaluation. The formal benchmark gate
 > is `inconclusive` (no thresholds), so no policy-quality claim is made. The
+> legacy K27 dual-arm corpus (A17) now imports through a semantic-name
+> importer (`k27_dual_arm`, 16 dims) and the K27 JSON-line event-stream
+> adapter (D15) sits behind the canonical event-stream consumer; the
+> observation-bound refill envelope (R8b) binds a proposal to an observation
+> generation. All three are offline and no robot is contacted. The
 > `piper_x` profile is 1.1.0 with the firmware command envelope and the
 > 2026-11-30 top/wrist calibration ids. The M3 ROS-free core, `SkillIntent`
 > mapping, Jazzy intent node and a one-frame runtime-adapter smoke are in

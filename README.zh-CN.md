@@ -2,10 +2,14 @@
 
 **简体中文** | [English](README.md)
 
-> 状态：**实验性**，2026-11-30。版本 0.2.0，pin `jcheng-interfaces` v0.5.0。
+> 状态：**实验性**，2026-12-02。版本 0.2.0，pin `jcheng-interfaces` v0.5.0。
 > M1 离线数据基础设施已完成；正式 M2 训练产出了带哈希的 SmolVLA checkpoint、
 > 权重逐位相同的 seed-0 可复现重跑，以及留出集 teacher-forced 评估。正式
 > benchmark 门禁为 `inconclusive`（suite 无阈值），因此不作策略质量声明。
+> 旧 K27 双臂语料（A17）现可通过语义名导入器（`k27_dual_arm`，16 维）导入；
+> K27 JSON-line 事件流适配器（D15）接在 canonical event-stream 消费端之后；
+> 观测绑定的 refill envelope（R8b）把提案绑定到 observation generation。三者
+> 均为离线能力，不接触机器人。
 > `piper_x` profile 为 1.1.0，采用固件命令包络与 2026-11-30 顶视/腕部标定 id。
 > M3 的 ROS-free 核心、`SkillIntent` 映射、Jazzy 意图节点与单帧运行时适配器
 > 烟测已完成：节点在域 42 发布有界意图，不持租约；system intake 与域 42 观测
