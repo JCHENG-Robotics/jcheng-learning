@@ -8,6 +8,13 @@ All notable changes to this project are documented here. Format based on
 
 ### Added
 
+- Observation-bound refill envelope (R8b, 2026-12-02):
+  `jcheng_learning.refill` adds `RefillEnvelope` (`observation_id`,
+  `event_generation`, `observation_stamp_ns`, `horizon_ms`, `steps`,
+  `continuous_refill`), a `RefillProducer` that increments the generation only
+  for a new observation, and `reconcile()` for the accepted-subset ACK
+  (stale generation, foreign observation, over-acceptance). 10 offline tests;
+  no model load, DDS, lease or device. `docs/refill.md`.
 - `jcheng_learning.lerobot.k27_stream.K27JsonLineClient` (D15, 2026-12-02): a
   Unix JSON-line bridge adapter for the canonical event stream
   (`enable/disable/read/ack/status`). It implements the `EventStreamClient`
