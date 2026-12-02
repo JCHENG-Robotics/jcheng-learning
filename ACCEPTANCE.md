@@ -1,6 +1,7 @@
 # Acceptance report — jcheng-learning
 
-> Status: **pass (M1 pass L1) as of 2026-11-26; M2 inconclusive as of 2026-11-30.**
+> Status: **pass (M1 pass L1) as of 2026-11-26; M2 inconclusive as of 2026-11-30;
+> M3 partial/L1 plus offline A17/D15/R8b additions as of 2026-12-02.**
 > Version: v0.2.0, pin `jcheng-interfaces` v0.5.0. Operator: JerichoCheng.
 > Reviewer: pending.
 > M1 scope: offline dataset schema, native store, validator, CLI, LeRobot v3
@@ -25,7 +26,7 @@
 | Gate | Command | Level | Result | Evidence |
 |---|---|---|---|---|
 | Repository gate | `bash scripts/check_repo_gate.sh` | L0 | pass | `evidence/20261126_m1/gate.txt` |
-| Unit/integration tests | `uv run --frozen --extra test python -m pytest -q` | L1 | pass (152 passed in the gate environment, 2026-11-30; 148 passed / 4 skipped with the test-only extra, where the optional `lerobot`/`av` are absent) | `tests/`; `docs/REGRESSION-20261127.md` |
+| Unit/integration tests | `bash scripts/check_repo_gate.sh` | L1 | pass (207 passed in the gate environment, 2026-12-02; the bare `pytest` needs the `test` extra) | `tests/`; `docs/REGRESSION-20261127.md` |
 | Isolated regression baseline | `uv sync --frozen --extra test` in a `/tmp` venv, then `python -m pytest` + gate | L0/L1 | pass (68 tests, gate OK, 2026-11-27) | `docs/REGRESSION-20261127.md`; `evidence/20261127_regression/summary.txt` |
 | Contract pin (v0.5.0) | `pytest tests/test_contract.py` | L0 | pass | `capability.yaml`; `tests/test_contract.py` |
 | M3 core/mapping tests | `pytest tests/test_m3_inference_core.py tests/test_m3_skill_intent.py` | L1 | pass (32 + 18 tests) | `tests/`; `docs/m3/00-PLAN.md`; `docs/m3/01-NODE.md` |
@@ -109,13 +110,15 @@
 
 ## 4.2 Post-M1 note
 
-M2 harness tests were added after this M1 snapshot. The suite is 152 tests as of
-2026-11-30: all 152 pass in the gate environment, and 148 pass / 4 skip when
-only the test extra is installed (the skips need the optional `lerobot`/`av`
-extras). It includes the own-real importer, the formal M2 config checks, the
-`--reuse-exports` path, the M2 diagnostics harness and the M3 core/mapping
-tests. They exercise the `jcheng-train`/`jcheng-eval` modules without torch and
-are not an M1 claim. The M1 counts above remain the 2026-11-26 snapshot.
+M2 harness tests were added after this M1 snapshot. The suite is 207 tests as of
+2026-12-02: all 207 pass in the gate environment (`check_repo_gate.sh`); the bare
+`pytest` needs the `test` extra and optional `lerobot`/`av` for the skipped
+paths. It includes the own-real importer, the formal M2 config checks, the
+`--reuse-exports` path, the M2 diagnostics harness, the M3 core/mapping tests,
+the D15 event-stream consumer/JSON-line adapter, the R8b refill envelope and the
+A17 legacy K27 importer. They exercise the `jcheng-train`/`jcheng-eval` modules
+without torch and are not an M1 claim. The M1 counts above remain the 2026-11-26
+snapshot.
 
 ## 4.3 Post-M1 note — M2 formal training (2026-11-30)
 
@@ -331,3 +334,37 @@ benchmark pass on the new holdout is still required to close M2.
 | Domain-42 relays | Implemented in `jcheng-system`/`jcheng-perception`; not deployed on the cell | The node's real inputs do not exist yet |
 | Camera-key binding | `top`/`left_wrist` are placeholders, not the cell sources | A deployment decision, not a rename |
 | Adapter output quality | One frame, one seed, one checkpoint | Not a distribution or success-rate claim |
+
+## 9. Offline data/M3 additions (2026-12-02)
+
+> Result: **pass at L1** for the new offline surfaces. They are data/transport
+> plumbing only: no model load, no DDS, no lease, no device and no robot.
+
+### 9.1 Gates
+
+| Gate | Command | Level | Result | Evidence |
+|---|---|---|---|---|
+| A17 legacy K27 import | `import-legacy-k27` on the recorded slices and the full corpus | L1 | pass — 0813 ep0 943 frames, 0826 ep74 298 frames; 978 eps / 565,253 frames into 8 native datasets, all validate | `docs/LEGACY-K27.md`; `tests/test_legacy_k27.py` |
+| D15 event stream | `pytest tests/test_event_stream.py` | L1 | pass (14 mock-transport tests: strict sequences, fsync-before-ACK, crash repair, ACK reconciliation) | `src/jcheng_learning/lerobot/event_stream.py`; `docs/event-stream.md` |
+| D15 K27 JSON-line adapter | `pytest tests/test_k27_stream.py` | L1 | pass (11 fake-bridge tests incl. recorder round-trip) | `docs/k27-stream-adapter.md` |
+| R8b refill envelope | `pytest tests/test_refill.py` | L1 | pass (10 tests: generation per observation, stale/foreign ACK, over-acceptance) | `docs/refill.md` |
+| Full suite and gate | `bash scripts/check_repo_gate.sh` | L1 | pass (207 tests, 2026-12-02) | gate output |
+
+### 9.2 Verified claims
+
+| Claim | Level | Evidence |
+|---|---|---|
+| The `k27_dual_arm` 16-dim profile imports both 2026-08/09 LeRobot v3 layouts by semantic name and records `commanded`/`command_cache` truth and source digests | L1 | `src/jcheng_learning/lerobot/legacy_k27.py`; `tests/test_legacy_k27.py` |
+| Dataset member paths and hashing are bounded; a traversal or escaping member is rejected | L1 | `src/jcheng_learning/lerobot/`; `tests/test_legacy_k27.py` |
+| The canonical event-stream consumer is idempotent, fsyncs before ACK, repairs a partial tail and reconciles a remote ACK | L1 | `src/jcheng_learning/lerobot/event_stream.py`; `tests/test_event_stream.py` |
+| The K27 JSON-line adapter implements the `EventStreamClient` seam and never connects to a robot | L1 | `src/jcheng_learning/lerobot/k27_stream.py`; `tests/test_k27_stream.py` |
+| A refill envelope binds one generation to one observation and rejects a stale or foreign ACK and over-acceptance | L1 | `src/jcheng_learning/refill.py`; `tests/test_refill.py` |
+| The acceptance status vocabulary is normalized to `pass (M1 pass L1)`; the original M1 conclusion is unchanged | L0 | `ACCEPTANCE.md` header; `CHANGELOG.md` |
+
+### 9.3 Not verified
+
+| Item | Reason | Risk |
+|---|---|---|
+| K27 Native IPC bridge | Only the JSON-line adapter exists; the vendor IPC bridge is not implemented | The legacy robot transport is not exercised |
+| Full A17 policy use | The corpus is imported and validated; no training or evaluation on it is claimed | Data availability is not a policy result |
+| Refill at runtime | Offline producer/ACK only; no DDS runtime, model or system consumer is wired | Continuous refill is not demonstrated on the cell |
