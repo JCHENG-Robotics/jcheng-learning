@@ -1007,7 +1007,11 @@ def write_registry(d):
 def write_manifest():
     entries = []
     for p in sorted(RUN.rglob("*")):
-        if p.is_file() and p.name not in ("artifacts_manifest.json",):
+        if not p.is_file() or p.name == "artifacts_manifest.json":
+            continue
+        if "__pycache__" in p.parts or p.suffix == ".pyc":
+            continue
+        if True:
             h = hashlib.sha256(p.read_bytes()).hexdigest()
             entries.append({"path": str(p.relative_to(RUN)), "bytes": p.stat().st_size, "sha256": h})
     external = []

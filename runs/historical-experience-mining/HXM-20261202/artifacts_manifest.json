@@ -403,16 +403,6 @@
       "sha256": "4154feb79435245f38d4617f4c781f95a2677de27a96063d6ac3431e79dd241c"
     },
     {
-      "path": "scripts/__pycache__/phase3_learning.cpython-312.pyc",
-      "bytes": 45275,
-      "sha256": "b3ec5fea9895d4ecc8285a7052c3dd1fccb9bafefcbb6bfd5b41415ec419b7ca"
-    },
-    {
-      "path": "scripts/__pycache__/phase6_transfer.cpython-312.pyc",
-      "bytes": 28456,
-      "sha256": "f658ce899f7e5aba25a24ea142355e5fad534871d82079af9b39cbb40a0de80b"
-    },
-    {
       "path": "scripts/build_cache.py",
       "bytes": 7323,
       "sha256": "e623a77eaa4e22fa09221468061f16d02e17c933c72468adc5534500613fb9b1"
@@ -479,8 +469,8 @@
     },
     {
       "path": "scripts/phase7_report.py",
-      "bytes": 74641,
-      "sha256": "b7750dfdf9176adcdddd6f4162d5b71b2064165cb906f782aeaccd224671445c"
+      "bytes": 74755,
+      "sha256": "f79f9b53e69ad72ca3eb66ce854d527656a0d8e5d3ae4dd9e68a1c37e717ed94"
     },
     {
       "path": "visual_recovery.json",
