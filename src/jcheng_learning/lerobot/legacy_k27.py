@@ -154,7 +154,7 @@ def import_legacy_k27_v3(
     *,
     source: Path,
     out: Path,
-    profile_id: str = "k27_dual_arm",
+    profile_id: str = "jcr-mmr-002",
     dataset_id: str | None = None,
     include_images: bool = False,
     dedup_images: bool = False,
@@ -172,9 +172,9 @@ def import_legacy_k27_v3(
     source = Path(source)
     reader = LeRobotV3Reader(source)
     profile = load_profile(profile_id)
-    if profile.id != "k27_dual_arm":
+    if profile.id != "jcr-mmr-002":
         raise DatasetError(
-            f"legacy K27 import expects the k27_dual_arm profile, got {profile.id!r}"
+            f"legacy K27 import expects the jcr-mmr-002 profile, got {profile.id!r}"
         )
     if not reader.state_names or not reader.action_names:
         raise DatasetError("source dataset has no state/action names")

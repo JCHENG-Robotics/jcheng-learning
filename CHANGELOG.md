@@ -8,7 +8,8 @@ All notable changes to this project are documented here. Format based on
 
 ### Added
 
-- Legacy K27 dual-arm import (A17, 2026-12-02): the `k27_dual_arm` 16-dim
+- Legacy K27 dual-arm import (A17, 2026-12-02): the `jcr-mmr-002` (alias
+  `k27_dual_arm`) 16-dim
   profile (14 joints + two normalized grippers), `import-legacy-k27` CLI and
   `lerobot/legacy_k27.py`. It normalises both 2026-08/09 name/layout variants
   (`arm_left_joint_01` interleaved and `left_arm_joint_1` grouped) by semantic

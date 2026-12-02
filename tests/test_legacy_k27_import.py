@@ -289,7 +289,7 @@ def test_import_normalizes_both_layouts(tmp_path, interleaved):
     reader = NativeDatasetReader(root)
     assert reader.root_hash == digest
     manifest = reader.manifest
-    assert manifest["robot"]["adapter_id"] == "k27_dual_arm"
+    assert manifest["robot"]["adapter_id"] == "jcr-mmr-002"
     assert manifest["state"]["names"] == CANONICAL
     assert manifest["action"]["names"] == CANONICAL
     assert manifest["state"]["truth"] == "commanded"

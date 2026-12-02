@@ -85,6 +85,7 @@ class Profile:
     action_spaces: tuple[Space, ...]
     cameras: tuple[Camera, ...]
     capabilities: dict[str, Any] = field(default_factory=dict)
+    legacy_aliases: tuple[str, ...] = ()
     path: Path | None = None
 
     def state_space(self, space_id: str | None = None) -> Space:
@@ -184,6 +185,14 @@ def _parse_profile(data: dict[str, Any], path: Path) -> Profile:
     profile_id = str(_require(data, "id", where))
     if not _ID_RE.match(profile_id):
         raise DatasetError(f"{where}: invalid id {profile_id!r}")
+    aliases = tuple(str(alias) for alias in data.get("legacy_aliases", []))
+    for alias in aliases:
+        if not _ID_RE.match(alias):
+            raise DatasetError(f"{where}: invalid legacy alias {alias!r}")
+    if profile_id in aliases:
+        raise DatasetError(f"{where}: an alias must not equal the profile id")
+    if len(set(aliases)) != len(aliases):
+        raise DatasetError(f"{where}: duplicate legacy aliases")
     version = str(_require(data, "version", where))
     dof = int(_require(data, "dof", where))
     if dof < 1:
@@ -266,6 +275,7 @@ def _parse_profile(data: dict[str, Any], path: Path) -> Profile:
         action_spaces=action_spaces,
         cameras=cameras,
         capabilities=dict(data.get("capabilities", {})),
+        legacy_aliases=aliases,
         path=path,
     )
 
@@ -274,9 +284,14 @@ def load_profile(profile_id: str) -> Profile:
     if not _ID_RE.match(profile_id):
         raise DatasetError(f"invalid profile id: {profile_id!r}")
     path = PROFILE_DIR / f"{profile_id}.yaml"
-    if not path.is_file():
-        raise DatasetError(f"unknown profile: {profile_id}")
-    return _parse_profile(load_yaml(path), path)
+    if path.is_file():
+        return _parse_profile(load_yaml(path), path)
+    # A legacy alias resolves to its current profile without a second file.
+    for candidate in sorted(PROFILE_DIR.glob("*.yaml")):
+        profile = _parse_profile(load_yaml(candidate), candidate)
+        if profile_id in profile.legacy_aliases:
+            return profile
+    raise DatasetError(f"unknown profile: {profile_id}")
 
 
 def list_profiles() -> list[str]:
