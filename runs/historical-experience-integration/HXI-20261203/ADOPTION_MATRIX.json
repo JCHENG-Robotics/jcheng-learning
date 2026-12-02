@@ -42,7 +42,7 @@
       "item": "ACT visual policy",
       "repo": "jcheng-learning",
       "decision": "INCUBATE",
-      "evidence": "E03 full-session run; underfit, visual contribution not established",
+      "evidence": "E03 3k-step ACT 0.063/0.060 vs state-copy 0.026/0.024; not converged; no visual win",
       "condition": "converged run + closed-loop protocol"
     },
     {

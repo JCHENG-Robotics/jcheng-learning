@@ -23,8 +23,8 @@ code{background:#0e1528;padding:1px 5px;border-radius:4px}
 <h2>At a glance</h2><div class="grid">
 <div class="card"><div class="muted">evidence checks</div><div class="kpi">12/12</div><div class="muted">independent review</div></div>
 <div class="card"><div class="muted">confirmed runtime defect</div><div class="kpi">1</div><div class="muted">F5-05 fixed in system PR #139</div></div>
-<div class="card"><div class="muted">best residual TCN (h8/h16/h32)</div><div class="kpi">0.0000</div><div class="muted">CV h8 0.01774 · no neural win</div></div>
-<div class="card"><div class="muted">ACT in-dist / cross</div><div class="kpi" style="font-size:20px">pending</div><div class="muted">underfit; no visual claim</div></div>
+<div class="card"><div class="muted">best residual TCN (h8/h16/h32)</div><div class="kpi">0.0226</div><div class="muted">CV h8 0.01774 · no neural win</div></div>
+<div class="card"><div class="muted">ACT in-dist / cross</div><div class="kpi" style="font-size:20px">0.0631 / 0.0605</div><div class="muted">underfit; no visual claim</div></div>
 <div class="card"><div class="muted">SE(3) pose success</div><div class="kpi">0.8%</div><div class="muted">position 0.77 mm · orientation 13.3°</div></div>
 <div class="card"><div class="muted">adoption</div><div class="kpi" style="font-size:18px">A 4 · I 4 · D 5 · R 3</div><div class="muted">no automatic merge</div></div>
 </div>
@@ -38,7 +38,7 @@ code{background:#0e1528;padding:1px 5px;border-radius:4px}
 
 <h2>Experiments</h2>
 <h3>E02 residual action learning</h3>
-<table><thead><tr><th>model</th><th>chunk</th><th>seeds</th><th>mean final-horizon MAE</th><th>std</th></tr></thead><tbody></tbody></table>
+<table><thead><tr><th>model</th><th>chunk</th><th>seeds</th><th>mean final-horizon MAE</th><th>std</th></tr></thead><tbody><tr><td>residual_mlp</td><td>8</td><td>3</td><td>0.02264</td><td>0.00009</td></tr><tr><td>residual_mlp</td><td>16</td><td>3</td><td>0.05125</td><td>0.00059</td></tr><tr><td>residual_mlp</td><td>32</td><td>3</td><td>0.10528</td><td>0.00193</td></tr><tr><td>residual_tcn</td><td>8</td><td>3</td><td>0.02066</td><td>0.00020</td></tr><tr><td>residual_tcn</td><td>16</td><td>3</td><td>0.04930</td><td>0.00134</td></tr><tr><td>residual_tcn</td><td>32</td><td>3</td><td>0.09855</td><td>0.00088</td></tr></tbody></table>
 <div class="two">
 <figure><img src="figures/models/learning_curves.png" alt="HXM learning curves"/><figcaption>HXM reference learning curves</figcaption></figure>
 <figure><img src="figures/models/rollout_error.png" alt="HXM rollout"/><figcaption>HXM autoregressive rollout (long-horizon instability)</figcaption></figure>

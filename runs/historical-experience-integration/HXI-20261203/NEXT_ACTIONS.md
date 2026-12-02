@@ -6,10 +6,11 @@
 3. Review/merge Learning PR (experience pipeline + run evidence).
 
 ## P1
-1. Run a converged ACT experiment (loss plateau, not a fixed step count) on the
-   full 0826-200 session, then evaluate on 180–199 and 0902.
-2. Try a constrained residual/SE(3) action model only if it beats CV at h8 with
-   the same split; otherwise stop.
+1. Run ACT to a real loss plateau on 0826-200 ep 0–179, then evaluate on
+   180–199 and 0902; the current extended run is budget-limited, not converged.
+2. The residual TCN only shows a teacher-forced h32 win (0.0986 vs CV 0.1146);
+   it loses at h8/h16 and its autoregressive rollout is worse. Do not scale the
+   model without a closed-loop protocol.
 3. Measure AR5 signs/zeros/unit and the cell/tool frame before any retarget claim.
 
 ## P2

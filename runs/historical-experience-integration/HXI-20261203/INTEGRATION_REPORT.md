@@ -68,10 +68,11 @@ preserved; see [EXPERIMENT_LEADERBOARD.md](EXPERIMENT_LEADERBOARD.md).
 
 ## 5. HXM-E03 visual policy learning
 
-Full-session ACT run (train 0826-200 ep 0–179; test 180–199; cross 0902 0–19)
-with state-only and action-history controls. ACT remains underfit at the
-available budget; visual contribution is **INCONCLUSIVE**, not a success claim.
-The no-vision controls and ACT share an episode split.
+Extended ACT run (train 0826-200 ep 0–179; test 180–199; cross 0902 0–19)
+with state-only and action-history controls; stopped at the 3,000-step checkpoint. The 3,000-step checkpoint reaches
+0.0631 in-distribution / 0.0605 cross-session, worse than state-copy
+(0.0258/0.0239), ZOH (0.0027/0.0021) and CV (0.0010/0.0009). The run is not
+converged; visual contribution is **INCONCLUSIVE**, not a success claim.
 
 ## 6. HXM-E04 cross-embodiment
 

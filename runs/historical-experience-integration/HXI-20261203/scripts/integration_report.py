@@ -65,8 +65,8 @@ def main() -> int:
         e02_rows.append([model, chunk, len(rs), *cells])
     e03_rows = []
     for name, v in (e03.get("results") or {}).items():
-        e03_rows.append([name, v["test"]["mae"], v["cross_session"]["mae"],
-                         v["test"]["mae_by_horizon"][-1], v["cross_session"]["mae_by_horizon"][-1]])
+        e03_rows.append([name, f"{v['test']['mae']:.5f}", f"{v['cross_session']['mae']:.5f}",
+                         f"{v['test']['mae_by_horizon'][-1]:.5f}", f"{v['cross_session']['mae_by_horizon'][-1]:.5f}"])
     pose = e04.get("pose_ik", {})
     adoption = [
         {"item": "historical-experience pipeline", "repo": "jcheng-learning", "decision": "ADOPT",
@@ -85,7 +85,7 @@ def main() -> int:
          "evidence": "E02: loses h8/h16; teacher-forced h32 win (0.0987 vs CV 0.1146); AR rollout worse",
          "condition": "multi-horizon/rollout only; no closed loop"},
         {"item": "ACT visual policy", "repo": "jcheng-learning", "decision": "INCUBATE",
-         "evidence": "E03 full-session run; underfit, visual contribution not established",
+         "evidence": "E03 3k-step ACT 0.063/0.060 vs state-copy 0.026/0.024; not converged; no visual win",
          "condition": "converged run + closed-loop protocol"},
         {"item": "candidate primitive library", "repo": "jcheng-learning", "decision": "INCUBATE",
          "evidence": "24 candidates, ARI 0.87; candidate-only",
@@ -137,14 +137,18 @@ horizon-specific and does not survive feedback.
 
 {table(['model', 'test MAE', 'cross-session MAE', 'test h8', 'cross h8'], e03_rows) if e03_rows else '_pending_'}
 
-ACT full-session result is recorded separately when the 12k-step run finishes.
-The no-vision controls are state-only (current command cache) and action-history.
+ACT 3,000-step: **0.0631 / 0.0605** (in-dist / cross). State-copy 0.0258/0.0239;
+ZOH 0.0027/0.0021; CV 0.0010/0.0009. No visual win; not converged.
+
+ACT full-session result is recorded in `E03_VISUAL_POLICY_REPORT.md` and
+`data/act_full_eval.json`. The no-vision controls are state-only (current command
+cache) and action-history.
 
 ## HXM-E04 SE(3) retarget
 
 | metric | value |
 |---|---|
-| median position error | {fmt(pose.get('median_pos_err_m'))} m |
+| median position error | {fmt(pose.get('median_pos_err_m', 0)*1000, 2)} mm |
 | median orientation error | {fmt(pose.get('median_rot_err_deg'), 1)} deg |
 | pose success (<5 mm, <2 deg) | {fmt(pose.get('mean_success_5mm_2deg', 0)*100, 1)}% |
 | velocity violation frames | {pose.get('velocity_violation_frames', 'n/a')} |
@@ -209,10 +213,11 @@ preserved; see [EXPERIMENT_LEADERBOARD.md](EXPERIMENT_LEADERBOARD.md).
 
 ## 5. HXM-E03 visual policy learning
 
-Full-session ACT run (train 0826-200 ep 0–179; test 180–199; cross 0902 0–19)
-with state-only and action-history controls. ACT remains underfit at the
-available budget; visual contribution is **INCONCLUSIVE**, not a success claim.
-The no-vision controls and ACT share an episode split.
+Extended ACT run (train 0826-200 ep 0–179; test 180–199; cross 0902 0–19)
+with state-only and action-history controls; stopped at the 3,000-step checkpoint. The 3,000-step checkpoint reaches
+0.0631 in-distribution / 0.0605 cross-session, worse than state-copy
+(0.0258/0.0239), ZOH (0.0027/0.0021) and CV (0.0010/0.0009). The run is not
+converged; visual contribution is **INCONCLUSIVE**, not a success claim.
 
 ## 6. HXM-E04 cross-embodiment
 

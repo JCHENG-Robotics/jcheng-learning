@@ -20,17 +20,21 @@ horizon-specific and does not survive feedback.
 
 | model | test MAE | cross-session MAE | test h8 | cross h8 |
 |---|---|---|---|---|
-| state_only_mlp | 0.030676474794745445 | 0.024339256808161736 | 0.03793000057339668 | 0.029789999127388 |
-| action_history_mlp | 0.013697601854801178 | 0.011865428648889065 | 0.01865999959409237 | 0.016209999099373817 |
+| state_only_mlp | 0.03068 | 0.02434 | 0.03793 | 0.02979 |
+| action_history_mlp | 0.01370 | 0.01187 | 0.01866 | 0.01621 |
 
-ACT full-session result is recorded separately when the 12k-step run finishes.
-The no-vision controls are state-only (current command cache) and action-history.
+ACT 3,000-step: **0.0631 / 0.0605** (in-dist / cross). State-copy 0.0258/0.0239;
+ZOH 0.0027/0.0021; CV 0.0010/0.0009. No visual win; not converged.
+
+ACT full-session result is recorded in `E03_VISUAL_POLICY_REPORT.md` and
+`data/act_full_eval.json`. The no-vision controls are state-only (current command
+cache) and action-history.
 
 ## HXM-E04 SE(3) retarget
 
 | metric | value |
 |---|---|
-| median position error | 0.001 m |
+| median position error | 0.77 mm |
 | median orientation error | 13.3 deg |
 | pose success (<5 mm, <2 deg) | 0.8% |
 | velocity violation frames | 7 |

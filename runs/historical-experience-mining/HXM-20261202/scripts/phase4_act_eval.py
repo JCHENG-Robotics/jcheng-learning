@@ -52,16 +52,14 @@ def main() -> int:
                 "observation.images.wrist_right", "observation.state"]
         errs, zoh_errs, cv_errs, state_errs = [], [], [], []
         # use episode boundaries from the flattened dataset
-        starts = {}
-        for i in range(len(ds)):
-            if i % args.stride:
-                continue
+        indices = []
+        for ep in wanted:
+            row = ds.meta.episodes[ep]
+            for i in range(int(row["dataset_from_index"]), int(row["dataset_to_index"]), args.stride):
+                indices.append(i)
+        for i in indices:
             item = ds[i]
             ep = int(item["episode_index"]); fr = int(item["frame_index"])
-            if ep not in wanted:
-                continue
-            if ep not in starts:
-                starts[ep] = i - fr
             batch = {k: item[k].unsqueeze(0).to(device) for k in keys}
             batch["task"] = [item["task"]]
             with torch.no_grad():
