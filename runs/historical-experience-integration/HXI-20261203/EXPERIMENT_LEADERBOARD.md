@@ -26,7 +26,7 @@ horizon-specific and does not survive feedback.
 ACT 3,000-step: **0.0631 / 0.0605** (in-dist / cross). State-copy 0.0258/0.0239;
 ZOH 0.0027/0.0021; CV 0.0010/0.0009. No visual win; not converged.
 
-ACT full-session result is recorded in `E03_VISUAL_POLICY_REPORT.md` and
+ACT extended result is recorded in `E03_VISUAL_POLICY_REPORT.md` and
 `data/act_full_eval.json`. The no-vision controls are state-only (current command
 cache) and action-history.
 

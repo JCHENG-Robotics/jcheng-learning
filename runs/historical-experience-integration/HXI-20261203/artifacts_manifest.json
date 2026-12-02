@@ -24,8 +24,8 @@
     },
     {
       "path": "EXPERIMENT_LEADERBOARD.md",
-      "bytes": 1884,
-      "sha256": "8388d2f07f5ef718fbce765f384a19491a639f6251f6c74251086ef652b91507"
+      "bytes": 1880,
+      "sha256": "22f5009dac008e667a680d9f09c0b19746ee940f8ce168ea382c469d8f14ca14"
     },
     {
       "path": "HXM_EVIDENCE_REVIEW.md",
@@ -269,8 +269,8 @@
     },
     {
       "path": "scripts/integration_report.py",
-      "bytes": 15096,
-      "sha256": "d1df826d8d47100bb7eaf945395fc0ccb4ba45808a76a0e40b09a1b59cdce64c"
+      "bytes": 15092,
+      "sha256": "5dfe60567692d15f6841e917ba1ebf4645a3e01ad2410a8cbb39c47c4f5d766a"
     },
     {
       "path": "scripts/review_hxm.py",
