@@ -20,3 +20,7 @@ models/
 *.db3
 *.mp4
 *.avi
+
+# HXM run plots under figures/models are action-model figures, not weights.
+!runs/historical-experience-mining/**/figures/models/
+!runs/historical-experience-mining/**/figures/models/*.png
