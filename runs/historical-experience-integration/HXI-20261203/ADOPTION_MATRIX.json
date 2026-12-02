@@ -1,0 +1,119 @@
+{
+  "schema": "jcheng.hxm.adoption-matrix.v1",
+  "run": "HXI-20261203",
+  "source_run": "HXM-20261202",
+  "items": [
+    {
+      "item": "historical-experience pipeline",
+      "repo": "jcheng-learning",
+      "decision": "ADOPT",
+      "evidence": "src/jcheng_learning/experience + 213 tests; gate pass",
+      "condition": "PR review; scikit-learn stays an optional extra"
+    },
+    {
+      "item": "K27 corpus/visual facts",
+      "repo": "jcheng-learning",
+      "decision": "ADOPT",
+      "evidence": "HXM_EVIDENCE_REVIEW.md; 978 eps / 565,253 frames / 155 videos",
+      "condition": "keep raw data local; no redistribution"
+    },
+    {
+      "item": "F5-05 terminal fix",
+      "repo": "jcheng-system",
+      "decision": "ADOPT",
+      "evidence": "PR #139; red/green test; full ROS-free suite",
+      "condition": "merge after review"
+    },
+    {
+      "item": "HXM Ops review",
+      "repo": "jcheng-ops",
+      "decision": "ADOPT",
+      "evidence": "PR #28; debt candidates, no auto-registration",
+      "condition": "owner confirms TD ids"
+    },
+    {
+      "item": "residual action model",
+      "repo": "jcheng-learning",
+      "decision": "INCUBATE",
+      "evidence": "E02 h8 TCN n/a; still behind CV",
+      "condition": "multi-horizon/rollout only; no closed loop"
+    },
+    {
+      "item": "ACT visual policy",
+      "repo": "jcheng-learning",
+      "decision": "INCUBATE",
+      "evidence": "E03 full-session run; underfit, visual contribution not established",
+      "condition": "converged run + closed-loop protocol"
+    },
+    {
+      "item": "candidate primitive library",
+      "repo": "jcheng-learning",
+      "decision": "INCUBATE",
+      "evidence": "24 candidates, ARI 0.87; candidate-only",
+      "condition": "not an executable skill registry"
+    },
+    {
+      "item": "stream resampling utility",
+      "repo": "jcheng-learning",
+      "decision": "INCUBATE",
+      "evidence": "resample_for_stream, step bound preserved",
+      "condition": "producer contract decision"
+    },
+    {
+      "item": "K27/AR5 identity and kinematics",
+      "repo": "jcheng-devices",
+      "decision": "DEFER",
+      "evidence": "model-consistent only; signs/zeros/unit unverified",
+      "condition": "measured unit"
+    },
+    {
+      "item": "SE(3)/absolute PiPER retarget",
+      "repo": "jcheng-system",
+      "decision": "DEFER",
+      "evidence": "E04 pose success 0.8%, orientation 13.3 deg",
+      "condition": "calibrated cell/tool frame + continuous IK"
+    },
+    {
+      "item": "K27 benchmark regression suite",
+      "repo": "jcheng-benchmark",
+      "decision": "DEFER",
+      "evidence": "corpus manifest + protocol proposed; no suite shipped",
+      "condition": "pre-registered suite and provenance"
+    },
+    {
+      "item": "frame idempotency/ordering contract",
+      "repo": "jcheng-interfaces",
+      "decision": "DEFER",
+      "evidence": "F5-02/F5-03; semantics undefined",
+      "condition": "contract review"
+    },
+    {
+      "item": "neural superiority over CV",
+      "repo": "jcheng-learning",
+      "decision": "REJECT",
+      "evidence": "CV h8 0.01774 vs best residual TCN 0.02054 (E02)",
+      "condition": "revisit only with a stronger representation"
+    },
+    {
+      "item": "raw 25 Hz direct replay",
+      "repo": "jcheng-system",
+      "decision": "REJECT",
+      "evidence": "F5-01; 88.7% episodes have a step >0.08 rad",
+      "condition": "none; resample/time-scale instead"
+    },
+    {
+      "item": "position-only sub-mm as pose transfer",
+      "repo": "jcheng-system",
+      "decision": "REJECT",
+      "evidence": "E04 orientation error 13.3 deg; 0.8% pose success",
+      "condition": "orientation must be evaluated"
+    },
+    {
+      "item": "SmolVLA",
+      "repo": "jcheng-learning",
+      "decision": "DEFER",
+      "evidence": "6 GB VRAM; no closed-loop task-success protocol",
+      "condition": "after ACT convergence"
+    }
+  ]
+}

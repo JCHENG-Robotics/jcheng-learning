@@ -1,0 +1,277 @@
+{
+  "schema": "jcheng.hxm.cross-embodiment-se3.v1",
+  "truth": "URDF model poses; K27 signs/zeros and AR5 identity unverified; no real robot",
+  "base_frame": {
+    "hypothesis": "yaw 90 deg",
+    "source": "fitted on one calibration episode",
+    "calibrated": false
+  },
+  "pose_ik": {
+    "base_transform_deg": 90,
+    "calibration_position_error_m": 0.000719648161619939,
+    "heldout": [
+      {
+        "episode": "ep_0001",
+        "frames": 109,
+        "pos_err_m_p50": 0.001221227930059575,
+        "pos_err_m_p95": 0.001900856313215854,
+        "rot_err_deg_p50": 10.754411783776488,
+        "rot_err_deg_p95": 15.941040673093575,
+        "pose_success_5mm_2deg": 0.0,
+        "max_step_rad": 2.8799999999999994,
+        "velocity_violation_frames": 2
+      },
+      {
+        "episode": "ep_0002",
+        "frames": 116,
+        "pos_err_m_p50": 0.0004624424948494809,
+        "pos_err_m_p95": 0.0015188018018074604,
+        "rot_err_deg_p50": 9.334178792213681,
+        "rot_err_deg_p95": 14.239829621514124,
+        "pose_success_5mm_2deg": 0.034482758620689655,
+        "max_step_rad": 2.8799999999999994,
+        "velocity_violation_frames": 1
+      },
+      {
+        "episode": "ep_0003",
+        "frames": 124,
+        "pos_err_m_p50": 0.0004757254361945363,
+        "pos_err_m_p95": 0.0011586762665666535,
+        "rot_err_deg_p50": 12.272007875443043,
+        "rot_err_deg_p95": 14.984648492145121,
+        "pose_success_5mm_2deg": 0.0,
+        "max_step_rad": 2.8799999999999994,
+        "velocity_violation_frames": 1
+      },
+      {
+        "episode": "ep_0004",
+        "frames": 136,
+        "pos_err_m_p50": 0.0007581714064247198,
+        "pos_err_m_p95": 0.002772586279457004,
+        "rot_err_deg_p50": 14.689362099735533,
+        "rot_err_deg_p95": 18.091003666333968,
+        "pose_success_5mm_2deg": 0.014705882352941176,
+        "max_step_rad": 2.8799999999994785,
+        "velocity_violation_frames": 1
+      },
+      {
+        "episode": "ep_0005",
+        "frames": 136,
+        "pos_err_m_p50": 0.0007778428982245203,
+        "pos_err_m_p95": 0.0020583569453847066,
+        "rot_err_deg_p50": 14.309034326877498,
+        "rot_err_deg_p95": 19.317686265867792,
+        "pose_success_5mm_2deg": 0.0,
+        "max_step_rad": 2.8799999999999994,
+        "velocity_violation_frames": 1
+      },
+      {
+        "episode": "ep_0006",
+        "frames": 153,
+        "pos_err_m_p50": 0.001872191154515704,
+        "pos_err_m_p95": 0.0032665025060360873,
+        "rot_err_deg_p50": 17.432269710828475,
+        "rot_err_deg_p95": 23.8806287808688,
+        "pose_success_5mm_2deg": 0.0,
+        "max_step_rad": 2.8799999999999994,
+        "velocity_violation_frames": 1
+      }
+    ],
+    "median_pos_err_m": 0.0007680071523246201,
+    "median_rot_err_deg": 13.29052110116027,
+    "mean_success_5mm_2deg": 0.008198106828938472,
+    "velocity_violation_frames": 7
+  },
+  "orientation_variation": {
+    "samples": 109,
+    "variation_deg_p50": 97.08764852158224,
+    "variation_deg_p95": 99.48044395760243,
+    "variation_deg_max": 105.32070831446357
+  },
+  "bimanual_relative_pose": {
+    "samples": 1238,
+    "distance_m_p50": 0.7305069444503227,
+    "distance_m_p95": 1.3512728454362921,
+    "relative_angle_deg_p50": 178.0941149587168,
+    "relative_angle_deg_p95": 179.83251800043075
+  },
+  "single_arm_subskills": [
+    {
+      "skill_id": "MP-001",
+      "arm": "right",
+      "single_arm_subskill": true,
+      "target": "PiPER X / AR5R",
+      "transfer_status": "model-only"
+    },
+    {
+      "skill_id": "MP-002",
+      "arm": "left",
+      "single_arm_subskill": true,
+      "target": "AR5L",
+      "transfer_status": "blocked"
+    },
+    {
+      "skill_id": "MP-003",
+      "arm": "right",
+      "single_arm_subskill": true,
+      "target": "PiPER X / AR5R",
+      "transfer_status": "model-only"
+    },
+    {
+      "skill_id": "MP-004",
+      "arm": "both",
+      "single_arm_subskill": false,
+      "target": "dual-arm only",
+      "transfer_status": "blocked"
+    },
+    {
+      "skill_id": "MP-005",
+      "arm": "right",
+      "single_arm_subskill": true,
+      "target": "PiPER X / AR5R",
+      "transfer_status": "model-only"
+    },
+    {
+      "skill_id": "MP-006",
+      "arm": "right",
+      "single_arm_subskill": true,
+      "target": "PiPER X / AR5R",
+      "transfer_status": "model-only"
+    },
+    {
+      "skill_id": "MP-007",
+      "arm": "both",
+      "single_arm_subskill": false,
+      "target": "dual-arm only",
+      "transfer_status": "blocked"
+    },
+    {
+      "skill_id": "MP-008",
+      "arm": "left",
+      "single_arm_subskill": true,
+      "target": "AR5L",
+      "transfer_status": "blocked"
+    },
+    {
+      "skill_id": "MP-009",
+      "arm": "both",
+      "single_arm_subskill": false,
+      "target": "dual-arm only",
+      "transfer_status": "blocked"
+    },
+    {
+      "skill_id": "MP-010",
+      "arm": "right",
+      "single_arm_subskill": true,
+      "target": "PiPER X / AR5R",
+      "transfer_status": "model-only"
+    },
+    {
+      "skill_id": "MP-011",
+      "arm": "right",
+      "single_arm_subskill": true,
+      "target": "PiPER X / AR5R",
+      "transfer_status": "model-only"
+    },
+    {
+      "skill_id": "MP-012",
+      "arm": "right",
+      "single_arm_subskill": true,
+      "target": "PiPER X / AR5R",
+      "transfer_status": "model-only"
+    },
+    {
+      "skill_id": "MP-013",
+      "arm": "right",
+      "single_arm_subskill": true,
+      "target": "PiPER X / AR5R",
+      "transfer_status": "model-only"
+    },
+    {
+      "skill_id": "MP-014",
+      "arm": "both",
+      "single_arm_subskill": false,
+      "target": "dual-arm only",
+      "transfer_status": "blocked"
+    },
+    {
+      "skill_id": "MP-015",
+      "arm": "right",
+      "single_arm_subskill": true,
+      "target": "PiPER X / AR5R",
+      "transfer_status": "model-only"
+    },
+    {
+      "skill_id": "MP-016",
+      "arm": "both",
+      "single_arm_subskill": false,
+      "target": "dual-arm only",
+      "transfer_status": "blocked"
+    },
+    {
+      "skill_id": "MP-017",
+      "arm": "both",
+      "single_arm_subskill": false,
+      "target": "dual-arm only",
+      "transfer_status": "blocked"
+    },
+    {
+      "skill_id": "MP-018",
+      "arm": "left",
+      "single_arm_subskill": true,
+      "target": "AR5L",
+      "transfer_status": "blocked"
+    },
+    {
+      "skill_id": "MP-019",
+      "arm": "left",
+      "single_arm_subskill": true,
+      "target": "AR5L",
+      "transfer_status": "blocked"
+    },
+    {
+      "skill_id": "MP-020",
+      "arm": "both",
+      "single_arm_subskill": false,
+      "target": "dual-arm only",
+      "transfer_status": "blocked"
+    },
+    {
+      "skill_id": "MP-021",
+      "arm": "left",
+      "single_arm_subskill": true,
+      "target": "AR5L",
+      "transfer_status": "blocked"
+    },
+    {
+      "skill_id": "MP-022",
+      "arm": "left",
+      "single_arm_subskill": true,
+      "target": "AR5L",
+      "transfer_status": "blocked"
+    },
+    {
+      "skill_id": "MP-023",
+      "arm": "left",
+      "single_arm_subskill": true,
+      "target": "AR5L",
+      "transfer_status": "blocked"
+    },
+    {
+      "skill_id": "MP-024",
+      "arm": "right",
+      "single_arm_subskill": true,
+      "target": "PiPER X / AR5R",
+      "transfer_status": "model-only"
+    }
+  ],
+  "collision": {
+    "status": "BLOCKED",
+    "reason": "URDF collision meshes were not loaded into a verified collision checker; no sphere proxy is claimed",
+    "self_collision_evaluated": false,
+    "environment_collision_evaluated": false
+  },
+  "workspace": {
+    "covered_by_pose_ik": 0.008198106828938472
+  }
+}

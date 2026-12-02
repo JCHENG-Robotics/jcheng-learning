@@ -1,0 +1,78 @@
+{
+  "schema": "jcheng.hxm.remediation-registry.v1",
+  "run": "HXI-20261203",
+  "source_run": "HXM-20261202",
+  "items": [
+    {
+      "id": "HXM-RE-01",
+      "finding": "F5-05",
+      "classification": "software_defect",
+      "confirmed": true,
+      "summary": "A RATE_LIMITED stream frame returned REJECTED without clearing the active motion; finish() could report COMPLETED after a dropped frame.",
+      "reproduction": "tests/test_stream_rate_limit_terminal.py (red on origin/main, green with the fix)",
+      "remediation": {
+        "repo": "jcheng-system",
+        "branch": "fix/stream-rate-limit-terminal-20261203",
+        "commit": "14bb129",
+        "pr": "https://github.com/JCHENG-Robotics/jcheng-system/pull/139"
+      },
+      "status": "Verification",
+      "safety_threshold_changed": false,
+      "next": "Independent review and merge by the owner; then re-run the scan/regression."
+    },
+    {
+      "id": "HXM-RE-02",
+      "finding": "F5-04",
+      "classification": "interface_semantics_documentation",
+      "confirmed": false,
+      "summary": "MotionArbiter defaults to 20 commands/s; 25 Hz teleop and 100 Hz interpolation exceed it. The cap is not stated in the streaming contract.",
+      "status": "Needs Review",
+      "owner": ["jcheng-system", "jcheng-interfaces"],
+      "next": "Decide whether the cap is a reviewed profile setting; document producer pacing <=19 Hz or the chosen limit."
+    },
+    {
+      "id": "HXM-RE-03",
+      "finding": "F5-02",
+      "classification": "interface_semantics_unclear",
+      "confirmed": false,
+      "summary": "stream() has no frame-level idempotency admission; start() does.",
+      "status": "Needs Review",
+      "owner": ["jcheng-interfaces", "jcheng-system"],
+      "next": "Define whether frames carry idempotency keys or sequence identity; do not change semantics unilaterally."
+    },
+    {
+      "id": "HXM-RE-04",
+      "finding": "F5-03",
+      "classification": "interface_semantics_unclear",
+      "confirmed": false,
+      "summary": "stream() enforces per-step distance/rate but not monotonic frame order.",
+      "status": "Needs Review",
+      "owner": ["jcheng-interfaces", "jcheng-system"],
+      "next": "Define the sequence owner; the C++ executor/session may already own it."
+    },
+    {
+      "id": "HXM-RE-05",
+      "finding": "F5-01",
+      "classification": "data_execution_protocol_incompatibility",
+      "confirmed": false,
+      "summary": "Raw 25 Hz teleop frames exceed the 0.08 rad start-distance rule; 88.7% of episodes contain at least one such step.",
+      "status": "Planned",
+      "owner": ["jcheng-learning", "jcheng-system"],
+      "next": "Use jcheng_learning.experience.resample_for_stream; keep the 0.08 rad rule unchanged."
+    },
+    {
+      "id": "HXM-RE-06",
+      "finding": "F5-06",
+      "classification": "evidence_packaging_defect",
+      "confirmed": true,
+      "summary": "The committed artifact manifest referenced three action-model figures ignored by the broad models/ rule, and included __pycache__ entries.",
+      "remediation": {
+        "repo": "jcheng-learning",
+        "commit": "6d8551a",
+        "branch": "research/historical-experience-mining-20261202"
+      },
+      "status": "Verification",
+      "next": "Manifest hash check passes after regeneration."
+    }
+  ]
+}
