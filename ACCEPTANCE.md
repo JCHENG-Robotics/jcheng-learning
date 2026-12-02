@@ -1,6 +1,6 @@
 # Acceptance report — jcheng-learning
 
-> Status: **M1 pass (L1) as of 2026-11-26; M2 inconclusive as of 2026-11-30.**
+> Status: **pass (M1 pass L1) as of 2026-11-26; M2 inconclusive as of 2026-11-30.**
 > Version: v0.2.0, pin `jcheng-interfaces` v0.5.0. Operator: JerichoCheng.
 > Reviewer: pending.
 > M1 scope: offline dataset schema, native store, validator, CLI, LeRobot v3
