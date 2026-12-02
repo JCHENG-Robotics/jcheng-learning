@@ -1,0 +1,100 @@
+{
+  "hypothesis": "the Phase 6 IK failure is dominated by a base-frame convention mismatch",
+  "method": "search 8 yaw/flip transforms on one calibration episode; evaluate on 6 held-out episodes",
+  "search": [
+    {
+      "transform": "yaw180_flipy",
+      "median_err_m": 6.069123809865012e-05,
+      "p95_err_m": 0.000258543887365896
+    },
+    {
+      "transform": "yaw180",
+      "median_err_m": 6.069124229529582e-05,
+      "p95_err_m": 0.00025854392062941685
+    },
+    {
+      "transform": "yaw270_flipy",
+      "median_err_m": 7.914785983542615e-05,
+      "p95_err_m": 0.00032460742260660344
+    },
+    {
+      "transform": "yaw90",
+      "median_err_m": 7.914786385497785e-05,
+      "p95_err_m": 0.0003246073821436321
+    },
+    {
+      "transform": "yaw0_flipy",
+      "median_err_m": 0.1377891070135781,
+      "p95_err_m": 0.2587356698045998
+    },
+    {
+      "transform": "yaw0",
+      "median_err_m": 0.1377891150755098,
+      "p95_err_m": 0.2587356626086046
+    },
+    {
+      "transform": "yaw270",
+      "median_err_m": 0.1763975843942314,
+      "p95_err_m": 0.21191381318711267
+    },
+    {
+      "transform": "yaw90_flipy",
+      "median_err_m": 0.17639761087642447,
+      "p95_err_m": 0.21191390571603086
+    }
+  ],
+  "best_transform": "yaw180_flipy",
+  "heldout": [
+    {
+      "episode": "ep_0001",
+      "frames": 109,
+      "identity_median_m": 0.133399427781107,
+      "aligned_median_m": 3.824633668879689e-05,
+      "aligned_p95_m": 0.00022817226420398788,
+      "aligned_lt_5mm_frac": 1.0
+    },
+    {
+      "episode": "ep_0002",
+      "frames": 116,
+      "identity_median_m": 0.23831699192013217,
+      "aligned_median_m": 2.1249774221541457e-05,
+      "aligned_p95_m": 0.0002657849336161288,
+      "aligned_lt_5mm_frac": 1.0
+    },
+    {
+      "episode": "ep_0003",
+      "frames": 124,
+      "identity_median_m": 0.24202000391047068,
+      "aligned_median_m": 2.3643072804959907e-05,
+      "aligned_p95_m": 0.00016542713239587332,
+      "aligned_lt_5mm_frac": 1.0
+    },
+    {
+      "episode": "ep_0004",
+      "frames": 136,
+      "identity_median_m": 0.21759578007341532,
+      "aligned_median_m": 2.901186716845045e-05,
+      "aligned_p95_m": 0.00015113828078553479,
+      "aligned_lt_5mm_frac": 1.0
+    },
+    {
+      "episode": "ep_0005",
+      "frames": 136,
+      "identity_median_m": 0.22248557089816487,
+      "aligned_median_m": 2.9526769127989733e-05,
+      "aligned_p95_m": 0.00016819647533387265,
+      "aligned_lt_5mm_frac": 1.0
+    },
+    {
+      "episode": "ep_0006",
+      "frames": 153,
+      "identity_median_m": 0.2394758844110899,
+      "aligned_median_m": 2.550684451932038e-05,
+      "aligned_p95_m": 0.00013695785671166783,
+      "aligned_lt_5mm_frac": 1.0
+    }
+  ],
+  "median_identity_m": 0.2304012814091485,
+  "median_aligned_m": 2.7259355843885416e-05,
+  "verdict": "improved but not a calibrated transfer; absolute pose and orientation remain unverified"
+}

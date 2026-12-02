@@ -24,7 +24,13 @@ semantic name and writes the native `jcheng.dataset.v1` store.
 
 ## Profile
 
-`src/jcheng_learning/profiles/k27_dual_arm.yaml`
+`src/jcheng_learning/profiles/jcr-mmr-002.yaml`
+
+- Ecosystem identity: **`jcr-mmr-002`** (`display_name: JCR-MMR-002`);
+  `k27_dual_arm` is a `legacy_aliases` entry and still resolves.
+- `dataset_id` (`k27-*`) and the per-frame `space_id`
+  (`k27_dual_arm.*.v1`) are frozen legacy identifiers: they are provenance
+  and are embedded in the frames. Do not rename them.
 
 - `dof: 16`, `has_gripper: false`; the two grippers are prismatic joints in
   `normalized` 0..1 space (the schema's single-gripper field cannot represent
@@ -41,6 +47,16 @@ Observed teleop commands exceed the site j6/j7 soft limits (right j7 reaches
 -1.265..1.477 rad), so importing with the site limits directly would reject
 valid recorded episodes. This divergence is recorded in the profile comments
 and in A17.
+
+## Identity (2026-12-02)
+
+The learning profile is `jcr-mmr-002` (display `JCR-MMR-002`); `k27_dual_arm`
+is a legacy alias. The 8 canonical datasets and 4 demo slices were
+re-identified in place: `robot.adapter_id` / `profile_id` now read
+`jcr-mmr-002`, their `SHA256SUMS`, root hashes and quality reports were
+regenerated, and `manifests/native-sha256.tsv` was updated. Frames were not
+rewritten: the `space_id` (`k27_dual_arm.*.v1`) and `dataset_id` (`k27-*`)
+stay frozen as legacy schema/provenance identifiers.
 
 ## Name mapping
 

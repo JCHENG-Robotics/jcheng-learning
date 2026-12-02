@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/>
+<title>HXM-20261202 — Historical Experience Mining</title>
+<style>
+:root { --bg:#0b1020; --card:#141b31; --ink:#e8edf7; --muted:#93a0bb; --accent:#6ea8fe; --good:#5fd18f; --bad:#ff7b7b; --warn:#ffc857; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.55 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif; }
+header { padding:36px 44px 20px; background:linear-gradient(135deg,#122048,#0b1020); border-bottom:1px solid #233052; }
+h1 { margin:0 0 6px; font-size:30px; }
+h2 { margin:34px 0 12px; font-size:22px; color:#cfdcff; }
+h3 { margin:22px 0 8px; font-size:17px; color:#b9c9ee; }
+main { padding:0 44px 60px; max-width:1400px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; }
+.card { background:var(--card); border:1px solid #233052; border-radius:12px; padding:16px; }
+.kpi { font-size:28px; font-weight:700; color:#fff; }
+.muted { color:var(--muted); }
+.badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:12px; font-weight:600; }
+.VERIFIED { background:#123a26; color:var(--good); }
+.PROMISING { background:#3a3212; color:var(--warn); }
+.INCONCLUSIVE { background:#333; color:#ccc; }
+.BLOCKED { background:#3a1a1a; color:var(--bad); }
+.RUNNING { background:#122c3a; color:#7cd6ff; }
+table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid #233052; border-radius:10px; overflow:hidden; margin:10px 0 18px; }
+th,td { padding:8px 10px; border-bottom:1px solid #1e2946; text-align:left; font-size:13px; vertical-align:top; }
+th { color:#aebde0; background:#10172b; }
+tr:hover td { background:#182241; }
+figure { margin:12px 0 24px; background:var(--card); border:1px solid #233052; border-radius:12px; padding:10px; }
+figure img { width:100%; height:auto; border-radius:8px; display:block; }
+figcaption { color:var(--muted); font-size:12px; padding:6px 4px 0; }
+code { background:#0e1528; padding:1px 5px; border-radius:4px; }
+.two { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+@media(max-width:900px) { .two { grid-template-columns:1fr; } main,header { padding-left:18px; padding-right:18px; } }
+</style></head><body>
+<header>
+<h1>Historical Experience Mining 01</h1>
+<div class="muted">Run <code>HXM-20261202</code> · offline · K27 legacy dual-arm corpus · no real-robot motion · no external upload</div>
+</header>
+<main>
+
+<h2>Run at a glance</h2>
+<div class="grid">
+<div class="card"><div class="muted">episodes</div><div class="kpi">978</div><div class="muted">8 datasets</div></div>
+<div class="card"><div class="muted">frames</div><div class="kpi">565,253</div><div class="muted">6.281 h @25 Hz</div></div>
+<div class="card"><div class="muted">video</div><div class="kpi">19.252 h</div><div class="muted">155 files · 30.0 GB</div></div>
+<div class="card"><div class="muted">candidate primitives</div><div class="kpi">24</div><div class="muted">10,527 segments</div></div>
+<div class="card"><div class="muted">dual-gripper episodes</div><div class="kpi">0</div><div class="muted">130 left · 848 right</div></div>
+<div class="card"><div class="muted">findings</div><div class="kpi">17</div><div class="muted">structured, evidence-linked</div></div>
+</div>
+
+<h2>Data</h2>
+<div class="two">
+<figure><img src='figures/data/episode_lengths.png' alt='Episode length distribution'/><figcaption>Episode length distribution</figcaption></figure>
+<figure><img src='figures/data/task_distribution.png' alt='Task label distribution'/><figcaption>Task label distribution</figcaption></figure>
+</div>
+<figure><img src='figures/data/timing.png' alt='Source timestamp deltas and camera alignment error'/><figcaption>Source timestamp deltas and camera alignment error</figcaption></figure>
+
+<h2>Motion intelligence</h2>
+<div class="two">
+<figure><img src='figures/motion/bimanual_correlation.png' alt='Left/right joint velocity correlation'/><figcaption>Left/right joint velocity correlation</figcaption></figure>
+<figure><img src='figures/motion/gripper_usage.png' alt='Gripper usage by session'/><figcaption>Gripper usage by session</figcaption></figure>
+</div>
+<figure><img src='figures/motion/trajectory_embedding.png' alt='PCA and t-SNE of 96-point action trajectories'/><figcaption>PCA and t-SNE of 96-point action trajectories</figcaption></figure>
+
+<h2>Candidate primitives</h2>
+<table class=''><thead><tr><th>ID</th><th>instances</th><th>duration</th><th>arm</th><th>gripper</th><th>tag</th></tr></thead><tbody><tr><td>MP-001</td><td>1240</td><td>3.79 s</td><td>right</td><td>static</td><td>free-space transport-like (no gripper event, sustained travel)</td></tr><tr><td>MP-002</td><td>1087</td><td>0.49 s</td><td>left</td><td>open</td><td>release-like (gripper opens with little arm travel)</td></tr><tr><td>MP-003</td><td>1077</td><td>0.48 s</td><td>right</td><td>close</td><td>grasp-like (gripper closes with little arm travel)</td></tr><tr><td>MP-004</td><td>914</td><td>1.47 s</td><td>both</td><td>static</td><td>free-space transport-like (no gripper event, sustained travel)</td></tr><tr><td>MP-005</td><td>767</td><td>2.21 s</td><td>right</td><td>close</td><td>-</td></tr><tr><td>MP-006</td><td>614</td><td>3.93 s</td><td>right</td><td>open</td><td>-</td></tr><tr><td>MP-007</td><td>599</td><td>1.75 s</td><td>both</td><td>static</td><td>free-space transport-like (no gripper event, sustained travel)</td></tr><tr><td>MP-008</td><td>430</td><td>2.86 s</td><td>left</td><td>static</td><td>free-space transport-like (no gripper event, sustained travel)</td></tr><tr><td>MP-009</td><td>346</td><td>1.92 s</td><td>both</td><td>static</td><td>free-space transport-like (no gripper event, sustained travel)</td></tr><tr><td>MP-010</td><td>324</td><td>3.86 s</td><td>right</td><td>open</td><td>-</td></tr><tr><td>MP-011</td><td>321</td><td>0.57 s</td><td>right</td><td>open</td><td>release-like (gripper opens with little arm travel)</td></tr><tr><td>MP-012</td><td>301</td><td>2.10 s</td><td>right</td><td>static</td><td>free-space transport-like (no gripper event, sustained travel)</td></tr></tbody></table>
+<div class="two">
+<figure><img src='figures/primitives/primitive_clusters.png' alt='Primitive embedding'/><figcaption>Primitive embedding</figcaption></figure>
+<figure><img src='figures/primitives/primitive_transitions.png' alt='Primitive transition probability'/><figcaption>Primitive transition probability</figcaption></figure>
+</div>
+<figure><img src='figures/primitives/representative_trajectories.png' alt='Representative joint-space trajectories'/><figcaption>Representative joint-space trajectories</figcaption></figure>
+
+<h2>Action learning</h2>
+<table class=''><thead><tr><th>rank</th><th>model</th><th>chunk</th><th>MAE h1</th><th>MAE h8</th><th>continuity</th></tr></thead><tbody><tr><td>1</td><td>cv</td><td>8</td><td>0.00133</td><td>0.01774</td><td>0.00366</td></tr><tr><td>2</td><td>tcn_residual</td><td>8</td><td>0.00347</td><td>0.02077</td><td>0.00474</td></tr><tr><td>3</td><td>tcn</td><td>8</td><td>0.00559</td><td>0.02170</td><td>0.00750</td></tr><tr><td>4</td><td>transformer</td><td>8</td><td>0.00553</td><td>0.02432</td><td>0.00694</td></tr><tr><td>5</td><td>mlp</td><td>8</td><td>0.00809</td><td>0.02604</td><td>0.00899</td></tr><tr><td>6</td><td>gru</td><td>8</td><td>0.00977</td><td>0.02659</td><td>0.01197</td></tr><tr><td>7</td><td>zoh</td><td>8</td><td>0.00368</td><td>0.02890</td><td>0.00000</td></tr><tr><td>8</td><td>tcn</td><td>16</td><td>0.01037</td><td>0.04730</td><td>0.01174</td></tr><tr><td>9</td><td>transformer</td><td>16</td><td>0.00734</td><td>0.04928</td><td>0.00828</td></tr><tr><td>10</td><td>gru</td><td>16</td><td>0.01435</td><td>0.05154</td><td>0.01610</td></tr><tr><td>11</td><td>mlp</td><td>16</td><td>0.01259</td><td>0.05318</td><td>0.01298</td></tr><tr><td>12</td><td>diffusion</td><td>8</td><td>0.05072</td><td>0.10993</td><td>0.05028</td></tr></tbody></table>
+<div class="two">
+<figure><img src='figures/models/learning_curves.png' alt='Validation learning curves'/><figcaption>Validation learning curves</figcaption></figure>
+<figure><img src='figures/models/rollout_error.png' alt='Autoregressive rollout error'/><figcaption>Autoregressive rollout error</figcaption></figure>
+</div>
+
+<h2>Visual policy</h2>
+<table class=''><thead><tr><th>split</th><th>samples</th><th>ACT</th><th>ZOH</th><th>CV</th><th>beats ZOH</th><th>beats CV</th></tr></thead><tbody><tr><td>in-distribution</td><td>120</td><td>0.0742</td><td>0.0025</td><td>0.0010</td><td>False</td><td>False</td></tr><tr><td>cross-session</td><td>108</td><td>0.0941</td><td>0.0022</td><td>0.0008</td><td>False</td><td>False</td></tr></tbody></table>
+<figure><img src='figures/data/state_action_gap.png' alt='Action-state gap (command cache identity check)'/><figcaption>Action-state gap (command cache identity check)</figcaption></figure>
+
+<h2>Runtime stress</h2>
+<table class=''><thead><tr><th>case</th><th>observation</th><th>outcome</th></tr></thead><tbody><tr><td>nominal 19 Hz replay</td><td>15,388 frames accepted</td><td>COMPLETED</td></tr><tr><td>raw 25 Hz largest step</td><td>7/8 rejected</td><td>START_STATE</td></tr><tr><td>rate limit</td><td>19 Hz pass; 20/25/50 Hz RATE_LIMITED</td><td>soft rejection</td></tr><tr><td>lease expiry / revoke</td><td>LEASE_EXPIRED / LEASE_REVOKED</td><td>ABORTED + latch</td></tr><tr><td>operator stop</td><td>SAFETY_STOP_LATCHED</td><td>ABORTED + latch</td></tr><tr><td>duplicate / ordering</td><td>accepted, no dedupe / no sequence check</td><td>gap</td></tr><tr><td>long run</td><td>3,484 frames</td><td>COMPLETED</td></tr></tbody></table>
+
+<h2>Cross-embodiment</h2>
+<table class=''><thead><tr><th>quantity</th><th>value</th></tr></thead><tbody><tr><td>AR5R TCP points inside PiPER bbox</td><td>87.9%</td></tr><tr><td>K27 right j3 outside PiPER limits</td><td>100.0%</td></tr><tr><td>j7 share of arm path</td><td>7.1%</td></tr><tr><td>naive IK median error</td><td>23.7 cm</td></tr><tr><td>aligned IK median error</td><td>27.259 µm</td></tr><tr><td>aligned frames <5 mm</td><td>100%</td></tr></tbody></table>
+<div class="two">
+<figure><img src='figures/transfer/workspace_comparison.png' alt='AR5 and PiPER model workspaces'/><figcaption>AR5 and PiPER model workspaces</figcaption></figure>
+<figure><img src='figures/transfer/frame_search.png' alt='Base-frame transform search'/><figcaption>Base-frame transform search</figcaption></figure>
+</div>
+
+<h2>Findings</h2>
+<table class=''><thead><tr><th>ID</th><th>status</th><th>finding</th></tr></thead><tbody><tr><td>HXM-F01</td><td>VERIFIED</td><td>The 978-episode / 565,253-frame K27 corpus re-verifies exactly against the native manifest</td></tr><tr><td>HXM-F02</td><td>VERIFIED</td><td>Every episode is single-gripper; no episode uses both grippers</td></tr><tr><td>HXM-F03</td><td>VERIFIED</td><td>All 30 GB / 19.25 h of AV1 video exists, decodes, and matches LeRobot episode metadata</td></tr><tr><td>HXM-F04</td><td>VERIFIED</td><td>The state channel is a command cache, not a measured joint state</td></tr><tr><td>HXM-F05</td><td>VERIFIED</td><td>The corpus is smooth but highly redundant in time; episode-level near-duplicates are rare</td></tr><tr><td>HXM-F06</td><td>PROMISING</td><td>A stable 24-primitive candidate vocabulary with a strong transition grammar</td></tr><tr><td>HXM-F07</td><td>VERIFIED</td><td>Primitive usage drifts across sessions</td></tr><tr><td>HXM-F08</td><td>REJECTED</td><td>Neural sequence models do not beat constant velocity on this cross-session protocol</td></tr><tr><td>HXM-F08b</td><td>PROMISING</td><td>Residual (delta) prediction improves the neural models but still trails constant velocity</td></tr><tr><td>HXM-F09</td><td>VERIFIED</td><td>Raw 25 Hz teleop frames violate the 0.08 rad start-distance rule; the arbiter defaults to 20 commands/s</td></tr><tr><td>HXM-F10</td><td>VERIFIED</td><td>A RATE_LIMITED stream frame is a soft rejection; finish() can still report COMPLETED</td></tr><tr><td>HXM-F11</td><td>VERIFIED</td><td>stream() does not de-duplicate frames and does not enforce frame order</td></tr><tr><td>HXM-F12</td><td>VERIFIED</td><td>Lease expiry, lease revoke, operator stop and stale measured state terminate and latch correctly</td></tr><tr><td>HXM-F13</td><td>VERIFIED</td><td>K27 is model-consistent with dual AR5, but the physical identity is not verified</td></tr><tr><td>HXM-F14</td><td>PROMISING</td><td>A 180-degree base-frame alignment turns a 23 cm IK failure into sub-millimetre position tracking</td></tr><tr><td>HXM-F15</td><td>BLOCKED</td><td>Absolute pose, orientation, gripper and 7th-joint transfer remain blocked</td></tr><tr><td>HXM-F16</td><td>INCONCLUSIVE</td><td>The ACT visual pipeline works end-to-end, but the 2500-step baseline is underfit and does not beat persistence</td></tr></tbody></table>
+
+<h2>Experiments</h2>
+<table class=''><thead><tr><th>ID</th><th>experiment</th><th>status</th></tr></thead><tbody><tr><td>E00</td><td>corpus audit and integrity</td><td>completed</td></tr><tr><td>E01</td><td>motion statistics, embeddings, anomalies, near-duplicates</td><td>completed</td></tr><tr><td>E02</td><td>primitive segmentation and clustering</td><td>completed</td></tr><tr><td>E03</td><td>action-sequence baselines and neural sweep</td><td>completed</td></tr><tr><td>E04</td><td>visual recovery and ACT baseline</td><td>completed</td></tr><tr><td>E05</td><td>runtime stress with historical trajectories</td><td>completed</td></tr><tr><td>E06</td><td>cross-embodiment FK and joint compatibility</td><td>completed</td></tr><tr><td>E07</td><td>frame-alignment retarget refinement</td><td>completed</td></tr><tr><td>E08</td><td>report, dashboard and manifest assembly</td><td>running</td></tr></tbody></table>
+
+<h2>Reports</h2>
+<ul>
+<li><a href="OVERNIGHT_REPORT.md">OVERNIGHT_REPORT.md</a></li>
+<li><a href="DATASET_AUDIT.md">DATASET_AUDIT.md</a></li>
+<li><a href="MOTION_INTELLIGENCE_REPORT.md">MOTION_INTELLIGENCE_REPORT.md</a></li>
+<li><a href="MOTION_PRIMITIVE_DISCOVERY.md">MOTION_PRIMITIVE_DISCOVERY.md</a></li>
+<li><a href="ACTION_LEARNING_REPORT.md">ACTION_LEARNING_REPORT.md</a></li>
+<li><a href="VISUAL_DATASET_RECOVERY.md">VISUAL_DATASET_RECOVERY.md</a></li>
+<li><a href="RUNTIME_STRESS_REPORT.md">RUNTIME_STRESS_REPORT.md</a></li>
+<li><a href="CROSS_EMBODIMENT_FEASIBILITY.md">CROSS_EMBODIMENT_FEASIBILITY.md</a></li>
+<li><a href="NEXT_ACTIONS.md">NEXT_ACTIONS.md</a></li>
+</ul>
+<p class="muted">All figures and tables are generated from real run artifacts. The state channel is a
+teleop command cache; no measured-joint, dynamics or task-success claim is made.</p>
+</main></body></html>

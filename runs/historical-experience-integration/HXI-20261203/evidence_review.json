@@ -1,0 +1,446 @@
+{
+  "schema": "jcheng.hxm.evidence-review.v1",
+  "run": "HXM-20261202",
+  "checks": {
+    "episode_count_978": true,
+    "frame_count_565253": true,
+    "video_all_decodable": true,
+    "video_frames_match_metadata": true,
+    "truth_commanded": true,
+    "license_owner_authorized_no_redistribution": true,
+    "cv_baseline_reproduced": true,
+    "primitive_stability_high": true,
+    "act_no_train_eval_overlap": true,
+    "runtime_findings_reproduced": true,
+    "ik_calibration_heldout_disjoint": true,
+    "manifest_hashes_valid": true
+  },
+  "corpus_recount": {
+    "datasets": [
+      {
+        "dataset_id": "k27-20260812-dualarm-123",
+        "raw_dir": "0813-120-fix",
+        "episodes": 123,
+        "frames": 85214,
+        "rows_before_drop": 85337
+      },
+      {
+        "dataset_id": "k27-20260814-coke-17",
+        "raw_dir": "0814-16",
+        "episodes": 17,
+        "frames": 12153,
+        "rows_before_drop": 12170
+      },
+      {
+        "dataset_id": "k27-20260815-dualarm-117",
+        "raw_dir": "0815",
+        "episodes": 100,
+        "frames": 67761,
+        "rows_before_drop": 79176
+      },
+      {
+        "dataset_id": "k27-20260817-coke-29",
+        "raw_dir": "0817",
+        "episodes": 29,
+        "frames": 17856,
+        "rows_before_drop": 17885
+      },
+      {
+        "dataset_id": "k27-20260818-coke-sprite-102",
+        "raw_dir": "0818",
+        "episodes": 102,
+        "frames": 51974,
+        "rows_before_drop": 52076
+      },
+      {
+        "dataset_id": "k27-20260819-0826-cumulative-181",
+        "raw_dir": "0826",
+        "episodes": 181,
+        "frames": 86791,
+        "rows_before_drop": 86972
+      },
+      {
+        "dataset_id": "k27-20260827-0828-bewtr-200",
+        "raw_dir": "0826-200",
+        "episodes": 200,
+        "frames": 121331,
+        "rows_before_drop": 121531
+      },
+      {
+        "dataset_id": "k27-20260827-0831-cumulative-226",
+        "raw_dir": "0902",
+        "episodes": 226,
+        "frames": 122173,
+        "rows_before_drop": 122399
+      }
+    ],
+    "episodes": 978,
+    "frames": 565253
+  },
+  "video": {
+    "files": 155,
+    "bad": 0,
+    "by_dataset": {
+      "k27-20260812-dualarm-123": {
+        "files": 22,
+        "frames": 256011,
+        "bad": 0,
+        "hours": 2.845
+      },
+      "k27-20260814-coke-17": {
+        "files": 4,
+        "frames": 36510,
+        "bad": 0,
+        "hours": 0.406
+      },
+      "k27-20260815-dualarm-117": {
+        "files": 21,
+        "frames": 237528,
+        "bad": 0,
+        "hours": 2.639
+      },
+      "k27-20260817-coke-29": {
+        "files": 6,
+        "frames": 53655,
+        "bad": 0,
+        "hours": 0.596
+      },
+      "k27-20260818-coke-sprite-102": {
+        "files": 15,
+        "frames": 156228,
+        "bad": 0,
+        "hours": 1.736
+      },
+      "k27-20260819-0826-cumulative-181": {
+        "files": 23,
+        "frames": 260916,
+        "bad": 0,
+        "hours": 2.899
+      },
+      "k27-20260827-0828-bewtr-200": {
+        "files": 32,
+        "frames": 364593,
+        "bad": 0,
+        "hours": 4.051
+      },
+      "k27-20260827-0831-cumulative-226": {
+        "files": 32,
+        "frames": 367197,
+        "bad": 0,
+        "hours": 4.08
+      }
+    }
+  },
+  "cv_baseline": {
+    "windows": 40000,
+    "cv_mae": 0.008740742781751494,
+    "cv_h8": 0.017744731024797948,
+    "zoh_mae": 0.016350472011299324,
+    "zoh_h8": 0.028902780077647846
+  },
+  "primitive_stability": {
+    "seeds": 10,
+    "ari_mean": 0.8714398479057248,
+    "ari_min": 0.8145055178807138,
+    "split_half_ari": 0.7859554380967279,
+    "segments": 10527,
+    "clusters": 24
+  },
+  "act_protocol": {
+    "checkpoint": "$HXM_OPERATOR_ROOT/artifacts/phase4/act-0826-40ep/checkpoints/last",
+    "train_episodes_from_config": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "eval_in_distribution_episodes": [
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49
+    ],
+    "eval_cross_session": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "eval_samples": 228,
+    "overlap_train_eval": false,
+    "metrics": {
+      "in": {
+        "dataset": "0826-200",
+        "episodes": [
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49
+        ],
+        "samples": 120,
+        "act_mae": 0.07419104874134064,
+        "act_per_joint_mae": [
+          0.05922999978065491,
+          0.04004000127315521,
+          0.04715000092983246,
+          0.10119999945163727,
+          0.05297999829053879,
+          0.03956000134348869,
+          0.0611100010573864,
+          0.0948299989104271,
+          0.07686000317335129,
+          0.11879000067710876,
+          0.1014299988746643,
+          0.08085999637842178,
+          0.07044000178575516,
+          0.13387000560760498,
+          0.0,
+          0.1087300032377243
+        ],
+        "act_left_mae": 0.057322971522808075,
+        "act_right_mae": 0.08317729085683823,
+        "act_gripper_mae": 0.10177745670080185,
+        "state_copy_mae": 0.016361337155103683,
+        "zoh_mae": 0.00254093948751688,
+        "cv_mae": 0.000953841779846698,
+        "act_beats_state_copy": false,
+        "act_beats_zoh": false,
+        "act_beats_cv": false
+      },
+      "cross": {
+        "dataset": "0902",
+        "episodes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "samples": 108,
+        "act_mae": 0.09407853335142136,
+        "act_per_joint_mae": [
+          0.08117999881505966,
+          0.04653000086545944,
+          0.08525999635457993,
+          0.1099499985575676,
+          0.0640299990773201,
+          0.04924999922513962,
+          0.08799000084400177,
+          0.19142000377178192,
+          0.08077999949455261,
+          0.1264200061559677,
+          0.1743900030851364,
+          0.07924000173807144,
+          0.07614000141620636,
+          0.13339999318122864,
+          0.0,
+          0.11928000301122665
+        ],
+        "act_left_mae": 0.07488370686769485,
+        "act_right_mae": 0.09576666355133057,
+        "act_gripper_mae": 0.15535195171833038,
+        "state_copy_mae": 0.014451694674789906,
+        "zoh_mae": 0.002226048381999135,
+        "cv_mae": 0.0007983063696883619,
+        "act_beats_state_copy": false,
+        "act_beats_zoh": false,
+        "act_beats_cv": false
+      }
+    }
+  },
+  "runtime_repro": {
+    "F5-01": {
+      "step": 0.11764699593186378,
+      "result": "START_STATE"
+    },
+    "F5-04": {
+      "frame": 20,
+      "reason": "RATE_LIMITED",
+      "active_survived": true
+    },
+    "F5-05": {
+      "resumed": "accepted",
+      "finish": "COMPLETED"
+    },
+    "F5-02": {
+      "first": "accepted",
+      "replay": "accepted"
+    },
+    "F5-03": {
+      "skip": "accepted",
+      "rewind": "accepted"
+    }
+  },
+  "cross_embodiment": {
+    "refinement": {
+      "hypothesis": "the Phase 6 IK failure is dominated by a base-frame convention mismatch",
+      "method": "search 8 yaw/flip transforms on one calibration episode; evaluate on 6 held-out episodes",
+      "search": [
+        {
+          "transform": "yaw180_flipy",
+          "median_err_m": 6.069123809865012e-05,
+          "p95_err_m": 0.000258543887365896
+        },
+        {
+          "transform": "yaw180",
+          "median_err_m": 6.069124229529582e-05,
+          "p95_err_m": 0.00025854392062941685
+        },
+        {
+          "transform": "yaw270_flipy",
+          "median_err_m": 7.914785983542615e-05,
+          "p95_err_m": 0.00032460742260660344
+        },
+        {
+          "transform": "yaw90",
+          "median_err_m": 7.914786385497785e-05,
+          "p95_err_m": 0.0003246073821436321
+        },
+        {
+          "transform": "yaw0_flipy",
+          "median_err_m": 0.1377891070135781,
+          "p95_err_m": 0.2587356698045998
+        },
+        {
+          "transform": "yaw0",
+          "median_err_m": 0.1377891150755098,
+          "p95_err_m": 0.2587356626086046
+        },
+        {
+          "transform": "yaw270",
+          "median_err_m": 0.1763975843942314,
+          "p95_err_m": 0.21191381318711267
+        },
+        {
+          "transform": "yaw90_flipy",
+          "median_err_m": 0.17639761087642447,
+          "p95_err_m": 0.21191390571603086
+        }
+      ],
+      "best_transform": "yaw180_flipy",
+      "heldout": [
+        {
+          "episode": "ep_0001",
+          "frames": 109,
+          "identity_median_m": 0.133399427781107,
+          "aligned_median_m": 3.824633668879689e-05,
+          "aligned_p95_m": 0.00022817226420398788,
+          "aligned_lt_5mm_frac": 1.0
+        },
+        {
+          "episode": "ep_0002",
+          "frames": 116,
+          "identity_median_m": 0.23831699192013217,
+          "aligned_median_m": 2.1249774221541457e-05,
+          "aligned_p95_m": 0.0002657849336161288,
+          "aligned_lt_5mm_frac": 1.0
+        },
+        {
+          "episode": "ep_0003",
+          "frames": 124,
+          "identity_median_m": 0.24202000391047068,
+          "aligned_median_m": 2.3643072804959907e-05,
+          "aligned_p95_m": 0.00016542713239587332,
+          "aligned_lt_5mm_frac": 1.0
+        },
+        {
+          "episode": "ep_0004",
+          "frames": 136,
+          "identity_median_m": 0.21759578007341532,
+          "aligned_median_m": 2.901186716845045e-05,
+          "aligned_p95_m": 0.00015113828078553479,
+          "aligned_lt_5mm_frac": 1.0
+        },
+        {
+          "episode": "ep_0005",
+          "frames": 136,
+          "identity_median_m": 0.22248557089816487,
+          "aligned_median_m": 2.9526769127989733e-05,
+          "aligned_p95_m": 0.00016819647533387265,
+          "aligned_lt_5mm_frac": 1.0
+        },
+        {
+          "episode": "ep_0006",
+          "frames": 153,
+          "identity_median_m": 0.2394758844110899,
+          "aligned_median_m": 2.550684451932038e-05,
+          "aligned_p95_m": 0.00013695785671166783,
+          "aligned_lt_5mm_frac": 1.0
+        }
+      ],
+      "median_identity_m": 0.2304012814091485,
+      "median_aligned_m": 2.7259355843885416e-05,
+      "verdict": "improved but not a calibrated transfer; absolute pose and orientation remain unverified"
+    },
+    "ik_median": 0.2370335087346352
+  },
+  "manifest_hash_check": {
+    "files": 95,
+    "bad": []
+  },
+  "limitations": [
+    "ACT evaluation covers 120 in-distribution + 108 cross-session samples (stride 50); it is a baseline, not a converged policy.",
+    "The 180-degree AR5->PiPER transform was fitted on one episode; held-out episodes support it but it is not a calibrated transform.",
+    "Runtime reproduction uses the ROS-free MockStack/MockStreamingBridge, not the C++ executor or hardware.",
+    "The command cache cannot support physical accuracy, dynamics or task-success claims."
+  ]
+}
