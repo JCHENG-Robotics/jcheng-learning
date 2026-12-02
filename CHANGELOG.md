@@ -8,6 +8,12 @@ All notable changes to this project are documented here. Format based on
 
 ### Added
 
+- `jcheng_learning.lerobot.k27_stream.K27JsonLineClient` (D15, 2026-12-02): a
+  Unix JSON-line bridge adapter for the canonical event stream
+  (`enable/disable/read/ack/status`). It implements the `EventStreamClient`
+  seam and plugs into `EventStreamRecorder`; 11 fake-bridge tests including an
+  end-to-end recorder round-trip. The K27 Native IPC bridge itself is not
+  implemented and nothing connects to the robot. `docs/k27-stream-adapter.md`.
 - `jcheng_learning.lerobot.event_stream` (D15, 2026-12-02): a ROS-free
   canonical episode event-stream consumer ported from A16 / ERCS S1–S2.
   Strict `+1` sequences, idempotent duplicates, `fsync`-before-ACK, atomic
