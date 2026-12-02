@@ -14,7 +14,7 @@
 | research #31 report | **open** | research-gate success |
 
 New HXE PRs: system #140 (regression harness), system #141 (PiPER offset/status),
-learning HXE branch (this run).
+learning #28 (this run).
 
 ## 2. Task A — cross-dataset pipeline
 
