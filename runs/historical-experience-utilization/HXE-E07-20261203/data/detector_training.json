@@ -1,0 +1,27 @@
+{
+  "model": "YOLOv8n (3-class, 224x224, 40 epochs)",
+  "pseudo_labels": "Sprite/Coke colour mask boxes; BE WTR central 50% box; fallback central box",
+  "forward": {
+    "train_images": 776,
+    "val_images": 272,
+    "mAP50": 0.985,
+    "mAP50_95": 0.9314,
+    "per_class_mAP50": {
+      "BE WTR": 0.995,
+      "Coca-Cola": 0.8901,
+      "Sprite": 0.9091
+    }
+  },
+  "reverse": {
+    "train_images": 1568,
+    "val_images": 240,
+    "mAP50": 0.984,
+    "mAP50_95": 0.939,
+    "per_class_mAP50": {
+      "BE WTR": 0.995,
+      "Coca-Cola": 0.969,
+      "Sprite": 0.987
+    }
+  },
+  "note": "mAP is measured against pseudo-labels, not human boxes."
+}
