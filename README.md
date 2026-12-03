@@ -3,7 +3,9 @@
 **English** | [简体中文](README.zh-CN.md)
 
 > Status: **Experimental** as of 2026-12-03. Version 0.3.0 release candidate, pin
-> `jcheng-interfaces` v0.5.0.
+> `jcheng-interfaces` v0.5.0. The installed package version deliberately trails
+> the repository `VERSION` and is declared in `release-policy.yaml` (a package
+> source, not a repository version source).
 > M1 offline dataset infrastructure is complete; the formal M2 run produced a
 > hashed SmolVLA checkpoint, a seed-0 reproducibility rerun with bit-identical
 > weights and a held-out teacher-forced evaluation. The formal benchmark gate
@@ -21,6 +23,9 @@
 > repository (system mock/local, perception relay) but are not deployed on the
 > cell, and the node's camera keys are still placeholders. It has no policy in
 > the tree, no device access and no motion authority.
+> An optional `annot` extra (2026-12-03) adds the K27 offline bottle annotation
+> and dataset-QA pipeline; it is non-default, reads a LeRobot v3 root, and keeps
+> no weights or datasets in git.
 > English canonical; the Chinese README is a translation.
 
 `jcheng-learning` is the L3 learning capability of the JCHENG ecosystem. Its
@@ -134,6 +139,7 @@ jcheng-learning/
 │   ├── native/                    # native reader/writer
 │   ├── lerobot/                   # v3 reader, importer, exporter
 │   ├── validate/                  # DQ-* engine and report
+│   ├── annot/                     # optional K27 offline annotation + QA (annot extra)
 │   ├── profiles/                  # robot-adapter.yaml files + registry
 │   └── schemas/                   # JSON Schema files
 ├── tests/                         # unit, CLI, native, LeRobot reader/import tests
@@ -236,6 +242,8 @@ The operator-run compatibility suite is in [compat/](compat/README.md).
 | Own-real LeRobot v3 import (video decode, dedup, measurements) | Verified (L1, 2026-11-29) | `tests/test_own_real_import.py`; [evidence/20261129_m2-formal-entry/](evidence/20261129_m2-formal-entry/README.md) |
 | Legacy K27 dual-arm import (16-dim, two layouts, image dedup) | Verified (L1, 2026-12-02) | `jcr-mmr-002` profile (alias `k27_dual_arm`); `tests/test_legacy_k27_import.py`; real 0813 ep0 / 0826 ep74 slices pass; [docs/LEGACY-K27.md](docs/LEGACY-K27.md) |
 | Fubin K27 corpus import (2026-09..11, 468 eps) | Verified (L1, 2026-12-03) | `jcr-mmr-002` 0.2.0 envelope + provenance overrides; 5 native datasets, 468 eps / 295,831 frames, all quality `pass`; [docs/FUBIN-K27.md](docs/FUBIN-K27.md) |
+| K27 offline bottle annotation and dataset QA (`annot` extra) | Verified (L1, 2026-12-03) | `src/jcheng_learning/annot/`; 6 new tests (full suite 222 passed via the repository gate); [docs/m4/01-OFFLINE-ANNOT.md](docs/m4/01-OFFLINE-ANNOT.md) |
+| Package version policy (`release-policy.yaml`) | Verified (L0, 2026-12-03) | `release-policy.yaml`; `pyproject.toml` is a package source, not a repository version source |
 | Formal M2 config, frozen split and dry-run | Verified (L1, 2026-11-29) | `tests/test_m2_formal.py`; `configs/m2/piper-x-own-real-v1.yaml`; [evidence/20261129_m2-formal-entry/](evidence/20261129_m2-formal-entry/README.md) |
 | Formal M2 dataset accepted (51 own-real episodes) | Verified (L1, 2026-11-30) | quality `pass`, 0 errors / 0 warnings; `evidence/20261129_m2-formal-entry/own-real-piper_x-20261129-000004.quality.json` |
 | Public LeRobot v3 import and export | Verified (L1, 2026-11-26) | pusht 206 eps/25,650 frames; SO-101 50 eps/11,939 frames; exact tabular round-trip |
