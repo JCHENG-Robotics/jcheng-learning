@@ -6,6 +6,12 @@ All notable changes to this project are documented here. Format based on
 
 ## [Unreleased]
 
+### Changed
+
+- Added `release-policy.yaml`: the installed package version deliberately trails
+  the repository `VERSION`, so `pyproject.toml` is declared a package source
+  rather than a repository version source (REVR-01 B-18).
+
 ## [0.3.0] — 2026-12-03
 
 ### Added

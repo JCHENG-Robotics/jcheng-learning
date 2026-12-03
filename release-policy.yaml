@@ -1,0 +1,8 @@
+schema_version: 1
+# The installed package version in src/jcheng_learning/version.py deliberately
+# trails the repository VERSION: VERSION is bumped when a milestone is accepted,
+# while the package version tracks the deployable development artifact.
+# jcheng-ops release audit reports this as a note, not a version drift.
+version_sources:
+  exclude:
+    - pyproject.toml
