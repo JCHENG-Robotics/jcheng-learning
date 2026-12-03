@@ -41,12 +41,30 @@
     },
     {
       "id": "E04-C",
+      "question": "Does a label-free crop improve the reverse identity gap?",
+      "status": "done (exploratory; added after E04-A/B)",
+      "data": "identity caches 0818/0826/0902; COCO YOLOv8n/s detector test; colour-blob crop; centre crop 70%",
+      "result": {
+        "coco_detector": "unreliable on 0826/0818 wrist close-ups (no bottle detections)",
+        "colour_crop_reverse_balanced": 0.6711,
+        "colour_crop_forward": 0.7667,
+        "centre_crop_reverse_balanced": 0.8268,
+        "centre_crop_forward": 0.8693,
+        "centre_crop_0818_bridge": 0.9464,
+        "centre_crop_few_shot_k1": 0.9836,
+        "centre_crop_few_shot_k5": 0.9963
+      },
+      "artifact": "data/crop_eval.json",
+      "decision": "ADOPT centre crop 70% as the simple label-free baseline; REJECT COCO and colour-blob crops for identity; a target-aware detector/gripper-centred crop remains future work."
+    },
+    {
+      "id": "E04-D",
       "question": "Does a detector or gripper-centred crop generalise the target-visibility gate beyond colour?",
       "status": "not tested",
       "data": "—",
       "result": null,
       "artifact": null,
-      "decision": "DEFER; colour handles Sprite/Coke but not BE WTR and cannot separate both-products-visible from target-visible."
+      "decision": "DEFER; COCO bottle detection failed, colour-blob is not class-agnostic, and the centre crop is a heuristic. A task-specific detector or gripper geometry is the next attempt."
     },
     {
       "id": "E04-D",

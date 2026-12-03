@@ -109,14 +109,52 @@ Coke is better separated (0.880 vs 0.855); BE WTR is the strongest class
   result is a deployment recipe, not a claim that zero-shot transfer is
   symmetric.
 
+## 3.5 E04-C — crop evaluation
+
+Two label-free crops were tested against the original full wrist image:
+
+- **COCO detector**: YOLOv8n/YOLOv8s (local model store, outside the
+  repository) found no reliable
+  bottle detections on the 0826/0818 wrist close-ups (mostly dog/cat/scissors
+  false positives). Rejected.
+- **Colour-blob detector**: largest green/red connected component, centre-crop
+  fallback; no episode label is used. It is label-free but not class-agnostic:
+  in a BE WTR episode it often crops a neighbouring coloured product.
+- **Centre crop**: fixed central 70%, no detector.
+
+| condition | reverse balanced | reverse + 0818 | forward 0826->0902 |
+|---|---:|---:|---:|
+| original full wrist | 0.698 | 0.945 | 0.852 |
+| colour-blob crop | 0.671 | 0.825 | 0.767 |
+| **centre crop 70%** | **0.827** | **0.946** | **0.869** |
+
+Few-shot (0902 balanced + k 0826 episodes/class, 0826 E02 holdout):
+
+| crop | k=1 | k=5 |
+|---|---:|---:|
+| original | 0.952 | 0.986 |
+| colour-blob | 0.854 | 0.937 |
+| **centre** | **0.984** | **0.996** |
+
+The centre crop improves every condition; the colour crop hurts because it
+selects coloured neighbours in BE WTR episodes and over-crops some products.
+The 0818 bridge remains 0.945-0.946 with original/centre, so the bridge result
+is not a crop artefact.
+
+**Verdict:** adopt the centre crop as the simple label-free baseline. A true
+target-aware detector (or a gripper-centred crop) is still future work; the
+colour blob is not a substitute.
+
 ## 4. Implications
 
 - **Identity:** keep the active-wrist + frozen-feature + linear/prototype
   pipeline. For a new session, collect 1-5 episodes per class and calibrate;
   do not assume zero-shot symmetry.
 - **View:** add the target-visibility gate before training or deployment. A
-  colour audit catches the 0818 ep2 failure; a detector or gripper-centred crop
-  is the general replacement.
+  colour audit catches the 0818 ep2 failure; a fixed **centre crop 70%** is the
+  best simple label-free input (reverse 0.827, forward 0.869, 1-shot 0.984). A
+  detector or gripper-centred crop is the general replacement; COCO bottle
+  detection and colour-blob crops were tested and rejected (sections 2 and 3.5).
 - **Action:** E03's negative result is unchanged. E04 does not test action.
   The next action test remains closed-loop task success or a designed
   state-counterfactual dataset.
@@ -127,6 +165,9 @@ Coke is better separated (0.880 vs 0.855); BE WTR is the strongest class
 
 - The colour audit is a proxy. A frame can contain both products; BE WTR is not
   colour-audited; lighting and label design affect the masks.
+- The colour-blob crop is not class-agnostic: it can crop a coloured neighbour
+  in a BE WTR episode. COCO bottle detection was not reliable on the wrist
+  close-ups. The centre crop 70% is a heuristic, not a target detector.
 - The 0818 bridge is a specific earlier session, not a general solution.
 - The 0826 few-shot calibration is same-session; it simulates a deployment
   calibration, not a new-session deployment.
@@ -155,11 +196,21 @@ python scripts/hxe_e04_reverse.py \
   --cache-0818 "<0818.npz>" --cache-0826 "<0826.npz>" --cache-0902 "<0902.npz>" \
   --visibility "<results>/visibility.json" --out "<results>"
 
+# crops and crop evaluation
+python scripts/hxe_e04_crop.py \
+  --cache-0818 "<0818.npz>" --cache-0826 "<0826.npz>" --cache-0902 "<0902.npz>" \
+  --out "<crop-cache>"
+python scripts/hxe_e04_crop_eval.py \
+  --identity-0818 "<0818.npz>" --identity-0826 "<0826.npz>" --identity-0902 "<0902.npz>" \
+  --crop-0818 "<crop-cache>/0818.npz" --crop-0826 "<crop-cache>/0826.npz" \
+  --crop-0902 "<crop-cache>/0902.npz" \
+  --visibility "<results>/visibility.json" --out "<results>"
+
 # figures
 python scripts/hxe_e04_figs.py
 ```
 
-Data: `data/visibility.json`, `data/reverse.json`. Figures:
-`figures/e04_visibility.png`, `figures/e04_reverse.png`,
-`figures/e04_centroids.png`. Raw data, image caches and features stay outside
-the repository.
+Data: `data/visibility.json`, `data/reverse.json`, `data/crop_eval.json`.
+Figures: `figures/e04_visibility.png`, `figures/e04_reverse.png`,
+`figures/e04_centroids.png`, `figures/e04_crops.png`. Raw data, image caches and
+features stay outside the repository.

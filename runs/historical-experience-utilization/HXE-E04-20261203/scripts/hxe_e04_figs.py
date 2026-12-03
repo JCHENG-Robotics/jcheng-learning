@@ -103,6 +103,38 @@ def main() -> int:
     fig.tight_layout()
     fig.savefig(out / "e04_centroids.png", dpi=160)
     plt.close(fig)
+
+    # 4. crop comparison
+    crop = json.loads((here / "data/crop_eval.json").read_text())
+    cond = {(c["name"], c["view"]): c["macro_f1"] for c in crop["conditions"]}
+    few = crop["few_shot"]
+    metrics = ["reverse\nbalanced", "forward\n0826->0902", "1-shot\n0826 holdout"]
+    series = {
+        "original": [cond[("reverse_balanced[original]", "original")],
+                     cond[("forward_0826->0902[original]", "original")],
+                     few["original"]["k1"]["macro_f1_mean"]],
+        "colour-blob": [cond[("reverse_balanced[colour]", "colour")],
+                        cond[("forward_0826->0902[colour]", "colour")],
+                        few["colour"]["k1"]["macro_f1_mean"]],
+        "centre 70%": [cond[("reverse_balanced[centre]", "centre")],
+                       cond[("forward_0826->0902[centre]", "centre")],
+                       few["centre"]["k1"]["macro_f1_mean"]],
+    }
+    fig, ax = plt.subplots(figsize=(8, 4))
+    x = np.arange(len(metrics)); w = 0.26
+    colors = {"original": "#b0b0b0", "colour-blob": "#d62728", "centre 70%": "#2ca02c"}
+    for j, (label, vals) in enumerate(series.items()):
+        ax.bar(x + (j - 1) * w, vals, w, label=label, color=colors[label])
+        for xi, v in zip(x + (j - 1) * w, vals):
+            ax.text(xi, v + 0.01, f"{v:.3f}", ha="center", fontsize=7)
+    ax.axhline(0.70, color="black", linestyle="--", linewidth=1)
+    ax.set_xticks(x); ax.set_xticklabels(metrics, fontsize=8)
+    ax.set_ylim(0, 1.05); ax.set_ylabel("macro-F1")
+    ax.set_title("HXE-E04-C: label-free crops")
+    ax.legend(fontsize=8, loc="lower right")
+    fig.tight_layout()
+    fig.savefig(out / "e04_crops.png", dpi=160)
+    plt.close(fig)
     print("figures written to", out)
     return 0
 

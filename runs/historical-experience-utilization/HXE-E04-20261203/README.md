@@ -7,8 +7,9 @@ path, no external upload.
 
 The reverse identity failure is **not** target occlusion (0826 Sprite is visible
 in 40/40 episodes); it is a session/appearance shift. **1-shot calibration per
-class closes it** (0.952; 5-shot 0.986), and a target-visible 0818 bridge raises
-the reverse zero-shot score from 0.698 to **0.945**.
+class closes it** (0.952; 5-shot 0.986), a target-visible 0818 bridge raises the
+reverse zero-shot score from 0.698 to **0.945**, and a label-free **centre crop
+70%** raises reverse to 0.827 and 1-shot to 0.984.
 
 ## Start here
 
@@ -20,6 +21,7 @@ the reverse zero-shot score from 0.698 to **0.945**.
 - [figures/e04_visibility.png](figures/e04_visibility.png)
 - [figures/e04_reverse.png](figures/e04_reverse.png)
 - [figures/e04_centroids.png](figures/e04_centroids.png)
+- [figures/e04_crops.png](figures/e04_crops.png)
 
 ## Key numbers
 
@@ -46,6 +48,19 @@ Reverse 0902 -> 0826:
 Centroid diagnosis: 0826 Sprite is slightly closer to 0902 BE WTR (cosine
 0.870) than to 0902 Sprite (0.864), which is the geometric form of the reverse
 confusion. Coke is better separated (0.880 vs 0.855).
+
+Crops (label-free):
+
+| input | reverse balanced | forward 0826->0902 | 1-shot 0826 holdout |
+|---|---:|---:|---:|
+| original full wrist | 0.698 | 0.852 | 0.952 |
+| colour-blob crop | 0.671 | 0.767 | 0.854 |
+| **centre crop 70%** | **0.827** | **0.869** | **0.984** |
+
+COCO YOLOv8n/s bottle detection was unreliable on the wrist close-ups; the
+colour-blob crop hurts because it selects coloured neighbours in BE WTR
+episodes. The centre crop is the adopted simple baseline; a target-aware
+detector/gripper-centred crop remains future work.
 
 ## Boundary
 
