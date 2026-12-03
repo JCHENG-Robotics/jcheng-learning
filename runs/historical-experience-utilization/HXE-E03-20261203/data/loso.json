@@ -1,0 +1,246 @@
+{
+  "protocol": "HXE-E03-B",
+  "device": "cuda",
+  "folds": [
+    {
+      "held_out": "0826",
+      "train": "0902 (all)",
+      "test": "0826 (all)",
+      "variant": "primary",
+      "classes": 3,
+      "train_samples": 1808,
+      "test_samples": 1048,
+      "train_episodes": 226,
+      "test_episodes": 131,
+      "macro_f1": 0.6170517988606901,
+      "accuracy": 0.6459923664122137,
+      "per_class_recall": {
+        "BE WTR": 1.0,
+        "Coca-Cola": 0.45426829268292684,
+        "Sprite": 0.4
+      },
+      "confusion_matrix": [
+        [
+          400,
+          0,
+          0
+        ],
+        [
+          171,
+          149,
+          8
+        ],
+        [
+          154,
+          38,
+          128
+        ]
+      ],
+      "n": 1048,
+      "bootstrap_macro_f1_95ci": [
+        0.5742533249743845,
+        0.6557874912366285
+      ]
+    },
+    {
+      "held_out": "0826",
+      "train": "0902 (balanced 42/class)",
+      "test": "0826 (all)",
+      "variant": "diagnostic",
+      "classes": 3,
+      "train_samples": 1008,
+      "test_samples": 1048,
+      "train_episodes": 226,
+      "test_episodes": 131,
+      "macro_f1": 0.6981084094020656,
+      "accuracy": 0.726145038167939,
+      "per_class_recall": {
+        "BE WTR": 1.0,
+        "Coca-Cola": 0.75,
+        "Sprite": 0.359375
+      },
+      "confusion_matrix": [
+        [
+          400,
+          0,
+          0
+        ],
+        [
+          80,
+          246,
+          2
+        ],
+        [
+          167,
+          38,
+          115
+        ]
+      ],
+      "n": 1048,
+      "bootstrap_macro_f1_95ci": [
+        0.6569639437546392,
+        0.7353844118357287
+      ]
+    },
+    {
+      "held_out": "0826",
+      "train": "0902 (all)",
+      "test": "0826 (E02 holdout)",
+      "variant": "diagnostic",
+      "classes": 3,
+      "train_samples": 1808,
+      "test_samples": 272,
+      "train_episodes": 226,
+      "test_episodes": 34,
+      "macro_f1": 0.667995232792138,
+      "accuracy": 0.6875,
+      "per_class_recall": {
+        "BE WTR": 1.0,
+        "Coca-Cola": 0.5113636363636364,
+        "Sprite": 0.475
+      },
+      "confusion_matrix": [
+        [
+          104,
+          0,
+          0
+        ],
+        [
+          40,
+          45,
+          3
+        ],
+        [
+          34,
+          8,
+          38
+        ]
+      ],
+      "n": 272,
+      "bootstrap_macro_f1_95ci": [
+        0.5711016228227785,
+        0.7402579350723301
+      ]
+    },
+    {
+      "held_out": "0826",
+      "train": "0902 (balanced 42/class)",
+      "test": "0826 (E02 holdout)",
+      "variant": "diagnostic",
+      "classes": 3,
+      "train_samples": 1008,
+      "test_samples": 272,
+      "train_episodes": 226,
+      "test_episodes": 34,
+      "macro_f1": 0.733488830104068,
+      "accuracy": 0.7536764705882353,
+      "per_class_recall": {
+        "BE WTR": 1.0,
+        "Coca-Cola": 0.75,
+        "Sprite": 0.4375
+      },
+      "confusion_matrix": [
+        [
+          104,
+          0,
+          0
+        ],
+        [
+          22,
+          66,
+          0
+        ],
+        [
+          36,
+          9,
+          35
+        ]
+      ],
+      "n": 272,
+      "bootstrap_macro_f1_95ci": [
+        0.6398041052758611,
+        0.8019228845063826
+      ]
+    },
+    {
+      "held_out": "0902",
+      "train": "0826",
+      "classes": 3,
+      "variant": "primary",
+      "train_samples": 1048,
+      "test_samples": 1008,
+      "train_episodes": 131,
+      "test_episodes": 126,
+      "macro_f1": 0.8518879839432035,
+      "accuracy": 0.8521825396825397,
+      "per_class_recall": {
+        "BE WTR": 0.9107142857142857,
+        "Coca-Cola": 0.8303571428571429,
+        "Sprite": 0.8154761904761905
+      },
+      "confusion_matrix": [
+        [
+          306,
+          20,
+          10
+        ],
+        [
+          15,
+          279,
+          42
+        ],
+        [
+          48,
+          14,
+          274
+        ]
+      ],
+      "n": 1008,
+      "bootstrap_macro_f1_95ci": [
+        0.8269704973275167,
+        0.8752520504928158
+      ]
+    },
+    {
+      "held_out": "0818",
+      "train": "0826+0902",
+      "classes": 2,
+      "diagnostic": true,
+      "excluded_reason": "0818 has no BE WTR; the active wrist view can be occluded by a foreground Sprite (ep2: Coca-Cola label, Sprite in front)",
+      "class_names": [
+        "Coca-Cola",
+        "Sprite"
+      ],
+      "train_samples": 1320,
+      "test_samples": 816,
+      "train_episodes": 357,
+      "test_episodes": 102,
+      "macro_f1": 0.8822142565015517,
+      "accuracy": 0.8823529411764706,
+      "per_class_recall": {
+        "Coca-Cola": 0.8009259259259259,
+        "Sprite": 0.9739583333333334
+      },
+      "confusion_matrix": [
+        [
+          346,
+          86
+        ],
+        [
+          10,
+          374
+        ]
+      ],
+      "n": 816,
+      "bootstrap_macro_f1_95ci": [
+        0.8415887938538131,
+        0.9137591138704401
+      ]
+    }
+  ],
+  "verdict": {
+    "loso_3class_min_macro_f1": 0.6170517988606901,
+    "loso_3class_all_above_0_70": false,
+    "note": "two primary 3-class folds (0826 held out, 0902 held out); the 2x2 0826 diagnostic and the 0818 2-class fold are separate"
+  }
+}
