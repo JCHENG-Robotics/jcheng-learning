@@ -3,6 +3,7 @@
 from .artifact import ModelArtifact
 from .core import InferenceCore
 from .models import InferenceSettings, IntentProposal, Observation, PolicyLike
+from .pi05_weights import LoadReport, remap_vision_tower_keys
 from .skill_intent import build_skill_intent
 
 __all__ = [
@@ -12,5 +13,7 @@ __all__ = [
     "ModelArtifact",
     "Observation",
     "PolicyLike",
+    "LoadReport",
     "build_skill_intent",
+    "remap_vision_tower_keys",
 ]
