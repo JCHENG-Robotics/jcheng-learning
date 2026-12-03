@@ -6,11 +6,43 @@
     {
       "id": "E11-A",
       "question": "Does expanding SAM3 BE WTR labels to 8 frames/episode make the detector viable?",
-      "status": "blocked",
-      "data": "25 accepted 0826 BE WTR episodes -> 200 frames; 100 frames requested before the Orin disconnected",
+      "status": "done (negative)",
+      "data": "25 accepted 0826 episodes -> 200 frames; 140 accepted (70%); 140 SAM3 BE WTR boxes; forward retrain; 0902 test",
+      "result": {
+        "expansion_total": 200,
+        "expansion_accepted": 140,
+        "expansion_coverage": 0.7,
+        "central_episode_macro_f1": 0.5216,
+        "sam3_25_episode_macro_f1": 0.6705,
+        "sam3_140_episode_macro_f1": 0.6109,
+        "central_be_wtr": 0.0,
+        "sam3_25_be_wtr": 0.1905,
+        "sam3_140_be_wtr": 0.2143,
+        "central_coke": 0.952,
+        "sam3_25_coke": 1.0,
+        "sam3_140_coke": 0.7619,
+        "centre50_reference": 0.890
+      },
+      "artifact": "data/be_wtr_expand_0826.json, data/detector_retrain_140.json",
+      "decision": "REJECT further pseudo-label detector expansion; BE WTR target >=0.5 not reached, Coke degraded. Centre50 remains the identity baseline."
+    },
+    {
+      "id": "E11-B",
+      "question": "Do manual/clean BE WTR boxes or background-suppressed masks fix the detector?",
+      "status": "not tested",
+      "data": "—",
       "result": null,
-      "artifact": "data/run_status.json",
-      "decision": "BLOCKED on Orin recovery; no results saved, no retrain. Retry after local power/thermal/console check with per-frame checkpointing."
+      "artifact": null,
+      "decision": "NEXT only if a detector is still required; the SAM3 transparent-bottle boxes are too noisy."
+    },
+    {
+      "id": "E11-C",
+      "question": "Does the reverse detector improve with the 0902 SAM3 BE WTR labels?",
+      "status": "not tested",
+      "data": "—",
+      "result": null,
+      "artifact": null,
+      "decision": "DEFER; forward already shows the pseudo-label route is not viable."
     }
   ]
 }

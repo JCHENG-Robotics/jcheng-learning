@@ -1,0 +1,29 @@
+{
+  "central_box_E07": {
+    "episode_macro_f1": 0.5216,
+    "be_wtr": 0.0,
+    "coke": 0.952,
+    "sprite": 1.0
+  },
+  "sam3_25_E10": {
+    "episode_macro_f1": 0.6705,
+    "be_wtr": 0.1905,
+    "coke": 1.0,
+    "sprite": 1.0
+  },
+  "sam3_140_E11": {
+    "episode_macro_f1": 0.6109,
+    "be_wtr": 0.2143,
+    "coke": 0.7619,
+    "sprite": 1.0
+  },
+  "expansion": {
+    "total_frames": 200,
+    "accepted": 140,
+    "coverage": 0.7,
+    "episodes_with_accept": 25,
+    "transparent_accepted": 132,
+    "clear_fallback_accepted": 8
+  },
+  "note": "More SAM3 BE WTR boxes improved BE WTR slightly but degraded Coke; the transparent-bottle boxes include background products and are noisy. Centre50 reference is 0.890."
+}

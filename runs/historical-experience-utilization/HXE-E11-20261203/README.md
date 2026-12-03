@@ -1,25 +1,34 @@
-# HXE-E11-20261203 — BE WTR expansion (blocked)
+# HXE-E11-20261203 — BE WTR expansion and retrain
 
-Status: **blocked on Orin recovery**. No robot motion, no DDS, no device access.
+Status: **completed; negative for the pseudo-label detector.** No robot motion,
+no DDS, no device access.
 
-## What happened
+## Result in one line
 
-The 8-frame BE WTR expansion (25 accepted 0826 episodes -> 200 frames) ran to
-100/200 frames, then the Orin advisor connection dropped
-(`RemoteDisconnected`). The Orin did not answer ping/SSH afterwards; the laptop
-Wi-Fi gateway was reachable again after reconnecting `ums-robot`, so the Orin
-itself went down. No expansion JSON/labels were saved; no retrain was run.
+Expanding SAM3 BE WTR labels to 8 frames/episode (140/200 accepted, 70%) moved
+BE WTR recall only 0.19 -> 0.21 and **degraded Coke 1.00 -> 0.76**; forward
+episode macro-F1 fell 0.671 -> 0.611, still far below centre50 0.890. Stop the
+pseudo-label detector expansion.
 
 ## Start here
 
-- [HXE_E11_STATUS.md](HXE_E11_STATUS.md)
-- [data/run_status.json](data/run_status.json)
-- [scripts/hxe_e11_expand.py](scripts/hxe_e11_expand.py)
+- [HXE_E11_RESULT.md](HXE_E11_RESULT.md)
+- [HXE_E11_STATUS.md](HXE_E11_STATUS.md) — first failed attempt (SSH tunnel)
+- [data/be_wtr_expand_0826.json](data/be_wtr_expand_0826.json)
+- [data/detector_retrain_140.json](data/detector_retrain_140.json)
+
+## Numbers
+
+| forward 0826 -> 0902 | central E07 | 25 SAM3 E10 | 140 SAM3 E11 |
+|---|---:|---:|---:|
+| episode macro-F1 | 0.522 | 0.671 | 0.611 |
+| BE WTR recall | 0.000 | 0.190 | 0.214 |
+| Coca-Cola recall | 0.952 | 1.000 | 0.762 |
+| Sprite recall | 1.000 | 1.000 | 1.000 |
 
 ## Boundary
 
-This is an infrastructure failure, not a model result. The E10 evidence
-(coverage 85%, 20/20 audited accepted clear BE WTR, retrain 0.522 -> 0.671 /
-BE WTR 0.00 -> 0.19) remains valid. The Orin needs a local power/thermal/console
-check before the expansion is retried; the next script must checkpoint every
-frame.
+The expansion accepted 140/200 frames; the transparent-bottle boxes include
+background products, which is why Coke degrades. No random precision audit of
+the 140 labels; no human IoU. Centre50 remains the identity baseline. Raw
+frames/overlays/datasets/weights stay outside the repository.

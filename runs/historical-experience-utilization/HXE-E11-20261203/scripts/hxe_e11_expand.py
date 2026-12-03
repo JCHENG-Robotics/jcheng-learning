@@ -55,6 +55,17 @@ def main() -> int:
     args.overlays.mkdir(parents=True, exist_ok=True)
     prompts = [p.strip() for p in args.sam_prompts.split(",") if p.strip()]
 
+    jsonl_path = args.out.with_suffix(".jsonl")
+    done = {}
+    if jsonl_path.exists():
+        for line in jsonl_path.read_text().splitlines():
+            try:
+                r = json.loads(line)
+                done[(r["session"], int(r["episode"]), int(r["frame"]))] = r
+            except Exception:
+                pass
+    print(f"resume: {len(done)} frames already checkpointed", flush=True)
+
     e10 = json.loads(args.e10_batch.read_text())
     accepted_eps = sorted({int(x["episode"]) for x in e10["results"]
                            if x["session"] == args.session and x["accepted"]})
@@ -66,6 +77,10 @@ def main() -> int:
 
     results = []
     for n, i in enumerate(frames, 1):
+        key = (args.session, int(z["episode"][i]), int(z["frame"][i]))
+        if key in done:
+            results.append(done[key])
+            continue
         rgb = z["wrist"][i]
         image_b64 = b64_png(rgb)
         attempts, chosen = [], None
@@ -100,7 +115,7 @@ def main() -> int:
             name = f"{args.session}_{int(z['episode'][i]):03d}_{int(z['frame'][i]):03d}_{'accept' if chosen['accepted'] else 'reject'}.png"
             overlay = args.overlays / name
             im.save(overlay)
-        results.append({
+        result = {
             "session": args.session, "episode": int(z["episode"][i]), "frame": int(z["frame"][i]),
             "accepted": bool(chosen and chosen["accepted"]),
             "chosen_prompt": chosen["prompt"] if chosen else None,
@@ -110,7 +125,11 @@ def main() -> int:
             "bbox": chosen["bbox"] if chosen else None,
             "attempts": [{k: v for k, v in a.items() if k != "mask_rle"} for a in attempts],
             "overlay": "overlays/" + Path(overlay).name if overlay else None,
-        })
+        }
+        results.append(result)
+        with jsonl_path.open("a") as f:
+            f.write(json.dumps(result) + "\n")
+            f.flush()
         if n % 20 == 0:
             print(args.session, n, len(frames), flush=True)
 
