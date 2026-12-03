@@ -15,7 +15,7 @@
         "0902_to_0826_prototype": 0.9775,
         "0826_to_0902_sprite_max": 0.673,
         "0826_to_0902_sprite_prototype": 0.848,
-        "centre50_reference_forward": 0.890,
+        "centre50_reference_forward": 0.89,
         "centre50_reference_reverse": 0.984
       },
       "artifact": "data/dino_gallery.json",
@@ -24,27 +24,45 @@
     {
       "id": "E13-B",
       "question": "Does the operator product gallery improve the DINOv2 match?",
-      "status": "done for DINOv2 ViT-S; SigLIP 2 pending download",
+      "status": "done for DINOv2 ViT-S; SigLIP 2 tested in E13-D",
       "data": "6 operator images (2/class), centre-80% crop; K27 0826/0902 test",
       "result": {
         "operator_to_0902_max": 0.8469,
         "operator_to_0902_prototype": 0.8746,
         "operator_to_0826_max": 0.9063,
         "operator_to_0826_prototype": 0.9523,
-        "centre50_reference_forward": 0.890,
+        "centre50_reference_forward": 0.89,
         "centre50_reference_reverse": 0.984
       },
       "artifact": "data/dino_gallery_operator.json",
-      "decision": "PROMISING; 2 refs/class already approach centre50. SigLIP 2 base (1.5 GB) is downloading; DINOv3 is gated."
+      "decision": "PROMISING; 2 refs/class approach centre50 (0.875/0.952). ViT-B/14 comparison pending; DINOv3 gated."
     },
     {
       "id": "E13-C",
       "question": "Does SAM3 bottle candidate + DINOv2 match + Qwen verification work end-to-end?",
       "status": "not tested",
-      "data": "—",
+      "data": "\u2014",
       "result": null,
       "artifact": null,
       "decision": "NEXT after E13-B; needs top-K mask output from the advisor."
+    },
+    {
+      "id": "E13-D",
+      "question": "Does SigLIP 2 base beat DINOv2 for the operator reference gallery?",
+      "status": "done (negative)",
+      "data": "operator gallery 2 images/class, centre-80% crop; K27 0826/0902",
+      "result": {
+        "operator_to_0902_max": 0.7786,
+        "operator_to_0902_prototype": 0.7779,
+        "operator_to_0826_max": 0.8991,
+        "operator_to_0826_prototype": 0.8687,
+        "be_wtr_0902_prototype": 0.5,
+        "be_wtr_0826_prototype": 0.657,
+        "coke_0902_prototype": 1.0,
+        "sprite_0902_prototype": 0.86
+      },
+      "artifact": "data/siglip2_gallery_operator.json",
+      "decision": "REJECT SigLIP 2 for BE WTR; its semantic features are weak on the transparent bottle. DINOv2 ViT-S remains best; ViT-B/14 next."
     }
   ]
 }

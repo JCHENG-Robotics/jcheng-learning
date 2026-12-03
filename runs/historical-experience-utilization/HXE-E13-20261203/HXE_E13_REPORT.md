@@ -58,6 +58,26 @@ DINOv3 weights are gated (HF 401; Meta application). The selected public upgrade
 is SigLIP 2 base; its 1.5 GB weight download is in progress, then the same
 operator gallery will be re-run with `--model siglip2`.
 
+
+## 2c. SigLIP 2 base (operator gallery)
+
+`google/siglip2-base-patch16-224`, SiglipVisionModel pooler features, operator
+gallery (2 images/class, centre-80% crop):
+
+| direction | max macro-F1 | prototype macro-F1 |
+|---|---:|---:|
+| operator -> 0902 | 0.779 | 0.778 |
+| operator -> 0826 | 0.899 | 0.869 |
+
+Per-class: Coca-Cola 1.000 both directions; Sprite 0.833/0.860 (0902) and
+0.988/0.994 (0826); **BE WTR 0.521/0.500 (0902) and 0.740/0.657 (0826)**.
+
+SigLIP 2 is worse than DINOv2 ViT-S for this task, specifically on the clear
+BE WTR bottle: its semantic features are strong for Coke/Sprite but weak for the
+transparent object. It is not the right backbone for the transparent-bottle
+reference match. DINOv2 ViT-S remains the current best (0.875/0.952); DINOv2
+ViT-B/14 is downloading as the next comparison. DINOv3 is gated.
+
 ## 3. What is implemented / not yet
 
 Implemented:

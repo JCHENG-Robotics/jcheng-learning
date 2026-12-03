@@ -5,9 +5,9 @@ Offline only. No robot motion, no DDS, no device access.
 ## Result in one line
 
 DINOv2 ViT-S with **2 operator reference images per class** reaches **0.875**
-(prototype) on 0902 and **0.952** on 0826; close to centre50 (0.890 / 0.984)
-without 3-class training. The public upgrade **SigLIP 2 base** is downloading
-(1.5 GB); DINOv3 weights are gated.
+(prototype) on 0902 and **0.952** on 0826. SigLIP 2 base was tested and is
+worse (**0.778 / 0.869**, BE WTR recall 0.50-0.74); DINOv2 ViT-S remains best,
+DINOv2 ViT-B/14 is the next comparison, DINOv3 is gated.
 
 ## Start here
 

@@ -117,12 +117,12 @@ def main() -> int:
     ap.add_argument("--n-ref", type=int, default=5)
     ap.add_argument("--ref-dir", type=Path, default=None)
     ap.add_argument("--ref-crop", type=float, default=0.8)
-    ap.add_argument("--model", choices=["dinov2_vits14", "siglip2"], default="dinov2_vits14")
+    ap.add_argument("--model", choices=["dinov2_vits14", "dinov2_vitb14", "siglip2"], default="dinov2_vits14")
     ap.add_argument("--siglip-dir", type=Path, default=None)
     args = ap.parse_args()
 
-    if args.model == "dinov2_vits14":
-        model = torch.hub.load("facebookresearch/dinov2", "dinov2_vits14",
+    if args.model in ("dinov2_vits14", "dinov2_vitb14"):
+        model = torch.hub.load("facebookresearch/dinov2", args.model,
                                trust_repo=True, verbose=False)
         model.eval()
         if torch.cuda.is_available():
@@ -148,7 +148,7 @@ def main() -> int:
         device = next(model.parameters()).device
         for i in range(0, len(rgbs), batch):
             imgs = [Image.fromarray(crop(r)) for r in rgbs[i:i + batch]]
-            if args.model == "dinov2_vits14":
+            if args.model in ("dinov2_vits14", "dinov2_vitb14"):
                 xs = torch.stack([tf(im) for im in imgs]).to(device)
                 feats = model(xs)
             else:
