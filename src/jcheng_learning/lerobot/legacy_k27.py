@@ -165,6 +165,11 @@ def import_legacy_k27_v3(
     operator_session_id: str = "legacy-k27-2026-08",
     authorization_ref: str = "A17-olddatasets-2026-12-02",
     catalog_dataset_id: str | None = None,
+    origin_catalog: str = "phase0-audit/A17-olddatasets-2026-12-02/catalog.yaml",
+    source_revision: str | None = None,
+    calibration_source: str = (
+        "Ti5 hardware.conf soft limits union observed 2026-08 teleop envelope (A17)"
+    ),
     license: str = "owner-authorized",
     consent: str = "not-recorded",
     created_at: str | None = None,
@@ -221,7 +226,7 @@ def import_legacy_k27_v3(
         calibration=[
             {
                 "kind": "joint_envelope",
-                "source": "Ti5 hardware.conf soft limits union observed 2026-08 teleop envelope (A17)",
+                "source": calibration_source,
                 "units": "rad",
             },
             {
@@ -244,12 +249,12 @@ def import_legacy_k27_v3(
             "tool": "Convert_to_LerobotDataset",
             "source_path": str(source),
             "catalog_dataset_id": catalog_dataset_id or source.name,
-            "catalog": "phase0-audit/A17-olddatasets-2026-12-02/catalog.yaml",
+            "catalog": origin_catalog,
         },
         software=software_block(),
         upstream={
             "repo_id": "local/k27-legacy",
-            "revision": f"a17-{source.name}",
+            "revision": source_revision or f"a17-{source.name}",
             "source_path": str(source),
             "files_sha256": digest["meta_data_sha256"],
             "meta_data_files": digest["meta_data_files"],

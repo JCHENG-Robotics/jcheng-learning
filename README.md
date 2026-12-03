@@ -235,6 +235,7 @@ The operator-run compatibility suite is in [compat/](compat/README.md).
 | Native dataset schema, validator and CLI | Verified (L1, 2026-11-26) | `evidence/20261126_m1/`; 65 tests at M1 acceptance (152 collected on current `main`) |
 | Own-real LeRobot v3 import (video decode, dedup, measurements) | Verified (L1, 2026-11-29) | `tests/test_own_real_import.py`; [evidence/20261129_m2-formal-entry/](evidence/20261129_m2-formal-entry/README.md) |
 | Legacy K27 dual-arm import (16-dim, two layouts, image dedup) | Verified (L1, 2026-12-02) | `jcr-mmr-002` profile (alias `k27_dual_arm`); `tests/test_legacy_k27_import.py`; real 0813 ep0 / 0826 ep74 slices pass; [docs/LEGACY-K27.md](docs/LEGACY-K27.md) |
+| Fubin K27 corpus import (2026-09..11, 468 eps) | Verified (L1, 2026-12-03) | `jcr-mmr-002` 0.2.0 envelope + provenance overrides; 5 native datasets, 468 eps / 295,831 frames, all quality `pass`; [docs/FUBIN-K27.md](docs/FUBIN-K27.md) |
 | Formal M2 config, frozen split and dry-run | Verified (L1, 2026-11-29) | `tests/test_m2_formal.py`; `configs/m2/piper-x-own-real-v1.yaml`; [evidence/20261129_m2-formal-entry/](evidence/20261129_m2-formal-entry/README.md) |
 | Formal M2 dataset accepted (51 own-real episodes) | Verified (L1, 2026-11-30) | quality `pass`, 0 errors / 0 warnings; `evidence/20261129_m2-formal-entry/own-real-piper_x-20261129-000004.quality.json` |
 | Public LeRobot v3 import and export | Verified (L1, 2026-11-26) | pusht 206 eps/25,650 frames; SO-101 50 eps/11,939 frames; exact tabular round-trip |

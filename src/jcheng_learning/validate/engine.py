@@ -621,7 +621,14 @@ class Validator:
                         joint = profile.joints[index]
                         if joint.lower is None or joint.upper is None:
                             continue
-                        threshold = 0.5 * (joint.upper - joint.lower)
+                        if joint.unit == "normalized":
+                            # A normalized gripper's full actuation range is 0..1;
+                            # a 0.5 step is an ordinary open/close command, not an
+                            # action-space discontinuity. Use the full range so the
+                            # gate still catches impossible (>1.0) steps.
+                            threshold = joint.upper - joint.lower
+                        else:
+                            threshold = 0.5 * (joint.upper - joint.lower)
                     elif index < len(action_units):
                         if action_units[index] == "px":
                             threshold = 256.0

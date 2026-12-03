@@ -2,7 +2,9 @@
 
 Status: **verified on a real episode** (2026-12-02, L1: software + local files,
 no robot access). This document covers the 2026-08/09 K27 teleop corpus
-audited in `phase0-audit/A17-olddatasets-2026-12-02.md`.
+audited in `phase0-audit/A17-olddatasets-2026-12-02.md`. The 2026-09..11 Fubin
+corpus (A18) reuses this importer and the `jcr-mmr-002` profile; see
+[docs/FUBIN-K27.md](FUBIN-K27.md) for its envelope/provenance deltas.
 
 ## Why a dedicated path
 
