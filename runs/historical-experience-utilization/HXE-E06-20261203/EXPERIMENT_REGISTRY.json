@@ -1,0 +1,38 @@
+{
+  "schema": "jcheng.hxe.experiment-registry.v1",
+  "run": "HXE-E06-20261203",
+  "parent": "HXE-E05-20261203",
+  "experiments": [
+    {
+      "id": "E06-A",
+      "question": "Can a third 3-class session validate centre50 + 1/5-shot calibration?",
+      "status": "protocol-ready; capture blocked on operator authorization",
+      "data": "none captured; protocol + manifest template + offline checker",
+      "result": null,
+      "artifact": "THIRD_SESSION_PROTOCOL.md",
+      "decision": "BLOCKED on a real capture session; the protocol and checker are ready."
+    },
+    {
+      "id": "E06-B",
+      "question": "Does the offline checker catch the known 0818 limitation?",
+      "status": "done",
+      "data": "0902, 0826, 0818 LeRobot v3 roots",
+      "result": {
+        "0902": "exit 0",
+        "0826": "exit 0",
+        "0818": "exit 1 (BE WTR 0 episodes, expected)"
+      },
+      "artifact": "data/session_check_examples.json",
+      "decision": "ADOPT the checker as the pre-training gate for the new session."
+    },
+    {
+      "id": "E06-C",
+      "question": "Can YOLO-World provide a task-specific open-vocabulary detector without labels?",
+      "status": "blocked",
+      "data": "yolov8s-worldv2.pt downloaded; CLIP ViT-B/32 338 MB download incomplete",
+      "result": null,
+      "artifact": null,
+      "decision": "DEFER; retry the CLIP download or use pseudo-label boxes. The network was ~0.6 MB/s."
+    }
+  ]
+}

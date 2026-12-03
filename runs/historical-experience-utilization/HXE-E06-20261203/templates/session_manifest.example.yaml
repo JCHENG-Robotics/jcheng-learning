@@ -1,0 +1,66 @@
+# HXE-E06 third-session manifest template. Fill on the operator machine; do not
+# commit a completed manifest with personal data or absolute paths.
+
+session_id: k27-YYYYMMDD-<slug>
+date: YYYY-MM-DD
+operator: <name>
+authorization_ref: <per-session authorization id>
+location: <cell / shelf layout id>
+
+cameras:
+  front:
+    serial: <serial>
+    resolution: 640x480
+    fps: 25
+  wrist_right:
+    serial: <serial>
+    resolution: 640x480
+    fps: 25
+  wrist_left:
+    serial: <serial>
+    resolution: 640x480
+    fps: 25
+
+objects:
+  - sku: BE WTR
+    instance_ids: [<id>]
+  - sku: Coca-Cola
+    instance_ids: [<id>]
+  - sku: Sprite
+    instance_ids: [<id>]
+  # optional unknown/negative class
+  # - sku: Vita Lemon Tea
+  #   instance_ids: [<id>]
+
+episodes:
+  total: 180
+  per_class:
+    BE WTR: 60
+    Coca-Cola: 60
+    Sprite: 60
+  duration_seconds: 20-30
+
+calibration:
+  per_class: 5
+  episode_ids:
+    BE WTR: []
+    Coca-Cola: []
+    Sprite: []
+
+hard_subset:
+  distractor_in_front:
+    BE WTR: []
+    Coca-Cola: []
+    Sprite: []
+  partial_occlusion:
+    BE WTR: []
+    Coca-Cola: []
+    Sprite: []
+
+target_visibility:
+  audit: colour
+  flagged_episodes: []
+  be_wtr_manual_visible: []
+
+notes: |
+  Lighting, wrist mount, shelf layout, object instance differences from 0826/0902.

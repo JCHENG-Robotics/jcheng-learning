@@ -1,0 +1,31 @@
+{
+  "tool": "hxe_e06_session_check.py",
+  "note": "Run offline on existing LeRobot v3 roots; no robot/DDS access.",
+  "commands": [
+    {
+      "root": "0902",
+      "min_per_class": 40,
+      "exit": 0,
+      "episodes": 226,
+      "per_class": {"BE WTR": 142, "Coca-Cola": 42, "Sprite": 42},
+      "warnings": ["class imbalance", "no manifest"]
+    },
+    {
+      "root": "0826",
+      "min_per_class": 40,
+      "exit": 0,
+      "episodes": 181,
+      "per_class": {"BE WTR": 50, "Coca-Cola": 41, "Sprite": 40},
+      "warnings": ["LemonTea/unknown 50", "class imbalance", "no manifest"]
+    },
+    {
+      "root": "0818",
+      "min_per_class": 40,
+      "exit": 1,
+      "episodes": 102,
+      "per_class": {"BE WTR": 0, "Coca-Cola": 54, "Sprite": 48},
+      "errors": ["BE WTR: 0 episodes < 40"],
+      "note": "expected: 0818 is 2-class only"
+    }
+  ]
+}
