@@ -1,0 +1,47 @@
+{
+  "schema": "jcheng.hxe.experiment-registry.v1",
+  "run": "HXE-E09-20261203",
+  "parent": "HXE-E08-20261203",
+  "experiments": [
+    {
+      "id": "E09-A",
+      "question": "Does a target-aware SAM3 prompt + SKU-specific Qwen judge make BE WTR labeling usable?",
+      "status": "done (40-frame batch, spot-check only)",
+      "data": "0826/0902 BE WTR, 20 episodes each, last frame",
+      "result": {
+        "total": 40,
+        "accepted": 25,
+        "coverage": 0.625,
+        "coverage_0826": 0.5,
+        "coverage_0902": 0.75,
+        "judge_yes": 26,
+        "judge_no": 3,
+        "skip": 11,
+        "no_mask": 0,
+        "colour_rejected": 0,
+        "spot_check_accepted": "6/6 clear BE WTR in the sampled overlays",
+        "spot_check_rejected": "correct targets rejected by low score/Qwen no; no wrong-object accepted in the sample"
+      },
+      "artifact": "data/be_wtr_batch.json",
+      "decision": "PROMISING but not validated; expand to 8 frames/episode and audit precision before using as labels."
+    },
+    {
+      "id": "E09-B",
+      "question": "Does a lower gate (0.7) + clear-glass fallback improve coverage without wrong accepts?",
+      "status": "not tested",
+      "data": "—",
+      "result": null,
+      "artifact": null,
+      "decision": "NEXT; re-judge the SKIP frames with Qwen and compare."
+    },
+    {
+      "id": "E09-C",
+      "question": "Do accepted BE WTR masks improve the E07 detector?",
+      "status": "blocked",
+      "data": "—",
+      "result": null,
+      "artifact": null,
+      "decision": "BLOCKED on E09-B precision >=80%; only then retrain E07."
+    }
+  ]
+}

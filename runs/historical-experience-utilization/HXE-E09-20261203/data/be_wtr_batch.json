@@ -1,0 +1,1193 @@
+{
+  "summary": {
+    "sam_prompt": "transparent glass bottle",
+    "judge_query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)",
+    "total": 40,
+    "accepted": 25,
+    "coverage": 0.625,
+    "gates": {
+      "JUDGE": 29,
+      "SKIP": 11,
+      "NO_MASK": 0
+    },
+    "judge_yes": 26,
+    "judge_no": 3,
+    "colour_rejected": 0
+  },
+  "results": [
+    {
+      "session": "0826",
+      "episode": 81,
+      "frame": 616,
+      "score": 0.77,
+      "gate": "SKIP",
+      "bbox": [
+        37,
+        58,
+        223,
+        164
+      ],
+      "area": 16743,
+      "mask_colours": {
+        "green": 0.0,
+        "red": 0.04467538672878218
+      },
+      "judge": null,
+      "accepted": false,
+      "overlay": "overlays/0826_ep081_reject.png",
+      "timings": {
+        "encode_s": 0.95,
+        "prompt_s": 0.55
+      }
+    },
+    {
+      "session": "0826",
+      "episode": 84,
+      "frame": 533,
+      "score": 0.859,
+      "gate": "JUDGE",
+      "bbox": [
+        38,
+        58,
+        222,
+        164
+      ],
+      "area": 17217,
+      "mask_colours": {
+        "green": 0.0,
+        "red": 0.007783005169309403
+      },
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.9998,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "accepted": true,
+      "overlay": "overlays/0826_ep084_accept.png",
+      "timings": {
+        "encode_s": 0.07,
+        "prompt_s": 0.48,
+        "judge_s": 0.66,
+        "total_s": 1.25
+      }
+    },
+    {
+      "session": "0826",
+      "episode": 86,
+      "frame": 517,
+      "score": 0.844,
+      "gate": "JUDGE",
+      "bbox": [
+        38,
+        60,
+        223,
+        164
+      ],
+      "area": 15542,
+      "mask_colours": {
+        "green": 0.002187620640844164,
+        "red": 0.018273066529404195
+      },
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.9613,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "accepted": true,
+      "overlay": "overlays/0826_ep086_accept.png",
+      "timings": {
+        "encode_s": 0.06,
+        "prompt_s": 0.46,
+        "judge_s": 0.4,
+        "total_s": 0.95
+      }
+    },
+    {
+      "session": "0826",
+      "episode": 89,
+      "frame": 605,
+      "score": 0.832,
+      "gate": "JUDGE",
+      "bbox": [
+        38,
+        63,
+        223,
+        163
+      ],
+      "area": 14888,
+      "mask_colours": {
+        "green": 0.0,
+        "red": 0.010008060182697474
+      },
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.9983,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "accepted": true,
+      "overlay": "overlays/0826_ep089_accept.png",
+      "timings": {
+        "encode_s": 0.06,
+        "prompt_s": 0.47,
+        "judge_s": 0.41,
+        "total_s": 0.98
+      }
+    },
+    {
+      "session": "0826",
+      "episode": 91,
+      "frame": 592,
+      "score": 0.93,
+      "gate": "JUDGE",
+      "bbox": [
+        38,
+        56,
+        223,
+        164
+      ],
+      "area": 17458,
+      "mask_colours": {
+        "green": 0.0,
+        "red": 0.007446442891511055
+      },
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.9989,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "accepted": true,
+      "overlay": "overlays/0826_ep091_accept.png",
+      "timings": {
+        "encode_s": 0.05,
+        "prompt_s": 0.48,
+        "judge_s": 0.38,
+        "total_s": 0.96
+      }
+    },
+    {
+      "session": "0826",
+      "episode": 94,
+      "frame": 619,
+      "score": 0.883,
+      "gate": "JUDGE",
+      "bbox": [
+        37,
+        59,
+        223,
+        164
+      ],
+      "area": 16453,
+      "mask_colours": {
+        "green": 0.010514799732571568,
+        "red": 0.012398954597945664
+      },
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.9973,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "accepted": true,
+      "overlay": "overlays/0826_ep094_accept.png",
+      "timings": {
+        "encode_s": 0.06,
+        "prompt_s": 0.46,
+        "judge_s": 0.4,
+        "total_s": 0.98
+      }
+    },
+    {
+      "session": "0826",
+      "episode": 96,
+      "frame": 615,
+      "score": 0.844,
+      "gate": "JUDGE",
+      "bbox": [
+        37,
+        61,
+        223,
+        164
+      ],
+      "area": 16139,
+      "mask_colours": {
+        "green": 0.0055765536898196915,
+        "red": 0.007807175165747568
+      },
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.7482,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "accepted": false,
+      "overlay": "overlays/0826_ep096_reject.png",
+      "timings": {
+        "encode_s": 0.06,
+        "prompt_s": 0.46,
+        "judge_s": 0.41,
+        "total_s": 0.97
+      }
+    },
+    {
+      "session": "0826",
+      "episode": 99,
+      "frame": 530,
+      "score": 0.801,
+      "gate": "JUDGE",
+      "bbox": [
+        37,
+        57,
+        222,
+        164
+      ],
+      "area": 17034,
+      "mask_colours": {
+        "green": 0.0,
+        "red": 0.012269578490078667
+      },
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.9984,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "accepted": true,
+      "overlay": "overlays/0826_ep099_accept.png",
+      "timings": {
+        "encode_s": 0.06,
+        "prompt_s": 0.47,
+        "judge_s": 0.42,
+        "total_s": 0.98
+      }
+    },
+    {
+      "session": "0826",
+      "episode": 102,
+      "frame": 539,
+      "score": 0.898,
+      "gate": "JUDGE",
+      "bbox": [
+        37,
+        60,
+        223,
+        164
+      ],
+      "area": 16272,
+      "mask_colours": {
+        "green": 0.0,
+        "red": 0.016347099311701082
+      },
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.9986,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "accepted": true,
+      "overlay": "overlays/0826_ep102_accept.png",
+      "timings": {
+        "encode_s": 0.06,
+        "prompt_s": 0.47,
+        "judge_s": 0.39,
+        "total_s": 0.96
+      }
+    },
+    {
+      "session": "0826",
+      "episode": 104,
+      "frame": 610,
+      "score": 0.73,
+      "gate": "SKIP",
+      "bbox": [
+        38,
+        61,
+        223,
+        163
+      ],
+      "area": 15776,
+      "mask_colours": {
+        "green": 0.0,
+        "red": 0.014008620689655173
+      },
+      "judge": null,
+      "accepted": false,
+      "overlay": "overlays/0826_ep104_reject.png",
+      "timings": {
+        "encode_s": 0.06,
+        "prompt_s": 0.46
+      }
+    },
+    {
+      "session": "0826",
+      "episode": 107,
+      "frame": 512,
+      "score": 0.707,
+      "gate": "SKIP",
+      "bbox": [
+        41,
+        56,
+        223,
+        165
+      ],
+      "area": 13659,
+      "mask_colours": {
+        "green": 0.001244600629621495,
+        "red": 0.014495936745003294
+      },
+      "judge": null,
+      "accepted": false,
+      "overlay": "overlays/0826_ep107_reject.png",
+      "timings": {
+        "encode_s": 0.06,
+        "prompt_s": 0.47
+      }
+    },
+    {
+      "session": "0826",
+      "episode": 109,
+      "frame": 579,
+      "score": 0.828,
+      "gate": "JUDGE",
+      "bbox": [
+        37,
+        61,
+        223,
+        164
+      ],
+      "area": 16539,
+      "mask_colours": {
+        "green": 0.0,
+        "red": 0.045105508192756515
+      },
+      "judge": {
+        "answer": "no",
+        "p_yes": 0.317,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "accepted": false,
+      "overlay": "overlays/0826_ep109_reject.png",
+      "timings": {
+        "encode_s": 0.06,
+        "prompt_s": 0.47,
+        "judge_s": 0.4,
+        "total_s": 0.97
+      }
+    },
+    {
+      "session": "0826",
+      "episode": 112,
+      "frame": 503,
+      "score": 0.742,
+      "gate": "SKIP",
+      "bbox": [
+        40,
+        61,
+        223,
+        164
+      ],
+      "area": 14132,
+      "mask_colours": {
+        "green": 0.024837248797056326,
+        "red": 0.007642230399094254
+      },
+      "judge": null,
+      "accepted": false,
+      "overlay": "overlays/0826_ep112_reject.png",
+      "timings": {
+        "encode_s": 0.06,
+        "prompt_s": 0.46
+      }
+    },
+    {
+      "session": "0826",
+      "episode": 115,
+      "frame": 563,
+      "score": 0.785,
+      "gate": "SKIP",
+      "bbox": [
+        47,
+        61,
+        223,
+        162
+      ],
+      "area": 13454,
+      "mask_colours": {
+        "green": 0.004682622268470343,
+        "red": 0.033521629255240076
+      },
+      "judge": null,
+      "accepted": false,
+      "overlay": "overlays/0826_ep115_reject.png",
+      "timings": {
+        "encode_s": 0.06,
+        "prompt_s": 0.47
+      }
+    },
+    {
+      "session": "0826",
+      "episode": 117,
+      "frame": 483,
+      "score": 0.59,
+      "gate": "SKIP",
+      "bbox": [
+        60,
+        62,
+        223,
+        163
+      ],
+      "area": 13950,
+      "mask_colours": {
+        "green": 0.0,
+        "red": 0.01032258064516129
+      },
+      "judge": null,
+      "accepted": false,
+      "overlay": "overlays/0826_ep117_reject.png",
+      "timings": {
+        "encode_s": 0.06,
+        "prompt_s": 0.47
+      }
+    },
+    {
+      "session": "0826",
+      "episode": 120,
+      "frame": 477,
+      "score": 0.75,
+      "gate": "SKIP",
+      "bbox": [
+        37,
+        60,
+        222,
+        164
+      ],
+      "area": 15452,
+      "mask_colours": {
+        "green": 0.005759772197773751,
+        "red": 0.030740357235309344
+      },
+      "judge": null,
+      "accepted": false,
+      "overlay": "overlays/0826_ep120_reject.png",
+      "timings": {
+        "encode_s": 0.06,
+        "prompt_s": 0.47
+      }
+    },
+    {
+      "session": "0826",
+      "episode": 122,
+      "frame": 493,
+      "score": 0.871,
+      "gate": "JUDGE",
+      "bbox": [
+        37,
+        61,
+        221,
+        163
+      ],
+      "area": 16748,
+      "mask_colours": {
+        "green": 0.0,
+        "red": 0.01791258657750179
+      },
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.9956,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "accepted": true,
+      "overlay": "overlays/0826_ep122_accept.png",
+      "timings": {
+        "encode_s": 0.07,
+        "prompt_s": 0.48,
+        "judge_s": 0.37,
+        "total_s": 0.96
+      }
+    },
+    {
+      "session": "0826",
+      "episode": 125,
+      "frame": 530,
+      "score": 0.844,
+      "gate": "JUDGE",
+      "bbox": [
+        38,
+        63,
+        223,
+        163
+      ],
+      "area": 15741,
+      "mask_colours": {
+        "green": 0.0,
+        "red": 0.026554856743535988
+      },
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.9668,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "accepted": true,
+      "overlay": "overlays/0826_ep125_accept.png",
+      "timings": {
+        "encode_s": 0.07,
+        "prompt_s": 0.46,
+        "judge_s": 0.39,
+        "total_s": 0.95
+      }
+    },
+    {
+      "session": "0826",
+      "episode": 127,
+      "frame": 467,
+      "score": 0.66,
+      "gate": "SKIP",
+      "bbox": [
+        38,
+        60,
+        223,
+        163
+      ],
+      "area": 13771,
+      "mask_colours": {
+        "green": 0.0029772710769007333,
+        "red": 0.0059545421538014665
+      },
+      "judge": null,
+      "accepted": false,
+      "overlay": "overlays/0826_ep127_reject.png",
+      "timings": {
+        "encode_s": 0.06,
+        "prompt_s": 0.46
+      }
+    },
+    {
+      "session": "0826",
+      "episode": 130,
+      "frame": 426,
+      "score": 0.867,
+      "gate": "JUDGE",
+      "bbox": [
+        38,
+        60,
+        223,
+        162
+      ],
+      "area": 15925,
+      "mask_colours": {
+        "green": 0.004270015698587127,
+        "red": 0.016452119309262166
+      },
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.9962,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "accepted": true,
+      "overlay": "overlays/0826_ep130_accept.png",
+      "timings": {
+        "encode_s": 0.06,
+        "prompt_s": 0.47,
+        "judge_s": 0.41,
+        "total_s": 0.99
+      }
+    },
+    {
+      "session": "0902",
+      "episode": 0,
+      "frame": 494,
+      "score": 0.703,
+      "gate": "SKIP",
+      "bbox": [
+        85,
+        0,
+        160,
+        222
+      ],
+      "area": 14400,
+      "mask_colours": {
+        "green": 0.0,
+        "red": 0.0
+      },
+      "judge": null,
+      "accepted": false,
+      "overlay": "overlays/0902_ep000_reject.png",
+      "timings": {
+        "encode_s": 0.07,
+        "prompt_s": 0.47
+      }
+    },
+    {
+      "session": "0902",
+      "episode": 22,
+      "frame": 542,
+      "score": 0.883,
+      "gate": "JUDGE",
+      "bbox": [
+        83,
+        0,
+        161,
+        223
+      ],
+      "area": 16395,
+      "mask_colours": {
+        "green": 0.0,
+        "red": 0.012991765782250687
+      },
+      "judge": {
+        "answer": "no",
+        "p_yes": 0.0493,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "accepted": false,
+      "overlay": "overlays/0902_ep022_reject.png",
+      "timings": {
+        "encode_s": 0.07,
+        "prompt_s": 0.47,
+        "judge_s": 0.4,
+        "total_s": 0.98
+      }
+    },
+    {
+      "session": "0902",
+      "episode": 55,
+      "frame": 568,
+      "score": 0.887,
+      "gate": "JUDGE",
+      "bbox": [
+        83,
+        0,
+        162,
+        223
+      ],
+      "area": 13755,
+      "mask_colours": {
+        "green": 0.00021810250817884405,
+        "red": 0.00806979280261723
+      },
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.9503,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "accepted": true,
+      "overlay": "overlays/0902_ep055_accept.png",
+      "timings": {
+        "encode_s": 0.06,
+        "prompt_s": 0.45,
+        "judge_s": 0.41,
+        "total_s": 0.96
+      }
+    },
+    {
+      "session": "0902",
+      "episode": 67,
+      "frame": 474,
+      "score": 0.871,
+      "gate": "JUDGE",
+      "bbox": [
+        83,
+        0,
+        162,
+        223
+      ],
+      "area": 15291,
+      "mask_colours": {
+        "green": 0.001307958930089595,
+        "red": 0.00523183572035838
+      },
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.9996,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "accepted": true,
+      "overlay": "overlays/0902_ep067_accept.png",
+      "timings": {
+        "encode_s": 0.07,
+        "prompt_s": 0.48,
+        "judge_s": 0.42,
+        "total_s": 1.01
+      }
+    },
+    {
+      "session": "0902",
+      "episode": 90,
+      "frame": 479,
+      "score": 0.875,
+      "gate": "JUDGE",
+      "bbox": [
+        85,
+        0,
+        159,
+        222
+      ],
+      "area": 13916,
+      "mask_colours": {
+        "green": 0.0,
+        "red": 0.01976142569703938
+      },
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.9991,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "accepted": true,
+      "overlay": "overlays/0902_ep090_accept.png",
+      "timings": {
+        "encode_s": 0.07,
+        "prompt_s": 0.47,
+        "judge_s": 0.41,
+        "total_s": 0.99
+      }
+    },
+    {
+      "session": "0902",
+      "episode": 112,
+      "frame": 459,
+      "score": 0.816,
+      "gate": "JUDGE",
+      "bbox": [
+        85,
+        0,
+        162,
+        223
+      ],
+      "area": 14764,
+      "mask_colours": {
+        "green": 0.0,
+        "red": 0.011514494716878895
+      },
+      "judge": {
+        "answer": "no",
+        "p_yes": 0.4331,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "accepted": false,
+      "overlay": "overlays/0902_ep112_reject.png",
+      "timings": {
+        "encode_s": 0.07,
+        "prompt_s": 0.47,
+        "judge_s": 0.42,
+        "total_s": 1.0
+      }
+    },
+    {
+      "session": "0902",
+      "episode": 129,
+      "frame": 412,
+      "score": 0.891,
+      "gate": "JUDGE",
+      "bbox": [
+        84,
+        0,
+        162,
+        223
+      ],
+      "area": 15166,
+      "mask_colours": {
+        "green": 0.00013187392852433074,
+        "red": 0.018264539100619807
+      },
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.9919,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "accepted": true,
+      "overlay": "overlays/0902_ep129_accept.png",
+      "timings": {
+        "encode_s": 0.06,
+        "prompt_s": 0.49,
+        "judge_s": 0.42,
+        "total_s": 1.01
+      }
+    },
+    {
+      "session": "0902",
+      "episode": 136,
+      "frame": 402,
+      "score": 0.867,
+      "gate": "JUDGE",
+      "bbox": [
+        84,
+        0,
+        161,
+        222
+      ],
+      "area": 14711,
+      "mask_colours": {
+        "green": 0.0,
+        "red": 0.01352729250220923
+      },
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.9972,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "accepted": true,
+      "overlay": "overlays/0902_ep136_accept.png",
+      "timings": {
+        "encode_s": 0.06,
+        "prompt_s": 0.48,
+        "judge_s": 0.39,
+        "total_s": 0.97
+      }
+    },
+    {
+      "session": "0902",
+      "episode": 143,
+      "frame": 417,
+      "score": 0.906,
+      "gate": "JUDGE",
+      "bbox": [
+        85,
+        0,
+        164,
+        223
+      ],
+      "area": 15387,
+      "mask_colours": {
+        "green": 0.00019496977968414895,
+        "red": 6.498992656138298e-05
+      },
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.9881,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "accepted": true,
+      "overlay": "overlays/0902_ep143_accept.png",
+      "timings": {
+        "encode_s": 0.07,
+        "prompt_s": 0.47,
+        "judge_s": 0.39,
+        "total_s": 0.98
+      }
+    },
+    {
+      "session": "0902",
+      "episode": 151,
+      "frame": 451,
+      "score": 0.84,
+      "gate": "JUDGE",
+      "bbox": [
+        85,
+        0,
+        161,
+        223
+      ],
+      "area": 15805,
+      "mask_colours": {
+        "green": 0.000506168933881683,
+        "red": 0.0
+      },
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.9999,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "accepted": true,
+      "overlay": "overlays/0902_ep151_accept.png",
+      "timings": {
+        "encode_s": 0.06,
+        "prompt_s": 0.48,
+        "judge_s": 0.42,
+        "total_s": 1.0
+      }
+    },
+    {
+      "session": "0902",
+      "episode": 158,
+      "frame": 468,
+      "score": 0.555,
+      "gate": "SKIP",
+      "bbox": [
+        84,
+        0,
+        162,
+        223
+      ],
+      "area": 15559,
+      "mask_colours": {
+        "green": 0.0,
+        "red": 0.0012854296548621376
+      },
+      "judge": null,
+      "accepted": false,
+      "overlay": "overlays/0902_ep158_reject.png",
+      "timings": {
+        "encode_s": 0.07,
+        "prompt_s": 0.46
+      }
+    },
+    {
+      "session": "0902",
+      "episode": 166,
+      "frame": 464,
+      "score": 0.879,
+      "gate": "JUDGE",
+      "bbox": [
+        84,
+        0,
+        162,
+        223
+      ],
+      "area": 14323,
+      "mask_colours": {
+        "green": 0.0,
+        "red": 0.008727221950708651
+      },
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.9977,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "accepted": true,
+      "overlay": "overlays/0902_ep166_accept.png",
+      "timings": {
+        "encode_s": 0.07,
+        "prompt_s": 0.48,
+        "judge_s": 0.42,
+        "total_s": 1.01
+      }
+    },
+    {
+      "session": "0902",
+      "episode": 173,
+      "frame": 449,
+      "score": 0.875,
+      "gate": "JUDGE",
+      "bbox": [
+        85,
+        0,
+        162,
+        223
+      ],
+      "area": 14829,
+      "mask_colours": {
+        "green": 0.0002697417223008969,
+        "red": 6.743543057522422e-05
+      },
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.8755,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "accepted": true,
+      "overlay": "overlays/0902_ep173_accept.png",
+      "timings": {
+        "encode_s": 0.06,
+        "prompt_s": 0.49,
+        "judge_s": 0.39,
+        "total_s": 0.99
+      }
+    },
+    {
+      "session": "0902",
+      "episode": 180,
+      "frame": 477,
+      "score": 0.824,
+      "gate": "JUDGE",
+      "bbox": [
+        85,
+        0,
+        163,
+        222
+      ],
+      "area": 16036,
+      "mask_colours": {
+        "green": 0.024008480917934647,
+        "red": 0.01995510102269893
+      },
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.8718,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "accepted": true,
+      "overlay": "overlays/0902_ep180_accept.png",
+      "timings": {
+        "encode_s": 0.06,
+        "prompt_s": 0.47,
+        "judge_s": 0.42,
+        "total_s": 0.99
+      }
+    },
+    {
+      "session": "0902",
+      "episode": 188,
+      "frame": 423,
+      "score": 0.887,
+      "gate": "JUDGE",
+      "bbox": [
+        84,
+        0,
+        163,
+        223
+      ],
+      "area": 15712,
+      "mask_colours": {
+        "green": 0.0,
+        "red": 0.018329938900203666
+      },
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.9977,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "accepted": true,
+      "overlay": "overlays/0902_ep188_accept.png",
+      "timings": {
+        "encode_s": 0.08,
+        "prompt_s": 0.47,
+        "judge_s": 0.41,
+        "total_s": 1.01
+      }
+    },
+    {
+      "session": "0902",
+      "episode": 195,
+      "frame": 533,
+      "score": 0.918,
+      "gate": "JUDGE",
+      "bbox": [
+        85,
+        0,
+        162,
+        223
+      ],
+      "area": 15490,
+      "mask_colours": {
+        "green": 0.0009683666881859264,
+        "red": 0.0
+      },
+      "judge": {
+        "answer": "yes",
+        "p_yes": 1.0,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "accepted": true,
+      "overlay": "overlays/0902_ep195_accept.png",
+      "timings": {
+        "encode_s": 0.07,
+        "prompt_s": 0.48,
+        "judge_s": 0.41,
+        "total_s": 1.0
+      }
+    },
+    {
+      "session": "0902",
+      "episode": 203,
+      "frame": 467,
+      "score": 0.906,
+      "gate": "JUDGE",
+      "bbox": [
+        84,
+        0,
+        162,
+        223
+      ],
+      "area": 15713,
+      "mask_colours": {
+        "green": 0.04302170177559982,
+        "red": 0.0031184369630242476
+      },
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.9895,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "accepted": true,
+      "overlay": "overlays/0902_ep203_accept.png",
+      "timings": {
+        "encode_s": 0.07,
+        "prompt_s": 0.46,
+        "judge_s": 0.41,
+        "total_s": 0.97
+      }
+    },
+    {
+      "session": "0902",
+      "episode": 210,
+      "frame": 411,
+      "score": 0.781,
+      "gate": "SKIP",
+      "bbox": [
+        83,
+        0,
+        164,
+        223
+      ],
+      "area": 16255,
+      "mask_colours": {
+        "green": 0.0,
+        "red": 0.0014764687788372808
+      },
+      "judge": null,
+      "accepted": false,
+      "overlay": "overlays/0902_ep210_reject.png",
+      "timings": {
+        "encode_s": 0.07,
+        "prompt_s": 0.48
+      }
+    },
+    {
+      "session": "0902",
+      "episode": 218,
+      "frame": 479,
+      "score": 0.949,
+      "gate": "JUDGE",
+      "bbox": [
+        85,
+        0,
+        162,
+        223
+      ],
+      "area": 15717,
+      "mask_colours": {
+        "green": 0.0026722656995609847,
+        "red": 0.007253292613094102
+      },
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.9999,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "accepted": true,
+      "overlay": "overlays/0902_ep218_accept.png",
+      "timings": {
+        "encode_s": 0.08,
+        "prompt_s": 0.45,
+        "judge_s": 0.41,
+        "total_s": 0.98
+      }
+    },
+    {
+      "session": "0902",
+      "episode": 225,
+      "frame": 387,
+      "score": 0.887,
+      "gate": "JUDGE",
+      "bbox": [
+        84,
+        0,
+        162,
+        223
+      ],
+      "area": 15994,
+      "mask_colours": {
+        "green": 0.0,
+        "red": 0.012442165812179566
+      },
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.9994,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "accepted": true,
+      "overlay": "overlays/0902_ep225_accept.png",
+      "timings": {
+        "encode_s": 0.08,
+        "prompt_s": 0.47,
+        "judge_s": 0.42,
+        "total_s": 1.01
+      }
+    }
+  ]
+}
