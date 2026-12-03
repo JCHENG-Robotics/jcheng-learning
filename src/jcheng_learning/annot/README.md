@@ -1,0 +1,30 @@
+# K27 offline bottle annotation / QA
+
+Optional `annot` extra absorbed from the 5090 `K27-Agent` tree
+(`k27_agent/offline_annot/`). It annotates the K27 shelf datasets with a
+two-stage bottle detector and QAs each demonstration.
+
+- `common.py` — LeRobot v3 metadata/frames, gripper-close events, task→brand.
+- `detector.py` — two-stage YOLO-World + DINOv2/HSV detector (heavy imports;
+  requires the `annot` extra).
+- `annotate.py` — per-camera JSONL annotation with resume and wrist windows.
+- `assemble.py` — JSONL → `detections.parquet` (one row per box).
+- `qa.py` — per-episode QA: shelf inventory, lift time, wrist brand, ambiguity.
+- `config/k27_bottle_fubin.yaml` — the 1015 profile; paths from the environment.
+
+```bash
+pip install -e '.[annot]'
+export K27_DATASET_ROOT=/path/to/1015
+export K27_AGENT_ROOT=/path/to/K27-Agent
+export K27_ANNOT_OUT=/path/to/out
+
+python -m jcheng_learning.annot.annotate --camera front
+python -m jcheng_learning.annot.annotate --camera wrist_left --only-episodes 0,3
+python -m jcheng_learning.annot.assemble
+python -m jcheng_learning.annot.qa
+```
+
+Licence/dataset: Ultralytics YOLO-World is **AGPL-3.0** (code and weights); the
+extra is optional/non-default, no weights or reference images are in git. The
+Fubin `1015` corpus is internal-only (consent not recorded, redistribution
+none). See `docs/m4/01-OFFLINE-ANNOT.md` and `LICENSE-REVIEW.md`.

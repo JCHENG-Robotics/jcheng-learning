@@ -33,6 +33,13 @@ lerobot = [
 training = [
     "lerobot[training,smolvla]==0.7.0",
 ]
+annot = [
+    "av==15.1.0",
+    "opencv-python>=4.10",
+    "torch>=2.6",
+    "timm>=1.0",
+    "ultralytics==8.3.241",
+]
 
 [project.scripts]
 jcheng-dataset = "jcheng_learning.cli:main"
@@ -43,7 +50,7 @@ jcheng-eval = "jcheng_learning.evaluate:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-jcheng_learning = ["profiles/*.yaml", "schemas/*.json", "action_maps/*.yaml"]
+jcheng_learning = ["profiles/*.yaml", "schemas/*.json", "action_maps/*.yaml", "annot/config/*.yaml"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

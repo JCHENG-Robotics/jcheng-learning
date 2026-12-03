@@ -110,3 +110,10 @@ Evidence lives outside the repository in `phase1-fubin-k27/` (`native/`,
   per episode later with `--images --dedup-images`.
 - License `owner-authorized`, consent `not-recorded`; public release blocked.
 - Data stays outside git.
+
+## Annotation and QA
+
+The optional annotation/QA stage is `jcheng_learning.annot` (extra `annot`); it
+reads the same LeRobot v3 root and writes detections/QA outside the repository.
+See `docs/m4/01-OFFLINE-ANNOT.md`. The 1015 dataset rights and the AGPL
+boundary still apply.
