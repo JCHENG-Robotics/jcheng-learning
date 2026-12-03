@@ -1,0 +1,36 @@
+{
+  "schema": "jcheng.hxe.experiment-registry.v1",
+  "run": "HXE-E15-20261203",
+  "parent": "HXE-E14-20261203",
+  "experiments": [
+    {
+      "id": "E15-A",
+      "question": "Does SAM3 top-K + target selection beat top-1 and centre50?",
+      "status": "done",
+      "data": "20 episodes/class per session, last frame; 6 operator refs; SAM3 top-5 bottle masks; DINOv2 ViT-S",
+      "result": {
+        "0826_top1": 0.8006,
+        "0826_centre_iou": 0.9153,
+        "0826_dino": 0.9153,
+        "0826_centre50_e14": 0.8839,
+        "0902_top1": 0.4345,
+        "0902_centre_iou": 0.8365,
+        "0902_dino": 0.6698,
+        "0902_centre50_e14": 0.8235,
+        "centre_iou_be_wtr_0826": 0.80,
+        "centre_iou_be_wtr_0902": 0.55
+      },
+      "artifact": "data/topk_select.json",
+      "decision": "ADOPT top-K + centre-IoU selection; reject top-1 and DINO-only selection. Next: Qwen verify / BE WTR fallback prompt."
+    },
+    {
+      "id": "E15-B",
+      "question": "Does Qwen verification or a BE WTR-specific prompt fix the remaining BE WTR errors?",
+      "status": "not tested",
+      "data": "—",
+      "result": null,
+      "artifact": null,
+      "decision": "NEXT; BE WTR is 0.80/0.55 and is the remaining weak class."
+    }
+  ]
+}
