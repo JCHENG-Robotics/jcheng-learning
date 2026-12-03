@@ -9,7 +9,7 @@
 # are outside this repository.
 schema_version: 1
 name: jcheng-learning
-version: 0.2.0
+version: 0.3.0
 contract:
   interfaces: ">=0.5,<0.6"
   contract_hash: "sha256:d2185f4036e1c246c51d916c98c601811b7b9f458abeb770a9f7dab36e972027"

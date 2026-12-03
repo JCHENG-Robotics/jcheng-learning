@@ -6,6 +6,8 @@ All notable changes to this project are documented here. Format based on
 
 ## [Unreleased]
 
+## [0.3.0] — 2026-12-03
+
 ### Added
 
 - Fubin K27 corpus import (A18, 2026-12-03): the 2026-09..11

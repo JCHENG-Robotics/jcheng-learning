@@ -2,7 +2,7 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-> Status: **Experimental** as of 2026-12-02. Version 0.2.0, pin
+> Status: **Experimental** as of 2026-12-03. Version 0.3.0 release candidate, pin
 > `jcheng-interfaces` v0.5.0.
 > M1 offline dataset infrastructure is complete; the formal M2 run produced a
 > hashed SmolVLA checkpoint, a seed-0 reproducibility rerun with bit-identical
