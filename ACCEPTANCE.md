@@ -2,8 +2,9 @@
 
 > Status: **pass (M1 pass L1) as of 2026-11-26; M2 inconclusive as of 2026-11-30;
 > v0.3.0 release candidate reuses this evidence;
-> M3 partial/L1 plus offline A17/D15/R8b additions as of 2026-12-02.**
-> Version: v0.2.0, pin `jcheng-interfaces` v0.5.0. Operator: JerichoCheng.
+> M3 partial/L1 plus offline A17/D15/R8b and the `annot` extra as of 2026-12-03.**
+> Version: v0.3.0 (repository; the installed package version trails it by policy),
+> pin `jcheng-interfaces` v0.5.0. Operator: JerichoCheng.
 > Reviewer: pending.
 > M1 scope: offline dataset schema, native store, validator, CLI, LeRobot v3
 > reader/importer/exporter, synthetic generator and evidence.
@@ -27,7 +28,9 @@
 | Gate | Command | Level | Result | Evidence |
 |---|---|---|---|---|
 | Repository gate | `bash scripts/check_repo_gate.sh` | L0 | pass | `evidence/20261126_m1/gate.txt` |
-| Unit/integration tests | `bash scripts/check_repo_gate.sh` | L1 | pass (207 passed in the gate environment, 2026-12-02; the bare `pytest` needs the `test` extra) | `tests/`; `docs/REGRESSION-20261127.md` |
+| Unit/integration tests | `bash scripts/check_repo_gate.sh` | L1 | pass (222 passed in the gate environment, 2026-12-03; the gate syncs the `test`/`annot` extras, a bare `pytest` needs them) | `tests/`; `docs/REGRESSION-20261127.md` |
+| K27 offline annotation/QA (`annot`) | `bash scripts/check_repo_gate.sh` (annot extra) | L1 | pass (6 new tests; full 222-test suite green, 2026-12-03) | `src/jcheng_learning/annot/`; `tests/`; `docs/m4/01-OFFLINE-ANNOT.md` |
+| Release policy | `cat release-policy.yaml` | L0 | pass (pyproject declared a package source) | `release-policy.yaml` |
 | Isolated regression baseline | `uv sync --frozen --extra test` in a `/tmp` venv, then `python -m pytest` + gate | L0/L1 | pass (68 tests, gate OK, 2026-11-27) | `docs/REGRESSION-20261127.md`; `evidence/20261127_regression/summary.txt` |
 | Contract pin (v0.5.0) | `pytest tests/test_contract.py` | L0 | pass | `capability.yaml`; `tests/test_contract.py` |
 | M3 core/mapping tests | `pytest tests/test_m3_inference_core.py tests/test_m3_skill_intent.py` | L1 | pass (32 + 18 tests) | `tests/`; `docs/m3/00-PLAN.md`; `docs/m3/01-NODE.md` |
@@ -62,6 +65,7 @@
 | The capability pin and contract hash match interfaces v0.5.0 | L0 | `tests/test_contract.py`; `capability.yaml` |
 | The locked dependency set installs with `--frozen` on Python 3.12 and the 68 offline tests pass in an isolated venv | L1 | `docs/REGRESSION-20261127.md` |
 | The M2.0 train/eval harness modules run without torch (rehearsal, not a policy) | L1 | `evidence/20261126_m2-rehearsal/`; 3 harness tests |
+| The K27 offline annotation/QA modules parse config, map task→brand, detect gripper-close and assemble JSONL→parquet without absolute 5090 paths | L1 | `src/jcheng_learning/annot/`; 6 tests; `docs/m4/01-OFFLINE-ANNOT.md` |
 
 ## 3. Not verified
 
@@ -75,6 +79,8 @@
 | SO-101 gripper semantics | Public data has no gripper range | Report is `inconclusive`, not pass |
 | Video-mode export | Only image-mode export was run | `videos` mode remains unverified (U7) |
 | Hardware behavior | No session; the node has no hardware path | Nothing to validate on the robot |
+| K27 annotation quality and detector accuracy | The pipeline is offline and covered by unit tests, but no dataset or weights ship in git and no accuracy metric was measured | Detection/QA accuracy on the 1015 corpus is unmeasured here |
+| Ultralytics AGPL-3.0 compliance | YOLO-World is AGPL-3.0 and opt-in; legal sign-off is required before a runtime default or redistributed image | Licence obligation on any redistributed detector/weights |
 
 ## 4. Limitations
 

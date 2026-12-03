@@ -10,7 +10,10 @@
 > adapter and the R8b observation-bound refill envelope are in place; the node
 > publishes bounded intent but has no consumer in this repository, its camera
 > keys are placeholders, and the domain-42 relays exist outside it without a
-> cell deployment. No policy-quality claim or hardware access.
+> cell deployment. An optional `annot` extra adds the K27 offline bottle
+> annotation and dataset-QA pipeline, and `release-policy.yaml` declares the
+> installed package version as a source that deliberately trails `VERSION`. No
+> policy-quality claim or hardware access.
 
 ## Current state
 
@@ -37,6 +40,8 @@
 | Legacy K27 dual-arm corpus import (A17) | Complete, offline (2026-12-02): `k27_dual_arm` 16-dim profile, both 2026-08/09 layouts, 978 eps / 565,253 frames into 8 native datasets, all valid | `src/jcheng_learning/lerobot/legacy_k27.py`; `docs/LEGACY-K27.md` |
 | D15 canonical event stream and K27 JSON-line adapter | Complete, offline (2026-12-02): strict sequences, fsync-before-ACK, crash repair, ACK reconciliation | `src/jcheng_learning/lerobot/event_stream.py`, `k27_stream.py`; `docs/event-stream.md`, `docs/k27-stream-adapter.md` |
 | R8b observation-bound refill envelope | Complete, offline (2026-12-02): generation per observation, ACK subset reconciliation, C5 deferral | `src/jcheng_learning/refill.py`; `docs/refill.md` |
+| K27 offline bottle annotation and dataset QA (`annot` extra) | Complete, offline (2026-12-03): non-default optional extra; five modules, 1015 config, 6 tests; no weights/datasets in git; AGPL-3.0 YOLO-World is opt-in | `src/jcheng_learning/annot/`; `docs/m4/01-OFFLINE-ANNOT.md` |
+| Package version policy | Complete (2026-12-03): `pyproject.toml` declared a package source; `jcheng-ops` reports a note, not drift | `release-policy.yaml`; `src/jcheng_learning/version.py` |
 | System intake and domain-42 relay deployment | Not done here (2026-11-30): system intake is mock/local; the state and camera relays are implemented but not deployed on the cell | `jcheng-system` `docs/SKILL-INTAKE.md`; `jcheng-perception` `docs/RELAY.md` |
 | Camera-key binding (`top`/`left_wrist` -> cell sources) | Not started; deployment decision, not a rename | `docs/m3/01-NODE.md` |
 | Hardware acceptance | Not started (M4) | — |
