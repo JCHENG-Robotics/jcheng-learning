@@ -11,6 +11,7 @@ This is diminishing returns, not a fix.
 ## Start here
 
 - [HXE_E17_REPORT.md](HXE_E17_REPORT.md)
+- [Program summary E02–E17](../PROGRAM_SUMMARY-20261203.md)
 - [data/be_wtr_fallback.json](data/be_wtr_fallback.json)
 - [scripts/hxe_e17_be_wtr_fallback.py](scripts/hxe_e17_be_wtr_fallback.py)
 
