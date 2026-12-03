@@ -86,5 +86,8 @@ p = load_pi05_policy("<ckpt>", "cuda")     # 不抛 = 视觉塔已正确加载
    828 行有效（padding 在设备侧被 mask），预 tokenize 到 200 再 `set_prompt` 则
    968 行全被视为有效。**形状相等不构成证据**：下游（RL token 编码器）必须按训练
    时的 mask 口径对齐，否则 `z_rl` 直接失真。
-4. 本次**没有**吸收 RLT 训练侧（`rlt/model.py`、`train.py`、`cache.py`、`probe.py`）。
+4. **lerobot 会自己上 GPU**：实测（2026-12-03，5090）`PI05Policy.from_pretrained(...)`
+   即使调用方传 `device="cpu"`，内部仍把模型搬到 cuda；两张卡被占满时直接 OOM。纯 CPU
+   加载必须 `CUDA_VISIBLE_DEVICES=""`，否则 `device` 参数不生效。
+5. 本次**没有**吸收 RLT 训练侧（`rlt/model.py`、`train.py`、`cache.py`、`probe.py`）。
    那是研究代码，归属见吸收台账 A2 与 `jcheng-research` 的 reference 记录。
