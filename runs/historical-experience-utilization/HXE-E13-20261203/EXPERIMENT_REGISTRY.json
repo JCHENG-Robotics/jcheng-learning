@@ -35,7 +35,7 @@
         "centre50_reference_reverse": 0.984
       },
       "artifact": "data/dino_gallery_operator.json",
-      "decision": "PROMISING; 2 refs/class approach centre50 (0.875/0.952). ViT-B/14 comparison pending; DINOv3 gated."
+      "decision": "PROMISING; DINOv2 ViT-S 0.875/0.952. SigLIP2 and ViT-B comparisons in E13-D/E13-E; ViT-S remains best; DINOv3 gated."
     },
     {
       "id": "E13-C",
@@ -63,6 +63,22 @@
       },
       "artifact": "data/siglip2_gallery_operator.json",
       "decision": "REJECT SigLIP 2 for BE WTR; its semantic features are weak on the transparent bottle. DINOv2 ViT-S remains best; ViT-B/14 next."
+    },
+    {
+      "id": "E13-E",
+      "question": "Does DINOv2 ViT-B/14 beat ViT-S on the operator gallery?",
+      "status": "done (negative)",
+      "data": "operator gallery 2 images/class, centre-80% crop; K27 0826/0902",
+      "result": {
+        "operator_to_0902_max": 0.834,
+        "operator_to_0902_prototype": 0.83,
+        "operator_to_0826_max": 0.9401,
+        "operator_to_0826_prototype": 0.9146,
+        "be_wtr_0902_max": 0.705,
+        "be_wtr_0826_max": 0.94
+      },
+      "artifact": "data/dinov2_vitb14_gallery_operator.json",
+      "decision": "REJECT as a replacement; ViT-S is better overall (0.875/0.952 vs 0.830/0.915). Next: bottle crops with SAM3, not a larger generic backbone."
     }
   ]
 }

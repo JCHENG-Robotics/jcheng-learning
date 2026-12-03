@@ -4,10 +4,9 @@ Offline only. No robot motion, no DDS, no device access.
 
 ## Result in one line
 
-DINOv2 ViT-S with **2 operator reference images per class** reaches **0.875**
-(prototype) on 0902 and **0.952** on 0826. SigLIP 2 base was tested and is
-worse (**0.778 / 0.869**, BE WTR recall 0.50-0.74); DINOv2 ViT-S remains best,
-DINOv2 ViT-B/14 is the next comparison, DINOv3 is gated.
+With 2 operator reference images per class, **DINOv2 ViT-S/14 is the empirical
+best** (0.875 on 0902 / 0.952 on 0826); DINOv2 ViT-B/14 is 0.830/0.915 and
+SigLIP 2 base is 0.778/0.869 (BE WTR recall only 0.50-0.74). DINOv3 is gated.
 
 ## Start here
 

@@ -78,6 +78,21 @@ transparent object. It is not the right backbone for the transparent-bottle
 reference match. DINOv2 ViT-S remains the current best (0.875/0.952); DINOv2
 ViT-B/14 is downloading as the next comparison. DINOv3 is gated.
 
+
+## 2d. Backbone comparison (operator gallery)
+
+| backbone | operator -> 0902 (prototype) | operator -> 0826 (prototype) |
+|---|---:|---:|
+| **DINOv2 ViT-S/14** | **0.875** | **0.952** |
+| DINOv2 ViT-B/14 | 0.830 | 0.915 |
+| SigLIP 2 base | 0.778 | 0.869 |
+
+DINOv2 ViT-S is the empirical best for this transparent-bottle reference match.
+ViT-B is not consistently better; SigLIP 2 is strong on Coca-Cola (1.0) but weak
+on BE WTR (0.50-0.74). DINOv3 is gated and was not tested. The next improvement
+should come from better bottle crops (SAM3 on the reference and scene), not a
+larger generic backbone.
+
 ## 3. What is implemented / not yet
 
 Implemented:
