@@ -6,7 +6,7 @@
    audit catches 0818 ep2; the centre crop is the best label-free input
    (reverse 0.827, forward 0.869, 1-shot 0.984). Do not use the colour-blob
    crop: it selects coloured neighbours in BE WTR episodes. COCO YOLOv8n/s
-   bottle detection was not reliable on the wrist close-ups.
+   bottle detection was not reliable on the probed wrist frames.
 2. **Use 1-5 shot calibration for a new session.** Zero-shot reverse is 0.617
    (0.827 with the centre crop); 1-shot on 0826 is 0.984 and 5-shot is 0.996.
    Do not claim symmetric zero-shot identity.

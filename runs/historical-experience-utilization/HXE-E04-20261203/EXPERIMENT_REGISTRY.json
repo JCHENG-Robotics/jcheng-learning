@@ -45,7 +45,7 @@
       "status": "done (exploratory; added after E04-A/B)",
       "data": "identity caches 0818/0826/0902; COCO YOLOv8n/s detector test; colour-blob crop; centre crop 70%",
       "result": {
-        "coco_detector": "unreliable on 0826/0818 wrist close-ups (no bottle detections)",
+        "coco_detector": "unreliable on the probed 0826/0818 wrist frames (no bottle detections in 5 frames)",
         "colour_crop_reverse_balanced": 0.6711,
         "colour_crop_forward": 0.7667,
         "centre_crop_reverse_balanced": 0.8268,

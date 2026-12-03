@@ -57,7 +57,7 @@ Crops (label-free):
 | colour-blob crop | 0.671 | 0.767 | 0.854 |
 | **centre crop 70%** | **0.827** | **0.869** | **0.984** |
 
-COCO YOLOv8n/s bottle detection was unreliable on the wrist close-ups; the
+COCO YOLOv8n/s bottle detection was unreliable on the probed wrist frames; the
 colour-blob crop hurts because it selects coloured neighbours in BE WTR
 episodes. The centre crop is the adopted simple baseline; a target-aware
 detector/gripper-centred crop remains future work.

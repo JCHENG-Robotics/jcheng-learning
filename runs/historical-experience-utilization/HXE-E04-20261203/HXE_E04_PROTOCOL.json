@@ -48,7 +48,7 @@
   "amendments": [
     {
       "at": "2026-12-03T14:56:00+08:00",
-      "reason": "E04-C was added after E04-A/B as an exploratory crop follow-up, not a pre-registered hypothesis: COCO YOLOv8n/YOLOv8s bottle detection was unreliable on the wrist close-ups; a label-free colour-blob crop hurt (reverse 0.671, forward 0.767); a fixed centre crop 70% improved reverse 0.827, forward 0.869 and 1-shot 0.984. Centre crop adopted as the simple baseline; a target-aware detector remains future work.",
+      "reason": "E04-C was added after E04-A/B as an exploratory crop follow-up, not a pre-registered hypothesis: COCO YOLOv8n/YOLOv8s bottle detection was unreliable on the probed wrist frames; a label-free colour-blob crop hurt (reverse 0.671, forward 0.767); a fixed centre crop 70% improved reverse 0.827, forward 0.869 and 1-shot 0.984. Centre crop adopted as the simple baseline; a target-aware detector remains future work.",
       "no_model_had_been_trained_before_amendment": false
     }
   ],

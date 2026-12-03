@@ -114,9 +114,9 @@ Coke is better separated (0.880 vs 0.855); BE WTR is the strongest class
 Two label-free crops were tested against the original full wrist image:
 
 - **COCO detector**: YOLOv8n/YOLOv8s (local model store, outside the
-  repository) found no reliable
-  bottle detections on the 0826/0818 wrist close-ups (mostly dog/cat/scissors
-  false positives). Rejected.
+  repository) found no reliable bottle detections on the probed 0826/0818 wrist
+  frames (5 frames; mostly dog/cat/scissors false positives). Rejected for this
+  task; a task-specific detector was not trained.
 - **Colour-blob detector**: largest green/red connected component, centre-crop
   fallback; no episode label is used. It is label-free but not class-agnostic:
   in a BE WTR episode it often crops a neighbouring coloured product.
