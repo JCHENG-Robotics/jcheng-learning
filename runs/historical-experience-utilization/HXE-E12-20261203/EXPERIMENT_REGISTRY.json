@@ -1,0 +1,36 @@
+{
+  "schema": "jcheng.hxe.experiment-registry.v1",
+  "run": "HXE-E12-20261203",
+  "parent": "HXE-E11-20261203",
+  "experiments": [
+    {
+      "id": "E12-A",
+      "question": "Can the 140 E11 accepted boxes be exported as a human-correctable BE WTR set?",
+      "status": "done",
+      "data": "140 accepted 0826 frames; 25 episodes; YOLO + COCO + manifest",
+      "result": {
+        "images": 140,
+        "labels": 140,
+        "episodes": 25,
+        "skipped": 0,
+        "bbox_area_fraction_min": 0.077,
+        "bbox_area_fraction_median": 0.371,
+        "bbox_area_fraction_max": 0.478,
+        "label_like_lt_15pct": 17,
+        "medium_15_30pct": 22,
+        "whole_bottle_ge_30pct": 101
+      },
+      "artifact": "data/be_wtr_box_manifest.json, data/be_wtr_box_summary.json",
+      "decision": "EXPORTED; boxes are inconsistent pseudo-boxes. Human correction required before training."
+    },
+    {
+      "id": "E12-B",
+      "question": "Do corrected BE WTR boxes make the detector viable?",
+      "status": "not tested",
+      "data": "—",
+      "result": null,
+      "artifact": null,
+      "decision": "NEXT; correct the 140 boxes, retrain, target BE WTR recall >=0.5."
+    }
+  ]
+}
