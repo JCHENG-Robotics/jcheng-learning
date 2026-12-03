@@ -1,6 +1,7 @@
 # Acceptance report — jcheng-learning
 
 > Status: **pass (M1 pass L1) as of 2026-11-26; M2 inconclusive as of 2026-11-30;
+> v0.3.0 release candidate reuses this evidence;
 > M3 partial/L1 plus offline A17/D15/R8b additions as of 2026-12-02.**
 > Version: v0.2.0, pin `jcheng-interfaces` v0.5.0. Operator: JerichoCheng.
 > Reviewer: pending.

@@ -1,6 +1,6 @@
 # jcheng-learning roadmap
 
-> Status: **v0.2.0** as of 2026-12-02, pin `jcheng-interfaces` v0.5.0. M1
+> Status: **v0.3.0 release candidate** as of 2026-12-03, pin `jcheng-interfaces` v0.5.0. M1
 > offline dataset infrastructure is complete and verified at L1, and the legacy
 > K27 dual-arm corpus (A17) now imports through a semantic-name importer. The formal M2
 > run, seed-0 reproducibility rerun and held-out evaluation are recorded; the
