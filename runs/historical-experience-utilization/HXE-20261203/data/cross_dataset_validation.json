@@ -1,0 +1,2606 @@
+{
+  "schema": "jcheng.hxe.cross-dataset.v1",
+  "sources": {
+    "piper_x": {
+      "source": "piper_x",
+      "root": "$HXE_PIPER_ROOT",
+      "audit": {
+        "schema": "jcheng.learning.experience-audit.v1",
+        "dataset_id": "own-real-piper_x-20261129-000004",
+        "root": "$HXE_PIPER_ROOT",
+        "root_sha256": "262318c97331a89ed7161b5d3d438cb4cf4bf4e9c0c6398421739834baf36859",
+        "source_class": "own-real",
+        "profile_id": "piper_x",
+        "dof": 6,
+        "state": {
+          "space_id": "piper_x.joint_state.v1",
+          "names": [
+            "joint1",
+            "joint2",
+            "joint3",
+            "joint4",
+            "joint5",
+            "joint6",
+            "gripper"
+          ],
+          "truth": "measured",
+          "truth_source": "bus_read"
+        },
+        "action": {
+          "space_id": "piper_x.joint_position_absolute.v1",
+          "kind": "joint_position_absolute",
+          "names": [
+            "joint1",
+            "joint2",
+            "joint3",
+            "joint4",
+            "joint5",
+            "joint6",
+            "gripper"
+          ]
+        },
+        "timing": {
+          "nominal_fps": 30,
+          "clock_source": "monotonic",
+          "time_unit": "ns",
+          "max_frame_jitter_ms": 10.0,
+          "max_camera_skew_ms": 50.0
+        },
+        "episodes": {
+          "count": 51,
+          "frames": 25541,
+          "by_id": {
+            "ep_0000": {
+              "frames": 511,
+              "task": "\u5546\u54c1\u6574\u7406",
+              "outcome": "unknown"
+            },
+            "ep_0001": {
+              "frames": 423,
+              "task": "\u5546\u54c1\u6574\u7406",
+              "outcome": "unknown"
+            },
+            "ep_0002": {
+              "frames": 476,
+              "task": "\u5546\u54c1\u6574\u7406",
+              "outcome": "unknown"
+            },
+            "ep_0003": {
+              "frames": 388,
+              "task": "\u5546\u54c1\u6574\u7406",
+              "outcome": "unknown"
+            },
+            "ep_0004": {
+              "frames": 534,
+              "task": "\u5546\u54c1\u6574\u7406",
+              "outcome": "unknown"
+            },
+            "ep_0005": {
+              "frames": 535,
+              "task": "\u5546\u54c1\u6574\u7406",
+              "outcome": "unknown"
+            },
+            "ep_0006": {
+              "frames": 536,
+              "task": "\u5546\u54c1\u6574\u7406",
+              "outcome": "unknown"
+            },
+            "ep_0007": {
+              "frames": 513,
+              "task": "\u5546\u54c1\u6574\u7406",
+              "outcome": "unknown"
+            },
+            "ep_0008": {
+              "frames": 474,
+              "task": "\u5546\u54c1\u6574\u7406",
+              "outcome": "unknown"
+            },
+            "ep_0009": {
+              "frames": 467,
+              "task": "\u5546\u54c1\u6574\u7406",
+              "outcome": "unknown"
+            },
+            "ep_0010": {
+              "frames": 461,
+              "task": "\u5546\u54c1\u6574\u7406",
+              "outcome": "unknown"
+            },
+            "ep_0011": {
+              "frames": 626,
+              "task": "\u5546\u54c1\u6574\u7406",
+              "outcome": "unknown"
+            },
+            "ep_0012": {
+              "frames": 464,
+              "task": "\u5546\u54c1\u6574\u7406",
+              "outcome": "unknown"
+            },
+            "ep_0013": {
+              "frames": 458,
+              "task": "\u5546\u54c1\u6574\u7406",
+              "outcome": "unknown"
+            },
+            "ep_0014": {
+              "frames": 501,
+              "task": "\u5546\u54c1\u6574\u7406",
+              "outcome": "unknown"
+            },
+            "ep_0015": {
+              "frames": 496,
+              "task": "\u5546\u54c1\u6574\u7406",
+              "outcome": "unknown"
+            },
+            "ep_0016": {
+              "frames": 520,
+              "task": "\u5546\u54c1\u6574\u7406",
+              "outcome": "unknown"
+            },
+            "ep_0017": {
+              "frames": 530,
+              "task": "\u5546\u54c1\u6574\u7406",
+              "outcome": "unknown"
+            },
+            "ep_0018": {
+              "frames": 533,
+              "task": "\u5546\u54c1\u6574\u7406",
+              "outcome": "unknown"
+            },
+            "ep_0019": {
+              "frames": 612,
+              "task": "\u5546\u54c1\u6574\u7406",
+              "outcome": "unknown"
+            },
+            "ep_0020": {
+              "frames": 541,
+              "task": "\u5546\u54c1\u6574\u7406",
+              "outcome": "unknown"
+            },
+            "ep_0021": {
+              "frames": 566,
+              "task": "\u5546\u54c1\u6574\u7406",
+              "outcome": "unknown"
+            },
+            "ep_0022": {
+              "frames": 496,
+              "task": "\u5546\u54c1\u6574\u7406",
+              "outcome": "unknown"
+            },
+            "ep_0023": {
+              "frames": 532,
+              "task": "\u5546\u54c1\u6574\u7406",
+              "outcome": "unknown"
+            },
+            "ep_0024": {
+              "frames": 554,
+              "task": "\u5546\u54c1\u6574\u7406",
+              "outcome": "unknown"
+            },
+            "ep_0025": {
+              "frames": 571,
+              "task": "\u5546\u54c1\u6574\u7406",
+              "outcome": "unknown"
+            },
+            "ep_0026": {
+              "frames": 569,
+              "task": "\u5546\u54c1\u6574\u7406",
+              "outcome": "unknown"
+            },
+            "ep_0027": {
+              "frames": 377,
+              "task": "\u5546\u54c1\u6574\u7406",
+              "outcome": "unknown"
+            },
+            "ep_0028": {
+              "frames": 502,
+              "task": "\u5546\u54c1\u6574\u7406",
+              "outcome": "unknown"
+            },
+            "ep_0029": {
+              "frames": 484,
+              "task": "\u5546\u54c1\u6574\u7406",
+              "outcome": "unknown"
+            },
+            "ep_0030": {
+              "frames": 418,
+              "task": "\u5546\u54c1\u6574\u7406",
+              "outcome": "unknown"
+            },
+            "ep_0031": {
+              "frames": 476,
+              "task": "\u5546\u54c1\u6574\u7406",
+              "outcome": "unknown"
+            },
+            "ep_0032": {
+              "frames": 467,
+              "task": "\u5546\u54c1\u6574\u7406",
+              "outcome": "unknown"
+            },
+            "ep_0033": {
+              "frames": 497,
+              "task": "\u5546\u54c1\u6574\u7406",
+              "outcome": "unknown"
+            },
+            "ep_0034": {
+              "frames": 388,
+              "task": "\u5546\u54c1\u6574\u7406",
+              "outcome": "unknown"
+            },
+            "ep_0035": {
+              "frames": 475,
+              "task": "\u5546\u54c1\u6574\u7406",
+              "outcome": "unknown"
+            },
+            "ep_0036": {
+              "frames": 656,
+              "task": "\u5546\u54c1\u6574\u7406",
+              "outcome": "unknown"
+            },
+            "ep_0037": {
+              "frames": 458,
+              "task": "\u5546\u54c1\u6574\u7406",
+              "outcome": "unknown"
+            },
+            "ep_0038": {
+              "frames": 549,
+              "task": "\u5546\u54c1\u6574\u7406",
+              "outcome": "unknown"
+            },
+            "ep_0039": {
+              "frames": 730,
+              "task": "\u5546\u54c1\u6574\u7406",
+              "outcome": "unknown"
+            },
+            "ep_0040": {
+              "frames": 591,
+              "task": "\u5546\u54c1\u6574\u7406",
+              "outcome": "unknown"
+            },
+            "ep_0041": {
+              "frames": 565,
+              "task": "\u5546\u54c1\u6574\u7406",
+              "outcome": "unknown"
+            },
+            "ep_0042": {
+              "frames": 424,
+              "task": "\u5546\u54c1\u6574\u7406",
+              "outcome": "unknown"
+            },
+            "ep_0043": {
+              "frames": 521,
+              "task": "\u5546\u54c1\u6574\u7406",
+              "outcome": "unknown"
+            },
+            "ep_0044": {
+              "frames": 475,
+              "task": "\u5546\u54c1\u6574\u7406",
+              "outcome": "unknown"
+            },
+            "ep_0045": {
+              "frames": 418,
+              "task": "\u5546\u54c1\u6574\u7406",
+              "outcome": "unknown"
+            },
+            "ep_0046": {
+              "frames": 429,
+              "task": "\u5546\u54c1\u6574\u7406",
+              "outcome": "unknown"
+            },
+            "ep_0047": {
+              "frames": 401,
+              "task": "\u5546\u54c1\u6574\u7406",
+              "outcome": "unknown"
+            },
+            "ep_0048": {
+              "frames": 466,
+              "task": "\u5546\u54c1\u6574\u7406",
+              "outcome": "unknown"
+            },
+            "ep_0049": {
+              "frames": 499,
+              "task": "\u5546\u54c1\u6574\u7406",
+              "outcome": "unknown"
+            },
+            "ep_0050": {
+              "frames": 388,
+              "task": "\u5546\u54c1\u6574\u7406",
+              "outcome": "unknown"
+            }
+          }
+        },
+        "cameras": {
+          "top": 51,
+          "left_wrist": 51
+        },
+        "camera_specs": [
+          {
+            "key": "top",
+            "width": 640,
+            "height": 480,
+            "encoding": "rgb8",
+            "frame_id": "camera_color_optical_frame"
+          },
+          {
+            "key": "left_wrist",
+            "width": 640,
+            "height": 480,
+            "encoding": "rgb8",
+            "frame_id": "camera_optical_measured"
+          }
+        ],
+        "license": {
+          "consent": "owner-recorded; no bystanders",
+          "dataset": "proprietary-owner",
+          "redistribution": "none"
+        },
+        "capture": {
+          "authorization_ref": "chat-2026-11-29-merchandise-teach",
+          "ended_at": "2026-11-29T15:36:58.044551+00:00",
+          "method": "recording",
+          "operator_session_id": "piper-teach-20261129",
+          "started_at": "2026-11-29T15:36:58.044551+00:00"
+        },
+        "limitations": [
+          "inventory only; it does not prove physical accuracy or task success",
+          "commanded state is a command cache, not an independent measurement"
+        ]
+      },
+      "stats": {
+        "schema": "jcheng.learning.motion-statistics.v1",
+        "frames": 25541,
+        "dims": 7,
+        "dt_median_s": 0.033333332999999854,
+        "action": [
+          {
+            "min": -1.0249969742965064,
+            "p1": -0.6189496132268438,
+            "p5": -0.41245619997628935,
+            "p50": 0.07012732738105086,
+            "p95": 0.6294529874080624,
+            "p99": 1.1040254474067672,
+            "max": 1.2717341887604403,
+            "mean": 0.11112099408190264,
+            "std": 0.291554836342071
+          },
+          {
+            "min": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p50": 1.3417393194915863,
+            "p95": 2.1505423146024487,
+            "p99": 2.3723667103489015,
+            "max": 2.56582596774094,
+            "mean": 1.0641381899203157,
+            "std": 0.7715385034639451
+          },
+          {
+            "min": -2.494005639726601,
+            "p1": -2.3450592843714566,
+            "p5": -1.8921114327659887,
+            "p50": -0.8218929977903334,
+            "p95": 0.0,
+            "p99": 0.0,
+            "max": 0.0,
+            "mean": -0.8027327512100431,
+            "std": 0.6445381943537746
+          },
+          {
+            "min": -0.6021909230534638,
+            "p1": -0.15710058177041447,
+            "p5": 0.10850711972964552,
+            "p50": 0.9473996506665406,
+            "p95": 1.3444445452110834,
+            "p99": 1.5364831473090999,
+            "max": 1.5859981829292868,
+            "mean": 0.8200010350539754,
+            "std": 0.41625864361148257
+          },
+          {
+            "min": -0.8914618428138003,
+            "p1": -0.3935193686039822,
+            "p5": -0.2244318921092183,
+            "p50": -0.01096066786064953,
+            "p95": 0.25026275538477555,
+            "p99": 0.46554562954435275,
+            "max": 0.7162656906343965,
+            "mean": -0.004490957566169142,
+            "std": 0.14855930263568895
+          },
+          {
+            "min": -1.7453292519943295,
+            "p1": -1.7453292519943295,
+            "p5": -0.9348506858072759,
+            "p50": 0.12587314628633164,
+            "p95": 0.604198066007748,
+            "p99": 0.9061260559925836,
+            "max": 1.6978039772088886,
+            "mean": 0.07252420305886241,
+            "std": 0.4636449629984428
+          },
+          {
+            "min": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p50": 0.006200000092983246,
+            "p95": 0.07679999870300293,
+            "p99": 0.08725999996948229,
+            "max": 0.0995,
+            "mean": 0.025679859815702942,
+            "std": 0.030207231788732462
+          }
+        ],
+        "state": [
+          {
+            "min": -1.0253634918415286,
+            "p1": -0.613476247936048,
+            "p5": -0.40893064074621494,
+            "p50": 0.06995279462229899,
+            "p95": 0.6290341387476203,
+            "p99": 1.1041650636269147,
+            "max": 1.2720308981953892,
+            "mean": 0.11110173759653545,
+            "std": 0.29052972530141274
+          },
+          {
+            "min": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p50": 1.3361193621630627,
+            "p95": 2.150140902989244,
+            "p99": 2.375155751074225,
+            "max": 2.565180197781915,
+            "mean": 1.062208620886948,
+            "std": 0.770277276185771
+          },
+          {
+            "min": -2.494599065254401,
+            "p1": -2.3444833458251653,
+            "p5": -1.8921114327659887,
+            "p50": -0.8192226395074085,
+            "p95": 0.0,
+            "p99": 0.0,
+            "max": 0.0,
+            "mean": -0.7998647962985573,
+            "std": 0.6414308033178604
+          },
+          {
+            "min": -0.6027843419233606,
+            "p1": -0.2031493434553423,
+            "p5": 0.09948376403472542,
+            "p50": 0.9447467427466583,
+            "p95": 1.3425595597915252,
+            "p99": 1.5133610234612045,
+            "max": 1.5574794560800644,
+            "mean": 0.8165370287767728,
+            "std": 0.417274516296285
+          },
+          {
+            "min": -0.8908858343595297,
+            "p1": -0.4030733105434107,
+            "p5": -0.2289697438367668,
+            "p50": -0.010594148807196486,
+            "p95": 0.2545911711307731,
+            "p99": 0.47589892061654926,
+            "max": 0.7175572305524469,
+            "mean": -0.004412860228817696,
+            "std": 0.15008193559889796
+          },
+          {
+            "min": -1.7453292519943295,
+            "p1": -1.7453292519943295,
+            "p5": -0.9322152881715609,
+            "p50": 0.12428489235602486,
+            "p95": 0.6037617553329334,
+            "p99": 0.9124407045506715,
+            "max": 1.6987288930554731,
+            "mean": 0.07299381081980284,
+            "std": 0.46246666583360896
+          },
+          {
+            "min": 0.0,
+            "p1": 0.0,
+            "p5": 0.00020000000156462195,
+            "p50": 0.03539999904632569,
+            "p95": 0.07640000068664551,
+            "p99": 0.08652000060272187,
+            "max": 0.09920000148773193,
+            "mean": 0.030502427467307924,
+            "std": 0.029185348871372606
+          }
+        ],
+        "velocity_abs": {
+          "p50": 0.0,
+          "p95": 0.9854121180666954,
+          "p99": 1.9299839866288309,
+          "max": 14.080095044613167
+        },
+        "acceleration_abs": {
+          "p95": 8.38799886351733,
+          "p99": 17.184533490747267,
+          "max": 422.40285556242543
+        },
+        "jerk_abs": {
+          "p95": 335.0506256739539,
+          "p99": 674.3440333595411,
+          "max": 25344.171587187353
+        },
+        "truth": "finite differences of the recorded command target; not measured dynamics"
+      },
+      "segments": {
+        "count": 974,
+        "per_episode": 19.098039215686274,
+        "median_duration_s": 0.33333332999999854
+      },
+      "anomalies": {
+        "flagged": 3,
+        "top": [
+          {
+            "episode_id": "ep_0013",
+            "score": 4.551,
+            "flagged": true,
+            "reasons": [
+              "jerk_rms"
+            ]
+          },
+          {
+            "episode_id": "ep_0039",
+            "score": 4.136,
+            "flagged": true,
+            "reasons": [
+              "duration_s"
+            ]
+          },
+          {
+            "episode_id": "ep_0003",
+            "score": 3.682,
+            "flagged": true,
+            "reasons": [
+              "jerk_rms"
+            ]
+          },
+          {
+            "episode_id": "ep_0036",
+            "score": 2.822,
+            "flagged": false,
+            "reasons": []
+          },
+          {
+            "episode_id": "ep_0010",
+            "score": 2.458,
+            "flagged": false,
+            "reasons": []
+          }
+        ]
+      },
+      "primitives": {
+        "schema": "jcheng.learning.candidate-primitive-library.v1",
+        "status": "candidate-only",
+        "method": {
+          "backend": "sklearn.cluster.KMeans",
+          "k": 8,
+          "seed": 0,
+          "segments": 974
+        },
+        "candidates": [
+          {
+            "skill_id": "MP-001",
+            "status": "candidate",
+            "instances": 42,
+            "frequency": 0.0431,
+            "mean_duration_s": 1.081,
+            "mean_path_len": 1.3528,
+            "mean_gripper_delta": -0.0066,
+            "representative": "ep_0049@14-46",
+            "sources_sample": [
+              "ep_0000@16-32",
+              "ep_0001@191-260",
+              "ep_0003@155-210",
+              "ep_0004@11-31",
+              "ep_0004@424-451",
+              "ep_0005@376-418",
+              "ep_0005@418-456",
+              "ep_0005@465-477"
+            ],
+            "applicable_devices": [
+              "source dataset profile only"
+            ],
+            "known_limits": [
+              "candidate only; not an executable production skill",
+              "joint-space shape; no task-frame or object semantics"
+            ]
+          },
+          {
+            "skill_id": "MP-002",
+            "status": "candidate",
+            "instances": 35,
+            "frequency": 0.0359,
+            "mean_duration_s": 3.813,
+            "mean_path_len": 8.5864,
+            "mean_gripper_delta": 0.0701,
+            "representative": "ep_0027@21-142",
+            "sources_sample": [
+              "ep_0000@32-163",
+              "ep_0001@12-123",
+              "ep_0002@13-74",
+              "ep_0003@13-132",
+              "ep_0005@16-107",
+              "ep_0006@8-145",
+              "ep_0007@12-156",
+              "ep_0008@14-124"
+            ],
+            "applicable_devices": [
+              "source dataset profile only"
+            ],
+            "known_limits": [
+              "candidate only; not an executable production skill",
+              "joint-space shape; no task-frame or object semantics"
+            ]
+          },
+          {
+            "skill_id": "MP-003",
+            "status": "candidate",
+            "instances": 708,
+            "frequency": 0.7269,
+            "mean_duration_s": 0.295,
+            "mean_path_len": 0.0566,
+            "mean_gripper_delta": 0.0004,
+            "representative": "ep_0000@163-172",
+            "sources_sample": [
+              "ep_0000@0-16",
+              "ep_0000@163-172",
+              "ep_0000@172-176",
+              "ep_0000@176-187",
+              "ep_0000@187-197",
+              "ep_0000@197-212",
+              "ep_0000@212-219",
+              "ep_0000@294-297"
+            ],
+            "applicable_devices": [
+              "source dataset profile only"
+            ],
+            "known_limits": [
+              "candidate only; not an executable production skill",
+              "joint-space shape; no task-frame or object semantics"
+            ]
+          },
+          {
+            "skill_id": "MP-004",
+            "status": "candidate",
+            "instances": 50,
+            "frequency": 0.0513,
+            "mean_duration_s": 2.943,
+            "mean_path_len": 6.036,
+            "mean_gripper_delta": -0.0492,
+            "representative": "ep_0035@322-420",
+            "sources_sample": [
+              "ep_0000@371-459",
+              "ep_0001@300-370",
+              "ep_0002@312-395",
+              "ep_0003@261-344",
+              "ep_0004@335-415",
+              "ep_0006@367-425",
+              "ep_0007@348-450",
+              "ep_0008@316-420"
+            ],
+            "applicable_devices": [
+              "source dataset profile only"
+            ],
+            "known_limits": [
+              "candidate only; not an executable production skill",
+              "joint-space shape; no task-frame or object semantics"
+            ]
+          },
+          {
+            "skill_id": "MP-005",
+            "status": "candidate",
+            "instances": 15,
+            "frequency": 0.0154,
+            "mean_duration_s": 3.698,
+            "mean_path_len": 9.2204,
+            "mean_gripper_delta": 0.0628,
+            "representative": "ep_0046@27-133",
+            "sources_sample": [
+              "ep_0004@31-131",
+              "ep_0014@41-143",
+              "ep_0033@35-116",
+              "ep_0034@20-93",
+              "ep_0035@28-149",
+              "ep_0036@0-149",
+              "ep_0039@31-179",
+              "ep_0040@43-187"
+            ],
+            "applicable_devices": [
+              "source dataset profile only"
+            ],
+            "known_limits": [
+              "candidate only; not an executable production skill",
+              "joint-space shape; no task-frame or object semantics"
+            ]
+          },
+          {
+            "skill_id": "MP-006",
+            "status": "candidate",
+            "instances": 13,
+            "frequency": 0.0133,
+            "mean_duration_s": 3.354,
+            "mean_path_len": 5.9227,
+            "mean_gripper_delta": -0.0449,
+            "representative": "ep_0050@136-226",
+            "sources_sample": [
+              "ep_0034@130-237",
+              "ep_0035@182-260",
+              "ep_0036@331-429",
+              "ep_0039@403-498",
+              "ep_0040@289-404",
+              "ep_0041@185-269",
+              "ep_0044@168-292",
+              "ep_0045@152-256"
+            ],
+            "applicable_devices": [
+              "source dataset profile only"
+            ],
+            "known_limits": [
+              "candidate only; not an executable production skill",
+              "joint-space shape; no task-frame or object semantics"
+            ]
+          },
+          {
+            "skill_id": "MP-007",
+            "status": "candidate",
+            "instances": 76,
+            "frequency": 0.078,
+            "mean_duration_s": 1.652,
+            "mean_path_len": 0.1615,
+            "mean_gripper_delta": 0.0013,
+            "representative": "ep_0038@498-549",
+            "sources_sample": [
+              "ep_0000@459-511",
+              "ep_0001@381-423",
+              "ep_0002@74-126",
+              "ep_0002@416-476",
+              "ep_0003@344-388",
+              "ep_0004@131-167",
+              "ep_0004@480-511",
+              "ep_0005@124-167"
+            ],
+            "applicable_devices": [
+              "source dataset profile only"
+            ],
+            "known_limits": [
+              "candidate only; not an executable production skill",
+              "joint-space shape; no task-frame or object semantics"
+            ]
+          },
+          {
+            "skill_id": "MP-008",
+            "status": "candidate",
+            "instances": 35,
+            "frequency": 0.0359,
+            "mean_duration_s": 2.631,
+            "mean_path_len": 3.3679,
+            "mean_gripper_delta": -0.0136,
+            "representative": "ep_0008@218-292",
+            "sources_sample": [
+              "ep_0000@219-294",
+              "ep_0002@180-249",
+              "ep_0004@211-304",
+              "ep_0005@212-285",
+              "ep_0006@253-335",
+              "ep_0007@211-311",
+              "ep_0008@218-292",
+              "ep_0009@184-259"
+            ],
+            "applicable_devices": [
+              "source dataset profile only"
+            ],
+            "known_limits": [
+              "candidate only; not an executable production skill",
+              "joint-space shape; no task-frame or object semantics"
+            ]
+          }
+        ]
+      },
+      "regression_corpus": {
+        "schema": "jcheng.learning.regression-corpus.v1",
+        "dataset_id": "own-real-piper_x-20261129-000004",
+        "root_sha256": "262318c97331a89ed7161b5d3d438cb4cf4bf4e9c0c6398421739834baf36859",
+        "source_class": "own-real",
+        "truth": "measured",
+        "truth_source": "bus_read",
+        "purpose": "HXE cross-dataset regression sample (piper_x)",
+        "episodes": [
+          {
+            "episode_id": "ep_0000",
+            "start": 0,
+            "end": 511,
+            "frames": 511,
+            "t0_s": 0.0,
+            "t1_s": 17.0,
+            "action_sha256": "fdfacbdeb62721aa2a06196e1227c9aadd122bb9d5d2716769c16df947920ca8"
+          },
+          {
+            "episode_id": "ep_0001",
+            "start": 0,
+            "end": 423,
+            "frames": 423,
+            "t0_s": 0.0,
+            "t1_s": 14.066666667,
+            "action_sha256": "8a9462348de6293a0b60b71278627b8e0fc0a246d130519dd4e3558754d11797"
+          },
+          {
+            "episode_id": "ep_0002",
+            "start": 0,
+            "end": 476,
+            "frames": 476,
+            "t0_s": 0.0,
+            "t1_s": 15.833333333,
+            "action_sha256": "cf397d800a9beea5330a5030cbf7fee19d34a4770cbce7bdcad7b5957dd99af1"
+          },
+          {
+            "episode_id": "ep_0003",
+            "start": 0,
+            "end": 388,
+            "frames": 388,
+            "t0_s": 0.0,
+            "t1_s": 12.9,
+            "action_sha256": "c34eae362dae84ecd0d57b285fcbea3c6c2016720b67c1764c8173c354ab25c3"
+          },
+          {
+            "episode_id": "ep_0004",
+            "start": 0,
+            "end": 534,
+            "frames": 534,
+            "t0_s": 0.0,
+            "t1_s": 17.766666667,
+            "action_sha256": "afc66c208f3a3e937946223c32daa478aca998648dd5ab8ff561be84f9fdccff"
+          }
+        ]
+      },
+      "normalized_motion": {
+        "velocity_norm_p50": 0.0,
+        "velocity_norm_p95": 0.6466775970959027,
+        "velocity_norm_p99": 1.4783404525361945,
+        "path_norm_median": 14.301188850015052,
+        "jerk_norm_median": 0.1218443729982051
+      },
+      "task_distribution": {
+        "\u5546\u54c1\u6574\u7406": 51
+      }
+    },
+    "k27_0826": {
+      "source": "k27_0826",
+      "root": "$HXE_K27_ROOT",
+      "audit": {
+        "schema": "jcheng.learning.experience-audit.v1",
+        "dataset_id": "k27-20260819-0826-cumulative-181",
+        "root": "$HXE_K27_ROOT",
+        "root_sha256": "1d1e65108b289f2972c3f24cda9647abc5a683bf0a7e8682a4fc3e156fdf36b0",
+        "source_class": "own-real",
+        "profile_id": "jcr-mmr-002",
+        "dof": 16,
+        "state": {
+          "space_id": "k27_dual_arm.observed_joint_state.v1",
+          "names": [
+            "left_joint1",
+            "left_joint2",
+            "left_joint3",
+            "left_joint4",
+            "left_joint5",
+            "left_joint6",
+            "left_joint7",
+            "left_gripper",
+            "right_joint1",
+            "right_joint2",
+            "right_joint3",
+            "right_joint4",
+            "right_joint5",
+            "right_joint6",
+            "right_joint7",
+            "right_gripper"
+          ],
+          "truth": "commanded",
+          "truth_source": "command_cache"
+        },
+        "action": {
+          "space_id": "k27_dual_arm.teleop_joint_position.v1",
+          "kind": "joint_position_absolute",
+          "names": [
+            "left_joint1",
+            "left_joint2",
+            "left_joint3",
+            "left_joint4",
+            "left_joint5",
+            "left_joint6",
+            "left_joint7",
+            "left_gripper",
+            "right_joint1",
+            "right_joint2",
+            "right_joint3",
+            "right_joint4",
+            "right_joint5",
+            "right_joint6",
+            "right_joint7",
+            "right_gripper"
+          ]
+        },
+        "timing": {
+          "nominal_fps": 25,
+          "clock_source": "lerobot",
+          "time_unit": "ns",
+          "max_frame_jitter_ms": 10.0,
+          "max_camera_skew_ms": 50.0
+        },
+        "episodes": {
+          "count": 181,
+          "frames": 86791,
+          "by_id": {
+            "ep_0000": {
+              "frames": 462,
+              "task": "Pick up the 500ml Sprite bottle. Target: Sprite with the green Sprite label.",
+              "outcome": "unknown"
+            },
+            "ep_0001": {
+              "frames": 489,
+              "task": "Pick up the 500ml Sprite bottle. Target: Sprite with the green Sprite label.",
+              "outcome": "unknown"
+            },
+            "ep_0002": {
+              "frames": 445,
+              "task": "Pick up the 500ml Sprite bottle. Target: Sprite with the green Sprite label.",
+              "outcome": "unknown"
+            },
+            "ep_0003": {
+              "frames": 455,
+              "task": "Pick up the 500ml Sprite bottle. Target: Sprite with the green Sprite label.",
+              "outcome": "unknown"
+            },
+            "ep_0004": {
+              "frames": 481,
+              "task": "Pick up the 500ml Sprite bottle. Target: Sprite with the green Sprite label.",
+              "outcome": "unknown"
+            },
+            "ep_0005": {
+              "frames": 443,
+              "task": "Pick up the 500ml Sprite bottle. Target: Sprite with the green Sprite label.",
+              "outcome": "unknown"
+            },
+            "ep_0006": {
+              "frames": 418,
+              "task": "Pick up the 500ml Sprite bottle. Target: Sprite with the green Sprite label.",
+              "outcome": "unknown"
+            },
+            "ep_0007": {
+              "frames": 463,
+              "task": "Pick up the 500ml Sprite bottle. Target: Sprite with the green Sprite label.",
+              "outcome": "unknown"
+            },
+            "ep_0008": {
+              "frames": 367,
+              "task": "Pick up the 500ml Sprite bottle. Target: Sprite with the green Sprite label.",
+              "outcome": "unknown"
+            },
+            "ep_0009": {
+              "frames": 428,
+              "task": "Pick up the 500ml Sprite bottle. Target: Sprite with the green Sprite label.",
+              "outcome": "unknown"
+            },
+            "ep_0010": {
+              "frames": 430,
+              "task": "Pick up the 500ml Sprite bottle. Target: Sprite with the green Sprite label.",
+              "outcome": "unknown"
+            },
+            "ep_0011": {
+              "frames": 417,
+              "task": "Pick up the 500ml Sprite bottle. Target: Sprite with the green Sprite label.",
+              "outcome": "unknown"
+            },
+            "ep_0012": {
+              "frames": 472,
+              "task": "Pick up the 500ml Sprite bottle. Target: Sprite with the green Sprite label.",
+              "outcome": "unknown"
+            },
+            "ep_0013": {
+              "frames": 374,
+              "task": "Pick up the 500ml Sprite bottle. Target: Sprite with the green Sprite label.",
+              "outcome": "unknown"
+            },
+            "ep_0014": {
+              "frames": 379,
+              "task": "Pick up the 500ml Sprite bottle. Target: Sprite with the green Sprite label.",
+              "outcome": "unknown"
+            },
+            "ep_0015": {
+              "frames": 435,
+              "task": "Pick up the 500ml Sprite bottle. Target: Sprite with the green Sprite label.",
+              "outcome": "unknown"
+            },
+            "ep_0016": {
+              "frames": 360,
+              "task": "Pick up the 500ml Sprite bottle. Target: Sprite with the green Sprite label.",
+              "outcome": "unknown"
+            },
+            "ep_0017": {
+              "frames": 608,
+              "task": "Pick up the 500ml Sprite bottle. Target: Sprite with the green Sprite label.",
+              "outcome": "unknown"
+            },
+            "ep_0018": {
+              "frames": 356,
+              "task": "Pick up the 500ml Sprite bottle. Target: Sprite with the green Sprite label.",
+              "outcome": "unknown"
+            },
+            "ep_0019": {
+              "frames": 346,
+              "task": "Pick up the 500ml Sprite bottle. Target: Sprite with the green Sprite label.",
+              "outcome": "unknown"
+            },
+            "ep_0020": {
+              "frames": 372,
+              "task": "Pick up the 500ml Sprite bottle. Target: Sprite with the green Sprite label.",
+              "outcome": "unknown"
+            },
+            "ep_0021": {
+              "frames": 378,
+              "task": "Pick up the 500ml Sprite bottle. Target: Sprite with the green Sprite label.",
+              "outcome": "unknown"
+            },
+            "ep_0022": {
+              "frames": 375,
+              "task": "Pick up the 500ml Sprite bottle. Target: Sprite with the green Sprite label.",
+              "outcome": "unknown"
+            },
+            "ep_0023": {
+              "frames": 384,
+              "task": "Pick up the 500ml Sprite bottle. Target: Sprite with the green Sprite label.",
+              "outcome": "unknown"
+            },
+            "ep_0024": {
+              "frames": 412,
+              "task": "Pick up the 500ml Sprite bottle. Target: Sprite with the green Sprite label.",
+              "outcome": "unknown"
+            },
+            "ep_0025": {
+              "frames": 379,
+              "task": "Pick up the 500ml Sprite bottle. Target: Sprite with the green Sprite label.",
+              "outcome": "unknown"
+            },
+            "ep_0026": {
+              "frames": 371,
+              "task": "Pick up the 500ml Sprite bottle. Target: Sprite with the green Sprite label.",
+              "outcome": "unknown"
+            },
+            "ep_0027": {
+              "frames": 349,
+              "task": "Pick up the 500ml Sprite bottle. Target: Sprite with the green Sprite label.",
+              "outcome": "unknown"
+            },
+            "ep_0028": {
+              "frames": 417,
+              "task": "Pick up the 500ml Sprite bottle. Target: Sprite with the green Sprite label.",
+              "outcome": "unknown"
+            },
+            "ep_0029": {
+              "frames": 397,
+              "task": "Pick up the 500ml Sprite bottle. Target: Sprite with the green Sprite label.",
+              "outcome": "unknown"
+            },
+            "ep_0030": {
+              "frames": 407,
+              "task": "Pick up the 500ml Sprite bottle. Target: Sprite with the green Sprite label.",
+              "outcome": "unknown"
+            },
+            "ep_0031": {
+              "frames": 364,
+              "task": "Pick up the 500ml Sprite bottle. Target: Sprite with the green Sprite label.",
+              "outcome": "unknown"
+            },
+            "ep_0032": {
+              "frames": 411,
+              "task": "Pick up the 500ml Sprite bottle. Target: Sprite with the green Sprite label.",
+              "outcome": "unknown"
+            },
+            "ep_0033": {
+              "frames": 384,
+              "task": "Pick up the 500ml Sprite bottle. Target: Sprite with the green Sprite label.",
+              "outcome": "unknown"
+            },
+            "ep_0034": {
+              "frames": 347,
+              "task": "Pick up the 500ml Sprite bottle. Target: Sprite with the green Sprite label.",
+              "outcome": "unknown"
+            },
+            "ep_0035": {
+              "frames": 364,
+              "task": "Pick up the 500ml Sprite bottle. Target: Sprite with the green Sprite label.",
+              "outcome": "unknown"
+            },
+            "ep_0036": {
+              "frames": 347,
+              "task": "Pick up the 500ml Sprite bottle. Target: Sprite with the green Sprite label.",
+              "outcome": "unknown"
+            },
+            "ep_0037": {
+              "frames": 412,
+              "task": "Pick up the 500ml Sprite bottle. Target: Sprite with the green Sprite label.",
+              "outcome": "unknown"
+            },
+            "ep_0038": {
+              "frames": 337,
+              "task": "Pick up the 500ml Sprite bottle. Target: Sprite with the green Sprite label.",
+              "outcome": "unknown"
+            },
+            "ep_0039": {
+              "frames": 356,
+              "task": "Pick up the 500ml Sprite bottle. Target: Sprite with the green Sprite label.",
+              "outcome": "unknown"
+            },
+            "ep_0040": {
+              "frames": 369,
+              "task": "Pick up the 500ml Coca-Cola bottle. Target: Coca-Cola with the red Coca-Cola label.",
+              "outcome": "unknown"
+            },
+            "ep_0041": {
+              "frames": 338,
+              "task": "Pick up the 500ml Coca-Cola bottle. Target: Coca-Cola with the red Coca-Cola label.",
+              "outcome": "unknown"
+            },
+            "ep_0042": {
+              "frames": 327,
+              "task": "Pick up the 500ml Coca-Cola bottle. Target: Coca-Cola with the red Coca-Cola label.",
+              "outcome": "unknown"
+            },
+            "ep_0043": {
+              "frames": 335,
+              "task": "Pick up the 500ml Coca-Cola bottle. Target: Coca-Cola with the red Coca-Cola label.",
+              "outcome": "unknown"
+            },
+            "ep_0044": {
+              "frames": 316,
+              "task": "Pick up the 500ml Coca-Cola bottle. Target: Coca-Cola with the red Coca-Cola label.",
+              "outcome": "unknown"
+            },
+            "ep_0045": {
+              "frames": 379,
+              "task": "Pick up the 500ml Coca-Cola bottle. Target: Coca-Cola with the red Coca-Cola label.",
+              "outcome": "unknown"
+            },
+            "ep_0046": {
+              "frames": 380,
+              "task": "Pick up the 500ml Coca-Cola bottle. Target: Coca-Cola with the red Coca-Cola label.",
+              "outcome": "unknown"
+            },
+            "ep_0047": {
+              "frames": 397,
+              "task": "Pick up the 500ml Coca-Cola bottle. Target: Coca-Cola with the red Coca-Cola label.",
+              "outcome": "unknown"
+            },
+            "ep_0048": {
+              "frames": 363,
+              "task": "Pick up the 500ml Coca-Cola bottle. Target: Coca-Cola with the red Coca-Cola label.",
+              "outcome": "unknown"
+            },
+            "ep_0049": {
+              "frames": 449,
+              "task": "Pick up the 500ml Coca-Cola bottle. Target: Coca-Cola with the red Coca-Cola label.",
+              "outcome": "unknown"
+            },
+            "ep_0050": {
+              "frames": 391,
+              "task": "Pick up the 500ml Coca-Cola bottle. Target: Coca-Cola with the red Coca-Cola label.",
+              "outcome": "unknown"
+            },
+            "ep_0051": {
+              "frames": 409,
+              "task": "Pick up the 500ml Coca-Cola bottle. Target: Coca-Cola with the red Coca-Cola label.",
+              "outcome": "unknown"
+            },
+            "ep_0052": {
+              "frames": 380,
+              "task": "Pick up the 500ml Coca-Cola bottle. Target: Coca-Cola with the red Coca-Cola label.",
+              "outcome": "unknown"
+            },
+            "ep_0053": {
+              "frames": 373,
+              "task": "Pick up the 500ml Coca-Cola bottle. Target: Coca-Cola with the red Coca-Cola label.",
+              "outcome": "unknown"
+            },
+            "ep_0054": {
+              "frames": 360,
+              "task": "Pick up the 500ml Coca-Cola bottle. Target: Coca-Cola with the red Coca-Cola label.",
+              "outcome": "unknown"
+            },
+            "ep_0055": {
+              "frames": 361,
+              "task": "Pick up the 500ml Coca-Cola bottle. Target: Coca-Cola with the red Coca-Cola label.",
+              "outcome": "unknown"
+            },
+            "ep_0056": {
+              "frames": 355,
+              "task": "Pick up the 500ml Coca-Cola bottle. Target: Coca-Cola with the red Coca-Cola label.",
+              "outcome": "unknown"
+            },
+            "ep_0057": {
+              "frames": 440,
+              "task": "Pick up the 500ml Coca-Cola bottle. Target: Coca-Cola with the red Coca-Cola label.",
+              "outcome": "unknown"
+            },
+            "ep_0058": {
+              "frames": 306,
+              "task": "Pick up the 500ml Coca-Cola bottle. Target: Coca-Cola with the red Coca-Cola label.",
+              "outcome": "unknown"
+            },
+            "ep_0059": {
+              "frames": 329,
+              "task": "Pick up the 500ml Coca-Cola bottle. Target: Coca-Cola with the red Coca-Cola label.",
+              "outcome": "unknown"
+            },
+            "ep_0060": {
+              "frames": 402,
+              "task": "Pick up the 500ml Coca-Cola bottle. Target: Coca-Cola with the red Coca-Cola label.",
+              "outcome": "unknown"
+            },
+            "ep_0061": {
+              "frames": 311,
+              "task": "Pick up the 500ml Coca-Cola bottle. Target: Coca-Cola with the red Coca-Cola label.",
+              "outcome": "unknown"
+            },
+            "ep_0062": {
+              "frames": 340,
+              "task": "Pick up the 500ml Coca-Cola bottle. Target: Coca-Cola with the red Coca-Cola label.",
+              "outcome": "unknown"
+            },
+            "ep_0063": {
+              "frames": 370,
+              "task": "Pick up the 500ml Coca-Cola bottle. Target: Coca-Cola with the red Coca-Cola label.",
+              "outcome": "unknown"
+            },
+            "ep_0064": {
+              "frames": 378,
+              "task": "Pick up the 500ml Coca-Cola bottle. Target: Coca-Cola with the red Coca-Cola label.",
+              "outcome": "unknown"
+            },
+            "ep_0065": {
+              "frames": 375,
+              "task": "Pick up the 500ml Coca-Cola bottle. Target: Coca-Cola with the red Coca-Cola label.",
+              "outcome": "unknown"
+            },
+            "ep_0066": {
+              "frames": 395,
+              "task": "Pick up the 500ml Coca-Cola bottle. Target: Coca-Cola with the red Coca-Cola label.",
+              "outcome": "unknown"
+            },
+            "ep_0067": {
+              "frames": 403,
+              "task": "Pick up the 500ml Coca-Cola bottle. Target: Coca-Cola with the red Coca-Cola label.",
+              "outcome": "unknown"
+            },
+            "ep_0068": {
+              "frames": 372,
+              "task": "Pick up the 500ml Coca-Cola bottle. Target: Coca-Cola with the red Coca-Cola label.",
+              "outcome": "unknown"
+            },
+            "ep_0069": {
+              "frames": 385,
+              "task": "Pick up the 500ml Coca-Cola bottle. Target: Coca-Cola with the red Coca-Cola label.",
+              "outcome": "unknown"
+            },
+            "ep_0070": {
+              "frames": 415,
+              "task": "Pick up the 500ml Coca-Cola bottle. Target: Coca-Cola with the red Coca-Cola label.",
+              "outcome": "unknown"
+            },
+            "ep_0071": {
+              "frames": 362,
+              "task": "Pick up the 500ml Coca-Cola bottle. Target: Coca-Cola with the red Coca-Cola label.",
+              "outcome": "unknown"
+            },
+            "ep_0072": {
+              "frames": 411,
+              "task": "Pick up the 500ml Coca-Cola bottle. Target: Coca-Cola with the red Coca-Cola label.",
+              "outcome": "unknown"
+            },
+            "ep_0073": {
+              "frames": 316,
+              "task": "Pick up the 500ml Coca-Cola bottle. Target: Coca-Cola with the red Coca-Cola label.",
+              "outcome": "unknown"
+            },
+            "ep_0074": {
+              "frames": 297,
+              "task": "Pick up the 500ml Coca-Cola bottle. Target: Coca-Cola with the red Coca-Cola label.",
+              "outcome": "unknown"
+            },
+            "ep_0075": {
+              "frames": 330,
+              "task": "Pick up the 500ml Coca-Cola bottle. Target: Coca-Cola with the red Coca-Cola label.",
+              "outcome": "unknown"
+            },
+            "ep_0076": {
+              "frames": 345,
+              "task": "Pick up the 500ml Coca-Cola bottle. Target: Coca-Cola with the red Coca-Cola label.",
+              "outcome": "unknown"
+            },
+            "ep_0077": {
+              "frames": 370,
+              "task": "Pick up the 500ml Coca-Cola bottle. Target: Coca-Cola with the red Coca-Cola label.",
+              "outcome": "unknown"
+            },
+            "ep_0078": {
+              "frames": 381,
+              "task": "Pick up the 500ml Coca-Cola bottle. Target: Coca-Cola with the red Coca-Cola label.",
+              "outcome": "unknown"
+            },
+            "ep_0079": {
+              "frames": 380,
+              "task": "Pick up the 500ml Coca-Cola bottle. Target: Coca-Cola with the red Coca-Cola label.",
+              "outcome": "unknown"
+            },
+            "ep_0080": {
+              "frames": 368,
+              "task": "Pick up the 500ml Coca-Cola bottle. Target: Coca-Cola with the red Coca-Cola label.",
+              "outcome": "unknown"
+            },
+            "ep_0081": {
+              "frames": 685,
+              "task": "Pick up the 500ml \u201cBE WTR\u201d water bottle. Target: transparent glass bottle.",
+              "outcome": "unknown"
+            },
+            "ep_0082": {
+              "frames": 659,
+              "task": "Pick up the 500ml \u201cBE WTR\u201d water bottle. Target: transparent glass bottle.",
+              "outcome": "unknown"
+            },
+            "ep_0083": {
+              "frames": 670,
+              "task": "Pick up the 500ml \u201cBE WTR\u201d water bottle. Target: transparent glass bottle.",
+              "outcome": "unknown"
+            },
+            "ep_0084": {
+              "frames": 593,
+              "task": "Pick up the 500ml \u201cBE WTR\u201d water bottle. Target: transparent glass bottle.",
+              "outcome": "unknown"
+            },
+            "ep_0085": {
+              "frames": 557,
+              "task": "Pick up the 500ml \u201cBE WTR\u201d water bottle. Target: transparent glass bottle.",
+              "outcome": "unknown"
+            },
+            "ep_0086": {
+              "frames": 575,
+              "task": "Pick up the 500ml \u201cBE WTR\u201d water bottle. Target: transparent glass bottle.",
+              "outcome": "unknown"
+            },
+            "ep_0087": {
+              "frames": 682,
+              "task": "Pick up the 500ml \u201cBE WTR\u201d water bottle. Target: transparent glass bottle.",
+              "outcome": "unknown"
+            },
+            "ep_0088": {
+              "frames": 562,
+              "task": "Pick up the 500ml \u201cBE WTR\u201d water bottle. Target: transparent glass bottle.",
+              "outcome": "unknown"
+            },
+            "ep_0089": {
+              "frames": 673,
+              "task": "Pick up the 500ml \u201cBE WTR\u201d water bottle. Target: transparent glass bottle.",
+              "outcome": "unknown"
+            },
+            "ep_0090": {
+              "frames": 600,
+              "task": "Pick up the 500ml \u201cBE WTR\u201d water bottle. Target: transparent glass bottle.",
+              "outcome": "unknown"
+            },
+            "ep_0091": {
+              "frames": 658,
+              "task": "Pick up the 500ml \u201cBE WTR\u201d water bottle. Target: transparent glass bottle.",
+              "outcome": "unknown"
+            },
+            "ep_0092": {
+              "frames": 543,
+              "task": "Pick up the 500ml \u201cBE WTR\u201d water bottle. Target: transparent glass bottle.",
+              "outcome": "unknown"
+            },
+            "ep_0093": {
+              "frames": 600,
+              "task": "Pick up the 500ml \u201cBE WTR\u201d water bottle. Target: transparent glass bottle.",
+              "outcome": "unknown"
+            },
+            "ep_0094": {
+              "frames": 688,
+              "task": "Pick up the 500ml \u201cBE WTR\u201d water bottle. Target: transparent glass bottle.",
+              "outcome": "unknown"
+            },
+            "ep_0095": {
+              "frames": 629,
+              "task": "Pick up the 500ml \u201cBE WTR\u201d water bottle. Target: transparent glass bottle.",
+              "outcome": "unknown"
+            },
+            "ep_0096": {
+              "frames": 684,
+              "task": "Pick up the 500ml \u201cBE WTR\u201d water bottle. Target: transparent glass bottle.",
+              "outcome": "unknown"
+            },
+            "ep_0097": {
+              "frames": 749,
+              "task": "Pick up the 500ml \u201cBE WTR\u201d water bottle. Target: transparent glass bottle.",
+              "outcome": "unknown"
+            },
+            "ep_0098": {
+              "frames": 543,
+              "task": "Pick up the 500ml \u201cBE WTR\u201d water bottle. Target: transparent glass bottle.",
+              "outcome": "unknown"
+            },
+            "ep_0099": {
+              "frames": 589,
+              "task": "Pick up the 500ml \u201cBE WTR\u201d water bottle. Target: transparent glass bottle.",
+              "outcome": "unknown"
+            },
+            "ep_0100": {
+              "frames": 590,
+              "task": "Pick up the 500ml \u201cBE WTR\u201d water bottle. Target: transparent glass bottle.",
+              "outcome": "unknown"
+            },
+            "ep_0101": {
+              "frames": 571,
+              "task": "Pick up the 500ml \u201cBE WTR\u201d water bottle. Target: transparent glass bottle.",
+              "outcome": "unknown"
+            },
+            "ep_0102": {
+              "frames": 599,
+              "task": "Pick up the 500ml \u201cBE WTR\u201d water bottle. Target: transparent glass bottle.",
+              "outcome": "unknown"
+            },
+            "ep_0103": {
+              "frames": 654,
+              "task": "Pick up the 500ml \u201cBE WTR\u201d water bottle. Target: transparent glass bottle.",
+              "outcome": "unknown"
+            },
+            "ep_0104": {
+              "frames": 678,
+              "task": "Pick up the 500ml \u201cBE WTR\u201d water bottle. Target: transparent glass bottle.",
+              "outcome": "unknown"
+            },
+            "ep_0105": {
+              "frames": 620,
+              "task": "Pick up the 500ml \u201cBE WTR\u201d water bottle. Target: transparent glass bottle.",
+              "outcome": "unknown"
+            },
+            "ep_0106": {
+              "frames": 695,
+              "task": "Pick up the 500ml \u201cBE WTR\u201d water bottle. Target: transparent glass bottle.",
+              "outcome": "unknown"
+            },
+            "ep_0107": {
+              "frames": 569,
+              "task": "Pick up the 500ml \u201cBE WTR\u201d water bottle. Target: transparent glass bottle.",
+              "outcome": "unknown"
+            },
+            "ep_0108": {
+              "frames": 679,
+              "task": "Pick up the 500ml \u201cBE WTR\u201d water bottle. Target: transparent glass bottle.",
+              "outcome": "unknown"
+            },
+            "ep_0109": {
+              "frames": 644,
+              "task": "Pick up the 500ml \u201cBE WTR\u201d water bottle. Target: transparent glass bottle.",
+              "outcome": "unknown"
+            },
+            "ep_0110": {
+              "frames": 664,
+              "task": "Pick up the 500ml \u201cBE WTR\u201d water bottle. Target: transparent glass bottle.",
+              "outcome": "unknown"
+            },
+            "ep_0111": {
+              "frames": 527,
+              "task": "Pick up the 500ml \u201cBE WTR\u201d water bottle. Target: transparent glass bottle.",
+              "outcome": "unknown"
+            },
+            "ep_0112": {
+              "frames": 559,
+              "task": "Pick up the 500ml \u201cBE WTR\u201d water bottle. Target: transparent glass bottle.",
+              "outcome": "unknown"
+            },
+            "ep_0113": {
+              "frames": 505,
+              "task": "Pick up the 500ml \u201cBE WTR\u201d water bottle. Target: transparent glass bottle.",
+              "outcome": "unknown"
+            },
+            "ep_0114": {
+              "frames": 559,
+              "task": "Pick up the 500ml \u201cBE WTR\u201d water bottle. Target: transparent glass bottle.",
+              "outcome": "unknown"
+            },
+            "ep_0115": {
+              "frames": 626,
+              "task": "Pick up the 500ml \u201cBE WTR\u201d water bottle. Target: transparent glass bottle.",
+              "outcome": "unknown"
+            },
+            "ep_0116": {
+              "frames": 534,
+              "task": "Pick up the 500ml \u201cBE WTR\u201d water bottle. Target: transparent glass bottle.",
+              "outcome": "unknown"
+            },
+            "ep_0117": {
+              "frames": 537,
+              "task": "Pick up the 500ml \u201cBE WTR\u201d water bottle. Target: transparent glass bottle.",
+              "outcome": "unknown"
+            },
+            "ep_0118": {
+              "frames": 482,
+              "task": "Pick up the 500ml \u201cBE WTR\u201d water bottle. Target: transparent glass bottle.",
+              "outcome": "unknown"
+            },
+            "ep_0119": {
+              "frames": 523,
+              "task": "Pick up the 500ml \u201cBE WTR\u201d water bottle. Target: transparent glass bottle.",
+              "outcome": "unknown"
+            },
+            "ep_0120": {
+              "frames": 530,
+              "task": "Pick up the 500ml \u201cBE WTR\u201d water bottle. Target: transparent glass bottle.",
+              "outcome": "unknown"
+            },
+            "ep_0121": {
+              "frames": 540,
+              "task": "Pick up the 500ml \u201cBE WTR\u201d water bottle. Target: transparent glass bottle.",
+              "outcome": "unknown"
+            },
+            "ep_0122": {
+              "frames": 548,
+              "task": "Pick up the 500ml \u201cBE WTR\u201d water bottle. Target: transparent glass bottle.",
+              "outcome": "unknown"
+            },
+            "ep_0123": {
+              "frames": 538,
+              "task": "Pick up the 500ml \u201cBE WTR\u201d water bottle. Target: transparent glass bottle.",
+              "outcome": "unknown"
+            },
+            "ep_0124": {
+              "frames": 617,
+              "task": "Pick up the 500ml \u201cBE WTR\u201d water bottle. Target: transparent glass bottle.",
+              "outcome": "unknown"
+            },
+            "ep_0125": {
+              "frames": 589,
+              "task": "Pick up the 500ml \u201cBE WTR\u201d water bottle. Target: transparent glass bottle.",
+              "outcome": "unknown"
+            },
+            "ep_0126": {
+              "frames": 551,
+              "task": "Pick up the 500ml \u201cBE WTR\u201d water bottle. Target: transparent glass bottle.",
+              "outcome": "unknown"
+            },
+            "ep_0127": {
+              "frames": 519,
+              "task": "Pick up the 500ml \u201cBE WTR\u201d water bottle. Target: transparent glass bottle.",
+              "outcome": "unknown"
+            },
+            "ep_0128": {
+              "frames": 507,
+              "task": "Pick up the 500ml \u201cBE WTR\u201d water bottle. Target: transparent glass bottle.",
+              "outcome": "unknown"
+            },
+            "ep_0129": {
+              "frames": 568,
+              "task": "Pick up the 500ml \u201cBE WTR\u201d water bottle. Target: transparent glass bottle.",
+              "outcome": "unknown"
+            },
+            "ep_0130": {
+              "frames": 474,
+              "task": "Pick up the 500ml \u201cBE WTR\u201d water bottle. Target: transparent glass bottle.",
+              "outcome": "unknown"
+            },
+            "ep_0131": {
+              "frames": 533,
+              "task": "Pick up the 250ml Vita Lemon Tea carton. Target: yellow cuboid beverage carton.",
+              "outcome": "unknown"
+            },
+            "ep_0132": {
+              "frames": 615,
+              "task": "Pick up the 250ml Vita Lemon Tea carton. Target: yellow cuboid beverage carton.",
+              "outcome": "unknown"
+            },
+            "ep_0133": {
+              "frames": 486,
+              "task": "Pick up the 250ml Vita Lemon Tea carton. Target: yellow cuboid beverage carton.",
+              "outcome": "unknown"
+            },
+            "ep_0134": {
+              "frames": 516,
+              "task": "Pick up the 250ml Vita Lemon Tea carton. Target: yellow cuboid beverage carton.",
+              "outcome": "unknown"
+            },
+            "ep_0135": {
+              "frames": 471,
+              "task": "Pick up the 250ml Vita Lemon Tea carton. Target: yellow cuboid beverage carton.",
+              "outcome": "unknown"
+            },
+            "ep_0136": {
+              "frames": 601,
+              "task": "Pick up the 250ml Vita Lemon Tea carton. Target: yellow cuboid beverage carton.",
+              "outcome": "unknown"
+            },
+            "ep_0137": {
+              "frames": 564,
+              "task": "Pick up the 250ml Vita Lemon Tea carton. Target: yellow cuboid beverage carton.",
+              "outcome": "unknown"
+            },
+            "ep_0138": {
+              "frames": 598,
+              "task": "Pick up the 250ml Vita Lemon Tea carton. Target: yellow cuboid beverage carton.",
+              "outcome": "unknown"
+            },
+            "ep_0139": {
+              "frames": 463,
+              "task": "Pick up the 250ml Vita Lemon Tea carton. Target: yellow cuboid beverage carton.",
+              "outcome": "unknown"
+            },
+            "ep_0140": {
+              "frames": 573,
+              "task": "Pick up the 250ml Vita Lemon Tea carton. Target: yellow cuboid beverage carton.",
+              "outcome": "unknown"
+            },
+            "ep_0141": {
+              "frames": 528,
+              "task": "Pick up the 250ml Vita Lemon Tea carton. Target: yellow cuboid beverage carton.",
+              "outcome": "unknown"
+            },
+            "ep_0142": {
+              "frames": 540,
+              "task": "Pick up the 250ml Vita Lemon Tea carton. Target: yellow cuboid beverage carton.",
+              "outcome": "unknown"
+            },
+            "ep_0143": {
+              "frames": 465,
+              "task": "Pick up the 250ml Vita Lemon Tea carton. Target: yellow cuboid beverage carton.",
+              "outcome": "unknown"
+            },
+            "ep_0144": {
+              "frames": 516,
+              "task": "Pick up the 250ml Vita Lemon Tea carton. Target: yellow cuboid beverage carton.",
+              "outcome": "unknown"
+            },
+            "ep_0145": {
+              "frames": 490,
+              "task": "Pick up the 250ml Vita Lemon Tea carton. Target: yellow cuboid beverage carton.",
+              "outcome": "unknown"
+            },
+            "ep_0146": {
+              "frames": 458,
+              "task": "Pick up the 250ml Vita Lemon Tea carton. Target: yellow cuboid beverage carton.",
+              "outcome": "unknown"
+            },
+            "ep_0147": {
+              "frames": 524,
+              "task": "Pick up the 250ml Vita Lemon Tea carton. Target: yellow cuboid beverage carton.",
+              "outcome": "unknown"
+            },
+            "ep_0148": {
+              "frames": 556,
+              "task": "Pick up the 250ml Vita Lemon Tea carton. Target: yellow cuboid beverage carton.",
+              "outcome": "unknown"
+            },
+            "ep_0149": {
+              "frames": 510,
+              "task": "Pick up the 250ml Vita Lemon Tea carton. Target: yellow cuboid beverage carton.",
+              "outcome": "unknown"
+            },
+            "ep_0150": {
+              "frames": 520,
+              "task": "Pick up the 250ml Vita Lemon Tea carton. Target: yellow cuboid beverage carton.",
+              "outcome": "unknown"
+            },
+            "ep_0151": {
+              "frames": 517,
+              "task": "Pick up the 250ml Vita Lemon Tea carton. Target: yellow cuboid beverage carton.",
+              "outcome": "unknown"
+            },
+            "ep_0152": {
+              "frames": 494,
+              "task": "Pick up the 250ml Vita Lemon Tea carton. Target: yellow cuboid beverage carton.",
+              "outcome": "unknown"
+            },
+            "ep_0153": {
+              "frames": 439,
+              "task": "Pick up the 250ml Vita Lemon Tea carton. Target: yellow cuboid beverage carton.",
+              "outcome": "unknown"
+            },
+            "ep_0154": {
+              "frames": 547,
+              "task": "Pick up the 250ml Vita Lemon Tea carton. Target: yellow cuboid beverage carton.",
+              "outcome": "unknown"
+            },
+            "ep_0155": {
+              "frames": 491,
+              "task": "Pick up the 250ml Vita Lemon Tea carton. Target: yellow cuboid beverage carton.",
+              "outcome": "unknown"
+            },
+            "ep_0156": {
+              "frames": 549,
+              "task": "Pick up the 250ml Vita Lemon Tea carton. Target: yellow cuboid beverage carton.",
+              "outcome": "unknown"
+            },
+            "ep_0157": {
+              "frames": 484,
+              "task": "Pick up the 250ml Vita Lemon Tea carton. Target: yellow cuboid beverage carton.",
+              "outcome": "unknown"
+            },
+            "ep_0158": {
+              "frames": 467,
+              "task": "Pick up the 250ml Vita Lemon Tea carton. Target: yellow cuboid beverage carton.",
+              "outcome": "unknown"
+            },
+            "ep_0159": {
+              "frames": 485,
+              "task": "Pick up the 250ml Vita Lemon Tea carton. Target: yellow cuboid beverage carton.",
+              "outcome": "unknown"
+            },
+            "ep_0160": {
+              "frames": 502,
+              "task": "Pick up the 250ml Vita Lemon Tea carton. Target: yellow cuboid beverage carton.",
+              "outcome": "unknown"
+            },
+            "ep_0161": {
+              "frames": 519,
+              "task": "Pick up the 250ml Vita Lemon Tea carton. Target: yellow cuboid beverage carton.",
+              "outcome": "unknown"
+            },
+            "ep_0162": {
+              "frames": 560,
+              "task": "Pick up the 250ml Vita Lemon Tea carton. Target: yellow cuboid beverage carton.",
+              "outcome": "unknown"
+            },
+            "ep_0163": {
+              "frames": 536,
+              "task": "Pick up the 250ml Vita Lemon Tea carton. Target: yellow cuboid beverage carton.",
+              "outcome": "unknown"
+            },
+            "ep_0164": {
+              "frames": 524,
+              "task": "Pick up the 250ml Vita Lemon Tea carton. Target: yellow cuboid beverage carton.",
+              "outcome": "unknown"
+            },
+            "ep_0165": {
+              "frames": 499,
+              "task": "Pick up the 250ml Vita Lemon Tea carton. Target: yellow cuboid beverage carton.",
+              "outcome": "unknown"
+            },
+            "ep_0166": {
+              "frames": 540,
+              "task": "Pick up the 250ml Vita Lemon Tea carton. Target: yellow cuboid beverage carton.",
+              "outcome": "unknown"
+            },
+            "ep_0167": {
+              "frames": 482,
+              "task": "Pick up the 250ml Vita Lemon Tea carton. Target: yellow cuboid beverage carton.",
+              "outcome": "unknown"
+            },
+            "ep_0168": {
+              "frames": 477,
+              "task": "Pick up the 250ml Vita Lemon Tea carton. Target: yellow cuboid beverage carton.",
+              "outcome": "unknown"
+            },
+            "ep_0169": {
+              "frames": 445,
+              "task": "Pick up the 250ml Vita Lemon Tea carton. Target: yellow cuboid beverage carton.",
+              "outcome": "unknown"
+            },
+            "ep_0170": {
+              "frames": 491,
+              "task": "Pick up the 250ml Vita Lemon Tea carton. Target: yellow cuboid beverage carton.",
+              "outcome": "unknown"
+            },
+            "ep_0171": {
+              "frames": 492,
+              "task": "Pick up the 250ml Vita Lemon Tea carton. Target: yellow cuboid beverage carton.",
+              "outcome": "unknown"
+            },
+            "ep_0172": {
+              "frames": 575,
+              "task": "Pick up the 250ml Vita Lemon Tea carton. Target: yellow cuboid beverage carton.",
+              "outcome": "unknown"
+            },
+            "ep_0173": {
+              "frames": 512,
+              "task": "Pick up the 250ml Vita Lemon Tea carton. Target: yellow cuboid beverage carton.",
+              "outcome": "unknown"
+            },
+            "ep_0174": {
+              "frames": 472,
+              "task": "Pick up the 250ml Vita Lemon Tea carton. Target: yellow cuboid beverage carton.",
+              "outcome": "unknown"
+            },
+            "ep_0175": {
+              "frames": 521,
+              "task": "Pick up the 250ml Vita Lemon Tea carton. Target: yellow cuboid beverage carton.",
+              "outcome": "unknown"
+            },
+            "ep_0176": {
+              "frames": 493,
+              "task": "Pick up the 250ml Vita Lemon Tea carton. Target: yellow cuboid beverage carton.",
+              "outcome": "unknown"
+            },
+            "ep_0177": {
+              "frames": 473,
+              "task": "Pick up the 250ml Vita Lemon Tea carton. Target: yellow cuboid beverage carton.",
+              "outcome": "unknown"
+            },
+            "ep_0178": {
+              "frames": 543,
+              "task": "Pick up the 250ml Vita Lemon Tea carton. Target: yellow cuboid beverage carton.",
+              "outcome": "unknown"
+            },
+            "ep_0179": {
+              "frames": 552,
+              "task": "Pick up the 250ml Vita Lemon Tea carton. Target: yellow cuboid beverage carton.",
+              "outcome": "unknown"
+            },
+            "ep_0180": {
+              "frames": 594,
+              "task": "Pick up the 250ml Vita Lemon Tea carton. Target: yellow cuboid beverage carton.",
+              "outcome": "unknown"
+            }
+          }
+        },
+        "cameras": {},
+        "camera_specs": [],
+        "license": {
+          "consent": "not-recorded",
+          "dataset": "owner-authorized",
+          "redistribution": "none"
+        },
+        "capture": {
+          "authorization_ref": "A17-olddatasets-2026-12-02",
+          "ended_at": "2026-12-02T00:00:00+08:00",
+          "method": "legacy-teleop-export",
+          "operator_session_id": "legacy-k27-2026-08",
+          "started_at": "2026-12-02T00:00:00+08:00"
+        },
+        "limitations": [
+          "inventory only; it does not prove physical accuracy or task success",
+          "commanded state is a command cache, not an independent measurement"
+        ]
+      },
+      "stats": {
+        "schema": "jcheng.learning.motion-statistics.v1",
+        "frames": 86791,
+        "dims": 16,
+        "dt_median_s": 0.039999962,
+        "action": [
+          {
+            "min": 1.2314060926437378,
+            "p1": 1.362305760383606,
+            "p5": 1.4932055473327637,
+            "p50": 1.883938193321228,
+            "p95": 2.2736446857452393,
+            "p99": 2.3711061477661133,
+            "max": 2.624178886413574,
+            "mean": 1.8904498020830793,
+            "std": 0.2605174320672587
+          },
+          {
+            "min": 0.8945575952529907,
+            "p1": 1.0498918294906616,
+            "p5": 1.11795973777771,
+            "p50": 1.3361258506774902,
+            "p95": 1.5228761434555054,
+            "p99": 1.5573702454566958,
+            "max": 1.6049065589904785,
+            "mean": 1.338808769603062,
+            "std": 0.1329304807519761
+          },
+          {
+            "min": -1.9487364292144775,
+            "p1": -1.7218436002731323,
+            "p5": -1.6328318119049072,
+            "p50": -1.3797590732574463,
+            "p95": -0.8875762820243835,
+            "p99": -0.7287513017654419,
+            "max": -0.6641741394996643,
+            "mean": -1.3362593932870477,
+            "std": 0.22567966260598327
+          },
+          {
+            "min": -0.16580627858638763,
+            "p1": -0.0872664600610733,
+            "p5": -0.03950473293662071,
+            "p50": 1.8227453231811523,
+            "p95": 2.1083576679229736,
+            "p99": 2.1432642936706543,
+            "max": 2.145009756088257,
+            "mean": 1.4446980630510093,
+            "std": 0.7800587158350405
+          },
+          {
+            "min": -0.6824237108230591,
+            "p1": -0.48118209540843965,
+            "p5": -0.4136430323123932,
+            "p50": -0.18151424825191498,
+            "p95": 0.045378562062978745,
+            "p99": 0.11519172787666321,
+            "max": 0.27925267815589905,
+            "mean": -0.18190670284879218,
+            "std": 0.13775153101331367
+          },
+          {
+            "min": -0.5218534469604492,
+            "p1": -0.18849556148052216,
+            "p5": -0.13439035415649414,
+            "p50": 0.013962633907794952,
+            "p95": 0.18675023317337036,
+            "p99": 0.2660035848617589,
+            "max": 0.45029494166374207,
+            "mean": 0.016553144989602336,
+            "std": 0.09906827140148908
+          },
+          {
+            "min": -0.8569566607475281,
+            "p1": -0.6213372349739075,
+            "p5": -0.5480333566665649,
+            "p50": -0.13302256166934967,
+            "p95": 0.1780235767364502,
+            "p99": 0.2932153046131134,
+            "max": 0.5061454772949219,
+            "mean": -0.1660254401156604,
+            "std": 0.23126687975648372
+          },
+          {
+            "min": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "std": 0.0
+          },
+          {
+            "min": -2.522949695587158,
+            "p1": -2.3972861766815186,
+            "p5": -2.315433144569397,
+            "p50": -1.665993094444275,
+            "p95": -0.9643707275390625,
+            "p99": -0.8181436359882353,
+            "max": -0.7095527052879333,
+            "mean": -1.684685329400017,
+            "std": 0.4414577109246572
+          },
+          {
+            "min": 0.9224828481674194,
+            "p1": 1.0929693579673767,
+            "p5": 1.2663127183914185,
+            "p50": 1.4949508905410767,
+            "p95": 1.6747198104858398,
+            "p99": 1.7563749074935913,
+            "max": 1.9120845794677734,
+            "mean": 1.483167557350546,
+            "std": 0.12524398185443927
+          },
+          {
+            "min": 0.5402557253837585,
+            "p1": 0.715616363286972,
+            "p5": 0.8840855956077576,
+            "p50": 1.5318044424057007,
+            "p95": 1.7550048828125,
+            "p99": 1.8305273652076741,
+            "max": 2.0569467544555664,
+            "mean": 1.457754113011275,
+            "std": 0.25804892040823246
+          },
+          {
+            "min": -0.06632251292467117,
+            "p1": -0.010471975430846214,
+            "p5": 0.04192307963967323,
+            "p50": 1.4390192031860352,
+            "p95": 1.9600048065185547,
+            "p99": 2.080432415008545,
+            "max": 2.117084264755249,
+            "mean": 1.2588219630408184,
+            "std": 0.6111309865003808
+          },
+          {
+            "min": -0.3390404284000397,
+            "p1": -0.13218602389097214,
+            "p5": -0.045378562062978745,
+            "p50": 0.13788101077079773,
+            "p95": 0.36651915311813354,
+            "p99": 0.5061454772949219,
+            "max": 0.813323438167572,
+            "mean": 0.1434766243377336,
+            "std": 0.12487165442033706
+          },
+          {
+            "min": -0.39968040585517883,
+            "p1": -0.17158347666263582,
+            "p5": -0.09075712412595749,
+            "p50": 0.22689279913902283,
+            "p95": 0.5342942774295807,
+            "p99": 0.6562438011169434,
+            "max": 0.7592182159423828,
+            "mean": 0.2063727002383771,
+            "std": 0.20184445689006225
+          },
+          {
+            "min": -0.8462827205657959,
+            "p1": -0.5567600131034851,
+            "p5": -0.3281219005584717,
+            "p50": -0.01745329238474369,
+            "p95": 0.2879793345928192,
+            "p99": 0.3700520962476755,
+            "max": 0.6021385788917542,
+            "mean": -0.01804030787574496,
+            "std": 0.1807282319925023
+          },
+          {
+            "min": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p50": 0.0,
+            "p95": 1.0,
+            "p99": 1.0,
+            "max": 1.0,
+            "mean": 0.38910880183308033,
+            "std": 0.4683896409610612
+          }
+        ],
+        "state": [
+          {
+            "min": 1.2301201820373535,
+            "p1": 1.3623100638389587,
+            "p5": 1.4937570691108704,
+            "p50": 1.8793938159942627,
+            "p95": 2.273016929626465,
+            "p99": 2.369011759757996,
+            "max": 2.6060214042663574,
+            "mean": 1.8876485964945104,
+            "std": 0.258536079535585
+          },
+          {
+            "min": 0.8851046562194824,
+            "p1": 1.0510566234588623,
+            "p5": 1.1168164610862732,
+            "p50": 1.3368436098098755,
+            "p95": 1.521181046962738,
+            "p99": 1.5550097584724427,
+            "max": 1.6059869527816772,
+            "mean": 1.3384937004946553,
+            "std": 0.13306947576092448
+          },
+          {
+            "min": -1.9237374067306519,
+            "p1": -1.7122379183769225,
+            "p5": -1.6297763586044312,
+            "p50": -1.3761823177337646,
+            "p95": -0.8931386768817902,
+            "p99": -0.7332637012004845,
+            "max": -0.6645053625106812,
+            "mean": -1.3326118659225126,
+            "std": 0.22312917873421795
+          },
+          {
+            "min": -0.14555713534355164,
+            "p1": -0.09297265037894249,
+            "p5": -0.0482910443097353,
+            "p50": 1.8070354461669922,
+            "p95": 2.105013132095337,
+            "p99": 2.139350652694702,
+            "max": 2.1459662914276123,
+            "mean": 1.4368635004075114,
+            "std": 0.7759055444585679
+          },
+          {
+            "min": -0.6785524487495422,
+            "p1": -0.47891966700553895,
+            "p5": -0.4113875776529312,
+            "p50": -0.18208357691764832,
+            "p95": 0.04660639725625515,
+            "p99": 0.11696459427475929,
+            "max": 0.2749224007129669,
+            "mean": -0.18150977943662502,
+            "std": 0.13706873662578425
+          },
+          {
+            "min": -0.5146929025650024,
+            "p1": -0.18720050901174545,
+            "p5": -0.13370546698570251,
+            "p50": 0.013988237828016281,
+            "p95": 0.18562229722738266,
+            "p99": 0.2628332316875469,
+            "max": 0.44565850496292114,
+            "mean": 0.01630894560556256,
+            "std": 0.09852307033514177
+          },
+          {
+            "min": -0.7855050563812256,
+            "p1": -0.623180627822876,
+            "p5": -0.5495368838310242,
+            "p50": -0.13251741230487823,
+            "p95": 0.17461124062538147,
+            "p99": 0.28281119167804725,
+            "max": 0.49918797612190247,
+            "mean": -0.16693147271505968,
+            "std": 0.2297742199090983
+          },
+          {
+            "min": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "std": 0.0
+          },
+          {
+            "min": -2.519056797027588,
+            "p1": -2.3973992109298705,
+            "p5": -2.3143348693847656,
+            "p50": -1.6614406108856201,
+            "p95": -0.9663500487804413,
+            "p99": -0.8194927752017954,
+            "max": -0.7099722623825073,
+            "mean": -1.6810871731359884,
+            "std": 0.4382022750446715
+          },
+          {
+            "min": 0.9187672138214111,
+            "p1": 1.0948922395706178,
+            "p5": 1.2667956352233887,
+            "p50": 1.4951807260513306,
+            "p95": 1.6701794862747192,
+            "p99": 1.7513792634010317,
+            "max": 1.91255521774292,
+            "mean": 1.482066896300307,
+            "std": 0.12390571695158878
+          },
+          {
+            "min": 0.539739727973938,
+            "p1": 0.7197600722312927,
+            "p5": 0.883642166852951,
+            "p50": 1.5282031297683716,
+            "p95": 1.7489792108535767,
+            "p99": 1.8271012544631962,
+            "max": 2.0062077045440674,
+            "mean": 1.453158638624457,
+            "std": 0.25608139243637235
+          },
+          {
+            "min": -0.06425534188747406,
+            "p1": -0.015845642983913423,
+            "p5": 0.03837311081588268,
+            "p50": 1.4177361726760864,
+            "p95": 1.9605658054351807,
+            "p99": 2.08787944316864,
+            "max": 2.188408374786377,
+            "mean": 1.2480915611048997,
+            "std": 0.6160542356156697
+          },
+          {
+            "min": -0.3973228931427002,
+            "p1": -0.14227388203144073,
+            "p5": -0.04527418874204159,
+            "p50": 0.13715054094791412,
+            "p95": 0.36530496180057526,
+            "p99": 0.5045223414897931,
+            "max": 0.8084639310836792,
+            "mean": 0.14292670223321186,
+            "std": 0.12483165020133816
+          },
+          {
+            "min": -0.35780611634254456,
+            "p1": -0.17065239399671556,
+            "p5": -0.09248301759362221,
+            "p50": 0.21199508011341095,
+            "p95": 0.5252330601215363,
+            "p99": 0.6292799651622779,
+            "max": 0.7606397271156311,
+            "mean": 0.19501998396426565,
+            "std": 0.19823793238123555
+          },
+          {
+            "min": -0.7817215919494629,
+            "p1": -0.5763606607913971,
+            "p5": -0.40183673799037933,
+            "p50": -0.02609281614422798,
+            "p95": 0.2616749703884125,
+            "p99": 0.3504302978515625,
+            "max": 0.5972821116447449,
+            "mean": -0.031028804260972934,
+            "std": 0.18201619497232407
+          },
+          {
+            "min": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p50": 0.0,
+            "p95": 0.9981240034103394,
+            "p99": 1.0,
+            "max": 1.0,
+            "mean": 0.40270809155562404,
+            "std": 0.46244730543317264
+          }
+        ],
+        "velocity_abs": {
+          "p50": 0.0,
+          "p95": 0.4386937315497708,
+          "p99": 1.2595600828716762,
+          "max": 50.745493698102436
+        },
+        "acceleration_abs": {
+          "p95": 3.733332842964719,
+          "p99": 7.368461352270665,
+          "max": 1268.638547659181
+        },
+        "jerk_abs": {
+          "p95": 136.70857842108205,
+          "p99": 260.42816934846604,
+          "max": 63382.515647188695
+        },
+        "truth": "finite differences of the recorded command target; not measured dynamics"
+      },
+      "segments": {
+        "count": 3246,
+        "per_episode": 17.933701657458563,
+        "median_duration_s": 0.359999658
+      },
+      "anomalies": {
+        "flagged": 3,
+        "top": [
+          {
+            "episode_id": "ep_0108",
+            "score": 4.747,
+            "flagged": true,
+            "reasons": [
+              "speed_max"
+            ]
+          },
+          {
+            "episode_id": "ep_0017",
+            "score": 4.086,
+            "flagged": true,
+            "reasons": [
+              "path_len"
+            ]
+          },
+          {
+            "episode_id": "ep_0091",
+            "score": 3.528,
+            "flagged": true,
+            "reasons": [
+              "jerk_rms"
+            ]
+          },
+          {
+            "episode_id": "ep_0113",
+            "score": 3.217,
+            "flagged": false,
+            "reasons": []
+          },
+          {
+            "episode_id": "ep_0021",
+            "score": 3.049,
+            "flagged": false,
+            "reasons": []
+          }
+        ]
+      },
+      "primitives": {
+        "schema": "jcheng.learning.candidate-primitive-library.v1",
+        "status": "candidate-only",
+        "method": {
+          "backend": "sklearn.cluster.KMeans",
+          "k": 8,
+          "seed": 0,
+          "segments": 3246
+        },
+        "candidates": [
+          {
+            "skill_id": "MP-001",
+            "status": "candidate",
+            "instances": 2496,
+            "frequency": 0.7689,
+            "mean_duration_s": 0.382,
+            "mean_path_len": 0.0767,
+            "mean_gripper_delta": -0.0002,
+            "representative": "ep_0076@196-205",
+            "sources_sample": [
+              "ep_0000@209-237",
+              "ep_0000@237-241",
+              "ep_0000@241-253",
+              "ep_0000@253-265",
+              "ep_0000@265-272",
+              "ep_0000@272-275",
+              "ep_0000@419-427",
+              "ep_0000@427-436"
+            ],
+            "applicable_devices": [
+              "source dataset profile only"
+            ],
+            "known_limits": [
+              "candidate only; not an executable production skill",
+              "joint-space shape; no task-frame or object semantics"
+            ]
+          },
+          {
+            "skill_id": "MP-002",
+            "status": "candidate",
+            "instances": 98,
+            "frequency": 0.0302,
+            "mean_duration_s": 4.404,
+            "mean_path_len": 9.9784,
+            "mean_gripper_delta": -0.0102,
+            "representative": "ep_0142@397-501",
+            "sources_sample": [
+              "ep_0081@475-620",
+              "ep_0082@441-593",
+              "ep_0085@363-481",
+              "ep_0086@418-530",
+              "ep_0087@485-636",
+              "ep_0088@394-524",
+              "ep_0089@507-641",
+              "ep_0090@450-563"
+            ],
+            "applicable_devices": [
+              "source dataset profile only"
+            ],
+            "known_limits": [
+              "candidate only; not an executable production skill",
+              "joint-space shape; no task-frame or object semantics"
+            ]
+          },
+          {
+            "skill_id": "MP-003",
+            "status": "candidate",
+            "instances": 69,
+            "frequency": 0.0213,
+            "mean_duration_s": 7.192,
+            "mean_path_len": 11.776,
+            "mean_gripper_delta": 0.971,
+            "representative": "ep_0056@21-199",
+            "sources_sample": [
+              "ep_0000@1-209",
+              "ep_0002@12-226",
+              "ep_0003@13-180",
+              "ep_0006@10-231",
+              "ep_0007@13-225",
+              "ep_0009@15-180",
+              "ep_0010@14-241",
+              "ep_0011@16-195"
+            ],
+            "applicable_devices": [
+              "source dataset profile only"
+            ],
+            "known_limits": [
+              "candidate only; not an executable production skill",
+              "joint-space shape; no task-frame or object semantics"
+            ]
+          },
+          {
+            "skill_id": "MP-004",
+            "status": "candidate",
+            "instances": 111,
+            "frequency": 0.0342,
+            "mean_duration_s": 4.083,
+            "mean_path_len": 7.818,
+            "mean_gripper_delta": 0.0921,
+            "representative": "ep_0150@26-123",
+            "sources_sample": [
+              "ep_0001@10-113",
+              "ep_0004@10-50",
+              "ep_0005@9-95",
+              "ep_0008@15-63",
+              "ep_0033@19-94",
+              "ep_0037@34-73",
+              "ep_0044@18-78",
+              "ep_0049@14-84"
+            ],
+            "applicable_devices": [
+              "source dataset profile only"
+            ],
+            "known_limits": [
+              "candidate only; not an executable production skill",
+              "joint-space shape; no task-frame or object semantics"
+            ]
+          },
+          {
+            "skill_id": "MP-005",
+            "status": "candidate",
+            "instances": 119,
+            "frequency": 0.0367,
+            "mean_duration_s": 4.768,
+            "mean_path_len": 3.1279,
+            "mean_gripper_delta": 0.0672,
+            "representative": "ep_0135@162-286",
+            "sources_sample": [
+              "ep_0001@113-242",
+              "ep_0004@50-254",
+              "ep_0005@95-233",
+              "ep_0008@63-187",
+              "ep_0019@244-298",
+              "ep_0033@94-206",
+              "ep_0037@73-200",
+              "ep_0044@78-170"
+            ],
+            "applicable_devices": [
+              "source dataset profile only"
+            ],
+            "known_limits": [
+              "candidate only; not an executable production skill",
+              "joint-space shape; no task-frame or object semantics"
+            ]
+          },
+          {
+            "skill_id": "MP-006",
+            "status": "candidate",
+            "instances": 161,
+            "frequency": 0.0496,
+            "mean_duration_s": 0.839,
+            "mean_path_len": 0.9089,
+            "mean_gripper_delta": -0.8204,
+            "representative": "ep_0141@329-351",
+            "sources_sample": [
+              "ep_0000@275-301",
+              "ep_0002@252-277",
+              "ep_0005@272-297",
+              "ep_0008@210-234",
+              "ep_0009@251-276",
+              "ep_0010@252-274",
+              "ep_0012@281-304",
+              "ep_0014@195-223"
+            ],
+            "applicable_devices": [
+              "source dataset profile only"
+            ],
+            "known_limits": [
+              "candidate only; not an executable production skill",
+              "joint-space shape; no task-frame or object semantics"
+            ]
+          },
+          {
+            "skill_id": "MP-007",
+            "status": "candidate",
+            "instances": 113,
+            "frequency": 0.0348,
+            "mean_duration_s": 0.881,
+            "mean_path_len": 1.0328,
+            "mean_gripper_delta": 0.808,
+            "representative": "ep_0177@150-172",
+            "sources_sample": [
+              "ep_0019@208-244",
+              "ep_0070@377-399",
+              "ep_0081@241-273",
+              "ep_0082@175-204",
+              "ep_0083@178-193",
+              "ep_0083@193-200",
+              "ep_0083@448-486",
+              "ep_0084@154-176"
+            ],
+            "applicable_devices": [
+              "source dataset profile only"
+            ],
+            "known_limits": [
+              "candidate only; not an executable production skill",
+              "joint-space shape; no task-frame or object semantics"
+            ]
+          },
+          {
+            "skill_id": "MP-008",
+            "status": "candidate",
+            "instances": 79,
+            "frequency": 0.0243,
+            "mean_duration_s": 4.227,
+            "mean_path_len": 11.285,
+            "mean_gripper_delta": -0.5175,
+            "representative": "ep_0036@204-298",
+            "sources_sample": [
+              "ep_0000@301-419",
+              "ep_0001@305-429",
+              "ep_0002@277-384",
+              "ep_0003@282-410",
+              "ep_0004@292-429",
+              "ep_0005@297-407",
+              "ep_0006@249-371",
+              "ep_0007@269-434"
+            ],
+            "applicable_devices": [
+              "source dataset profile only"
+            ],
+            "known_limits": [
+              "candidate only; not an executable production skill",
+              "joint-space shape; no task-frame or object semantics"
+            ]
+          }
+        ]
+      },
+      "regression_corpus": {
+        "schema": "jcheng.learning.regression-corpus.v1",
+        "dataset_id": "k27-20260819-0826-cumulative-181",
+        "root_sha256": "1d1e65108b289f2972c3f24cda9647abc5a683bf0a7e8682a4fc3e156fdf36b0",
+        "source_class": "own-real",
+        "truth": "commanded",
+        "truth_source": "command_cache",
+        "purpose": "HXE cross-dataset regression sample (k27_0826)",
+        "episodes": [
+          {
+            "episode_id": "ep_0000",
+            "start": 0,
+            "end": 462,
+            "frames": 462,
+            "t0_s": 0.0,
+            "t1_s": 18.439999543,
+            "action_sha256": "a773d76616851fdfc6714ff3d8b77f7eae5aab46a14663d4dafe5b6c2dc2f79b"
+          },
+          {
+            "episode_id": "ep_0001",
+            "start": 0,
+            "end": 489,
+            "frames": 489,
+            "t0_s": 0.0,
+            "t1_s": 19.519999467,
+            "action_sha256": "6b10964b59b577f6444ca1e71f9b5406b2854c64d9013bda5ad65dcae97bb0d1"
+          },
+          {
+            "episode_id": "ep_0002",
+            "start": 0,
+            "end": 445,
+            "frames": 445,
+            "t0_s": 0.0,
+            "t1_s": 17.759999238,
+            "action_sha256": "755970d2374d91951662fa2a337b42c358ea1c025370f2eb6ae863825016c6f1"
+          },
+          {
+            "episode_id": "ep_0003",
+            "start": 0,
+            "end": 455,
+            "frames": 455,
+            "t0_s": 0.0,
+            "t1_s": 18.160000764,
+            "action_sha256": "fa589916242fc44e154613c9579d9eba35b9b85acda910e7e92faec157f64f4e"
+          },
+          {
+            "episode_id": "ep_0004",
+            "start": 0,
+            "end": 481,
+            "frames": 481,
+            "t0_s": 0.0,
+            "t1_s": 19.199999772,
+            "action_sha256": "65bc29d7c5fac82910d465b1182a1d6a7994eb282fcdb99719a6221fee095c02"
+          }
+        ]
+      },
+      "normalized_motion": {
+        "velocity_norm_p50": 0.0,
+        "velocity_norm_p95": 0.4171469444482414,
+        "velocity_norm_p99": 0.9645495529528494,
+        "path_norm_median": 20.572549356249155,
+        "jerk_norm_median": 0.08055856056665639
+      },
+      "task_distribution": {
+        "Pick up the 500ml Sprite bottle. Target: Sprite with the green Sprite label.": 40,
+        "Pick up the 500ml Coca-Cola bottle. Target: Coca-Cola with the red Coca-Cola label.": 41,
+        "Pick up the 500ml \u201cBE WTR\u201d water bottle. Target: transparent glass bottle.": 50,
+        "Pick up the 250ml Vita Lemon Tea carton. Target: yellow cuboid beverage carton.": 50
+      }
+    }
+  },
+  "comparison": {
+    "piper_episodes": 51,
+    "k27_episodes": 181,
+    "piper_frames": 25541,
+    "k27_frames": 86791,
+    "piper_dof": 6,
+    "k27_dof": 16,
+    "piper_truth": "measured",
+    "k27_truth": "commanded",
+    "piper_fps": 0.033333332999999854,
+    "k27_fps": 0.039999962,
+    "piper_velocity_norm_p95": 0.6466775970959027,
+    "k27_velocity_norm_p95": 0.4171469444482414,
+    "piper_segments_per_episode": 19.098039215686274,
+    "k27_segments_per_episode": 17.933701657458563,
+    "piper_candidates": 8,
+    "k27_candidates": 8
+  },
+  "truth": "K27 state is a command cache; PiPER state is bus-read measured. No raw joint comparison and no physical equivalence claim.",
+  "pipeline": "same jcheng_learning.experience API; no global schema change, no new contract"
+}

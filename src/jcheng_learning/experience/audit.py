@@ -15,9 +15,15 @@ def audit_dataset(root: str | Path, *, verify: bool = True) -> dict[str, Any]:
     provenance = reader.provenance
     episodes = list(reader.episodes())
     by_camera: dict[str, int] = {}
-    for episode in episodes:
-        for name in episode.meta.get("cameras", []) or []:
-            by_camera[name] = by_camera.get(name, 0) + 1
+    camera_specs = manifest.get("cameras") or []
+    for spec in camera_specs:
+        key = spec.get("key") if isinstance(spec, dict) else None
+        if key:
+            by_camera[str(key)] = len(episodes)
+    if not by_camera:
+        for episode in episodes:
+            for name in episode.meta.get("cameras", []) or []:
+                by_camera[name] = by_camera.get(name, 0) + 1
     return {
         "schema": "jcheng.learning.experience-audit.v1",
         "dataset_id": reader.dataset_id,
@@ -51,6 +57,7 @@ def audit_dataset(root: str | Path, *, verify: bool = True) -> dict[str, Any]:
             },
         },
         "cameras": by_camera,
+        "camera_specs": camera_specs,
         "license": provenance.get("license", {}),
         "capture": provenance.get("capture", {}),
         "limitations": [
