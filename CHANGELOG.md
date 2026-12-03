@@ -8,6 +8,19 @@ All notable changes to this project are documented here. Format based on
 
 ### Added
 
+- `native/session.py`: recording session gate for the native episode store. An
+  episode is identified by `(episode_id, consumer_token)`; a sealed but
+  unacknowledged episode blocks the next one; recording off keeps the same state
+  machine and writes no output; a full buffer fails the episode closed instead of
+  truncating it. A state file left in `recording` is reported as `crashed`, and an
+  unreadable one as `failed`; both require an explicit `abandon()`, because
+  automatic recovery would have to invent events. State is written atomically
+  (`jcheng.recording-state.v1`). No dataset schema, manifest or reader behaviour
+  changed. `tests/test_recording_session.py` (14 tests). The four rules are
+  adopted from the ERCS K27 event-stream audit, whose own evidence is
+  software/simulation only — see `docs/RECORDING-SEMANTICS.md`, which also states
+  what this layer does not do (no persistent spool, no multi-consumer arbitration,
+  no hardware or replay run).
 - `jcheng_learning.lerobot.k27_conversion`: conversion pre-flight
   (`validate_projection`, `projection_digest`, `conversion_plan`) with a
   deterministic `conversion_id`, source hashes, feature names and unique media
