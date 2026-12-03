@@ -1,0 +1,2604 @@
+{
+  "per_class": 20,
+  "sam_min_score": 0.5,
+  "reference": [
+    {
+      "folder": "BE_WTR",
+      "file": "back.jpg",
+      "sam_score": 0.973,
+      "bbox": [
+        3,
+        336,
+        1208,
+        649
+      ],
+      "crop": "sam3"
+    },
+    {
+      "folder": "BE_WTR",
+      "file": "front.jpg",
+      "sam_score": 0.977,
+      "bbox": [
+        70,
+        347,
+        1155,
+        631
+      ],
+      "crop": "sam3"
+    },
+    {
+      "folder": "Coca-Cola",
+      "file": "back.jpg",
+      "sam_score": 0.98,
+      "bbox": [
+        130,
+        390,
+        1243,
+        661
+      ],
+      "crop": "sam3"
+    },
+    {
+      "folder": "Coca-Cola",
+      "file": "front.jpg",
+      "sam_score": 0.98,
+      "bbox": [
+        160,
+        410,
+        1196,
+        669
+      ],
+      "crop": "sam3"
+    },
+    {
+      "folder": "Sprite",
+      "file": "back.jpg",
+      "sam_score": 0.98,
+      "bbox": [
+        100,
+        336,
+        1245,
+        613
+      ],
+      "crop": "sam3"
+    },
+    {
+      "folder": "Sprite",
+      "file": "front.jpg",
+      "sam_score": 0.98,
+      "bbox": [
+        101,
+        356,
+        1253,
+        651
+      ],
+      "crop": "sam3"
+    }
+  ],
+  "directions": {
+    "0826_bottle": {
+      "mode": "bottle",
+      "sam3_used": 60,
+      "frames": 60,
+      "max_similarity": {
+        "macro_f1": 0.800614844093105,
+        "accuracy": 0.8166666666666667,
+        "per_class_recall": {
+          "BE WTR": 0.5,
+          "Coca-Cola": 1.0,
+          "Sprite": 0.95
+        },
+        "confusion_matrix": [
+          [
+            10,
+            3,
+            7
+          ],
+          [
+            0,
+            20,
+            0
+          ],
+          [
+            0,
+            1,
+            19
+          ]
+        ],
+        "n": 60
+      },
+      "prototype": {
+        "macro_f1": 0.7696530522617478,
+        "accuracy": 0.7833333333333333,
+        "per_class_recall": {
+          "BE WTR": 0.5,
+          "Coca-Cola": 1.0,
+          "Sprite": 0.85
+        },
+        "confusion_matrix": [
+          [
+            10,
+            3,
+            7
+          ],
+          [
+            0,
+            20,
+            0
+          ],
+          [
+            0,
+            3,
+            17
+          ]
+        ],
+        "n": 60
+      },
+      "frames_meta": [
+        {
+          "episode": 81,
+          "frame": 616,
+          "sam_score": 0.926,
+          "bbox": [
+            123,
+            0,
+            193,
+            27
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 84,
+          "frame": 533,
+          "sam_score": 0.961,
+          "bbox": [
+            106,
+            12,
+            178,
+            40
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 86,
+          "frame": 517,
+          "sam_score": 0.727,
+          "bbox": [
+            38,
+            60,
+            223,
+            164
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 89,
+          "frame": 605,
+          "sam_score": 0.746,
+          "bbox": [
+            38,
+            63,
+            223,
+            163
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 91,
+          "frame": 592,
+          "sam_score": 0.965,
+          "bbox": [
+            38,
+            56,
+            223,
+            164
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 94,
+          "frame": 619,
+          "sam_score": 0.848,
+          "bbox": [
+            37,
+            59,
+            223,
+            164
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 96,
+          "frame": 615,
+          "sam_score": 0.785,
+          "bbox": [
+            38,
+            61,
+            223,
+            165
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 99,
+          "frame": 530,
+          "sam_score": 0.922,
+          "bbox": [
+            106,
+            34,
+            158,
+            53
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 102,
+          "frame": 539,
+          "sam_score": 0.863,
+          "bbox": [
+            37,
+            60,
+            223,
+            164
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 104,
+          "frame": 610,
+          "sam_score": 0.879,
+          "bbox": [
+            87,
+            17,
+            136,
+            34
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 107,
+          "frame": 512,
+          "sam_score": 0.828,
+          "bbox": [
+            100,
+            102,
+            172,
+            131
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 109,
+          "frame": 579,
+          "sam_score": 0.773,
+          "bbox": [
+            37,
+            61,
+            223,
+            164
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 112,
+          "frame": 503,
+          "sam_score": 0.938,
+          "bbox": [
+            86,
+            14,
+            140,
+            34
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 115,
+          "frame": 563,
+          "sam_score": 0.727,
+          "bbox": [
+            40,
+            61,
+            223,
+            163
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 117,
+          "frame": 483,
+          "sam_score": 0.941,
+          "bbox": [
+            87,
+            11,
+            144,
+            33
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 120,
+          "frame": 477,
+          "sam_score": 0.949,
+          "bbox": [
+            83,
+            41,
+            153,
+            63
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 122,
+          "frame": 493,
+          "sam_score": 0.953,
+          "bbox": [
+            95,
+            2,
+            162,
+            28
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 125,
+          "frame": 530,
+          "sam_score": 0.945,
+          "bbox": [
+            98,
+            29,
+            148,
+            47
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 127,
+          "frame": 467,
+          "sam_score": 0.895,
+          "bbox": [
+            99,
+            108,
+            149,
+            123
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 130,
+          "frame": 426,
+          "sam_score": 0.801,
+          "bbox": [
+            103,
+            82,
+            148,
+            102
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 40,
+          "frame": 332,
+          "sam_score": 0.91,
+          "bbox": [
+            43,
+            35,
+            223,
+            174
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 42,
+          "frame": 294,
+          "sam_score": 0.918,
+          "bbox": [
+            42,
+            35,
+            223,
+            177
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 44,
+          "frame": 284,
+          "sam_score": 0.914,
+          "bbox": [
+            42,
+            35,
+            223,
+            173
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 46,
+          "frame": 342,
+          "sam_score": 0.871,
+          "bbox": [
+            63,
+            32,
+            223,
+            171
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 48,
+          "frame": 326,
+          "sam_score": 0.949,
+          "bbox": [
+            42,
+            35,
+            223,
+            177
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 51,
+          "frame": 368,
+          "sam_score": 0.926,
+          "bbox": [
+            42,
+            42,
+            223,
+            168
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 53,
+          "frame": 335,
+          "sam_score": 0.949,
+          "bbox": [
+            43,
+            40,
+            223,
+            167
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 55,
+          "frame": 324,
+          "sam_score": 0.93,
+          "bbox": [
+            42,
+            47,
+            223,
+            166
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 57,
+          "frame": 396,
+          "sam_score": 0.836,
+          "bbox": [
+            42,
+            30,
+            223,
+            171
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 59,
+          "frame": 296,
+          "sam_score": 0.871,
+          "bbox": [
+            73,
+            32,
+            223,
+            171
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 61,
+          "frame": 279,
+          "sam_score": 0.926,
+          "bbox": [
+            42,
+            44,
+            223,
+            166
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 63,
+          "frame": 333,
+          "sam_score": 0.93,
+          "bbox": [
+            71,
+            35,
+            223,
+            175
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 65,
+          "frame": 337,
+          "sam_score": 0.93,
+          "bbox": [
+            42,
+            33,
+            223,
+            174
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 67,
+          "frame": 362,
+          "sam_score": 0.922,
+          "bbox": [
+            42,
+            52,
+            223,
+            167
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 69,
+          "frame": 346,
+          "sam_score": 0.93,
+          "bbox": [
+            42,
+            67,
+            223,
+            160
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 72,
+          "frame": 369,
+          "sam_score": 0.918,
+          "bbox": [
+            42,
+            55,
+            222,
+            161
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 74,
+          "frame": 267,
+          "sam_score": 0.969,
+          "bbox": [
+            42,
+            57,
+            223,
+            160
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 76,
+          "frame": 310,
+          "sam_score": 0.902,
+          "bbox": [
+            44,
+            56,
+            223,
+            159
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 78,
+          "frame": 342,
+          "sam_score": 0.949,
+          "bbox": [
+            42,
+            65,
+            223,
+            159
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 80,
+          "frame": 331,
+          "sam_score": 0.91,
+          "bbox": [
+            66,
+            35,
+            223,
+            179
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 0,
+          "frame": 415,
+          "sam_score": 0.961,
+          "bbox": [
+            42,
+            36,
+            223,
+            176
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 2,
+          "frame": 400,
+          "sam_score": 0.949,
+          "bbox": [
+            42,
+            40,
+            223,
+            172
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 4,
+          "frame": 432,
+          "sam_score": 0.973,
+          "bbox": [
+            42,
+            57,
+            223,
+            159
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 6,
+          "frame": 376,
+          "sam_score": 0.941,
+          "bbox": [
+            42,
+            38,
+            223,
+            177
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 8,
+          "frame": 330,
+          "sam_score": 0.961,
+          "bbox": [
+            42,
+            42,
+            223,
+            172
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 10,
+          "frame": 387,
+          "sam_score": 0.879,
+          "bbox": [
+            42,
+            41,
+            223,
+            175
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 12,
+          "frame": 424,
+          "sam_score": 0.969,
+          "bbox": [
+            42,
+            56,
+            223,
+            159
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 14,
+          "frame": 341,
+          "sam_score": 0.914,
+          "bbox": [
+            42,
+            50,
+            223,
+            172
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 16,
+          "frame": 324,
+          "sam_score": 0.883,
+          "bbox": [
+            42,
+            42,
+            223,
+            177
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 18,
+          "frame": 320,
+          "sam_score": 0.969,
+          "bbox": [
+            42,
+            44,
+            223,
+            173
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 21,
+          "frame": 340,
+          "sam_score": 0.918,
+          "bbox": [
+            42,
+            33,
+            223,
+            174
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 23,
+          "frame": 345,
+          "sam_score": 0.914,
+          "bbox": [
+            42,
+            40,
+            223,
+            174
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 25,
+          "frame": 341,
+          "sam_score": 0.961,
+          "bbox": [
+            41,
+            56,
+            223,
+            159
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 27,
+          "frame": 314,
+          "sam_score": 0.949,
+          "bbox": [
+            42,
+            50,
+            223,
+            174
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 29,
+          "frame": 357,
+          "sam_score": 0.945,
+          "bbox": [
+            42,
+            49,
+            223,
+            172
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 31,
+          "frame": 327,
+          "sam_score": 0.941,
+          "bbox": [
+            42,
+            47,
+            223,
+            169
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 33,
+          "frame": 345,
+          "sam_score": 0.922,
+          "bbox": [
+            42,
+            54,
+            223,
+            164
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 35,
+          "frame": 327,
+          "sam_score": 0.969,
+          "bbox": [
+            42,
+            49,
+            223,
+            165
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 37,
+          "frame": 370,
+          "sam_score": 0.977,
+          "bbox": [
+            42,
+            56,
+            223,
+            159
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 39,
+          "frame": 320,
+          "sam_score": 0.941,
+          "bbox": [
+            42,
+            57,
+            223,
+            165
+          ],
+          "crop": "sam3"
+        }
+      ]
+    },
+    "0826_centre": {
+      "mode": "centre",
+      "sam3_used": 0,
+      "frames": 60,
+      "max_similarity": {
+        "macro_f1": 0.8817663817663819,
+        "accuracy": 0.8833333333333333,
+        "per_class_recall": {
+          "BE WTR": 1.0,
+          "Coca-Cola": 0.75,
+          "Sprite": 0.9
+        },
+        "confusion_matrix": [
+          [
+            20,
+            0,
+            0
+          ],
+          [
+            4,
+            15,
+            1
+          ],
+          [
+            1,
+            1,
+            18
+          ]
+        ],
+        "n": 60
+      },
+      "prototype": {
+        "macro_f1": 0.8838593838593839,
+        "accuracy": 0.8833333333333333,
+        "per_class_recall": {
+          "BE WTR": 0.95,
+          "Coca-Cola": 0.8,
+          "Sprite": 0.9
+        },
+        "confusion_matrix": [
+          [
+            19,
+            0,
+            1
+          ],
+          [
+            4,
+            16,
+            0
+          ],
+          [
+            1,
+            1,
+            18
+          ]
+        ],
+        "n": 60
+      },
+      "frames_meta": [
+        {
+          "episode": 81,
+          "frame": 616,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 84,
+          "frame": 533,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 86,
+          "frame": 517,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 89,
+          "frame": 605,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 91,
+          "frame": 592,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 94,
+          "frame": 619,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 96,
+          "frame": 615,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 99,
+          "frame": 530,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 102,
+          "frame": 539,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 104,
+          "frame": 610,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 107,
+          "frame": 512,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 109,
+          "frame": 579,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 112,
+          "frame": 503,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 115,
+          "frame": 563,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 117,
+          "frame": 483,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 120,
+          "frame": 477,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 122,
+          "frame": 493,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 125,
+          "frame": 530,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 127,
+          "frame": 467,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 130,
+          "frame": 426,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 40,
+          "frame": 332,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 42,
+          "frame": 294,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 44,
+          "frame": 284,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 46,
+          "frame": 342,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 48,
+          "frame": 326,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 51,
+          "frame": 368,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 53,
+          "frame": 335,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 55,
+          "frame": 324,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 57,
+          "frame": 396,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 59,
+          "frame": 296,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 61,
+          "frame": 279,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 63,
+          "frame": 333,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 65,
+          "frame": 337,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 67,
+          "frame": 362,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 69,
+          "frame": 346,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 72,
+          "frame": 369,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 74,
+          "frame": 267,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 76,
+          "frame": 310,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 78,
+          "frame": 342,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 80,
+          "frame": 331,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 0,
+          "frame": 415,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 2,
+          "frame": 400,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 4,
+          "frame": 432,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 6,
+          "frame": 376,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 8,
+          "frame": 330,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 10,
+          "frame": 387,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 12,
+          "frame": 424,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 14,
+          "frame": 341,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 16,
+          "frame": 324,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 18,
+          "frame": 320,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 21,
+          "frame": 340,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 23,
+          "frame": 345,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 25,
+          "frame": 341,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 27,
+          "frame": 314,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 29,
+          "frame": 357,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 31,
+          "frame": 327,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 33,
+          "frame": 345,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 35,
+          "frame": 327,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 37,
+          "frame": 370,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 39,
+          "frame": 320,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        }
+      ]
+    },
+    "0902_bottle": {
+      "mode": "bottle",
+      "sam3_used": 60,
+      "frames": 60,
+      "max_similarity": {
+        "macro_f1": 0.4345238095238095,
+        "accuracy": 0.5166666666666667,
+        "per_class_recall": {
+          "BE WTR": 0.05,
+          "Coca-Cola": 0.65,
+          "Sprite": 0.85
+        },
+        "confusion_matrix": [
+          [
+            1,
+            12,
+            7
+          ],
+          [
+            0,
+            13,
+            7
+          ],
+          [
+            0,
+            3,
+            17
+          ]
+        ],
+        "n": 60
+      },
+      "prototype": {
+        "macro_f1": 0.4345238095238095,
+        "accuracy": 0.5166666666666667,
+        "per_class_recall": {
+          "BE WTR": 0.05,
+          "Coca-Cola": 0.65,
+          "Sprite": 0.85
+        },
+        "confusion_matrix": [
+          [
+            1,
+            12,
+            7
+          ],
+          [
+            0,
+            13,
+            7
+          ],
+          [
+            0,
+            3,
+            17
+          ]
+        ],
+        "n": 60
+      },
+      "frames_meta": [
+        {
+          "episode": 0,
+          "frame": 494,
+          "sam_score": 0.953,
+          "bbox": [
+            60,
+            68,
+            80,
+            168
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 22,
+          "frame": 542,
+          "sam_score": 0.973,
+          "bbox": [
+            48,
+            46,
+            67,
+            144
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 55,
+          "frame": 568,
+          "sam_score": 0.941,
+          "bbox": [
+            162,
+            49,
+            172,
+            148
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 67,
+          "frame": 474,
+          "sam_score": 0.965,
+          "bbox": [
+            65,
+            43,
+            82,
+            133
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 90,
+          "frame": 479,
+          "sam_score": 0.977,
+          "bbox": [
+            22,
+            78,
+            45,
+            182
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 112,
+          "frame": 459,
+          "sam_score": 0.973,
+          "bbox": [
+            57,
+            56,
+            75,
+            148
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 129,
+          "frame": 412,
+          "sam_score": 0.961,
+          "bbox": [
+            163,
+            35,
+            180,
+            136
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 136,
+          "frame": 402,
+          "sam_score": 0.953,
+          "bbox": [
+            59,
+            72,
+            75,
+            156
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 143,
+          "frame": 417,
+          "sam_score": 0.961,
+          "bbox": [
+            55,
+            78,
+            72,
+            163
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 151,
+          "frame": 451,
+          "sam_score": 0.977,
+          "bbox": [
+            47,
+            98,
+            70,
+            213
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 158,
+          "frame": 468,
+          "sam_score": 0.961,
+          "bbox": [
+            64,
+            71,
+            81,
+            158
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 166,
+          "frame": 464,
+          "sam_score": 0.957,
+          "bbox": [
+            67,
+            62,
+            83,
+            158
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 173,
+          "frame": 449,
+          "sam_score": 0.965,
+          "bbox": [
+            43,
+            82,
+            61,
+            171
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 180,
+          "frame": 477,
+          "sam_score": 0.961,
+          "bbox": [
+            45,
+            72,
+            65,
+            165
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 188,
+          "frame": 423,
+          "sam_score": 0.953,
+          "bbox": [
+            59,
+            75,
+            72,
+            143
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 195,
+          "frame": 533,
+          "sam_score": 0.977,
+          "bbox": [
+            185,
+            78,
+            222,
+            223
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 203,
+          "frame": 467,
+          "sam_score": 0.949,
+          "bbox": [
+            45,
+            88,
+            61,
+            169
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 210,
+          "frame": 411,
+          "sam_score": 0.969,
+          "bbox": [
+            64,
+            62,
+            79,
+            142
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 218,
+          "frame": 479,
+          "sam_score": 0.949,
+          "bbox": [
+            85,
+            0,
+            162,
+            223
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 225,
+          "frame": 387,
+          "sam_score": 0.957,
+          "bbox": [
+            51,
+            71,
+            66,
+            145
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 5,
+          "frame": 489,
+          "sam_score": 0.984,
+          "bbox": [
+            7,
+            49,
+            32,
+            169
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 7,
+          "frame": 450,
+          "sam_score": 0.977,
+          "bbox": [
+            59,
+            59,
+            78,
+            157
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 9,
+          "frame": 533,
+          "sam_score": 0.98,
+          "bbox": [
+            18,
+            64,
+            40,
+            166
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 16,
+          "frame": 481,
+          "sam_score": 0.977,
+          "bbox": [
+            61,
+            59,
+            80,
+            159
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 19,
+          "frame": 504,
+          "sam_score": 0.98,
+          "bbox": [
+            78,
+            0,
+            169,
+            223
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 31,
+          "frame": 486,
+          "sam_score": 0.965,
+          "bbox": [
+            69,
+            0,
+            176,
+            223
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 33,
+          "frame": 515,
+          "sam_score": 0.977,
+          "bbox": [
+            53,
+            50,
+            73,
+            148
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 50,
+          "frame": 573,
+          "sam_score": 0.965,
+          "bbox": [
+            70,
+            0,
+            173,
+            223
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 52,
+          "frame": 510,
+          "sam_score": 0.957,
+          "bbox": [
+            82,
+            0,
+            157,
+            223
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 54,
+          "frame": 531,
+          "sam_score": 0.969,
+          "bbox": [
+            70,
+            0,
+            172,
+            223
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 72,
+          "frame": 620,
+          "sam_score": 0.973,
+          "bbox": [
+            80,
+            0,
+            162,
+            223
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 74,
+          "frame": 528,
+          "sam_score": 0.977,
+          "bbox": [
+            81,
+            0,
+            161,
+            223
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 86,
+          "frame": 581,
+          "sam_score": 0.957,
+          "bbox": [
+            81,
+            0,
+            158,
+            223
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 88,
+          "frame": 541,
+          "sam_score": 0.957,
+          "bbox": [
+            92,
+            15,
+            156,
+            223
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 92,
+          "frame": 452,
+          "sam_score": 0.934,
+          "bbox": [
+            82,
+            0,
+            158,
+            223
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 97,
+          "frame": 461,
+          "sam_score": 0.965,
+          "bbox": [
+            83,
+            0,
+            158,
+            223
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 106,
+          "frame": 475,
+          "sam_score": 0.98,
+          "bbox": [
+            0,
+            51,
+            26,
+            169
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 111,
+          "frame": 410,
+          "sam_score": 0.969,
+          "bbox": [
+            46,
+            51,
+            65,
+            147
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 118,
+          "frame": 452,
+          "sam_score": 0.977,
+          "bbox": [
+            83,
+            0,
+            157,
+            223
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 125,
+          "frame": 518,
+          "sam_score": 0.957,
+          "bbox": [
+            83,
+            0,
+            158,
+            223
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 10,
+          "frame": 628,
+          "sam_score": 0.953,
+          "bbox": [
+            77,
+            28,
+            89,
+            121
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 12,
+          "frame": 605,
+          "sam_score": 0.977,
+          "bbox": [
+            84,
+            0,
+            157,
+            223
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 14,
+          "frame": 605,
+          "sam_score": 0.984,
+          "bbox": [
+            82,
+            0,
+            157,
+            223
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 26,
+          "frame": 712,
+          "sam_score": 0.977,
+          "bbox": [
+            81,
+            0,
+            157,
+            222
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 29,
+          "frame": 614,
+          "sam_score": 0.98,
+          "bbox": [
+            82,
+            0,
+            157,
+            222
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 36,
+          "frame": 514,
+          "sam_score": 0.984,
+          "bbox": [
+            85,
+            0,
+            157,
+            223
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 38,
+          "frame": 518,
+          "sam_score": 0.957,
+          "bbox": [
+            74,
+            0,
+            168,
+            223
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 45,
+          "frame": 474,
+          "sam_score": 0.969,
+          "bbox": [
+            79,
+            0,
+            170,
+            223
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 47,
+          "frame": 461,
+          "sam_score": 0.973,
+          "bbox": [
+            70,
+            0,
+            174,
+            223
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 49,
+          "frame": 553,
+          "sam_score": 0.973,
+          "bbox": [
+            13,
+            47,
+            42,
+            171
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 62,
+          "frame": 443,
+          "sam_score": 0.973,
+          "bbox": [
+            71,
+            0,
+            171,
+            223
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 64,
+          "frame": 460,
+          "sam_score": 0.977,
+          "bbox": [
+            69,
+            0,
+            174,
+            223
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 81,
+          "frame": 504,
+          "sam_score": 0.973,
+          "bbox": [
+            78,
+            0,
+            164,
+            223
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 83,
+          "frame": 556,
+          "sam_score": 0.977,
+          "bbox": [
+            19,
+            58,
+            42,
+            161
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 91,
+          "frame": 476,
+          "sam_score": 0.977,
+          "bbox": [
+            73,
+            0,
+            173,
+            223
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 96,
+          "frame": 484,
+          "sam_score": 0.973,
+          "bbox": [
+            79,
+            0,
+            168,
+            223
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 107,
+          "frame": 479,
+          "sam_score": 0.977,
+          "bbox": [
+            85,
+            0,
+            157,
+            223
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 113,
+          "frame": 495,
+          "sam_score": 0.98,
+          "bbox": [
+            83,
+            0,
+            163,
+            223
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 117,
+          "frame": 424,
+          "sam_score": 0.977,
+          "bbox": [
+            83,
+            0,
+            157,
+            223
+          ],
+          "crop": "sam3"
+        },
+        {
+          "episode": 124,
+          "frame": 417,
+          "sam_score": 0.984,
+          "bbox": [
+            84,
+            0,
+            166,
+            223
+          ],
+          "crop": "sam3"
+        }
+      ]
+    },
+    "0902_centre": {
+      "mode": "centre",
+      "sam3_used": 0,
+      "frames": 60,
+      "max_similarity": {
+        "macro_f1": 0.7471861471861473,
+        "accuracy": 0.75,
+        "per_class_recall": {
+          "BE WTR": 0.6,
+          "Coca-Cola": 0.9,
+          "Sprite": 0.75
+        },
+        "confusion_matrix": [
+          [
+            12,
+            3,
+            5
+          ],
+          [
+            0,
+            18,
+            2
+          ],
+          [
+            1,
+            4,
+            15
+          ]
+        ],
+        "n": 60
+      },
+      "prototype": {
+        "macro_f1": 0.8235230033445545,
+        "accuracy": 0.8333333333333334,
+        "per_class_recall": {
+          "BE WTR": 0.55,
+          "Coca-Cola": 1.0,
+          "Sprite": 0.95
+        },
+        "confusion_matrix": [
+          [
+            11,
+            1,
+            8
+          ],
+          [
+            0,
+            20,
+            0
+          ],
+          [
+            0,
+            1,
+            19
+          ]
+        ],
+        "n": 60
+      },
+      "frames_meta": [
+        {
+          "episode": 0,
+          "frame": 494,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 22,
+          "frame": 542,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 55,
+          "frame": 568,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 67,
+          "frame": 474,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 90,
+          "frame": 479,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 112,
+          "frame": 459,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 129,
+          "frame": 412,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 136,
+          "frame": 402,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 143,
+          "frame": 417,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 151,
+          "frame": 451,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 158,
+          "frame": 468,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 166,
+          "frame": 464,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 173,
+          "frame": 449,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 180,
+          "frame": 477,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 188,
+          "frame": 423,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 195,
+          "frame": 533,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 203,
+          "frame": 467,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 210,
+          "frame": 411,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 218,
+          "frame": 479,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 225,
+          "frame": 387,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 5,
+          "frame": 489,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 7,
+          "frame": 450,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 9,
+          "frame": 533,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 16,
+          "frame": 481,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 19,
+          "frame": 504,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 31,
+          "frame": 486,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 33,
+          "frame": 515,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 50,
+          "frame": 573,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 52,
+          "frame": 510,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 54,
+          "frame": 531,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 72,
+          "frame": 620,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 74,
+          "frame": 528,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 86,
+          "frame": 581,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 88,
+          "frame": 541,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 92,
+          "frame": 452,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 97,
+          "frame": 461,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 106,
+          "frame": 475,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 111,
+          "frame": 410,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 118,
+          "frame": 452,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 125,
+          "frame": 518,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 10,
+          "frame": 628,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 12,
+          "frame": 605,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 14,
+          "frame": 605,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 26,
+          "frame": 712,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 29,
+          "frame": 614,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 36,
+          "frame": 514,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 38,
+          "frame": 518,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 45,
+          "frame": 474,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 47,
+          "frame": 461,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 49,
+          "frame": 553,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 62,
+          "frame": 443,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 64,
+          "frame": 460,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 81,
+          "frame": 504,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 83,
+          "frame": 556,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 91,
+          "frame": 476,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 96,
+          "frame": 484,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 107,
+          "frame": 479,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 113,
+          "frame": 495,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 117,
+          "frame": 424,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        },
+        {
+          "episode": 124,
+          "frame": 417,
+          "sam_score": null,
+          "bbox": null,
+          "crop": "centre50"
+        }
+      ]
+    }
+  }
+}

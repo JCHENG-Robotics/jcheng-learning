@@ -1,0 +1,33 @@
+{
+  "schema": "jcheng.hxe.experiment-registry.v1",
+  "run": "HXE-E14-20261203",
+  "parent": "HXE-E13-20261203",
+  "experiments": [
+    {
+      "id": "E14-A",
+      "question": "Does a class-agnostic SAM3 bottle crop beat centre50 for DINOv2 reference matching?",
+      "status": "done (negative)",
+      "data": "20 episodes/class per session, last frame, 60 frames/session; operator gallery 2 refs/class; SAM3 bottle top-1",
+      "result": {
+        "0826_bottle_prototype": 0.7697,
+        "0826_centre_prototype": 0.8839,
+        "0902_bottle_prototype": 0.4345,
+        "0902_centre_prototype": 0.8235,
+        "0902_bottle_be_wtr_recall": 0.05,
+        "0902_centre_be_wtr_recall": 0.55,
+        "reference_sam3_scores": "0.97-0.98 on all six operator images"
+      },
+      "artifact": "data/bottle_match.json",
+      "decision": "REJECT bottle top-1; it selects a salient bottle, not the grasped target. Centre50 remains the target prior. Next: top-K + target selection or product-specific prompts."
+    },
+    {
+      "id": "E14-B",
+      "question": "Does SAM3 top-K + centre/gripper selection beat centre50?",
+      "status": "not tested",
+      "data": "—",
+      "result": null,
+      "artifact": null,
+      "decision": "NEXT if bottle detection is still pursued; otherwise keep centre50."
+    }
+  ]
+}
