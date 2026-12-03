@@ -223,6 +223,9 @@ def _cmd_import_legacy_k27(args: argparse.Namespace) -> int:
         operator_session_id=args.operator_session_id,
         authorization_ref=args.authorization_ref,
         catalog_dataset_id=args.catalog_dataset_id,
+        origin_catalog=args.origin_catalog,
+        source_revision=args.source_revision,
+        calibration_source=args.calibration_source,
         license=args.license,
         consent=args.consent,
         created_at=args.created_at,
@@ -353,6 +356,23 @@ def _build_parser() -> argparse.ArgumentParser:
     legacy.add_argument("--operator-session-id", default="legacy-k27-2026-08")
     legacy.add_argument("--authorization-ref", default="A17-olddatasets-2026-12-02")
     legacy.add_argument("--catalog-dataset-id", default=None)
+    legacy.add_argument(
+        "--origin-catalog",
+        default="phase0-audit/A17-olddatasets-2026-12-02/catalog.yaml",
+        help="audit catalog path recorded in provenance (A17 legacy or A18 Fubin)",
+    )
+    legacy.add_argument(
+        "--source-revision",
+        default=None,
+        help="upstream revision tag (default a17-<folder>)",
+    )
+    legacy.add_argument(
+        "--calibration-source",
+        default=(
+            "Ti5 hardware.conf soft limits union observed 2026-08 teleop envelope (A17)"
+        ),
+        help="calibration envelope provenance note",
+    )
     legacy.add_argument("--license", default="owner-authorized")
     legacy.add_argument("--consent", default="not-recorded")
     legacy.add_argument("--created-at", default=None)

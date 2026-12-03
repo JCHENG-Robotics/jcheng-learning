@@ -1,22 +1,25 @@
 schema: jcheng.learning.robot_adapter.v1
 id: jcr-mmr-002
-version: "0.1.0"
+version: "0.2.0"
 display_name: JCR-MMR-002 (K27 dual AR5, legacy 16-dim teleop)
 legacy_aliases:
   - k27_dual_arm
 
 # Learning-side adapter for the 2026-08/09 K27 dual-arm teleop exports
-# (olddatasets/, A17). It is NOT a motion authority: the runtime still clamps
+# (olddatasets/, A17) and the 2026-09..11 Fubin corpus
+# (fubin_pipeline, A18). It is NOT a motion authority: the runtime still clamps
 # to the Ti5 site `hardware.conf` soft limits. The bounds below are the union
-# of the site soft limits and the observed teleop command envelope of the
-# 2026-08 corpus, rounded outward; they are data bounds, not certified limits.
+# of the site soft limits and the observed teleop command envelope of both
+# corpora, rounded outward; they are data bounds, not certified limits.
 #
 # Site soft limits (hardware.conf, both arms):
 #   j1 +/-3.07, j2 +/-2.06, j3 +/-3.07, j4 -1.01..2.49, j5 +/-3.07,
 #   j6 +/-0.84, j7 +/-0.84.
 # Observed teleop actions exceed the j6/j7 soft limits (e.g. right j7
-# -1.265..1.477), so an importer that used the site limits directly would
-# reject valid recorded episodes.
+# -1.265..1.477 in A17; left j7 1.714 in A18), so an importer that used the
+# site limits directly would reject valid recorded episodes. A18 newly
+# observed left j6 -1.431 / left j7 1.714, right j2 0.402, right j5 1.164 and
+# right j6 -1.187, so those bounds were widened outward (2026-12-03).
 #
 # The two grippers are modelled as prismatic joints in normalized 0..1 space
 # (the legacy exporter does not record a metric stroke). The scope has
@@ -31,15 +34,15 @@ joints:
   - {name: left_joint3,  index: 2,  type: revolute,  unit: rad, lower: -3.0, upper: 0.0, role: left_joint3}
   - {name: left_joint4,  index: 3,  type: revolute,  unit: rad, lower: -0.5, upper: 2.4, role: left_joint4}
   - {name: left_joint5,  index: 4,  type: revolute,  unit: rad, lower: -1.3, upper: 1.0, role: left_joint5}
-  - {name: left_joint6,  index: 5,  type: revolute,  unit: rad, lower: -0.8, upper: 1.3, role: left_joint6}
-  - {name: left_joint7,  index: 6,  type: revolute,  unit: rad, lower: -1.2, upper: 0.9, role: left_joint7}
+  - {name: left_joint6,  index: 5,  type: revolute,  unit: rad, lower: -1.5, upper: 1.3, role: left_joint6}
+  - {name: left_joint7,  index: 6,  type: revolute,  unit: rad, lower: -1.5, upper: 1.8, role: left_joint7}
   - {name: left_gripper, index: 7,  type: prismatic, unit: normalized, lower: 0.0, upper: 1.0, role: left_gripper}
   - {name: right_joint1, index: 8,  type: revolute,  unit: rad, lower: -3.0, upper: -0.4, role: right_joint1}
-  - {name: right_joint2, index: 9,  type: revolute,  unit: rad, lower: 0.5,  upper: 2.1, role: right_joint2}
+  - {name: right_joint2, index: 9,  type: revolute,  unit: rad, lower: 0.4,  upper: 2.1, role: right_joint2}
   - {name: right_joint3, index: 10, type: revolute,  unit: rad, lower: 0.0,  upper: 3.0, role: right_joint3}
   - {name: right_joint4, index: 11, type: revolute,  unit: rad, lower: -0.5, upper: 2.4, role: right_joint4}
-  - {name: right_joint5, index: 12, type: revolute,  unit: rad, lower: -1.0, upper: 1.1, role: right_joint5}
-  - {name: right_joint6, index: 13, type: revolute,  unit: rad, lower: -0.7, upper: 1.1, role: right_joint6}
+  - {name: right_joint5, index: 12, type: revolute,  unit: rad, lower: -1.0, upper: 1.2, role: right_joint5}
+  - {name: right_joint6, index: 13, type: revolute,  unit: rad, lower: -1.2, upper: 1.1, role: right_joint6}
   - {name: right_joint7, index: 14, type: revolute,  unit: rad, lower: -1.5, upper: 1.8, role: right_joint7}
   - {name: right_gripper, index: 15, type: prismatic, unit: normalized, lower: 0.0, upper: 1.0, role: right_gripper}
 

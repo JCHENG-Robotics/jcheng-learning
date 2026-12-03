@@ -8,6 +8,22 @@ All notable changes to this project are documented here. Format based on
 
 ### Added
 
+- Fubin K27 corpus import (A18, 2026-12-03): the 2026-09..11
+  `fubin_pipeline` corpus reuses `jcr-mmr-002` and `import-legacy-k27`;
+  `--origin-catalog`, `--source-revision` and `--calibration-source` were
+  added so A18 provenance does not inherit the A17 defaults. 5 native
+  datasets, 468 eps / 295,831 frames, all quality `pass`;
+  `docs/FUBIN-K27.md`, 3 new tests.
+
+### Changed
+
+- `jcr-mmr-002` 0.2.0: widened five joint bounds outward to cover the A18
+  observed teleop envelope (left j6/j7, right j2/j5/j6); data bounds only, the
+  runtime still clamps to `hardware.conf`.
+- `DQ-V06` uses the full range (1.0) as the action-jump threshold for
+  normalized joints; revolute joints keep 0.5 × range. A normalized gripper
+  closing 0.5–0.6 per frame is ordinary actuation, not a discontinuity.
+
 - Legacy K27 dual-arm import (A17, 2026-12-02): the `jcr-mmr-002` (alias
   `k27_dual_arm`) 16-dim
   profile (14 joints + two normalized grippers), `import-legacy-k27` CLI and

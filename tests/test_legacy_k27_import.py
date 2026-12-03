@@ -385,3 +385,53 @@ def test_out_of_envelope_action_is_rejected(tmp_path):
     pq.write_table(table, source / "data" / "chunk-000" / "file-000.parquet")
     with pytest.raises(DatasetError, match="outside profile envelope"):
         _import(source, tmp_path / "out")
+
+
+def test_fubin_envelope_extension_covers_a18_observed_commands():
+    """A18 (fubin_pipeline) commands exceed the A17 envelope on five joints."""
+    profile = load_profile("k27_dual_arm")
+    joints = {joint.name: joint for joint in profile.joints}
+    assert joints["left_joint6"].lower <= -1.4312
+    assert joints["left_joint7"].upper >= 1.7139
+    assert joints["right_joint2"].lower <= 0.4024
+    assert joints["right_joint5"].upper >= 1.1641
+    assert joints["right_joint6"].lower <= -1.1868
+
+
+def test_fubin_provenance_overrides_are_recorded(tmp_path):
+    source = _write_legacy(tmp_path / "source", interleaved=False, with_videos=False)
+    root, _ = _import(
+        source,
+        tmp_path / "out",
+        dataset_id="k27-20261003-dualarm-278",
+        operator_session_id="fubin-k27-2026-09-11",
+        authorization_ref="A18-fubin-pipeline-2026-12-03",
+        origin_catalog="phase0-audit/A18-fubin-pipeline-2026-12-03/catalog.yaml",
+        source_revision="a18-1003",
+        calibration_source="A17+A18 joint envelope",
+    )
+    provenance = json.loads((root / "provenance.json").read_text(encoding="utf-8"))
+    assert provenance["origin"]["catalog"] == (
+        "phase0-audit/A18-fubin-pipeline-2026-12-03/catalog.yaml"
+    )
+    assert provenance["capture"]["authorization_ref"] == "A18-fubin-pipeline-2026-12-03"
+    assert provenance["upstream"]["revision"] == "a18-1003"
+    assert provenance["calibration"][0]["source"] == "A17+A18 joint envelope"
+
+
+def test_normalized_gripper_full_scale_step_is_not_an_action_jump(tmp_path):
+    """A 0..1 gripper closing by ~0.6 in one frame is normal actuation (A18)."""
+    source = _write_legacy(tmp_path / "source", interleaved=False, with_videos=False)
+    table = pq.read_table(source / "data" / "chunk-000" / "file-000.parquet")
+    actions = table.column("action").to_pylist()
+    # Grouped layout: left_gripper is index 14.
+    actions[1][14] = 0.6
+    table = table.set_column(1, "action", pa.array(actions, type=pa.list_(pa.float32())))
+    pq.write_table(table, source / "data" / "chunk-000" / "file-000.parquet")
+    root, _ = _import(source, tmp_path / "out")
+    report = validate_dataset(root).to_dict()
+    assert report["summary"]["result"] == "pass", [
+        (check["id"], check["status"], check["message"])
+        for check in report["checks"]
+        if check["status"] != "pass"
+    ]
