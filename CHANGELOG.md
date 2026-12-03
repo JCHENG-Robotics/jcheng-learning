@@ -6,6 +6,13 @@ All notable changes to this project are documented here. Format based on
 
 ## [Unreleased]
 
+### Added
+
+- Optional `annot` extra: K27 offline bottle annotation and dataset QA
+  (`jcheng_learning.annot`). Reads a LeRobot v3 root; no weights or datasets in
+  git; Ultralytics YOLO-World is AGPL-3.0 and opt-in. See
+  `docs/m4/01-OFFLINE-ANNOT.md`.
+
 ### Changed
 
 - Added `release-policy.yaml`: the installed package version deliberately trails

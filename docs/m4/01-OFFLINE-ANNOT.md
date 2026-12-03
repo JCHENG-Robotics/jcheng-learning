@@ -1,0 +1,87 @@
+# K27 offline bottle annotation and QA
+
+- **Type**: optional code/config landing (`annot` extra); **not** a runtime default
+- **Date**: 2026-12-03
+- **Source**: 5090 `~/PycharmProjects/K27-Agent/k27_agent/offline_annot/`
+  (`common.py`, `detector.py`, `annotate.py`, `assemble.py`, `qa.py`,
+  `config.yaml`) plus `k27_agent/tools/audit_annotations.py` (read-only audit,
+  not landed here)
+- **Related**: [`docs/FUBIN-K27.md`](../FUBIN-K27.md) (the imported corpus),
+  [`LICENSE-REVIEW.md`](../../LICENSE-REVIEW.md), the 5090 `HANDOFF_5090.md`
+
+## 1. What it does
+
+The pipeline labels the K27 shelf-bottle datasets and QAs each demonstration:
+
+| Module | Role |
+|---|---|
+| `common.py` | LeRobot v3 metadata/frames, gripper-close events from action dims 14/15, task→brand |
+| `detector.py` | Two-stage detector: YOLO-World (open vocabulary) + DINOv2/HSV brand check |
+| `annotate.py` | Per-camera JSONL annotation; resume from the last index; wrist cameras only around the gripper-close window |
+| `assemble.py` | JSONL → `detections.parquet` (one row per box) |
+| `qa.py` | Per-episode QA: shelf inventory, lift time vs close, wrist brand, ambiguity |
+
+The offline detector is a deliberate port of the real-time `YOLO-World/stream.py`;
+the tracking bookkeeping is replaced by the QA median filter. The annotation
+config was written for the 1012-color corpus; the same code reads any LeRobot v3
+root, and the landed profile targets the 1015 corpus.
+
+## 2. Environment and commands
+
+```bash
+pip install -e '.[annot]'          # optional; pulls torch/timm/ultralytics/opencv/av
+export K27_DATASET_ROOT=/path/to/1015
+export K27_AGENT_ROOT=/path/to/K27-Agent
+export K27_ANNOT_OUT=/path/to/out
+
+python -m jcheng_learning.annot.annotate --camera front
+python -m jcheng_learning.annot.annotate --camera wrist_left --only-episodes 0,3
+python -m jcheng_learning.annot.assemble
+python -m jcheng_learning.annot.qa
+```
+
+`load_config` expands the three environment variables and requires
+`K27_DATASET_ROOT`; `K27_ANNOT_OUT` defaults to `annot_out`. The 1015 profile is
+`src/jcheng_learning/annot/config/k27_bottle_fubin.yaml`.
+
+The 1015 corpus is already imported as `k27-20261015-dualarm-41` (41 eps /
+20,652 frames); do not copy the dataset again. The older 1012-color corpus
+(63 eps / 38,067 frames) is the source of the original config; its partial
+`offline_annot/out/` run is stale and must not be resumed.
+
+## 3. Licence and dataset boundary
+
+- **Ultralytics YOLO-World is AGPL-3.0** for both code and the
+  `yolov8*-worldv2.pt` weights. The `annot` extra is optional and non-default;
+  no weights or brand reference images enter git; the operator supplies them
+  under the AGPL or a commercial licence. Legal sign-off is required before any
+  runtime default or image that contains Ultralytics.
+- **DINOv2** is Apache-2.0 code (timm); its weight card terms should be recorded
+  before redistribution.
+- **1015** is Fubin-collected: `owner-authorized`, `consent: not-recorded`,
+  `redistribution: none`; internal-only. Annotation outputs inherit this.
+- The brand reference images have no recorded provenance; do not redistribute
+  them.
+- **Version drift**: the 5090 environment is torch 2.11 + ultralytics 8.4.193 +
+  OpenCV 5.x; the AGX deployment used 8.3.241. The `annot` extra pins 8.3.241
+  because 8.4.193 requires numpy>2.3.4 while this repository pins numpy==2.2.6;
+  use 8.4.193 only in a separate environment. The `lerobot 0.6.1` wheel differs
+  from this repository's `lerobot==0.7.0` pin. The numbers above are not a claim
+  that the AGX stack is equivalent.
+
+## 4. Tests and evidence
+
+- `tests/test_annot_config.py` covers the path expansion, task→brand and the
+  gripper-close event; `tests/test_annot_assemble.py` covers JSONL → parquet.
+  Neither imports ultralytics.
+- The detector/QA modules require the `annot` extra; they are not imported by
+  the base package or the base test suite.
+- A full 1015 annotation/QA run is external evidence (the dataset is 1.1 GB and
+  internal); it is not part of this repository's tests.
+
+## 5. Boundaries
+
+- No weights, datasets, reference images or site credentials are landed.
+- No `jcheng-dataset` CLI wiring in this change; the modules are runnable with
+  `python -m`. A CLI subcommand can follow once the licence decision closes.
+- No robot access; no motion.

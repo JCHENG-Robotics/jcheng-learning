@@ -1,0 +1,258 @@
+"""QA:用离线检测结果+动作流核验每条示教 episode,输出 qa_report.json 与复核图。
+
+核验逻辑(每 episode):
+  1. 夹爪闭合事件: action[14/15] hi→lo 且保持 hold_frames(见 config)
+  2. 货架库存核验(front): 起始窗口内按品牌对检测框中心聚类(半径50px)= "货架位置";
+     终止窗口内每个位置若 60px 内已无该品牌框 → 该位置商品被取走。
+     用位置匹配而非逐帧计数: 被拎走的瓶子仍可能出现在 front 画面(位置移动),
+     逐帧计数会把取走抵消掉。
+  3. 时刻核验: 货架位置消失时刻应落在闭合事件 ±drop_match_tol_s 内
+  4. 腕部核验: 闭合 ±0.6s 内, 动作臂 wrist 相机应检出任务品牌(det_conf≥阈值)
+  5. 歧义统计: 各品牌 margin<0.05 或颜色兜底占比
+  6. FLAGGED episode 存复核图(front: 闭合前0.5s; wrist: 闭合时刻)
+
+用法(yolo env): python qa.py
+"""
+import argparse
+import json
+import os
+
+import av
+import cv2
+import pyarrow.parquet as pq
+
+from .common import (cam_file_episodes, gripper_close_events, load_dataset_meta,
+                    load_frames_arrays, task_to_brand, load_config)
+from .detector import MARGIN
+
+FPS = 25.0
+CLUSTER_R = 50.0    # 起始窗口内框中心聚类半径(px)
+LOC_R = 60.0        # 位置存在性匹配半径(px)
+
+
+def boxes_by_frame(cam_rows):
+    """detections rows → dict ep → dict fr → list[box]"""
+    out = {}
+    for r in cam_rows:
+        out.setdefault(r["ep"], {}).setdefault(r["fr"], []).append(r)
+    return out
+
+
+def cluster_centers(boxes):
+    """贪心聚类框中心, 返回 [(cx, cy, n)]"""
+    cents = []
+    for b in boxes:
+        cx, cy = (b["x1"] + b["x2"]) / 2, (b["y1"] + b["y2"]) / 2
+        for c in cents:
+            if (c[0] - cx) ** 2 + (c[1] - cy) ** 2 < CLUSTER_R ** 2:
+                c[0] = (c[0] * c[2] + cx) / (c[2] + 1)
+                c[1] = (c[1] * c[2] + cy) / (c[2] + 1)
+                c[2] += 1
+                break
+        else:
+            cents.append([cx, cy, 1])
+    return [tuple(c) for c in cents]
+
+
+def present_series(bframes, L, cx, cy, brand):
+    """逐帧: 该品牌是否有框中心落在 (cx,cy) 60px 内"""
+    ser = []
+    for fr in range(L):
+        ok = False
+        for bx in bframes.get(fr, []):
+            if bx["neg_hit"] or bx["brand"] != brand:
+                continue
+            dx = (bx["x1"] + bx["x2"]) / 2 - cx
+            dy = (bx["y1"] + bx["y2"]) / 2 - cy
+            if abs(dx) < LOC_R and abs(dy) < LOC_R:
+                ok = True
+                break
+        ser.append(ok)
+    return ser
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--config", default=os.path.join(os.path.dirname(__file__), "config", "k27_bottle_fubin.yaml"))
+    ap.add_argument("--only-episodes", default=None)
+    args = ap.parse_args()
+    cfg = load_config(args.config)
+    root, out_dir = cfg["dataset_root"], cfg["out_dir"]
+
+    info, eps = load_dataset_meta(root)
+    data = load_frames_arrays(root)
+    dmeta = json.load(open(os.path.join(out_dir, "detections_meta.json")))
+    brands = dmeta["brands"]["front"]
+
+    dt = pq.read_table(os.path.join(out_dir, "detections.parquet"))
+    rows = dt.to_pylist()
+    by_cam = {"front": [], "wrist_left": [], "wrist_right": []}
+    for r in rows:
+        r["brand"] = brands[r["brand_idx"]] if 0 <= r["brand_idx"] < len(brands) else None
+        by_cam[r["camera"]].append(r)
+    front = boxes_by_frame(by_cam["front"])
+    wrist = {"left": boxes_by_frame(by_cam["wrist_left"]),
+             "right": boxes_by_frame(by_cam["wrist_right"])}
+
+    gc = cfg["gripper_close"]
+    s0, s1 = cfg["inventory_start_s"]
+    e0, e1 = cfg["inventory_end_s"]
+    tol0, tol1 = cfg["drop_match_tol_s"]
+
+    only_eps = None
+    if args.only_episodes:
+        only_eps = {int(x) for x in args.only_episodes.split(",")}
+
+    amb_stats = {b: {"total": 0, "ambiguous": 0} for b in brands}
+    for r in by_cam["front"]:
+        if not r["neg_hit"] and r["brand"]:
+            amb_stats[r["brand"]]["total"] += 1
+            if r["via_color"] or r["margin"] < MARGIN:
+                amb_stats[r["brand"]]["ambiguous"] += 1
+
+    report, flagged = [], []
+    for ep in range(len(eps["episode_index"])):
+        if only_eps is not None and ep not in only_eps:
+            continue
+        task_text = eps["tasks"][ep][0]
+        tb = task_to_brand(task_text, cfg["task_brand_rules"])
+        L = eps["length"][ep]
+        act = data["action"][data["episode_index"] == ep]
+        events = gripper_close_events(act, gc["hi"], gc["lo"], gc["hold_frames"])
+        f_ep = front.get(ep, {})
+
+        si0, si1 = int(s0 * FPS), int(s1 * FPS)
+        ei0 = max(0, int(L + e0 * FPS))
+        shelf, drops, drop_times = {}, {}, {}
+        for b in brands:
+            start_boxes = [bx for fr in range(si0, si1) for bx in f_ep.get(fr, [])
+                           if bx["brand"] == b and not bx["neg_hit"]]
+            centers = cluster_centers(start_boxes)
+            shelf[b] = len(centers)
+            gone, dt_s = 0, None
+            for cx, cy, _n in centers:
+                ser = present_series(f_ep, L, cx, cy, b)
+                if any(ser[:si1]) and not any(ser[ei0:]):
+                    gone += 1
+                    t_found = None
+                    for t in range(L):
+                        if ser[t]:
+                            j = t
+                            while j < L and ser[j]:
+                                j += 1
+                            if j - t >= 15 and not any(ser[j:]):
+                                t_found = t / FPS
+                                break
+                    if t_found is not None:
+                        dt_s = t_found if dt_s is None else min(dt_s, t_found)
+            drops[b] = gone
+            drop_times[b] = dt_s
+        t_drop = drops[tb]
+        other_max = max((drops[b] for b in brands if b != tb), default=0)
+
+        ev_info = []
+        for t, arm in events:
+            w = wrist[arm].get(ep, {})
+            w_ok = any(bx["brand"] == tb and not bx["neg_hit"]
+                       and bx["det_conf"] >= cfg["wrist_check_conf"]
+                       for fr in range(max(0, t - 15), min(L, t + 15)) for bx in w.get(fr, []))
+            ev_info.append({"frame": t, "arm": arm, "wrist_ok": w_ok})
+
+        if not events:
+            verdict = "NO_GRIPPER_EVENT"
+        elif t_drop >= 1 and other_max == 0:
+            dt_s = drop_times[tb]
+            in_win = (dt_s is None or
+                      any(ev["frame"] / FPS + tol0 <= dt_s <= ev["frame"] / FPS + tol1
+                          for ev in ev_info))
+            if not in_win:
+                verdict = "DROP_TIME_MISMATCH"
+            elif not any(ev["wrist_ok"] for ev in ev_info):
+                verdict = "WRIST_UNVERIFIED"
+            else:
+                verdict = "OK"
+        elif t_drop == 0 and other_max >= 1:
+            verdict = "LABEL_MISMATCH"
+        elif t_drop >= 1 and other_max >= 1:
+            verdict = "AMBIGUOUS_MULTI"
+        else:
+            verdict = "NOT_PICKED"
+
+        rec = {"ep": ep, "task": task_text, "task_brand": tb, "length": L,
+               "events": ev_info, "shelf_counts_start": shelf, "dropped": drops,
+               "drop_time_s": drop_times[tb], "verdict": verdict}
+        report.append(rec)
+        if verdict != "OK":
+            flagged.append(rec)
+        print(f"ep{ep:02d} {tb:7s} {verdict:18s} shelf={shelf} dropped={drops} "
+              f"events={[(e['frame'], e['arm'], e['wrist_ok']) for e in ev_info]}")
+
+    if flagged:
+        dump_review(flagged, cfg, info, eps, front, wrist)
+
+    amb = {b: {"boxes": s["total"],
+               "ambiguous_rate": round(s["ambiguous"] / s["total"], 3) if s["total"] else None}
+           for b, s in amb_stats.items()}
+    summary = {"episodes": len(report),
+               "verdicts": {v: sum(1 for r in report if r["verdict"] == v)
+                            for v in set(r["verdict"] for r in report)},
+               "front_brand_ambiguity": amb}
+    json.dump({"summary": summary, "episodes": report},
+              open(os.path.join(out_dir, "qa_report.json"), "w"), indent=1, ensure_ascii=False)
+    print("\nSUMMARY:", json.dumps(summary["verdicts"]))
+    print("歧义率(参考图余量不足/颜色兜底):", json.dumps(amb))
+    print(f"qa_report.json 已写出; FLAGGED episodes: {[r['ep'] for r in flagged]}")
+
+
+def dump_review(flagged, cfg, info, eps, front, wrist):
+    """FLAGGED episode: front 取闭合前0.5s、wrist 取闭合时刻, 解码画框存 review/"""
+    rev_dir = os.path.join(cfg["out_dir"], "review")
+    os.makedirs(rev_dir, exist_ok=True)
+    info["_root"] = cfg["dataset_root"]
+    local_of = {}
+    for cam in ("front", "wrist_left", "wrist_right"):
+        m = {}
+        for fidx, fd in cam_file_episodes(eps, info, cam).items():
+            for ep, ls, _le in fd["eps"]:
+                m[ep] = (fd["path"], ls)
+        local_of[cam] = m
+
+    def decode_at(path, local):
+        cont = av.open(path)
+        stream = next(s for s in cont.streams if s.type == "video")
+        img = None
+        for j, frame in enumerate(cont.decode(stream)):
+            if j == local:
+                img = frame.to_ndarray(format="bgr24")
+                break
+        cont.close()
+        return img
+
+    for rec in flagged:
+        ep = rec["ep"]
+        for ev in rec["events"]:
+            t = ev["frame"]
+            jobs = [("front", front, max(0, t - 12), "front"),
+                    ("wrist_" + ev["arm"], wrist[ev["arm"]], t, "wrist_" + ev["arm"])]
+            for cam_key, dets, fr, name in jobs:
+                path, ls = local_of[cam_key].get(ep, (None, None))
+                if path is None:
+                    continue
+                img = decode_at(path, ls + fr)
+                if img is None:
+                    continue
+                for bx in dets.get(ep, {}).get(fr, []):
+                    br = bx["brand"] or "NEG"
+                    cv2.rectangle(img, (int(bx["x1"]), int(bx["y1"])),
+                                  (int(bx["x2"]), int(bx["y2"])), (0, 255, 0), 2)
+                    cv2.putText(img, f"{br} {bx['det_conf']:.2f} m{bx['margin']:.2f}",
+                                (int(bx["x1"]), max(int(bx["y1"]) - 6, 12)),
+                                cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 255, 0), 2)
+                cv2.putText(img, f"ep{ep} {rec['verdict']} f{fr} {rec['task_brand']}",
+                            (8, 20), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 0, 255), 2)
+                cv2.imwrite(os.path.join(rev_dir, f"ep{ep:03d}_ev{ev['frame']}_{name}.jpg"), img)
+    print(f"复核图已存: {rev_dir}")
+
+
+if __name__ == "__main__":
+    main()
