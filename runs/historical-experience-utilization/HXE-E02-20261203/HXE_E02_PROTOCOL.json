@@ -1,0 +1,98 @@
+{
+  "schema": "jcheng.hxe.vision-contribution-protocol.v1",
+  "protocol_id": "HXE-E02",
+  "registered_at": "2026-12-03T14:15:38+08:00",
+  "status": "pre-registered; frozen before training",
+  "question": "Does an object-centric active-wrist view plus a frozen ImageNet representation establish cross-session product identity, and does episode-level few-shot calibration on the new session close the remaining gap?",
+  "amends": "HXE-E01",
+  "diagnosis_before_training": {
+    "e01_input_was_ambiguous": "The E01 object model used the full front frame. In 0826/0902 the front view contains Sprite, Coca-Cola and the water bottle at the same time; the episode label names the pick target, not the only object in the image. In-session accuracy can therefore come from target position, arm pose or shelf layout rather than product appearance.",
+    "e01_wrong_wrist": "Every 0826/0902 episode actuates only the right gripper (left gripper range 0.0, right gripper range ~1.0 in both sessions). The active wrist camera is wrist_right; E01's action model used wrist_left for all samples.",
+    "e01_cross_prior": "The 0902 cross set (episodes 0-19) is 50% Coca-Cola, 25% BE WTR, 25% Sprite, while the 0826 training majority is BE WTR. The reported 'majority' cross baseline is the training majority, not the cross-set majority.",
+    "not_a_fundamental_impossibility": "The active wrist view at 50-90% of the episode shows the target label (Sprite green, Coca-Cola red, BE WTR transparent) at close range. The cross-session failure is at least partly a view/protocol defect."
+  },
+  "data": {
+    "source": "K27 legacy LeRobot v3 exports under the operator data root; no redistribution",
+    "train": {
+      "session": "0826",
+      "dataset": "k27-20260819-0826-cumulative-181",
+      "episodes": "all BE WTR / Coca-Cola / Sprite episodes; lemon tea excluded",
+      "expected_counts": {"BE WTR": 50, "Coca-Cola": 41, "Sprite": 40}
+    },
+    "in_session_test": {
+      "session": "0826",
+      "split": "stratified episode split: every 4th episode of each class held out"
+    },
+    "cross_session_test": {
+      "session": "0902",
+      "dataset": "k27-20260827-0831-cumulative-226",
+      "split": "balanced: all 42 Coca-Cola, all 42 Sprite, 42 BE WTR selected deterministically by evenly spaced episode index; lemon tea absent",
+      "calibration_pool": "21 episodes per class from the balanced set",
+      "held_out": "the other 21 episodes per class"
+    },
+    "sampling": {
+      "camera": "observation.images.wrist_right (active gripper arm) and observation.images.front (control)",
+      "frames_per_episode": 8,
+      "window": "linspace(0.50, 0.90) of episode length",
+      "resolution": "224x224 RGB uint8",
+      "reason": "near-grasp window; the target product is at close range in the active wrist view"
+    },
+    "truth": "K27 state is a command cache; task labels are strings, not measured success. Object identity is an episode-level task label, not a per-frame instance annotation."
+  },
+  "conditions": [
+    "scratch_cnn_wrist_64: E01-style 3-conv CNN on 64x64 wrist_right, trained from scratch",
+    "resnet18_front_linear: frozen ImageNet ResNet18 features on the full front frame + balanced logistic regression",
+    "resnet18_wrist_linear: frozen ImageNet ResNet18 features on the active wrist frame + balanced logistic regression",
+    "resnet18_wrist_prototype: frozen ImageNet ResNet18 features + class-mean cosine prototype",
+    "resnet18_wrist_front_linear: concatenated wrist and front features + balanced logistic regression",
+    "resnet18_wrist_linear_k1 / k5 / k10: frozen features, linear head or prototype calibrated on k episodes per class from the 0902 calibration pool"
+  ],
+  "models": {
+    "backbone": "torchvision ResNet18, ImageNet1K V1 weights, fc removed, global average pool, eval mode; weights are cached locally",
+    "classifier": "scikit-learn LogisticRegression, class_weight=balanced, C=1.0, max_iter=2000",
+    "prototype": "L2-normalised features, per-class mean, cosine similarity",
+    "scratch_cnn": "Conv(3->32,stride2)-ReLU-Conv(32->64,stride2)-ReLU-Conv(64->128,stride2)-ReLU-GAP-Linear(128->3), 30 epochs, AdamW, class-weighted cross-entropy"
+  },
+  "metrics": {
+    "primary": [
+      "cross-session macro-F1",
+      "cross-session per-class recall",
+      "in-session macro-F1"
+    ],
+    "secondary": [
+      "accuracy",
+      "confusion matrix",
+      "episode-bootstrap 95% CI for macro-F1",
+      "few-shot mean and std over calibration draws"
+    ],
+    "reporting": "episode-level splits; no frame from a test episode appears in training; no single-seed claim"
+  },
+  "decision_rule": {
+    "cross_session_transfer_established": "resnet18_wrist_linear or resnet18_wrist_prototype has cross-session macro-F1 >= 0.70 and every per-class recall >= 0.60 on the held-out 0902 episodes",
+    "view_effect_confirmed": "the wrist condition beats the front condition by >= 0.20 macro-F1 with non-overlapping episode-bootstrap 95% CIs",
+    "few_shot_closes_gap": "k=5 calibration reaches macro-F1 >= 0.60 with every per-class recall >= 0.50 on the held-out 0902 episodes",
+    "otherwise": "report no cross-session transfer at this scale and diagnose representation, view, or label noise; do not scale ACT"
+  },
+  "seeds": {
+    "scratch_cnn": [0, 1, 2],
+    "few_shot_draws": 20
+  },
+  "amendments": [
+    {
+      "at": "2026-12-03T14:15:38+08:00",
+      "reason": "The E01 cross-session set (0902 episodes 0-19) is 50% Coca-Cola and the training majority is BE WTR; E02 balances the cross-session classes and reports per-class recall so the majority baseline is defined on the test set.",
+      "no_model_had_been_trained": true
+    },
+    {
+      "at": "2026-12-03T14:15:38+08:00",
+      "reason": "Gripper audit: every 0826/0902 episode actuates only the right gripper, so wrist_right is the active camera; wrist_left is a control camera only.",
+      "no_model_had_been_trained": true
+    }
+  ],
+  "limitations": [
+    "K27 episode labels are task strings, not measured success; no closed-loop or task-success claim.",
+    "The target object is only visually unambiguous near the grasp; the 50-90% window is a heuristic, not a measured grasp event.",
+    "The 0826 and 0902 sessions may differ in camera, lighting, shelf layout and physical object instances; a successful transfer would be evidence of appearance-based identity, not of instance-level recognition.",
+    "The analysis is offline and local-only; no real robot and no DDS path."
+  ]
+}
