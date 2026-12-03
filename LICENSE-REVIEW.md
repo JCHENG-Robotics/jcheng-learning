@@ -46,6 +46,9 @@ The review must decide before the ecosystem reaches v1.0 (M1 adds the offline de
 | av 15.1.0 (extra) | AV1/MP4 decode | BSD-3-Clause | Low; FFmpeg build terms apply |
 | lerobot[dataset] 0.7.0 (extra) | official writer / compatibility oracle | Apache-2.0 | Keep notices; pulls torch |
 | torch 2.15 (extra) | LeRobot runtime | BSD-3-Clause | Large; optional only |
+| ultralytics 8.3.241 (extra `annot`) | YOLO-World detector for K27 offline annotation/QA | AGPL-3.0 (code and weights) | High; optional/non-default; weights outside git; legal sign-off before runtime |
+| timm >=1.0 (extra `annot`) | DINOv2 brand embedding | Apache-2.0 code; weight card TBD | Low/medium; record the weight card |
+| opencv-python (extra `annot`) | image decode/resize/HSV | Apache-2.0 | Low |
 | pytest / pytest-cov | tests only | MIT | Low |
 | ROS 2 Jazzy | M3 runtime (planned host/container) | Apache-2.0 | Not used in M1 |
 | ROS 2 Humble | ArmPi compatibility only | Apache-2.0 | Not used in M1 |
