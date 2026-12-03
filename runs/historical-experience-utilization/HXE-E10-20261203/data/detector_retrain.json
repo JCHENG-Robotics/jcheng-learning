@@ -1,0 +1,12 @@
+{
+  "old_forward_episode_macro_f1": 0.5216,
+  "new_forward_episode_macro_f1": 0.6705,
+  "old_forward_be_wtr_recall": 0.0,
+  "new_forward_be_wtr_recall": 0.1905,
+  "old_forward_coke_recall": 0.952,
+  "new_forward_coke_recall": 1.0,
+  "old_forward_sprite_recall": 1.0,
+  "new_forward_sprite_recall": 1.0,
+  "sam3_be_wtr_labels": 25,
+  "note": "25 SAM3 BE WTR boxes replace the central box for those frames; the rest of the 0826 BE WTR training frames still use central boxes."
+}

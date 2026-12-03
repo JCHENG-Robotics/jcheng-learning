@@ -1,0 +1,59 @@
+{
+  "schema": "jcheng.hxe.experiment-registry.v1",
+  "run": "HXE-E10-20261203",
+  "parent": "HXE-E09-20261203",
+  "experiments": [
+    {
+      "id": "E10-A",
+      "question": "Do gate 0.7 and a clear-glass fallback improve BE WTR coverage?",
+      "status": "done",
+      "data": "0826/0902, 30 BE WTR episodes each, last frame",
+      "result": {
+        "total": 60,
+        "accepted": 51,
+        "coverage": 0.85,
+        "coverage_0826": 0.833,
+        "coverage_0902": 0.867,
+        "fallback_chosen": 3,
+        "audit": "20/20 accepted overlays are the clear BE WTR bottle; no wrong-object accept in the sample",
+        "rejects": "5 SKIP, 1 NO_MASK, 3 Qwen no; mostly correct targets conservatively rejected"
+      },
+      "artifact": "data/be_wtr_batch.json, data/audit.json",
+      "decision": "ACCEPT the target-aware advisor as a BE WTR candidate labeler; still need a random precision audit."
+    },
+    {
+      "id": "E10-B",
+      "question": "Do 25 SAM3 BE WTR boxes improve the E07 forward detector?",
+      "status": "done",
+      "data": "25 accepted 0826 frames; forward train/val; 0902 test",
+      "result": {
+        "old_episode_macro_f1": 0.5216,
+        "new_episode_macro_f1": 0.6705,
+        "old_be_wtr_recall": 0.0,
+        "new_be_wtr_recall": 0.1905,
+        "coke_recall": 1.0,
+        "sprite_recall": 1.0
+      },
+      "artifact": "data/detector_retrain.json",
+      "decision": "INSUFFICIENT labels; direction positive, but BE WTR 0.19 is still far below centre50 0.890. Expand to 8 frames/episode."
+    },
+    {
+      "id": "E10-C",
+      "question": "Does expanding SAM3 BE WTR labels to 8 frames/episode make the detector viable?",
+      "status": "not tested",
+      "data": "—",
+      "result": null,
+      "artifact": null,
+      "decision": "NEXT; ~200 frames for 25 accepted 0826 episodes, then retrain and random-audit."
+    },
+    {
+      "id": "E10-D",
+      "question": "Does the reverse detector improve with the 0902 SAM3 BE WTR labels?",
+      "status": "not tested",
+      "data": "—",
+      "result": null,
+      "artifact": null,
+      "decision": "NEXT after E10-C; the E07 reverse BE WTR recall is 0.16."
+    }
+  ]
+}

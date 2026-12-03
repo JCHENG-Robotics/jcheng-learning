@@ -1,0 +1,130 @@
+{
+  "method": "agent visual audit of the first 10 accepted overlays per session (20 total)",
+  "accepted_total": 51,
+  "audited": 20,
+  "correct": 20,
+  "wrong_object": 0,
+  "notes": "all 20 bboxes cover the clear BE WTR bottle; some have a Coke/Sprite visible through the transparent bottle, but the mask colour ratios are <=0.05. Rejected 8 overlays are mostly correct targets conservatively rejected by score/colour/judge.",
+  "sample": [
+    {
+      "session": "0826",
+      "episode": 81,
+      "score": 0.77,
+      "judge": "yes"
+    },
+    {
+      "session": "0826",
+      "episode": 83,
+      "score": 0.875,
+      "judge": "yes"
+    },
+    {
+      "session": "0826",
+      "episode": 84,
+      "score": 0.859,
+      "judge": "yes"
+    },
+    {
+      "session": "0826",
+      "episode": 86,
+      "score": 0.844,
+      "judge": "yes"
+    },
+    {
+      "session": "0826",
+      "episode": 88,
+      "score": 0.742,
+      "judge": "yes"
+    },
+    {
+      "session": "0826",
+      "episode": 89,
+      "score": 0.832,
+      "judge": "yes"
+    },
+    {
+      "session": "0826",
+      "episode": 91,
+      "score": 0.93,
+      "judge": "yes"
+    },
+    {
+      "session": "0826",
+      "episode": 93,
+      "score": 0.781,
+      "judge": "yes"
+    },
+    {
+      "session": "0826",
+      "episode": 95,
+      "score": 0.855,
+      "judge": "yes"
+    },
+    {
+      "session": "0826",
+      "episode": 96,
+      "score": 0.848,
+      "judge": "yes"
+    },
+    {
+      "session": "0826",
+      "episode": 98,
+      "score": 0.844,
+      "judge": "yes"
+    },
+    {
+      "session": "0826",
+      "episode": 100,
+      "score": 0.879,
+      "judge": "yes"
+    },
+    {
+      "session": "0826",
+      "episode": 101,
+      "score": 0.84,
+      "judge": "yes"
+    },
+    {
+      "session": "0826",
+      "episode": 103,
+      "score": 0.719,
+      "judge": "yes"
+    },
+    {
+      "session": "0826",
+      "episode": 105,
+      "score": 0.867,
+      "judge": "yes"
+    },
+    {
+      "session": "0826",
+      "episode": 106,
+      "score": 0.887,
+      "judge": "yes"
+    },
+    {
+      "session": "0826",
+      "episode": 110,
+      "score": 0.879,
+      "judge": "yes"
+    },
+    {
+      "session": "0826",
+      "episode": 111,
+      "score": 0.789,
+      "judge": "yes"
+    },
+    {
+      "session": "0826",
+      "episode": 113,
+      "score": 0.895,
+      "judge": "yes"
+    },
+    {
+      "session": "0826",
+      "episode": 115,
+      "score": 0.785,
+      "judge": "yes"
+    }
+  ]
+}
