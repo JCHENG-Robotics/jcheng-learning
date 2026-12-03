@@ -1,0 +1,448 @@
+{
+  "min_p": 0.8,
+  "directions": {
+    "0826": {
+      "frames": 60,
+      "unknown_frames": 10,
+      "baseline_qwen_top2": {
+        "macro_f1": 0.9312169312169312,
+        "accuracy": 0.9333333333333333,
+        "per_class_recall": {
+          "BE WTR": 0.8,
+          "Coca-Cola": 1.0,
+          "Sprite": 1.0
+        },
+        "confusion_matrix": [
+          [
+            16,
+            2,
+            2
+          ],
+          [
+            0,
+            20,
+            0
+          ],
+          [
+            0,
+            0,
+            20
+          ]
+        ],
+        "n": 60
+      },
+      "fallback": {
+        "macro_f1": 0.9312169312169312,
+        "accuracy": 0.9333333333333333,
+        "per_class_recall": {
+          "BE WTR": 0.8,
+          "Coca-Cola": 1.0,
+          "Sprite": 1.0
+        },
+        "confusion_matrix": [
+          [
+            16,
+            2,
+            2
+          ],
+          [
+            0,
+            20,
+            0
+          ],
+          [
+            0,
+            0,
+            20
+          ]
+        ],
+        "n": 60
+      },
+      "fallback_coverage": 0.8666666666666667,
+      "unknown_details": [
+        {
+          "episode": 84,
+          "frame": 533,
+          "label": 0,
+          "score": 0.859,
+          "gate": "JUDGE",
+          "bbox": [
+            38,
+            58,
+            222,
+            164
+          ],
+          "judge": {
+            "answer": "yes",
+            "p_yes": 0.9998,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted_be_wtr": true
+        },
+        {
+          "episode": 104,
+          "frame": 610,
+          "label": 0,
+          "score": 0.73,
+          "gate": "JUDGE",
+          "bbox": [
+            38,
+            61,
+            223,
+            163
+          ],
+          "judge": {
+            "answer": "no",
+            "p_yes": 0.0354,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted_be_wtr": false
+        },
+        {
+          "episode": 120,
+          "frame": 477,
+          "label": 0,
+          "score": 0.75,
+          "gate": "JUDGE",
+          "bbox": [
+            37,
+            60,
+            222,
+            164
+          ],
+          "judge": {
+            "answer": "yes",
+            "p_yes": 0.9976,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted_be_wtr": true
+        },
+        {
+          "episode": 51,
+          "frame": 368,
+          "label": 1,
+          "score": 0.605,
+          "gate": "SKIP",
+          "bbox": [
+            42,
+            45,
+            223,
+            168
+          ],
+          "judge": {},
+          "accepted_be_wtr": false
+        },
+        {
+          "episode": 57,
+          "frame": 396,
+          "label": 1,
+          "score": 0,
+          "gate": "NO_MASK",
+          "bbox": null,
+          "judge": {},
+          "accepted_be_wtr": false
+        },
+        {
+          "episode": 72,
+          "frame": 369,
+          "label": 1,
+          "score": 0,
+          "gate": "NO_MASK",
+          "bbox": null,
+          "judge": {},
+          "accepted_be_wtr": false
+        },
+        {
+          "episode": 74,
+          "frame": 267,
+          "label": 1,
+          "score": 0,
+          "gate": "NO_MASK",
+          "bbox": null,
+          "judge": {},
+          "accepted_be_wtr": false
+        },
+        {
+          "episode": 0,
+          "frame": 415,
+          "label": 2,
+          "score": 0,
+          "gate": "NO_MASK",
+          "bbox": null,
+          "judge": {},
+          "accepted_be_wtr": false
+        },
+        {
+          "episode": 6,
+          "frame": 376,
+          "label": 2,
+          "score": 0,
+          "gate": "NO_MASK",
+          "bbox": null,
+          "judge": {},
+          "accepted_be_wtr": false
+        },
+        {
+          "episode": 39,
+          "frame": 320,
+          "label": 2,
+          "score": 0,
+          "gate": "NO_MASK",
+          "bbox": null,
+          "judge": {},
+          "accepted_be_wtr": false
+        }
+      ]
+    },
+    "0902": {
+      "frames": 60,
+      "unknown_frames": 12,
+      "baseline_qwen_top2": {
+        "macro_f1": 0.8358857391115455,
+        "accuracy": 0.85,
+        "per_class_recall": {
+          "BE WTR": 0.55,
+          "Coca-Cola": 1.0,
+          "Sprite": 1.0
+        },
+        "confusion_matrix": [
+          [
+            11,
+            5,
+            4
+          ],
+          [
+            0,
+            20,
+            0
+          ],
+          [
+            0,
+            0,
+            20
+          ]
+        ],
+        "n": 60
+      },
+      "fallback": {
+        "macro_f1": 0.8400281888653982,
+        "accuracy": 0.85,
+        "per_class_recall": {
+          "BE WTR": 0.6,
+          "Coca-Cola": 1.0,
+          "Sprite": 0.95
+        },
+        "confusion_matrix": [
+          [
+            12,
+            4,
+            4
+          ],
+          [
+            0,
+            20,
+            0
+          ],
+          [
+            1,
+            0,
+            19
+          ]
+        ],
+        "n": 60
+      },
+      "fallback_coverage": 0.85,
+      "unknown_details": [
+        {
+          "episode": 90,
+          "frame": 479,
+          "label": 0,
+          "score": 0.875,
+          "gate": "JUDGE",
+          "bbox": [
+            85,
+            0,
+            159,
+            222
+          ],
+          "judge": {
+            "answer": "yes",
+            "p_yes": 0.9991,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted_be_wtr": true
+        },
+        {
+          "episode": 166,
+          "frame": 464,
+          "label": 0,
+          "score": 0.879,
+          "gate": "JUDGE",
+          "bbox": [
+            84,
+            0,
+            162,
+            223
+          ],
+          "judge": {
+            "answer": "yes",
+            "p_yes": 0.9977,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted_be_wtr": true
+        },
+        {
+          "episode": 7,
+          "frame": 450,
+          "label": 1,
+          "score": 0,
+          "gate": "NO_MASK",
+          "bbox": null,
+          "judge": {},
+          "accepted_be_wtr": false
+        },
+        {
+          "episode": 9,
+          "frame": 533,
+          "label": 1,
+          "score": 0.527,
+          "gate": "SKIP",
+          "bbox": [
+            83,
+            0,
+            158,
+            223
+          ],
+          "judge": {},
+          "accepted_be_wtr": false
+        },
+        {
+          "episode": 31,
+          "frame": 486,
+          "label": 1,
+          "score": 0.781,
+          "gate": "JUDGE",
+          "bbox": [
+            27,
+            51,
+            48,
+            146
+          ],
+          "judge": {
+            "answer": "yes",
+            "p_yes": 0.7022,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted_be_wtr": false
+        },
+        {
+          "episode": 92,
+          "frame": 452,
+          "label": 1,
+          "score": 0.645,
+          "gate": "SKIP",
+          "bbox": [
+            159,
+            81,
+            176,
+            156
+          ],
+          "judge": {},
+          "accepted_be_wtr": false
+        },
+        {
+          "episode": 106,
+          "frame": 475,
+          "label": 1,
+          "score": 0,
+          "gate": "NO_MASK",
+          "bbox": null,
+          "judge": {},
+          "accepted_be_wtr": false
+        },
+        {
+          "episode": 10,
+          "frame": 628,
+          "label": 2,
+          "score": 0,
+          "gate": "NO_MASK",
+          "bbox": null,
+          "judge": {},
+          "accepted_be_wtr": false
+        },
+        {
+          "episode": 12,
+          "frame": 605,
+          "label": 2,
+          "score": 0.723,
+          "gate": "JUDGE",
+          "bbox": [
+            84,
+            0,
+            157,
+            223
+          ],
+          "judge": {
+            "answer": "no",
+            "p_yes": 0.0299,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted_be_wtr": false
+        },
+        {
+          "episode": 14,
+          "frame": 605,
+          "label": 2,
+          "score": 0.793,
+          "gate": "JUDGE",
+          "bbox": [
+            82,
+            0,
+            157,
+            223
+          ],
+          "judge": {
+            "answer": "yes",
+            "p_yes": 0.9846,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted_be_wtr": true
+        },
+        {
+          "episode": 36,
+          "frame": 514,
+          "label": 2,
+          "score": 0.75,
+          "gate": "JUDGE",
+          "bbox": [
+            52,
+            24,
+            71,
+            120
+          ],
+          "judge": {
+            "answer": "no",
+            "p_yes": 0.1924,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted_be_wtr": false
+        },
+        {
+          "episode": 96,
+          "frame": 484,
+          "label": 2,
+          "score": 0.637,
+          "gate": "SKIP",
+          "bbox": [
+            79,
+            0,
+            168,
+            223
+          ],
+          "judge": {},
+          "accepted_be_wtr": false
+        }
+      ]
+    }
+  }
+}

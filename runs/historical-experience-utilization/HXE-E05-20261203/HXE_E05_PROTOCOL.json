@@ -1,0 +1,35 @@
+{
+  "schema": "jcheng.hxe.experiment-protocol.v1",
+  "protocol_id": "HXE-E05",
+  "registered_at": "2026-12-03T15:10:00+08:00",
+  "status": "pre-registered; frozen before the crop-grid run",
+  "extends": "HXE-E04",
+  "question": "Does a gripper-centred fixed crop beat the centre-70% crop on the reverse identity gap without hurting the forward or few-shot results?",
+  "crops": {
+    "full": [0.0, 0.0, 1.0, 1.0],
+    "centre70": [0.15, 0.15, 0.85, 0.85],
+    "centre50": [0.25, 0.25, 0.75, 0.75],
+    "bottom70": [0.15, 0.30, 0.85, 1.0],
+    "bottom55": [0.225, 0.45, 0.775, 1.0],
+    "top70": [0.15, 0.0, 0.85, 0.70]
+  },
+  "data": {
+    "sessions": "0818 (2-class diagnostic), 0826 (131 shared-class episodes), 0902 (226 shared-class episodes)",
+    "input": "active wrist_right, 8 frames in 50-90% of each episode",
+    "representation": "frozen ImageNet ResNet18 + balanced logistic regression",
+    "reverse": "0902 balanced 42/class -> 0826 all; plus target-visible 0818 bridge",
+    "forward": "0826 all -> 0902 42/class",
+    "few_shot": "0902 balanced + k 0826 episodes/class -> 0826 E02 holdout; k=1/5, 20 draws"
+  },
+  "metrics": ["macro-F1", "per-class recall", "confusion matrix", "episode-bootstrap 95% CI"],
+  "decision_rule": {
+    "gripper_crop_wins": "a crop beats centre70 on reverse-balanced macro-F1 with a non-overlapping 95% CI, and does not reduce forward or 1-shot macro-F1 by more than 0.02",
+    "fixed_crop_saturated": "no crop beats centre70 on reverse-balanced; the next step must be a learned/task-specific detector or a third session",
+    "never": "do not use the episode label to select the crop"
+  },
+  "limitations": [
+    "All crops are fixed geometric heuristics, not detectors; a foreground product can still occlude the target.",
+    "The wrist camera mount may vary by session; a crop that works on 0826/0902 may not generalise.",
+    "No real robot, no closed-loop task success, no production claim."
+  ]
+}

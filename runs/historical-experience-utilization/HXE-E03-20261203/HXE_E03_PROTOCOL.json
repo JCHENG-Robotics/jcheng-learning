@@ -1,0 +1,80 @@
+{
+  "schema": "jcheng.hxe.experiment-protocol.v1",
+  "protocol_id": "HXE-E03",
+  "registered_at": "2026-12-03T14:28:00+08:00",
+  "status": "pre-registered; frozen before training",
+  "extends": "HXE-E02",
+  "experiments": [
+    {
+      "id": "E03-A",
+      "question": "Does the active-wrist view provide an action-prediction advantage where the command state is ambiguous?",
+      "data": {
+        "train": "K27 0826, BE WTR / Coca-Cola / Sprite, 97 episodes (E02 split)",
+        "test": "K27 0902, balanced 63 held-out episodes (21 per class), 504 frames",
+        "sampling": "10 frames per episode, linspace(0.10, 0.90); current 16-D state, past 10 actions, next 8 actions",
+        "views": "wrist_right (active) and front; 224x224"
+      },
+      "conditions": [
+        "state_mlp: current 16-D state only",
+        "history_mlp: past 10 actions only",
+        "wrist_state: frozen ResNet18 wrist features + state",
+        "wrist_state_history: wrist features + state + past 10 actions",
+        "front_state: frozen ResNet18 front features + state",
+        "shuffled_wrist_state: wrist features permuted across training samples + state"
+      ],
+      "ambiguity_definition": {
+        "primary": "top quartile of per-sample h8 error from the state-only model on the 0902 test set (fixed before comparing conditions)",
+        "secondary": "nearest cross-class state neighbour in standardised 16-D state space below the 10th percentile distance, with an h8 action difference above the median; report pair count and per-pair error",
+        "note": "the primary subset is defined by a state-only model, not by vision performance"
+      },
+      "metrics": ["MAE h1", "MAE h8", "gripper-event macro-F1", "episode-bootstrap 95% CI on h8"],
+      "decision_rule": {
+        "vision_action_advantage": "wrist_state or wrist_state_history beats state_mlp on the ambiguous subset by a non-overlapping 95% CI, and shuffled_wrist_state does not",
+        "otherwise": "no action advantage at this scale; vision stays an identity/target module"
+      },
+      "truth": "K27 state is a command cache; no measured task success"
+    },
+    {
+      "id": "E03-B",
+      "question": "Does the active-wrist identity result survive leave-one-session-out training?",
+      "data": {
+        "sessions": {
+          "0818": "102 episodes, Coca-Cola 54 / Sprite 48, right gripper only",
+          "0826": "131 shared-class episodes (BE WTR 50 / Coca-Cola 41 / Sprite 40)",
+          "0902": "226 shared-class episodes (BE WTR 142 / Coca-Cola 42 / Sprite 42)"
+        },
+        "folds": [
+          {"held_out": "0826", "train": "0902", "test_classes": 3},
+          {"held_out": "0902", "train": "0826", "test_classes": 3, "test_balance": "42 per class"},
+          {"held_out": "0818", "train": "0826 + 0902", "test_classes": 2, "classes": ["Coca-Cola", "Sprite"], "diagnostic": true, "excluded_from_3class_claim": true}
+        ],
+        "excluded": "0818 is excluded from the 3-class LOSO claim (no BE WTR; the active wrist view can be occluded by a foreground Sprite, e.g. ep2 is labelled Coca-Cola but shows Sprite in front). 0814/0817 are Coca-Cola only with mixed left/right grippers; 0813/0815 have no shared task labels.",
+        "input": "active wrist_right, 8 frames in 50-90% of each episode, 224x224",
+        "representation": "frozen ImageNet ResNet18 + balanced logistic regression"
+      },
+      "metrics": ["macro-F1", "per-class recall", "confusion matrix", "episode-bootstrap 95% CI"],
+      "decision_rule": {
+        "loso_identity_established": "every 3-class fold reaches macro-F1 >= 0.70; the 2-class 0818 fold is reported separately and is not used to raise the 3-class claim",
+        "otherwise": "report the fold-specific failure and do not generalise the E02 result"
+      }
+    }
+  ],
+  "amendments": [
+    {
+      "at": "2026-12-03T14:28:00+08:00",
+      "reason": "0818 has no BE WTR episodes, so it cannot be a 3-class LOSO fold; 0814/0817 are Coca-Cola-only and are not eligible either.",
+      "no_model_had_been_trained": true
+    },
+    {
+      "at": "2026-12-03T14:32:00+08:00",
+      "reason": "0818's active wrist view is not target-safe: ep2 (Coca-Cola label) shows a foreground Sprite at 50-90%. 0818 is therefore a 2-class diagnostic only and is excluded from the 3-class LOSO claim. The two clean 3-class folds are 0826 held out and 0902 held out.",
+      "no_model_had_been_trained": true
+    }
+  ],
+  "limitations": [
+    "K27 labels are task strings, not measured success.",
+    "The action cache uses a command-cache state; a state-ambiguous subset can show whether vision adds information, but cannot establish closed-loop control.",
+    "The 50-90% identity window and the 10-90% action window are heuristics.",
+    "No real robot, no DDS path, no external upload."
+  ]
+}

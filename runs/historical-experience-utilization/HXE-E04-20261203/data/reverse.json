@@ -1,0 +1,191 @@
+{
+  "protocol": "HXE-E04-B",
+  "device": "cuda",
+  "conditions": [
+    {
+      "name": "0902_all -> 0826_all",
+      "train": "0902",
+      "test": "0826",
+      "train_samples": 1808,
+      "test_samples": 1048,
+      "macro_f1": 0.6170517988606901,
+      "accuracy": 0.6459923664122137,
+      "per_class_recall": {
+        "BE WTR": 1.0,
+        "Coca-Cola": 0.45426829268292684,
+        "Sprite": 0.4
+      },
+      "confusion_matrix": [
+        [
+          400,
+          0,
+          0
+        ],
+        [
+          171,
+          149,
+          8
+        ],
+        [
+          154,
+          38,
+          128
+        ]
+      ],
+      "n": 1048,
+      "bootstrap_macro_f1_95ci": [
+        0.5742533249743845,
+        0.6557874912366285
+      ]
+    },
+    {
+      "name": "0902_balanced -> 0826_all",
+      "train": "0902",
+      "test": "0826",
+      "train_samples": 1008,
+      "test_samples": 1048,
+      "macro_f1": 0.6981084094020656,
+      "accuracy": 0.726145038167939,
+      "per_class_recall": {
+        "BE WTR": 1.0,
+        "Coca-Cola": 0.75,
+        "Sprite": 0.359375
+      },
+      "confusion_matrix": [
+        [
+          400,
+          0,
+          0
+        ],
+        [
+          80,
+          246,
+          2
+        ],
+        [
+          167,
+          38,
+          115
+        ]
+      ],
+      "n": 1048,
+      "bootstrap_macro_f1_95ci": [
+        0.6569639437546392,
+        0.7353844118357287
+      ]
+    },
+    {
+      "name": "0902_balanced + 0818_visible -> 0826_all",
+      "train": "0902+0818",
+      "test": "0826",
+      "train_samples": 1712,
+      "test_samples": 1048,
+      "macro_f1": 0.9453789602066762,
+      "accuracy": 0.9446564885496184,
+      "per_class_recall": {
+        "BE WTR": 0.875,
+        "Coca-Cola": 0.9969512195121951,
+        "Sprite": 0.978125
+      },
+      "confusion_matrix": [
+        [
+          350,
+          5,
+          45
+        ],
+        [
+          1,
+          327,
+          0
+        ],
+        [
+          1,
+          6,
+          313
+        ]
+      ],
+      "n": 1048,
+      "bootstrap_macro_f1_95ci": [
+        0.9268240165459775,
+        0.9618580600002135
+      ]
+    }
+  ],
+  "few_shot": {
+    "with_0902": {
+      "k1": {
+        "draws": 20,
+        "macro_f1_mean": 0.9518659520195065,
+        "macro_f1_std": 0.012243020729805949,
+        "per_class_recall_mean": {
+          "BE WTR": 0.9798076923076924,
+          "Coca-Cola": 0.946590909090909,
+          "Sprite": 0.9268750000000001
+        }
+      },
+      "k5": {
+        "draws": 20,
+        "macro_f1_mean": 0.9864505375764324,
+        "macro_f1_std": 0.00451728024012419,
+        "per_class_recall_mean": {
+          "BE WTR": 0.977403846153846,
+          "Coca-Cola": 0.9863636363636363,
+          "Sprite": 0.9974999999999999
+        }
+      },
+      "k10": {
+        "draws": 20,
+        "macro_f1_mean": 0.9897108913222503,
+        "macro_f1_std": 0.00427513982006254,
+        "per_class_recall_mean": {
+          "BE WTR": 0.9812500000000002,
+          "Coca-Cola": 0.9897727272727271,
+          "Sprite": 1.0
+        }
+      }
+    },
+    "only_0826": {
+      "k1": {
+        "draws": 20,
+        "macro_f1_mean": 0.9770770719589082,
+        "macro_f1_std": 0.021902370866538557,
+        "per_class_recall_mean": {
+          "BE WTR": 0.995673076923077,
+          "Coca-Cola": 0.9642045454545454,
+          "Sprite": 0.97
+        }
+      },
+      "k5": {
+        "draws": 20,
+        "macro_f1_mean": 0.9985426344592184,
+        "macro_f1_std": 0.0018320615086155358,
+        "per_class_recall_mean": {
+          "BE WTR": 1.0,
+          "Coca-Cola": 0.9988636363636363,
+          "Sprite": 0.9962500000000001
+        }
+      },
+      "k10": {
+        "draws": 20,
+        "macro_f1_mean": 1.0,
+        "macro_f1_std": 0.0,
+        "per_class_recall_mean": {
+          "BE WTR": 1.0,
+          "Coca-Cola": 1.0,
+          "Sprite": 1.0
+        }
+      }
+    }
+  },
+  "centroids": {
+    "0826/BE WTR vs 0902/BE WTR": 0.9122288227081299,
+    "0826/BE WTR vs 0902/Coca-Cola": 0.8300747871398926,
+    "0826/BE WTR vs 0902/Sprite": 0.8318130970001221,
+    "0826/Coca-Cola vs 0902/BE WTR": 0.8549483418464661,
+    "0826/Coca-Cola vs 0902/Coca-Cola": 0.8802312612533569,
+    "0826/Coca-Cola vs 0902/Sprite": 0.8256782293319702,
+    "0826/Sprite vs 0902/BE WTR": 0.8702470064163208,
+    "0826/Sprite vs 0902/Coca-Cola": 0.8621776103973389,
+    "0826/Sprite vs 0902/Sprite": 0.863864541053772
+  }
+}

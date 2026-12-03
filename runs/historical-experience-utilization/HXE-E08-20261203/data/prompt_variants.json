@@ -1,0 +1,33 @@
+{
+  "note": "BE WTR prompt-variant probe, manually transcribed from the Orin advisor run. Service stopped afterwards; the first-run probe is probe.json.",
+  "prompts": ["transparent glass bottle", "clear glass bottle", "glass bottle", "BE WTR bottle", "empty bottle", "bottle"],
+  "results": [
+    {"session": "0826", "episode": 81, "label": 0, "prompt": "transparent glass bottle", "score": 0.77, "gate": "SKIP", "judge": null, "bbox": [37, 58, 223, 164]},
+    {"session": "0826", "episode": 81, "label": 0, "prompt": "clear glass bottle", "score": 0.77, "gate": "SKIP", "judge": null, "bbox": [37, 58, 223, 164]},
+    {"session": "0826", "episode": 81, "label": 0, "prompt": "glass bottle", "score": 0, "gate": "NO_MASK", "judge": null, "bbox": null},
+    {"session": "0826", "episode": 81, "label": 0, "prompt": "BE WTR bottle", "score": 0, "gate": "NO_MASK", "judge": null, "bbox": null},
+    {"session": "0826", "episode": 81, "label": 0, "prompt": "empty bottle", "score": 0, "gate": "NO_MASK", "judge": null, "bbox": null},
+    {"session": "0826", "episode": 81, "label": 0, "prompt": "bottle", "score": 0.926, "gate": "JUDGE", "judge": {"answer": "no", "p_yes": 0.408}, "bbox": [123, 0, 193, 27]},
+    {"session": "0826", "episode": 82, "label": 0, "prompt": "transparent glass bottle", "score": 0.809, "gate": "JUDGE", "judge": {"answer": "yes", "p_yes": 0.9801}, "bbox": [38, 60, 223, 164]},
+    {"session": "0826", "episode": 82, "label": 0, "prompt": "clear glass bottle", "score": 0.809, "gate": "JUDGE", "judge": {"answer": "no", "p_yes": 0.1496}, "bbox": [39, 60, 223, 164]},
+    {"session": "0826", "episode": 82, "label": 0, "prompt": "bottle", "score": 0.961, "gate": "JUDGE", "judge": {"answer": "yes", "p_yes": 0.7952}, "bbox": [100, 24, 173, 50]},
+    {"session": "0902", "episode": 0, "label": 0, "prompt": "transparent glass bottle", "score": 0.703, "gate": "SKIP", "judge": null, "bbox": [85, 0, 160, 222]},
+    {"session": "0902", "episode": 0, "label": 0, "prompt": "clear glass bottle", "score": 0.652, "gate": "SKIP", "judge": null, "bbox": [60, 68, 80, 168]},
+    {"session": "0902", "episode": 0, "label": 0, "prompt": "glass bottle", "score": 0, "gate": "NO_MASK", "judge": null, "bbox": null},
+    {"session": "0902", "episode": 0, "label": 0, "prompt": "BE WTR bottle", "score": 0, "gate": "NO_MASK", "judge": null, "bbox": null},
+    {"session": "0902", "episode": 0, "label": 0, "prompt": "empty bottle", "score": 0, "gate": "NO_MASK", "judge": null, "bbox": null},
+    {"session": "0902", "episode": 0, "label": 0, "prompt": "bottle", "score": 0.953, "gate": "JUDGE", "judge": {"answer": "yes", "p_yes": 0.9467}, "bbox": [60, 68, 80, 168]},
+    {"session": "0902", "episode": 1, "label": 0, "prompt": "transparent glass bottle", "score": 0.84, "gate": "JUDGE", "judge": {"answer": "yes", "p_yes": 0.9381}, "bbox": [83, 0, 162, 223]},
+    {"session": "0902", "episode": 1, "label": 0, "prompt": "clear glass bottle", "score": 0.801, "gate": "JUDGE", "judge": {"answer": "yes", "p_yes": 0.7963}, "bbox": [83, 0, 162, 223]},
+    {"session": "0902", "episode": 1, "label": 0, "prompt": "glass bottle", "score": 0, "gate": "NO_MASK", "judge": null, "bbox": null},
+    {"session": "0902", "episode": 1, "label": 0, "prompt": "BE WTR bottle", "score": 0, "gate": "NO_MASK", "judge": null, "bbox": null},
+    {"session": "0902", "episode": 1, "label": 0, "prompt": "empty bottle", "score": 0, "gate": "NO_MASK", "judge": null, "bbox": null},
+    {"session": "0902", "episode": 1, "label": 0, "prompt": "bottle", "score": 0.969, "gate": "JUDGE", "judge": {"answer": "yes", "p_yes": 0.9982}, "bbox": [60, 69, 78, 164]}
+  ],
+  "visual_findings": {
+    "0826_ep82_transparent_glass_bottle": "mask covers the clear BE WTR bottle at close range; Qwen yes 0.98",
+    "0902_ep0_bottle": "mask covers the left Sprite, not the clear BE WTR bottle; Qwen yes 0.947 because it validates 'bottle', not the SKU",
+    "0826_ep81_bottle": "mask covers a Sprite at the top edge; Qwen no 0.408",
+    "0902_ep1_transparent_glass_bottle": "mask covers a tall clear bottle; Qwen yes 0.938"
+  }
+}

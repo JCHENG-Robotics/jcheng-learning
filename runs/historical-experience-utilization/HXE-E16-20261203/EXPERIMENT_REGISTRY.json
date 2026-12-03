@@ -1,0 +1,35 @@
+{
+  "schema": "jcheng.hxe.experiment-registry.v1",
+  "run": "HXE-E16-20261203",
+  "parent": "HXE-E15-20261203",
+  "experiments": [
+    {
+      "id": "E16-A",
+      "question": "Does Qwen verification of the centre-IoU selected crop improve product identity?",
+      "status": "done (mostly abstention)",
+      "data": "E15 top-K selected crops, 60 frames/session, Qwen top1/top2, p_yes 0.8",
+      "result": {
+        "0826_baseline": 0.9153,
+        "0826_qwen_top2": 0.9312,
+        "0826_coverage": 0.833,
+        "0826_accepted_accuracy": 0.94,
+        "0902_baseline": 0.8365,
+        "0902_qwen_top2": 0.8359,
+        "0902_coverage": 0.80,
+        "0902_accepted_accuracy": 0.8333,
+        "be_wtr_unchanged": "0.80 / 0.55"
+      },
+      "artifact": "data/qwen_verify.json",
+      "decision": "ADOPT Qwen as an unknown/quality gate; do not claim an accuracy gain. BE WTR still needs a specific fallback."
+    },
+    {
+      "id": "E16-B",
+      "question": "Does a BE WTR-specific fallback recover the Qwen rejects?",
+      "status": "not tested",
+      "data": "—",
+      "result": null,
+      "artifact": null,
+      "decision": "NEXT; use `transparent glass bottle` and re-judge the unknown frames."
+    }
+  ]
+}

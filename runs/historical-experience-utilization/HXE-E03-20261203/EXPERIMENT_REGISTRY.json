@@ -1,0 +1,52 @@
+{
+  "schema": "jcheng.hxe.experiment-registry.v1",
+  "run": "HXE-E03-20261203",
+  "parent": "HXE-20261203",
+  "protocol": "HXE-E03",
+  "experiments": [
+    {
+      "id": "E03-A",
+      "question": "Does the active-wrist view improve action prediction on a state-ambiguous subset?",
+      "status": "done",
+      "data": "K27 0826 train (970 samples) -> 0902 held-out (630 samples); 10 frames/episode, 16-D state, past 10 actions, next 8 actions",
+      "result": {
+        "state_mlp_ambiguous_h8": 0.1096,
+        "wrist_state_mlp_ambiguous_h8": 0.2382,
+        "wrist_state_history_mlp_ambiguous_h8": 0.1807,
+        "history_ridge_ambiguous_h8": 0.0328,
+        "wrist_state_ridge_ambiguous_h8": 0.1188,
+        "shuffled_wrist_ambiguous_h8": 0.1733,
+        "ambiguous_samples": 158,
+        "nearest_cross_class_state_distance_p10": 1.037
+      },
+      "artifact": "data/action.json",
+      "decision": "REJECT offline action-MAE as the vision-value test; no vision action advantage at this scale. Next: closed-loop task success or a designed state-counterfactual dataset."
+    },
+    {
+      "id": "E03-B",
+      "question": "Does the active-wrist identity result survive session-held-out training in both directions?",
+      "status": "done",
+      "data": "0826 (131 eps) and 0902 (226 eps) 3-class; 0818 2-class diagnostic",
+      "result": {
+        "0826_to_0902_macro_f1": 0.8519,
+        "0826_to_0902_ci": [0.827, 0.875],
+        "0902_to_0826_macro_f1": 0.6171,
+        "0902_to_0826_ci": [0.574, 0.656],
+        "0902_to_0826_balanced_train_macro_f1": 0.6981,
+        "0902_to_0826_balanced_train_e02_holdout_macro_f1": 0.7335,
+        "0818_2class_diagnostic_macro_f1": 0.8822
+      },
+      "artifact": "data/loso.json",
+      "decision": "ADOPT the forward 0826 -> 0902 identity result and 5-shot calibration; INCUBATE the reverse direction (Sprite recall 0.36-0.48); EXCLUDE 0818 from the 3-class claim (no BE WTR; wrist view occluded)."
+    },
+    {
+      "id": "E03-C",
+      "question": "Does a target-aware crop fix the 0818/reverse-direction wrist occlusion?",
+      "status": "not tested",
+      "data": "—",
+      "result": null,
+      "artifact": null,
+      "decision": "DEFER; requires a detector or gripper-centred crop and a target-visibility audit."
+    }
+  ]
+}

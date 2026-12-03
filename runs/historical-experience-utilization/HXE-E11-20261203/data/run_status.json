@@ -1,0 +1,13 @@
+{
+  "run": "HXE-E11-20261203",
+  "status": "blocked",
+  "goal": "Expand the 25 accepted 0826 BE WTR episodes to all 8 frames (200 frames), generate SAM3 BE WTR boxes, retrain the forward detector, target BE WTR recall >=0.5.",
+  "progress": "100/200 frames requested (log: 0826 100 200) before the client raised http.client.RemoteDisconnected",
+  "error": "Remote end closed connection without response",
+  "orin": "unreachable after the disconnection: ping and SSH fail; the laptop Wi-Fi gateway is reachable after reconnecting ums-robot, so the Orin itself is down or its service/OS crashed",
+  "saved_results": false,
+  "labels_written": 0,
+  "retrain_run": false,
+  "network_note": "laptop switch-lan and ums-robot interfaces were restored to connected after diagnosis",
+  "next": "local power cycle / serial-console check of the Orin; inspect journal and 19V supply under load; rerun the expansion with per-frame checkpointing and thermal/power monitoring."
+}

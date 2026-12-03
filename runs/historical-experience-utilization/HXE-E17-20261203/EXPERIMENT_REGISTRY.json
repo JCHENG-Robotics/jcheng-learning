@@ -1,0 +1,27 @@
+{
+  "schema": "jcheng.hxe.experiment-registry.v1",
+  "run": "HXE-E17-20261203",
+  "parent": "HXE-E16-20261203",
+  "experiments": [
+    {
+      "id": "E17-A",
+      "question": "Does a BE WTR-specific fallback recover the E16 unknown frames?",
+      "status": "done (marginal)",
+      "data": "22 E16 unknown frames (10 0826, 12 0902); SAM3 transparent glass + Qwen, p_yes 0.8",
+      "result": {
+        "0826_unknown": 10,
+        "0826_accepted_be_wtr": 2,
+        "0826_baseline": 0.9312,
+        "0826_fallback": 0.9312,
+        "0902_unknown": 12,
+        "0902_accepted_be_wtr": 3,
+        "0902_baseline": 0.8359,
+        "0902_fallback": 0.8400,
+        "0902_false_accept": "1 Sprite accepted as BE WTR",
+        "be_wtr_recall": "0.80 -> 0.80 (0826), 0.55 -> 0.60 (0902)"
+      },
+      "artifact": "data/be_wtr_fallback.json",
+      "decision": "REJECT further prompt fallback; keep unknown + operator review. BE WTR needs a third session/manual labels or a better transparent-object representation."
+    }
+  ]
+}

@@ -1,0 +1,614 @@
+{
+  "protocol": "HXE-E02",
+  "device": "cuda",
+  "splits": {
+    "0826_train": {
+      "episodes": 97,
+      "samples": 776
+    },
+    "0826_test": {
+      "episodes": 34,
+      "samples": 272
+    },
+    "0902_cal": {
+      "episodes": 63,
+      "samples": 504
+    },
+    "0902_test": {
+      "episodes": 63,
+      "samples": 504
+    },
+    "class_counts": {
+      "0826_train": [
+        296,
+        240,
+        240
+      ],
+      "0826_test": [
+        104,
+        88,
+        80
+      ],
+      "0902_cal": [
+        168,
+        168,
+        168
+      ],
+      "0902_test": [
+        168,
+        168,
+        168
+      ]
+    }
+  },
+  "conditions": [
+    {
+      "name": "resnet18_wrist_linear_insession",
+      "kind": "wrist",
+      "train": "0826",
+      "test": "0826_holdout",
+      "classifier": "logistic_regression",
+      "macro_f1": 1.0,
+      "accuracy": 1.0,
+      "per_class_recall": {
+        "BE WTR": 1.0,
+        "Coca-Cola": 1.0,
+        "Sprite": 1.0
+      },
+      "confusion_matrix": [
+        [
+          104,
+          0,
+          0
+        ],
+        [
+          0,
+          88,
+          0
+        ],
+        [
+          0,
+          0,
+          80
+        ]
+      ],
+      "n": 272,
+      "bootstrap_macro_f1_95ci": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "resnet18_front_linear_insession",
+      "kind": "front",
+      "train": "0826",
+      "test": "0826_holdout",
+      "classifier": "logistic_regression",
+      "macro_f1": 0.9761363636363636,
+      "accuracy": 0.9779411764705882,
+      "per_class_recall": {
+        "BE WTR": 1.0,
+        "Coca-Cola": 0.9659090909090909,
+        "Sprite": 0.9625
+      },
+      "confusion_matrix": [
+        [
+          104,
+          0,
+          0
+        ],
+        [
+          0,
+          85,
+          3
+        ],
+        [
+          0,
+          3,
+          77
+        ]
+      ],
+      "n": 272,
+      "bootstrap_macro_f1_95ci": [
+        0.9439742998246082,
+        0.9958057147137026
+      ]
+    },
+    {
+      "name": "resnet18_wrist_linear_cross",
+      "kind": "wrist",
+      "train": "0826",
+      "test": "0902_holdout",
+      "classifier": "logistic_regression",
+      "macro_f1": 0.8466057708632961,
+      "accuracy": 0.8472222222222222,
+      "per_class_recall": {
+        "BE WTR": 0.9226190476190477,
+        "Coca-Cola": 0.8452380952380952,
+        "Sprite": 0.7738095238095238
+      },
+      "confusion_matrix": [
+        [
+          155,
+          10,
+          3
+        ],
+        [
+          9,
+          142,
+          17
+        ],
+        [
+          30,
+          8,
+          130
+        ]
+      ],
+      "n": 504,
+      "bootstrap_macro_f1_95ci": [
+        0.8068135888819692,
+        0.8800421945857152
+      ]
+    },
+    {
+      "name": "resnet18_front_linear_cross",
+      "kind": "front",
+      "train": "0826",
+      "test": "0902_holdout",
+      "classifier": "logistic_regression",
+      "macro_f1": 0.16710793633870558,
+      "accuracy": 0.3253968253968254,
+      "per_class_recall": {
+        "BE WTR": 0.9702380952380952,
+        "Coca-Cola": 0.005952380952380952,
+        "Sprite": 0.0
+      },
+      "confusion_matrix": [
+        [
+          163,
+          0,
+          5
+        ],
+        [
+          167,
+          1,
+          0
+        ],
+        [
+          168,
+          0,
+          0
+        ]
+      ],
+      "n": 504,
+      "bootstrap_macro_f1_95ci": [
+        0.12233769134196257,
+        0.20866835680317686
+      ]
+    },
+    {
+      "name": "resnet18_wrist_front_linear_cross",
+      "kind": "wrist_front",
+      "train": "0826",
+      "test": "0902_holdout",
+      "classifier": "logistic_regression",
+      "macro_f1": 0.21529118121446397,
+      "accuracy": 0.35714285714285715,
+      "per_class_recall": {
+        "BE WTR": 1.0,
+        "Coca-Cola": 0.05357142857142857,
+        "Sprite": 0.017857142857142856
+      },
+      "confusion_matrix": [
+        [
+          168,
+          0,
+          0
+        ],
+        [
+          159,
+          9,
+          0
+        ],
+        [
+          165,
+          0,
+          3
+        ]
+      ],
+      "n": 504,
+      "bootstrap_macro_f1_95ci": [
+        0.16352789440858514,
+        0.27202797623890534
+      ]
+    },
+    {
+      "name": "resnet18_wrist_prototype_insession",
+      "kind": "wrist",
+      "train": "0826",
+      "test": "0826_holdout",
+      "classifier": "prototype",
+      "macro_f1": 0.9965003417634998,
+      "accuracy": 0.9963235294117647,
+      "per_class_recall": {
+        "BE WTR": 1.0,
+        "Coca-Cola": 0.9886363636363636,
+        "Sprite": 1.0
+      },
+      "confusion_matrix": [
+        [
+          104,
+          0,
+          0
+        ],
+        [
+          1,
+          87,
+          0
+        ],
+        [
+          0,
+          0,
+          80
+        ]
+      ],
+      "n": 272,
+      "bootstrap_macro_f1_95ci": [
+        0.9880829808910904,
+        1.0
+      ]
+    },
+    {
+      "name": "resnet18_wrist_prototype_cross",
+      "kind": "wrist",
+      "train": "0826",
+      "test": "0902_holdout",
+      "classifier": "prototype",
+      "macro_f1": 0.8885703483033559,
+      "accuracy": 0.8888888888888888,
+      "per_class_recall": {
+        "BE WTR": 0.9821428571428571,
+        "Coca-Cola": 0.8452380952380952,
+        "Sprite": 0.8392857142857143
+      },
+      "confusion_matrix": [
+        [
+          165,
+          2,
+          1
+        ],
+        [
+          7,
+          142,
+          19
+        ],
+        [
+          25,
+          2,
+          141
+        ]
+      ],
+      "n": 504,
+      "bootstrap_macro_f1_95ci": [
+        0.850657540362297,
+        0.9204645757960885
+      ]
+    },
+    {
+      "name": "scratch_cnn_wrist_insession",
+      "kind": "wrist",
+      "train": "0826",
+      "test": "0826_holdout",
+      "classifier": "scratch_cnn",
+      "seed": 0,
+      "macro_f1": 0.9963086676095614,
+      "accuracy": 0.9963235294117647,
+      "per_class_recall": {
+        "BE WTR": 1.0,
+        "Coca-Cola": 1.0,
+        "Sprite": 0.9875
+      },
+      "confusion_matrix": [
+        [
+          104,
+          0,
+          0
+        ],
+        [
+          0,
+          88,
+          0
+        ],
+        [
+          1,
+          0,
+          79
+        ]
+      ],
+      "n": 272,
+      "bootstrap_macro_f1_95ci": [
+        0.9880400008844596,
+        1.0
+      ]
+    },
+    {
+      "name": "scratch_cnn_wrist_cross",
+      "kind": "wrist",
+      "train": "0826",
+      "test": "0902_holdout",
+      "classifier": "scratch_cnn",
+      "seed": 0,
+      "macro_f1": 0.7881061853273205,
+      "accuracy": 0.7837301587301587,
+      "per_class_recall": {
+        "BE WTR": 0.9940476190476191,
+        "Coca-Cola": 0.7202380952380952,
+        "Sprite": 0.6369047619047619
+      },
+      "confusion_matrix": [
+        [
+          167,
+          1,
+          0
+        ],
+        [
+          47,
+          121,
+          0
+        ],
+        [
+          59,
+          2,
+          107
+        ]
+      ],
+      "n": 504,
+      "bootstrap_macro_f1_95ci": [
+        0.7423246856226053,
+        0.8232185992620874
+      ]
+    },
+    {
+      "name": "scratch_cnn_wrist_insession",
+      "kind": "wrist",
+      "train": "0826",
+      "test": "0826_holdout",
+      "classifier": "scratch_cnn",
+      "seed": 1,
+      "macro_f1": 1.0,
+      "accuracy": 1.0,
+      "per_class_recall": {
+        "BE WTR": 1.0,
+        "Coca-Cola": 1.0,
+        "Sprite": 1.0
+      },
+      "confusion_matrix": [
+        [
+          104,
+          0,
+          0
+        ],
+        [
+          0,
+          88,
+          0
+        ],
+        [
+          0,
+          0,
+          80
+        ]
+      ],
+      "n": 272,
+      "bootstrap_macro_f1_95ci": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "scratch_cnn_wrist_cross",
+      "kind": "wrist",
+      "train": "0826",
+      "test": "0902_holdout",
+      "classifier": "scratch_cnn",
+      "seed": 1,
+      "macro_f1": 0.8153621910243684,
+      "accuracy": 0.8115079365079365,
+      "per_class_recall": {
+        "BE WTR": 1.0,
+        "Coca-Cola": 0.7202380952380952,
+        "Sprite": 0.7142857142857143
+      },
+      "confusion_matrix": [
+        [
+          168,
+          0,
+          0
+        ],
+        [
+          45,
+          121,
+          2
+        ],
+        [
+          46,
+          2,
+          120
+        ]
+      ],
+      "n": 504,
+      "bootstrap_macro_f1_95ci": [
+        0.7748776328772693,
+        0.8470225846332483
+      ]
+    },
+    {
+      "name": "scratch_cnn_wrist_insession",
+      "kind": "wrist",
+      "train": "0826",
+      "test": "0826_holdout",
+      "classifier": "scratch_cnn",
+      "seed": 2,
+      "macro_f1": 0.9963193006671268,
+      "accuracy": 0.9963235294117647,
+      "per_class_recall": {
+        "BE WTR": 0.9903846153846154,
+        "Coca-Cola": 1.0,
+        "Sprite": 1.0
+      },
+      "confusion_matrix": [
+        [
+          103,
+          0,
+          1
+        ],
+        [
+          0,
+          88,
+          0
+        ],
+        [
+          0,
+          0,
+          80
+        ]
+      ],
+      "n": 272,
+      "bootstrap_macro_f1_95ci": [
+        0.9870849385433865,
+        1.0
+      ]
+    },
+    {
+      "name": "scratch_cnn_wrist_cross",
+      "kind": "wrist",
+      "train": "0826",
+      "test": "0902_holdout",
+      "classifier": "scratch_cnn",
+      "seed": 2,
+      "macro_f1": 0.8469493524733895,
+      "accuracy": 0.8452380952380952,
+      "per_class_recall": {
+        "BE WTR": 0.9702380952380952,
+        "Coca-Cola": 0.7738095238095238,
+        "Sprite": 0.7916666666666666
+      },
+      "confusion_matrix": [
+        [
+          163,
+          5,
+          0
+        ],
+        [
+          33,
+          130,
+          5
+        ],
+        [
+          30,
+          5,
+          133
+        ]
+      ],
+      "n": 504,
+      "bootstrap_macro_f1_95ci": [
+        0.810009187284651,
+        0.8754341939881207
+      ]
+    }
+  ],
+  "few_shot": {
+    "wrist": {
+      "k1": {
+        "draws": 20,
+        "macro_f1_mean": 0.8919438055239292,
+        "macro_f1_std": 0.02316538208576471,
+        "accuracy_mean": 0.8919642857142855,
+        "per_class_recall_mean": {
+          "BE WTR": 0.8970238095238094,
+          "Coca-Cola": 0.8857142857142856,
+          "Sprite": 0.8931547619047618
+        },
+        "macro_f1_min": 0.8286837951200775,
+        "macro_f1_max": 0.9285209123104753
+      },
+      "k5": {
+        "draws": 20,
+        "macro_f1_mean": 0.9646052729887741,
+        "macro_f1_std": 0.009231193800199185,
+        "accuracy_mean": 0.9645833333333332,
+        "per_class_recall_mean": {
+          "BE WTR": 0.9803571428571427,
+          "Coca-Cola": 0.9607142857142857,
+          "Sprite": 0.9526785714285714
+        },
+        "macro_f1_min": 0.9464279880630793,
+        "macro_f1_max": 0.9861110232362281
+      },
+      "k10": {
+        "draws": 20,
+        "macro_f1_mean": 0.9789766893129697,
+        "macro_f1_std": 0.006746500304398483,
+        "accuracy_mean": 0.9789682539682539,
+        "per_class_recall_mean": {
+          "BE WTR": 0.9898809523809524,
+          "Coca-Cola": 0.9779761904761903,
+          "Sprite": 0.9690476190476192
+        },
+        "macro_f1_min": 0.9682382191134766,
+        "macro_f1_max": 0.9920575517213986
+      }
+    },
+    "prototype": {
+      "k1": {
+        "draws": 20,
+        "macro_f1_mean": 0.8804072878417774,
+        "macro_f1_std": 0.026045064145006847,
+        "accuracy_mean": 0.8805555555555555,
+        "per_class_recall_mean": {
+          "BE WTR": 0.9113095238095239,
+          "Coca-Cola": 0.8339285714285716,
+          "Sprite": 0.8964285714285716
+        },
+        "macro_f1_min": 0.818883696189065,
+        "macro_f1_max": 0.9426447073985204
+      },
+      "k5": {
+        "draws": 20,
+        "macro_f1_mean": 0.9267195740658316,
+        "macro_f1_std": 0.014853115705363735,
+        "accuracy_mean": 0.9267857142857142,
+        "per_class_recall_mean": {
+          "BE WTR": 0.9839285714285714,
+          "Coca-Cola": 0.8711309523809524,
+          "Sprite": 0.925297619047619
+        },
+        "macro_f1_min": 0.8984854156425371,
+        "macro_f1_max": 0.9482963163689965
+      },
+      "k10": {
+        "draws": 20,
+        "macro_f1_mean": 0.9354646711858063,
+        "macro_f1_std": 0.007436332830587475,
+        "accuracy_mean": 0.9355158730158731,
+        "per_class_recall_mean": {
+          "BE WTR": 0.9874999999999998,
+          "Coca-Cola": 0.8854166666666667,
+          "Sprite": 0.9336309523809524
+        },
+        "macro_f1_min": 0.9228515016382834,
+        "macro_f1_max": 0.9483873166262741
+      }
+    }
+  },
+  "verdict": {
+    "cross_session_transfer": true,
+    "view_effect": {
+      "wrist_macro_f1": 0.8466057708632961,
+      "front_macro_f1": 0.16710793633870558,
+      "delta": 0.6794978345245906,
+      "non_overlapping_ci": true
+    },
+    "few_shot_k5_closes_gap": true
+  }
+}

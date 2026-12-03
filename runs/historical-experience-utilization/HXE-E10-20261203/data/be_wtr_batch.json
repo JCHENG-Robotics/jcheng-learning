@@ -1,0 +1,3487 @@
+{
+  "summary": {
+    "sam_prompts": [
+      "transparent glass bottle",
+      "clear glass bottle"
+    ],
+    "judge_query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)",
+    "total": 60,
+    "accepted": 51,
+    "coverage": 0.85,
+    "0826_accepted": 25,
+    "0902_accepted": 26,
+    "by_chosen_prompt": {
+      "transparent glass bottle": {
+        "chosen": 57,
+        "accepted": 48
+      },
+      "clear glass bottle": {
+        "chosen": 3,
+        "accepted": 3
+      }
+    },
+    "judge_yes": 51,
+    "judge_no": 3
+  },
+  "results": [
+    {
+      "session": "0826",
+      "episode": 81,
+      "frame": 616,
+      "accepted": true,
+      "chosen_prompt": "transparent glass bottle",
+      "score": 0.77,
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.9981,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "mask_colours": {
+        "green": 0.0,
+        "red": 0.04467538672878218
+      },
+      "bbox": [
+        37,
+        58,
+        223,
+        164
+      ],
+      "attempts": [
+        {
+          "prompt": "transparent glass bottle",
+          "score": 0.77,
+          "gate": "JUDGE",
+          "bbox": [
+            37,
+            58,
+            223,
+            164
+          ],
+          "area": 16743,
+          "mask_colours": {
+            "green": 0.0,
+            "red": 0.04467538672878218
+          },
+          "judge": {
+            "answer": "yes",
+            "p_yes": 0.9981,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted": true,
+          "timings": {
+            "encode_s": 0.93,
+            "prompt_s": 0.5,
+            "judge_s": 0.63,
+            "total_s": 2.11
+          }
+        }
+      ],
+      "overlay": "overlays/0826_ep081_accept.png"
+    },
+    {
+      "session": "0826",
+      "episode": 83,
+      "frame": 603,
+      "accepted": true,
+      "chosen_prompt": "transparent glass bottle",
+      "score": 0.875,
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.9985,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "mask_colours": {
+        "green": 0.0008442654890245487,
+        "red": 0.030718275100662423
+      },
+      "bbox": [
+        37,
+        61,
+        223,
+        163
+      ],
+      "attempts": [
+        {
+          "prompt": "transparent glass bottle",
+          "score": 0.875,
+          "gate": "JUDGE",
+          "bbox": [
+            37,
+            61,
+            223,
+            163
+          ],
+          "area": 15398,
+          "mask_colours": {
+            "green": 0.0008442654890245487,
+            "red": 0.030718275100662423
+          },
+          "judge": {
+            "answer": "yes",
+            "p_yes": 0.9985,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted": true,
+          "timings": {
+            "encode_s": 0.07,
+            "prompt_s": 0.48,
+            "judge_s": 0.43,
+            "total_s": 1.02
+          }
+        }
+      ],
+      "overlay": "overlays/0826_ep083_accept.png"
+    },
+    {
+      "session": "0826",
+      "episode": 84,
+      "frame": 533,
+      "accepted": true,
+      "chosen_prompt": "transparent glass bottle",
+      "score": 0.859,
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.9998,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "mask_colours": {
+        "green": 0.0,
+        "red": 0.007783005169309403
+      },
+      "bbox": [
+        38,
+        58,
+        222,
+        164
+      ],
+      "attempts": [
+        {
+          "prompt": "transparent glass bottle",
+          "score": 0.859,
+          "gate": "JUDGE",
+          "bbox": [
+            38,
+            58,
+            222,
+            164
+          ],
+          "area": 17217,
+          "mask_colours": {
+            "green": 0.0,
+            "red": 0.007783005169309403
+          },
+          "judge": {
+            "answer": "yes",
+            "p_yes": 0.9998,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted": true,
+          "timings": {
+            "encode_s": 0.07,
+            "prompt_s": 0.46,
+            "judge_s": 0.42,
+            "total_s": 0.99
+          }
+        }
+      ],
+      "overlay": "overlays/0826_ep084_accept.png"
+    },
+    {
+      "session": "0826",
+      "episode": 86,
+      "frame": 517,
+      "accepted": true,
+      "chosen_prompt": "transparent glass bottle",
+      "score": 0.844,
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.9613,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "mask_colours": {
+        "green": 0.002187620640844164,
+        "red": 0.018273066529404195
+      },
+      "bbox": [
+        38,
+        60,
+        223,
+        164
+      ],
+      "attempts": [
+        {
+          "prompt": "transparent glass bottle",
+          "score": 0.844,
+          "gate": "JUDGE",
+          "bbox": [
+            38,
+            60,
+            223,
+            164
+          ],
+          "area": 15542,
+          "mask_colours": {
+            "green": 0.002187620640844164,
+            "red": 0.018273066529404195
+          },
+          "judge": {
+            "answer": "yes",
+            "p_yes": 0.9613,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted": true,
+          "timings": {
+            "encode_s": 0.07,
+            "prompt_s": 0.46,
+            "judge_s": 0.42,
+            "total_s": 0.99
+          }
+        }
+      ],
+      "overlay": "overlays/0826_ep086_accept.png"
+    },
+    {
+      "session": "0826",
+      "episode": 88,
+      "frame": 505,
+      "accepted": true,
+      "chosen_prompt": "transparent glass bottle",
+      "score": 0.742,
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.9997,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "mask_colours": {
+        "green": 0.0,
+        "red": 0.01965122332118688
+      },
+      "bbox": [
+        38,
+        61,
+        223,
+        164
+      ],
+      "attempts": [
+        {
+          "prompt": "transparent glass bottle",
+          "score": 0.742,
+          "gate": "JUDGE",
+          "bbox": [
+            38,
+            61,
+            223,
+            164
+          ],
+          "area": 15368,
+          "mask_colours": {
+            "green": 0.0,
+            "red": 0.01965122332118688
+          },
+          "judge": {
+            "answer": "yes",
+            "p_yes": 0.9997,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted": true,
+          "timings": {
+            "encode_s": 0.06,
+            "prompt_s": 0.47,
+            "judge_s": 0.38,
+            "total_s": 0.95
+          }
+        }
+      ],
+      "overlay": "overlays/0826_ep088_accept.png"
+    },
+    {
+      "session": "0826",
+      "episode": 89,
+      "frame": 605,
+      "accepted": true,
+      "chosen_prompt": "transparent glass bottle",
+      "score": 0.832,
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.9983,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "mask_colours": {
+        "green": 0.0,
+        "red": 0.010008060182697474
+      },
+      "bbox": [
+        38,
+        63,
+        223,
+        163
+      ],
+      "attempts": [
+        {
+          "prompt": "transparent glass bottle",
+          "score": 0.832,
+          "gate": "JUDGE",
+          "bbox": [
+            38,
+            63,
+            223,
+            163
+          ],
+          "area": 14888,
+          "mask_colours": {
+            "green": 0.0,
+            "red": 0.010008060182697474
+          },
+          "judge": {
+            "answer": "yes",
+            "p_yes": 0.9983,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted": true,
+          "timings": {
+            "encode_s": 0.07,
+            "prompt_s": 0.47,
+            "judge_s": 0.41,
+            "total_s": 0.98
+          }
+        }
+      ],
+      "overlay": "overlays/0826_ep089_accept.png"
+    },
+    {
+      "session": "0826",
+      "episode": 91,
+      "frame": 592,
+      "accepted": true,
+      "chosen_prompt": "transparent glass bottle",
+      "score": 0.93,
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.9989,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "mask_colours": {
+        "green": 0.0,
+        "red": 0.007446442891511055
+      },
+      "bbox": [
+        38,
+        56,
+        223,
+        164
+      ],
+      "attempts": [
+        {
+          "prompt": "transparent glass bottle",
+          "score": 0.93,
+          "gate": "JUDGE",
+          "bbox": [
+            38,
+            56,
+            223,
+            164
+          ],
+          "area": 17458,
+          "mask_colours": {
+            "green": 0.0,
+            "red": 0.007446442891511055
+          },
+          "judge": {
+            "answer": "yes",
+            "p_yes": 0.9989,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted": true,
+          "timings": {
+            "encode_s": 0.07,
+            "prompt_s": 0.48,
+            "judge_s": 0.41,
+            "total_s": 0.99
+          }
+        }
+      ],
+      "overlay": "overlays/0826_ep091_accept.png"
+    },
+    {
+      "session": "0826",
+      "episode": 93,
+      "frame": 540,
+      "accepted": true,
+      "chosen_prompt": "transparent glass bottle",
+      "score": 0.781,
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.987,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "mask_colours": {
+        "green": 0.0,
+        "red": 0.021683204704152886
+      },
+      "bbox": [
+        38,
+        59,
+        223,
+        165
+      ],
+      "attempts": [
+        {
+          "prompt": "transparent glass bottle",
+          "score": 0.781,
+          "gate": "JUDGE",
+          "bbox": [
+            38,
+            59,
+            223,
+            165
+          ],
+          "area": 16326,
+          "mask_colours": {
+            "green": 0.0,
+            "red": 0.021683204704152886
+          },
+          "judge": {
+            "answer": "yes",
+            "p_yes": 0.987,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted": true,
+          "timings": {
+            "encode_s": 0.06,
+            "prompt_s": 0.47,
+            "judge_s": 0.41,
+            "total_s": 0.98
+          }
+        }
+      ],
+      "overlay": "overlays/0826_ep093_accept.png"
+    },
+    {
+      "session": "0826",
+      "episode": 95,
+      "frame": 566,
+      "accepted": true,
+      "chosen_prompt": "transparent glass bottle",
+      "score": 0.855,
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.9782,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "mask_colours": {
+        "green": 0.002089093701996928,
+        "red": 0.035391705069124424
+      },
+      "bbox": [
+        37,
+        61,
+        223,
+        163
+      ],
+      "attempts": [
+        {
+          "prompt": "transparent glass bottle",
+          "score": 0.855,
+          "gate": "JUDGE",
+          "bbox": [
+            37,
+            61,
+            223,
+            163
+          ],
+          "area": 16275,
+          "mask_colours": {
+            "green": 0.002089093701996928,
+            "red": 0.035391705069124424
+          },
+          "judge": {
+            "answer": "yes",
+            "p_yes": 0.9782,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted": true,
+          "timings": {
+            "encode_s": 0.06,
+            "prompt_s": 0.47,
+            "judge_s": 0.42,
+            "total_s": 0.99
+          }
+        }
+      ],
+      "overlay": "overlays/0826_ep095_accept.png"
+    },
+    {
+      "session": "0826",
+      "episode": 96,
+      "frame": 615,
+      "accepted": true,
+      "chosen_prompt": "clear glass bottle",
+      "score": 0.848,
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.9405,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "mask_colours": {
+        "green": 0.0055793193230425885,
+        "red": 0.007811047052259624
+      },
+      "bbox": [
+        37,
+        61,
+        223,
+        164
+      ],
+      "attempts": [
+        {
+          "prompt": "transparent glass bottle",
+          "score": 0.844,
+          "gate": "JUDGE",
+          "bbox": [
+            37,
+            61,
+            223,
+            164
+          ],
+          "area": 16139,
+          "mask_colours": {
+            "green": 0.0055765536898196915,
+            "red": 0.007807175165747568
+          },
+          "judge": {
+            "answer": "yes",
+            "p_yes": 0.7482,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted": false,
+          "timings": {
+            "encode_s": 0.07,
+            "prompt_s": 0.47,
+            "judge_s": 0.4,
+            "total_s": 0.98
+          }
+        },
+        {
+          "prompt": "clear glass bottle",
+          "score": 0.848,
+          "gate": "JUDGE",
+          "bbox": [
+            37,
+            61,
+            223,
+            164
+          ],
+          "area": 16131,
+          "mask_colours": {
+            "green": 0.0055793193230425885,
+            "red": 0.007811047052259624
+          },
+          "judge": {
+            "answer": "yes",
+            "p_yes": 0.9405,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted": true,
+          "timings": {
+            "encode_s": 0.08,
+            "prompt_s": 0.46,
+            "judge_s": 0.24,
+            "total_s": 0.82
+          }
+        }
+      ],
+      "overlay": "overlays/0826_ep096_accept.png"
+    },
+    {
+      "session": "0826",
+      "episode": 98,
+      "frame": 488,
+      "accepted": true,
+      "chosen_prompt": "transparent glass bottle",
+      "score": 0.844,
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.9995,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "mask_colours": {
+        "green": 0.0,
+        "red": 0.020251439895955906
+      },
+      "bbox": [
+        38,
+        59,
+        222,
+        161
+      ],
+      "attempts": [
+        {
+          "prompt": "transparent glass bottle",
+          "score": 0.844,
+          "gate": "JUDGE",
+          "bbox": [
+            38,
+            59,
+            222,
+            161
+          ],
+          "area": 16147,
+          "mask_colours": {
+            "green": 0.0,
+            "red": 0.020251439895955906
+          },
+          "judge": {
+            "answer": "yes",
+            "p_yes": 0.9995,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted": true,
+          "timings": {
+            "encode_s": 0.07,
+            "prompt_s": 0.46,
+            "judge_s": 0.38,
+            "total_s": 0.94
+          }
+        }
+      ],
+      "overlay": "overlays/0826_ep098_accept.png"
+    },
+    {
+      "session": "0826",
+      "episode": 100,
+      "frame": 531,
+      "accepted": true,
+      "chosen_prompt": "transparent glass bottle",
+      "score": 0.879,
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.9998,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "mask_colours": {
+        "green": 0.0,
+        "red": 0.025970076633013015
+      },
+      "bbox": [
+        38,
+        60,
+        223,
+        164
+      ],
+      "attempts": [
+        {
+          "prompt": "transparent glass bottle",
+          "score": 0.879,
+          "gate": "JUDGE",
+          "bbox": [
+            38,
+            60,
+            223,
+            164
+          ],
+          "area": 16442,
+          "mask_colours": {
+            "green": 0.0,
+            "red": 0.025970076633013015
+          },
+          "judge": {
+            "answer": "yes",
+            "p_yes": 0.9998,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted": true,
+          "timings": {
+            "encode_s": 0.06,
+            "prompt_s": 0.49,
+            "judge_s": 0.38,
+            "total_s": 0.97
+          }
+        }
+      ],
+      "overlay": "overlays/0826_ep100_accept.png"
+    },
+    {
+      "session": "0826",
+      "episode": 101,
+      "frame": 513,
+      "accepted": true,
+      "chosen_prompt": "transparent glass bottle",
+      "score": 0.84,
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.9997,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "mask_colours": {
+        "green": 0.0,
+        "red": 0.01847408829174664
+      },
+      "bbox": [
+        38,
+        61,
+        223,
+        165
+      ],
+      "attempts": [
+        {
+          "prompt": "transparent glass bottle",
+          "score": 0.84,
+          "gate": "JUDGE",
+          "bbox": [
+            38,
+            61,
+            223,
+            165
+          ],
+          "area": 16672,
+          "mask_colours": {
+            "green": 0.0,
+            "red": 0.01847408829174664
+          },
+          "judge": {
+            "answer": "yes",
+            "p_yes": 0.9997,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted": true,
+          "timings": {
+            "encode_s": 0.06,
+            "prompt_s": 0.47,
+            "judge_s": 0.38,
+            "total_s": 0.95
+          }
+        }
+      ],
+      "overlay": "overlays/0826_ep101_accept.png"
+    },
+    {
+      "session": "0826",
+      "episode": 103,
+      "frame": 588,
+      "accepted": true,
+      "chosen_prompt": "transparent glass bottle",
+      "score": 0.719,
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.9874,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "mask_colours": {
+        "green": 0.0,
+        "red": 0.024826829435566834
+      },
+      "bbox": [
+        38,
+        60,
+        223,
+        161
+      ],
+      "attempts": [
+        {
+          "prompt": "transparent glass bottle",
+          "score": 0.719,
+          "gate": "JUDGE",
+          "bbox": [
+            38,
+            60,
+            223,
+            161
+          ],
+          "area": 14581,
+          "mask_colours": {
+            "green": 0.0,
+            "red": 0.024826829435566834
+          },
+          "judge": {
+            "answer": "yes",
+            "p_yes": 0.9874,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted": true,
+          "timings": {
+            "encode_s": 0.06,
+            "prompt_s": 0.48,
+            "judge_s": 0.41,
+            "total_s": 0.99
+          }
+        }
+      ],
+      "overlay": "overlays/0826_ep103_accept.png"
+    },
+    {
+      "session": "0826",
+      "episode": 105,
+      "frame": 558,
+      "accepted": true,
+      "chosen_prompt": "transparent glass bottle",
+      "score": 0.867,
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.9955,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "mask_colours": {
+        "green": 0.0,
+        "red": 0.008450704225352112
+      },
+      "bbox": [
+        38,
+        62,
+        223,
+        163
+      ],
+      "attempts": [
+        {
+          "prompt": "transparent glass bottle",
+          "score": 0.867,
+          "gate": "JUDGE",
+          "bbox": [
+            38,
+            62,
+            223,
+            163
+          ],
+          "area": 15265,
+          "mask_colours": {
+            "green": 0.0,
+            "red": 0.008450704225352112
+          },
+          "judge": {
+            "answer": "yes",
+            "p_yes": 0.9955,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted": true,
+          "timings": {
+            "encode_s": 0.07,
+            "prompt_s": 0.45,
+            "judge_s": 0.41,
+            "total_s": 0.96
+          }
+        }
+      ],
+      "overlay": "overlays/0826_ep105_accept.png"
+    },
+    {
+      "session": "0826",
+      "episode": 106,
+      "frame": 625,
+      "accepted": true,
+      "chosen_prompt": "transparent glass bottle",
+      "score": 0.887,
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.9971,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "mask_colours": {
+        "green": 0.0,
+        "red": 0.02465110212599452
+      },
+      "bbox": [
+        37,
+        61,
+        223,
+        165
+      ],
+      "attempts": [
+        {
+          "prompt": "transparent glass bottle",
+          "score": 0.887,
+          "gate": "JUDGE",
+          "bbox": [
+            37,
+            61,
+            223,
+            165
+          ],
+          "area": 15334,
+          "mask_colours": {
+            "green": 0.0,
+            "red": 0.02465110212599452
+          },
+          "judge": {
+            "answer": "yes",
+            "p_yes": 0.9971,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted": true,
+          "timings": {
+            "encode_s": 0.07,
+            "prompt_s": 0.47,
+            "judge_s": 0.41,
+            "total_s": 0.98
+          }
+        }
+      ],
+      "overlay": "overlays/0826_ep106_accept.png"
+    },
+    {
+      "session": "0826",
+      "episode": 108,
+      "frame": 611,
+      "accepted": false,
+      "chosen_prompt": "transparent glass bottle",
+      "score": 0.82,
+      "judge": {
+        "answer": "no",
+        "p_yes": 0.0002,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "mask_colours": {
+        "green": 0.0,
+        "red": 0.03471012689723812
+      },
+      "bbox": [
+        38,
+        60,
+        223,
+        164
+      ],
+      "attempts": [
+        {
+          "prompt": "transparent glass bottle",
+          "score": 0.82,
+          "gate": "JUDGE",
+          "bbox": [
+            38,
+            60,
+            223,
+            164
+          ],
+          "area": 16076,
+          "mask_colours": {
+            "green": 0.0,
+            "red": 0.03471012689723812
+          },
+          "judge": {
+            "answer": "no",
+            "p_yes": 0.0002,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted": false,
+          "timings": {
+            "encode_s": 0.07,
+            "prompt_s": 0.47,
+            "judge_s": 0.42,
+            "total_s": 1.0
+          }
+        },
+        {
+          "prompt": "clear glass bottle",
+          "score": 0.832,
+          "gate": "JUDGE",
+          "bbox": [
+            38,
+            60,
+            223,
+            164
+          ],
+          "area": 16067,
+          "mask_colours": {
+            "green": 0.0,
+            "red": 0.03472956992593515
+          },
+          "judge": {
+            "answer": "no",
+            "p_yes": 0.0003,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted": false,
+          "timings": {
+            "encode_s": 0.08,
+            "prompt_s": 0.46,
+            "judge_s": 0.2,
+            "total_s": 0.78
+          }
+        }
+      ],
+      "overlay": "overlays/0826_ep108_reject.png"
+    },
+    {
+      "session": "0826",
+      "episode": 110,
+      "frame": 597,
+      "accepted": true,
+      "chosen_prompt": "transparent glass bottle",
+      "score": 0.879,
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.9178,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "mask_colours": {
+        "green": 0.0352882703777336,
+        "red": 0.0009940357852882703
+      },
+      "bbox": [
+        38,
+        60,
+        223,
+        162
+      ],
+      "attempts": [
+        {
+          "prompt": "transparent glass bottle",
+          "score": 0.879,
+          "gate": "JUDGE",
+          "bbox": [
+            38,
+            60,
+            223,
+            162
+          ],
+          "area": 16096,
+          "mask_colours": {
+            "green": 0.0352882703777336,
+            "red": 0.0009940357852882703
+          },
+          "judge": {
+            "answer": "yes",
+            "p_yes": 0.9178,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted": true,
+          "timings": {
+            "encode_s": 0.06,
+            "prompt_s": 0.48,
+            "judge_s": 0.4,
+            "total_s": 0.99
+          }
+        }
+      ],
+      "overlay": "overlays/0826_ep110_accept.png"
+    },
+    {
+      "session": "0826",
+      "episode": 111,
+      "frame": 474,
+      "accepted": true,
+      "chosen_prompt": "transparent glass bottle",
+      "score": 0.789,
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.9998,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "mask_colours": {
+        "green": 0.0014412053717654766,
+        "red": 0.0012446773665247299
+      },
+      "bbox": [
+        37,
+        63,
+        223,
+        162
+      ],
+      "attempts": [
+        {
+          "prompt": "transparent glass bottle",
+          "score": 0.789,
+          "gate": "JUDGE",
+          "bbox": [
+            37,
+            63,
+            223,
+            162
+          ],
+          "area": 15265,
+          "mask_colours": {
+            "green": 0.0014412053717654766,
+            "red": 0.0012446773665247299
+          },
+          "judge": {
+            "answer": "yes",
+            "p_yes": 0.9998,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted": true,
+          "timings": {
+            "encode_s": 0.08,
+            "prompt_s": 0.44,
+            "judge_s": 0.4,
+            "total_s": 0.95
+          }
+        }
+      ],
+      "overlay": "overlays/0826_ep111_accept.png"
+    },
+    {
+      "session": "0826",
+      "episode": 113,
+      "frame": 454,
+      "accepted": true,
+      "chosen_prompt": "transparent glass bottle",
+      "score": 0.895,
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.9994,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "mask_colours": {
+        "green": 0.0,
+        "red": 0.020540083368573672
+      },
+      "bbox": [
+        37,
+        58,
+        223,
+        165
+      ],
+      "attempts": [
+        {
+          "prompt": "transparent glass bottle",
+          "score": 0.895,
+          "gate": "JUDGE",
+          "bbox": [
+            37,
+            58,
+            223,
+            165
+          ],
+          "area": 16553,
+          "mask_colours": {
+            "green": 0.0,
+            "red": 0.020540083368573672
+          },
+          "judge": {
+            "answer": "yes",
+            "p_yes": 0.9994,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted": true,
+          "timings": {
+            "encode_s": 0.08,
+            "prompt_s": 0.46,
+            "judge_s": 0.42,
+            "total_s": 0.99
+          }
+        }
+      ],
+      "overlay": "overlays/0826_ep113_accept.png"
+    },
+    {
+      "session": "0826",
+      "episode": 115,
+      "frame": 563,
+      "accepted": true,
+      "chosen_prompt": "transparent glass bottle",
+      "score": 0.785,
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.9978,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "mask_colours": {
+        "green": 0.004682622268470343,
+        "red": 0.033521629255240076
+      },
+      "bbox": [
+        47,
+        61,
+        223,
+        162
+      ],
+      "attempts": [
+        {
+          "prompt": "transparent glass bottle",
+          "score": 0.785,
+          "gate": "JUDGE",
+          "bbox": [
+            47,
+            61,
+            223,
+            162
+          ],
+          "area": 13454,
+          "mask_colours": {
+            "green": 0.004682622268470343,
+            "red": 0.033521629255240076
+          },
+          "judge": {
+            "answer": "yes",
+            "p_yes": 0.9978,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted": true,
+          "timings": {
+            "encode_s": 0.07,
+            "prompt_s": 0.46,
+            "judge_s": 0.39,
+            "total_s": 0.96
+          }
+        }
+      ],
+      "overlay": "overlays/0826_ep115_accept.png"
+    },
+    {
+      "session": "0826",
+      "episode": 116,
+      "frame": 480,
+      "accepted": false,
+      "chosen_prompt": "transparent glass bottle",
+      "score": 0.535,
+      "judge": null,
+      "mask_colours": {
+        "green": 0.0,
+        "red": 0.013186969848171644
+      },
+      "bbox": [
+        52,
+        58,
+        223,
+        164
+      ],
+      "attempts": [
+        {
+          "prompt": "transparent glass bottle",
+          "score": 0.535,
+          "gate": "SKIP",
+          "bbox": [
+            52,
+            58,
+            223,
+            164
+          ],
+          "area": 14029,
+          "mask_colours": {
+            "green": 0.0,
+            "red": 0.013186969848171644
+          },
+          "judge": null,
+          "accepted": false,
+          "timings": {
+            "encode_s": 0.06,
+            "prompt_s": 0.46
+          }
+        },
+        {
+          "prompt": "clear glass bottle",
+          "score": 0.59,
+          "gate": "SKIP",
+          "bbox": [
+            45,
+            58,
+            223,
+            164
+          ],
+          "area": 14415,
+          "mask_colours": {
+            "green": 0.0,
+            "red": 0.014568158168574402
+          },
+          "judge": null,
+          "accepted": false,
+          "timings": {
+            "encode_s": 0.07,
+            "prompt_s": 0.48
+          }
+        }
+      ],
+      "overlay": "overlays/0826_ep116_reject.png"
+    },
+    {
+      "session": "0826",
+      "episode": 118,
+      "frame": 433,
+      "accepted": false,
+      "chosen_prompt": "transparent glass bottle",
+      "score": 0.633,
+      "judge": null,
+      "mask_colours": {
+        "green": 0.0,
+        "red": 0.020624546114742192
+      },
+      "bbox": [
+        38,
+        62,
+        223,
+        160
+      ],
+      "attempts": [
+        {
+          "prompt": "transparent glass bottle",
+          "score": 0.633,
+          "gate": "SKIP",
+          "bbox": [
+            38,
+            62,
+            223,
+            160
+          ],
+          "area": 13770,
+          "mask_colours": {
+            "green": 0.0,
+            "red": 0.020624546114742192
+          },
+          "judge": null,
+          "accepted": false,
+          "timings": {
+            "encode_s": 0.07,
+            "prompt_s": 0.48
+          }
+        },
+        {
+          "prompt": "clear glass bottle",
+          "score": 0.625,
+          "gate": "SKIP",
+          "bbox": [
+            38,
+            62,
+            223,
+            160
+          ],
+          "area": 14001,
+          "mask_colours": {
+            "green": 0.0,
+            "red": 0.0206413827583744
+          },
+          "judge": null,
+          "accepted": false,
+          "timings": {
+            "encode_s": 0.07,
+            "prompt_s": 0.48
+          }
+        }
+      ],
+      "overlay": "overlays/0826_ep118_reject.png"
+    },
+    {
+      "session": "0826",
+      "episode": 120,
+      "frame": 477,
+      "accepted": true,
+      "chosen_prompt": "transparent glass bottle",
+      "score": 0.75,
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.9976,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "mask_colours": {
+        "green": 0.005759772197773751,
+        "red": 0.030740357235309344
+      },
+      "bbox": [
+        37,
+        60,
+        222,
+        164
+      ],
+      "attempts": [
+        {
+          "prompt": "transparent glass bottle",
+          "score": 0.75,
+          "gate": "JUDGE",
+          "bbox": [
+            37,
+            60,
+            222,
+            164
+          ],
+          "area": 15452,
+          "mask_colours": {
+            "green": 0.005759772197773751,
+            "red": 0.030740357235309344
+          },
+          "judge": {
+            "answer": "yes",
+            "p_yes": 0.9976,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted": true,
+          "timings": {
+            "encode_s": 0.08,
+            "prompt_s": 0.47,
+            "judge_s": 0.41,
+            "total_s": 1.0
+          }
+        }
+      ],
+      "overlay": "overlays/0826_ep120_accept.png"
+    },
+    {
+      "session": "0826",
+      "episode": 122,
+      "frame": 493,
+      "accepted": true,
+      "chosen_prompt": "transparent glass bottle",
+      "score": 0.871,
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.9956,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "mask_colours": {
+        "green": 0.0,
+        "red": 0.01791258657750179
+      },
+      "bbox": [
+        37,
+        61,
+        221,
+        163
+      ],
+      "attempts": [
+        {
+          "prompt": "transparent glass bottle",
+          "score": 0.871,
+          "gate": "JUDGE",
+          "bbox": [
+            37,
+            61,
+            221,
+            163
+          ],
+          "area": 16748,
+          "mask_colours": {
+            "green": 0.0,
+            "red": 0.01791258657750179
+          },
+          "judge": {
+            "answer": "yes",
+            "p_yes": 0.9956,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted": true,
+          "timings": {
+            "encode_s": 0.07,
+            "prompt_s": 0.47,
+            "judge_s": 0.41,
+            "total_s": 0.99
+          }
+        }
+      ],
+      "overlay": "overlays/0826_ep122_accept.png"
+    },
+    {
+      "session": "0826",
+      "episode": 123,
+      "frame": 484,
+      "accepted": true,
+      "chosen_prompt": "transparent glass bottle",
+      "score": 0.809,
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.9914,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "mask_colours": {
+        "green": 0.0,
+        "red": 0.005466614603670442
+      },
+      "bbox": [
+        39,
+        60,
+        223,
+        162
+      ],
+      "attempts": [
+        {
+          "prompt": "transparent glass bottle",
+          "score": 0.809,
+          "gate": "JUDGE",
+          "bbox": [
+            39,
+            60,
+            223,
+            162
+          ],
+          "area": 15366,
+          "mask_colours": {
+            "green": 0.0,
+            "red": 0.005466614603670442
+          },
+          "judge": {
+            "answer": "yes",
+            "p_yes": 0.9914,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted": true,
+          "timings": {
+            "encode_s": 0.08,
+            "prompt_s": 0.47,
+            "judge_s": 0.41,
+            "total_s": 1.01
+          }
+        }
+      ],
+      "overlay": "overlays/0826_ep123_accept.png"
+    },
+    {
+      "session": "0826",
+      "episode": 125,
+      "frame": 530,
+      "accepted": true,
+      "chosen_prompt": "transparent glass bottle",
+      "score": 0.844,
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.9668,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "mask_colours": {
+        "green": 0.0,
+        "red": 0.026554856743535988
+      },
+      "bbox": [
+        38,
+        63,
+        223,
+        163
+      ],
+      "attempts": [
+        {
+          "prompt": "transparent glass bottle",
+          "score": 0.844,
+          "gate": "JUDGE",
+          "bbox": [
+            38,
+            63,
+            223,
+            163
+          ],
+          "area": 15741,
+          "mask_colours": {
+            "green": 0.0,
+            "red": 0.026554856743535988
+          },
+          "judge": {
+            "answer": "yes",
+            "p_yes": 0.9668,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted": true,
+          "timings": {
+            "encode_s": 0.07,
+            "prompt_s": 0.47,
+            "judge_s": 0.41,
+            "total_s": 1.0
+          }
+        }
+      ],
+      "overlay": "overlays/0826_ep125_accept.png"
+    },
+    {
+      "session": "0826",
+      "episode": 127,
+      "frame": 467,
+      "accepted": false,
+      "chosen_prompt": "transparent glass bottle",
+      "score": 0.66,
+      "judge": null,
+      "mask_colours": {
+        "green": 0.0029772710769007333,
+        "red": 0.0059545421538014665
+      },
+      "bbox": [
+        38,
+        60,
+        223,
+        163
+      ],
+      "attempts": [
+        {
+          "prompt": "transparent glass bottle",
+          "score": 0.66,
+          "gate": "SKIP",
+          "bbox": [
+            38,
+            60,
+            223,
+            163
+          ],
+          "area": 13771,
+          "mask_colours": {
+            "green": 0.0029772710769007333,
+            "red": 0.0059545421538014665
+          },
+          "judge": null,
+          "accepted": false,
+          "timings": {
+            "encode_s": 0.07,
+            "prompt_s": 0.48
+          }
+        },
+        {
+          "prompt": "clear glass bottle",
+          "score": 0.668,
+          "gate": "SKIP",
+          "bbox": [
+            38,
+            60,
+            223,
+            163
+          ],
+          "area": 15004,
+          "mask_colours": {
+            "green": 0.002799253532391362,
+            "red": 0.00786456944814716
+          },
+          "judge": null,
+          "accepted": false,
+          "timings": {
+            "encode_s": 0.08,
+            "prompt_s": 0.43
+          }
+        }
+      ],
+      "overlay": "overlays/0826_ep127_reject.png"
+    },
+    {
+      "session": "0826",
+      "episode": 128,
+      "frame": 456,
+      "accepted": false,
+      "chosen_prompt": "transparent glass bottle",
+      "score": 0.594,
+      "judge": null,
+      "mask_colours": {
+        "green": 0.0,
+        "red": 0.0038432695913010874
+      },
+      "bbox": [
+        89,
+        60,
+        223,
+        161
+      ],
+      "attempts": [
+        {
+          "prompt": "transparent glass bottle",
+          "score": 0.594,
+          "gate": "SKIP",
+          "bbox": [
+            89,
+            60,
+            223,
+            161
+          ],
+          "area": 10668,
+          "mask_colours": {
+            "green": 0.0,
+            "red": 0.0038432695913010874
+          },
+          "judge": null,
+          "accepted": false,
+          "timings": {
+            "encode_s": 0.06,
+            "prompt_s": 0.48
+          }
+        },
+        {
+          "prompt": "clear glass bottle",
+          "score": 0.586,
+          "gate": "SKIP",
+          "bbox": [
+            89,
+            60,
+            223,
+            161
+          ],
+          "area": 10588,
+          "mask_colours": {
+            "green": 0.0,
+            "red": 0.0035889686437476386
+          },
+          "judge": null,
+          "accepted": false,
+          "timings": {
+            "encode_s": 0.08,
+            "prompt_s": 0.46
+          }
+        }
+      ],
+      "overlay": "overlays/0826_ep128_reject.png"
+    },
+    {
+      "session": "0826",
+      "episode": 130,
+      "frame": 426,
+      "accepted": true,
+      "chosen_prompt": "transparent glass bottle",
+      "score": 0.867,
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.9962,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "mask_colours": {
+        "green": 0.004270015698587127,
+        "red": 0.016452119309262166
+      },
+      "bbox": [
+        38,
+        60,
+        223,
+        162
+      ],
+      "attempts": [
+        {
+          "prompt": "transparent glass bottle",
+          "score": 0.867,
+          "gate": "JUDGE",
+          "bbox": [
+            38,
+            60,
+            223,
+            162
+          ],
+          "area": 15925,
+          "mask_colours": {
+            "green": 0.004270015698587127,
+            "red": 0.016452119309262166
+          },
+          "judge": {
+            "answer": "yes",
+            "p_yes": 0.9962,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted": true,
+          "timings": {
+            "encode_s": 0.06,
+            "prompt_s": 0.48,
+            "judge_s": 0.4,
+            "total_s": 0.99
+          }
+        }
+      ],
+      "overlay": "overlays/0826_ep130_accept.png"
+    },
+    {
+      "session": "0902",
+      "episode": 0,
+      "frame": 494,
+      "accepted": false,
+      "chosen_prompt": "transparent glass bottle",
+      "score": 0.703,
+      "judge": {
+        "answer": "no",
+        "p_yes": 0.3716,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "mask_colours": {
+        "green": 0.0,
+        "red": 0.0
+      },
+      "bbox": [
+        85,
+        0,
+        160,
+        222
+      ],
+      "attempts": [
+        {
+          "prompt": "transparent glass bottle",
+          "score": 0.703,
+          "gate": "JUDGE",
+          "bbox": [
+            85,
+            0,
+            160,
+            222
+          ],
+          "area": 14400,
+          "mask_colours": {
+            "green": 0.0,
+            "red": 0.0
+          },
+          "judge": {
+            "answer": "no",
+            "p_yes": 0.3716,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted": false,
+          "timings": {
+            "encode_s": 0.07,
+            "prompt_s": 0.48,
+            "judge_s": 0.41,
+            "total_s": 1.0
+          }
+        },
+        {
+          "prompt": "clear glass bottle",
+          "score": 0.652,
+          "gate": "SKIP",
+          "bbox": [
+            60,
+            68,
+            80,
+            168
+          ],
+          "area": 1680,
+          "mask_colours": {
+            "green": 0.5136904761904761,
+            "red": 0.0
+          },
+          "judge": null,
+          "accepted": false,
+          "timings": {
+            "encode_s": 0.08,
+            "prompt_s": 0.45
+          }
+        }
+      ],
+      "overlay": "overlays/0902_ep000_reject.png"
+    },
+    {
+      "session": "0902",
+      "episode": 20,
+      "frame": 488,
+      "accepted": true,
+      "chosen_prompt": "clear glass bottle",
+      "score": 0.879,
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.9591,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "mask_colours": {
+        "green": 0.0,
+        "red": 0.021292723263506064
+      },
+      "bbox": [
+        83,
+        0,
+        161,
+        222
+      ],
+      "attempts": [
+        {
+          "prompt": "transparent glass bottle",
+          "score": 0.887,
+          "gate": "JUDGE",
+          "bbox": [
+            83,
+            0,
+            161,
+            222
+          ],
+          "area": 14762,
+          "mask_colours": {
+            "green": 0.0,
+            "red": 0.02093212301856117
+          },
+          "judge": {
+            "answer": "no",
+            "p_yes": 0.187,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted": false,
+          "timings": {
+            "encode_s": 0.07,
+            "prompt_s": 0.48,
+            "judge_s": 0.39,
+            "total_s": 0.98
+          }
+        },
+        {
+          "prompt": "clear glass bottle",
+          "score": 0.879,
+          "gate": "JUDGE",
+          "bbox": [
+            83,
+            0,
+            161,
+            222
+          ],
+          "area": 14512,
+          "mask_colours": {
+            "green": 0.0,
+            "red": 0.021292723263506064
+          },
+          "judge": {
+            "answer": "yes",
+            "p_yes": 0.9591,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted": true,
+          "timings": {
+            "encode_s": 0.06,
+            "prompt_s": 0.46,
+            "judge_s": 0.23,
+            "total_s": 0.79
+          }
+        }
+      ],
+      "overlay": "overlays/0902_ep020_accept.png"
+    },
+    {
+      "session": "0902",
+      "episode": 40,
+      "frame": 580,
+      "accepted": true,
+      "chosen_prompt": "transparent glass bottle",
+      "score": 0.902,
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.9367,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "mask_colours": {
+        "green": 0.008081471747700394,
+        "red": 0.01202365308804205
+      },
+      "bbox": [
+        84,
+        0,
+        165,
+        222
+      ],
+      "attempts": [
+        {
+          "prompt": "transparent glass bottle",
+          "score": 0.902,
+          "gate": "JUDGE",
+          "bbox": [
+            84,
+            0,
+            165,
+            222
+          ],
+          "area": 15220,
+          "mask_colours": {
+            "green": 0.008081471747700394,
+            "red": 0.01202365308804205
+          },
+          "judge": {
+            "answer": "yes",
+            "p_yes": 0.9367,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted": true,
+          "timings": {
+            "encode_s": 0.07,
+            "prompt_s": 0.47,
+            "judge_s": 0.38,
+            "total_s": 0.95
+          }
+        }
+      ],
+      "overlay": "overlays/0902_ep040_accept.png"
+    },
+    {
+      "session": "0902",
+      "episode": 55,
+      "frame": 568,
+      "accepted": true,
+      "chosen_prompt": "transparent glass bottle",
+      "score": 0.887,
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.9503,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "mask_colours": {
+        "green": 0.00021810250817884405,
+        "red": 0.00806979280261723
+      },
+      "bbox": [
+        83,
+        0,
+        162,
+        223
+      ],
+      "attempts": [
+        {
+          "prompt": "transparent glass bottle",
+          "score": 0.887,
+          "gate": "JUDGE",
+          "bbox": [
+            83,
+            0,
+            162,
+            223
+          ],
+          "area": 13755,
+          "mask_colours": {
+            "green": 0.00021810250817884405,
+            "red": 0.00806979280261723
+          },
+          "judge": {
+            "answer": "yes",
+            "p_yes": 0.9503,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted": true,
+          "timings": {
+            "encode_s": 0.07,
+            "prompt_s": 0.48,
+            "judge_s": 0.38,
+            "total_s": 0.96
+          }
+        }
+      ],
+      "overlay": "overlays/0902_ep055_accept.png"
+    },
+    {
+      "session": "0902",
+      "episode": 59,
+      "frame": 643,
+      "accepted": false,
+      "chosen_prompt": "transparent glass bottle",
+      "score": 0.906,
+      "judge": {
+        "answer": "no",
+        "p_yes": 0.3718,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "mask_colours": {
+        "green": 0.0180374292046294,
+        "red": 0.011511942871213987
+      },
+      "bbox": [
+        82,
+        0,
+        164,
+        223
+      ],
+      "attempts": [
+        {
+          "prompt": "transparent glass bottle",
+          "score": 0.906,
+          "gate": "JUDGE",
+          "bbox": [
+            82,
+            0,
+            164,
+            223
+          ],
+          "area": 16244,
+          "mask_colours": {
+            "green": 0.0180374292046294,
+            "red": 0.011511942871213987
+          },
+          "judge": {
+            "answer": "no",
+            "p_yes": 0.3718,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted": false,
+          "timings": {
+            "encode_s": 0.06,
+            "prompt_s": 0.46,
+            "judge_s": 0.36,
+            "total_s": 0.91
+          }
+        },
+        {
+          "prompt": "clear glass bottle",
+          "score": 0.887,
+          "gate": "JUDGE",
+          "bbox": [
+            82,
+            0,
+            164,
+            223
+          ],
+          "area": 16187,
+          "mask_colours": {
+            "green": 0.01810094520294063,
+            "red": 0.011490702415518627
+          },
+          "judge": {
+            "answer": "yes",
+            "p_yes": 0.6627,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted": false,
+          "timings": {
+            "encode_s": 0.08,
+            "prompt_s": 0.47,
+            "judge_s": 0.2,
+            "total_s": 0.79
+          }
+        }
+      ],
+      "overlay": "overlays/0902_ep059_reject.png"
+    },
+    {
+      "session": "0902",
+      "episode": 69,
+      "frame": 482,
+      "accepted": true,
+      "chosen_prompt": "clear glass bottle",
+      "score": 0.801,
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.9907,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "mask_colours": {
+        "green": 0.000585899355510709,
+        "red": 0.012303886465724887
+      },
+      "bbox": [
+        83,
+        0,
+        162,
+        223
+      ],
+      "attempts": [
+        {
+          "prompt": "transparent glass bottle",
+          "score": 0.875,
+          "gate": "JUDGE",
+          "bbox": [
+            83,
+            0,
+            162,
+            223
+          ],
+          "area": 15466,
+          "mask_colours": {
+            "green": 0.001939738781844045,
+            "red": 0.012220354325617484
+          },
+          "judge": {
+            "answer": "yes",
+            "p_yes": 0.6494,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted": false,
+          "timings": {
+            "encode_s": 0.07,
+            "prompt_s": 0.48,
+            "judge_s": 0.38,
+            "total_s": 0.96
+          }
+        },
+        {
+          "prompt": "clear glass bottle",
+          "score": 0.801,
+          "gate": "JUDGE",
+          "bbox": [
+            83,
+            0,
+            162,
+            223
+          ],
+          "area": 15361,
+          "mask_colours": {
+            "green": 0.000585899355510709,
+            "red": 0.012303886465724887
+          },
+          "judge": {
+            "answer": "yes",
+            "p_yes": 0.9907,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted": true,
+          "timings": {
+            "encode_s": 0.07,
+            "prompt_s": 0.48,
+            "judge_s": 0.21,
+            "total_s": 0.79
+          }
+        }
+      ],
+      "overlay": "overlays/0902_ep069_accept.png"
+    },
+    {
+      "session": "0902",
+      "episode": 79,
+      "frame": 521,
+      "accepted": true,
+      "chosen_prompt": "transparent glass bottle",
+      "score": 0.848,
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.991,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "mask_colours": {
+        "green": 0.01766575504471875,
+        "red": 0.0
+      },
+      "bbox": [
+        83,
+        0,
+        161,
+        220
+      ],
+      "attempts": [
+        {
+          "prompt": "transparent glass bottle",
+          "score": 0.848,
+          "gate": "JUDGE",
+          "bbox": [
+            83,
+            0,
+            161,
+            220
+          ],
+          "area": 13529,
+          "mask_colours": {
+            "green": 0.01766575504471875,
+            "red": 0.0
+          },
+          "judge": {
+            "answer": "yes",
+            "p_yes": 0.991,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted": true,
+          "timings": {
+            "encode_s": 0.07,
+            "prompt_s": 0.48,
+            "judge_s": 0.38,
+            "total_s": 0.96
+          }
+        }
+      ],
+      "overlay": "overlays/0902_ep079_accept.png"
+    },
+    {
+      "session": "0902",
+      "episode": 103,
+      "frame": 466,
+      "accepted": true,
+      "chosen_prompt": "transparent glass bottle",
+      "score": 0.887,
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.9986,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "mask_colours": {
+        "green": 0.002187253174554955,
+        "red": 0.007837657208821921
+      },
+      "bbox": [
+        83,
+        0,
+        163,
+        222
+      ],
+      "attempts": [
+        {
+          "prompt": "transparent glass bottle",
+          "score": 0.887,
+          "gate": "JUDGE",
+          "bbox": [
+            83,
+            0,
+            163,
+            222
+          ],
+          "area": 16459,
+          "mask_colours": {
+            "green": 0.002187253174554955,
+            "red": 0.007837657208821921
+          },
+          "judge": {
+            "answer": "yes",
+            "p_yes": 0.9986,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted": true,
+          "timings": {
+            "encode_s": 0.07,
+            "prompt_s": 0.48,
+            "judge_s": 0.38,
+            "total_s": 0.97
+          }
+        }
+      ],
+      "overlay": "overlays/0902_ep103_accept.png"
+    },
+    {
+      "session": "0902",
+      "episode": 119,
+      "frame": 476,
+      "accepted": true,
+      "chosen_prompt": "transparent glass bottle",
+      "score": 0.938,
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.9985,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "mask_colours": {
+        "green": 0.012877530700298706,
+        "red": 0.0011284434118818453
+      },
+      "bbox": [
+        85,
+        0,
+        163,
+        223
+      ],
+      "attempts": [
+        {
+          "prompt": "transparent glass bottle",
+          "score": 0.938,
+          "gate": "JUDGE",
+          "bbox": [
+            85,
+            0,
+            163,
+            223
+          ],
+          "area": 15065,
+          "mask_colours": {
+            "green": 0.012877530700298706,
+            "red": 0.0011284434118818453
+          },
+          "judge": {
+            "answer": "yes",
+            "p_yes": 0.9985,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted": true,
+          "timings": {
+            "encode_s": 0.07,
+            "prompt_s": 0.48,
+            "judge_s": 0.38,
+            "total_s": 0.97
+          }
+        }
+      ],
+      "overlay": "overlays/0902_ep119_accept.png"
+    },
+    {
+      "session": "0902",
+      "episode": 128,
+      "frame": 459,
+      "accepted": true,
+      "chosen_prompt": "transparent glass bottle",
+      "score": 0.902,
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.9997,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "mask_colours": {
+        "green": 0.0,
+        "red": 0.018522054611418752
+      },
+      "bbox": [
+        85,
+        0,
+        161,
+        223
+      ],
+      "attempts": [
+        {
+          "prompt": "transparent glass bottle",
+          "score": 0.902,
+          "gate": "JUDGE",
+          "bbox": [
+            85,
+            0,
+            161,
+            223
+          ],
+          "area": 15711,
+          "mask_colours": {
+            "green": 0.0,
+            "red": 0.018522054611418752
+          },
+          "judge": {
+            "answer": "yes",
+            "p_yes": 0.9997,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted": true,
+          "timings": {
+            "encode_s": 0.07,
+            "prompt_s": 0.48,
+            "judge_s": 0.41,
+            "total_s": 0.99
+          }
+        }
+      ],
+      "overlay": "overlays/0902_ep128_accept.png"
+    },
+    {
+      "session": "0902",
+      "episode": 133,
+      "frame": 513,
+      "accepted": true,
+      "chosen_prompt": "transparent glass bottle",
+      "score": 0.918,
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.9996,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "mask_colours": {
+        "green": 0.0,
+        "red": 0.006183099527956918
+      },
+      "bbox": [
+        85,
+        0,
+        161,
+        223
+      ],
+      "attempts": [
+        {
+          "prompt": "transparent glass bottle",
+          "score": 0.918,
+          "gate": "JUDGE",
+          "bbox": [
+            85,
+            0,
+            161,
+            223
+          ],
+          "area": 15041,
+          "mask_colours": {
+            "green": 0.0,
+            "red": 0.006183099527956918
+          },
+          "judge": {
+            "answer": "yes",
+            "p_yes": 0.9996,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted": true,
+          "timings": {
+            "encode_s": 0.07,
+            "prompt_s": 0.48,
+            "judge_s": 0.38,
+            "total_s": 0.96
+          }
+        }
+      ],
+      "overlay": "overlays/0902_ep133_accept.png"
+    },
+    {
+      "session": "0902",
+      "episode": 137,
+      "frame": 382,
+      "accepted": true,
+      "chosen_prompt": "transparent glass bottle",
+      "score": 0.906,
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.9995,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "mask_colours": {
+        "green": 0.005316873433966876,
+        "red": 0.008433661309050907
+      },
+      "bbox": [
+        85,
+        0,
+        163,
+        222
+      ],
+      "attempts": [
+        {
+          "prompt": "transparent glass bottle",
+          "score": 0.906,
+          "gate": "JUDGE",
+          "bbox": [
+            85,
+            0,
+            163,
+            222
+          ],
+          "area": 16363,
+          "mask_colours": {
+            "green": 0.005316873433966876,
+            "red": 0.008433661309050907
+          },
+          "judge": {
+            "answer": "yes",
+            "p_yes": 0.9995,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted": true,
+          "timings": {
+            "encode_s": 0.07,
+            "prompt_s": 0.48,
+            "judge_s": 0.38,
+            "total_s": 0.97
+          }
+        }
+      ],
+      "overlay": "overlays/0902_ep137_accept.png"
+    },
+    {
+      "session": "0902",
+      "episode": 142,
+      "frame": 434,
+      "accepted": false,
+      "chosen_prompt": "transparent glass bottle",
+      "score": 0.641,
+      "judge": null,
+      "mask_colours": {
+        "green": 6.525711302531976e-05,
+        "red": 0.030997128687026886
+      },
+      "bbox": [
+        84,
+        0,
+        165,
+        222
+      ],
+      "attempts": [
+        {
+          "prompt": "transparent glass bottle",
+          "score": 0.641,
+          "gate": "SKIP",
+          "bbox": [
+            84,
+            0,
+            165,
+            222
+          ],
+          "area": 15324,
+          "mask_colours": {
+            "green": 6.525711302531976e-05,
+            "red": 0.030997128687026886
+          },
+          "judge": null,
+          "accepted": false,
+          "timings": {
+            "encode_s": 0.06,
+            "prompt_s": 0.46
+          }
+        },
+        {
+          "prompt": "clear glass bottle",
+          "score": 0.508,
+          "gate": "SKIP",
+          "bbox": [
+            84,
+            0,
+            165,
+            222
+          ],
+          "area": 15375,
+          "mask_colours": {
+            "green": 0.0003902439024390244,
+            "red": 0.030894308943089432
+          },
+          "judge": null,
+          "accepted": false,
+          "timings": {
+            "encode_s": 0.08,
+            "prompt_s": 0.47
+          }
+        }
+      ],
+      "overlay": "overlays/0902_ep142_reject.png"
+    },
+    {
+      "session": "0902",
+      "episode": 147,
+      "frame": 434,
+      "accepted": true,
+      "chosen_prompt": "transparent glass bottle",
+      "score": 0.883,
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.9995,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "mask_colours": {
+        "green": 0.0035213481733006352,
+        "red": 0.00012576243476073698
+      },
+      "bbox": [
+        85,
+        0,
+        162,
+        223
+      ],
+      "attempts": [
+        {
+          "prompt": "transparent glass bottle",
+          "score": 0.883,
+          "gate": "JUDGE",
+          "bbox": [
+            85,
+            0,
+            162,
+            223
+          ],
+          "area": 15903,
+          "mask_colours": {
+            "green": 0.0035213481733006352,
+            "red": 0.00012576243476073698
+          },
+          "judge": {
+            "answer": "yes",
+            "p_yes": 0.9995,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted": true,
+          "timings": {
+            "encode_s": 0.07,
+            "prompt_s": 0.49,
+            "judge_s": 0.41,
+            "total_s": 1.01
+          }
+        }
+      ],
+      "overlay": "overlays/0902_ep147_accept.png"
+    },
+    {
+      "session": "0902",
+      "episode": 152,
+      "frame": 488,
+      "accepted": true,
+      "chosen_prompt": "transparent glass bottle",
+      "score": 0.938,
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.9973,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "mask_colours": {
+        "green": 0.024541974295870933,
+        "red": 0.00047853431774678697
+      },
+      "bbox": [
+        86,
+        0,
+        161,
+        223
+      ],
+      "attempts": [
+        {
+          "prompt": "transparent glass bottle",
+          "score": 0.938,
+          "gate": "JUDGE",
+          "bbox": [
+            86,
+            0,
+            161,
+            223
+          ],
+          "area": 14628,
+          "mask_colours": {
+            "green": 0.024541974295870933,
+            "red": 0.00047853431774678697
+          },
+          "judge": {
+            "answer": "yes",
+            "p_yes": 0.9973,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted": true,
+          "timings": {
+            "encode_s": 0.08,
+            "prompt_s": 0.45,
+            "judge_s": 0.39,
+            "total_s": 0.95
+          }
+        }
+      ],
+      "overlay": "overlays/0902_ep152_accept.png"
+    },
+    {
+      "session": "0902",
+      "episode": 157,
+      "frame": 432,
+      "accepted": true,
+      "chosen_prompt": "transparent glass bottle",
+      "score": 0.91,
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.9987,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "mask_colours": {
+        "green": 0.0203412512546002,
+        "red": 0.008029441284710606
+      },
+      "bbox": [
+        85,
+        0,
+        160,
+        222
+      ],
+      "attempts": [
+        {
+          "prompt": "transparent glass bottle",
+          "score": 0.91,
+          "gate": "JUDGE",
+          "bbox": [
+            85,
+            0,
+            160,
+            222
+          ],
+          "area": 14945,
+          "mask_colours": {
+            "green": 0.0203412512546002,
+            "red": 0.008029441284710606
+          },
+          "judge": {
+            "answer": "yes",
+            "p_yes": 0.9987,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted": true,
+          "timings": {
+            "encode_s": 0.07,
+            "prompt_s": 0.48,
+            "judge_s": 0.41,
+            "total_s": 1.0
+          }
+        }
+      ],
+      "overlay": "overlays/0902_ep157_accept.png"
+    },
+    {
+      "session": "0902",
+      "episode": 162,
+      "frame": 429,
+      "accepted": true,
+      "chosen_prompt": "transparent glass bottle",
+      "score": 0.914,
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.9986,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "mask_colours": {
+        "green": 0.004350781781101292,
+        "red": 0.010808973487423521
+      },
+      "bbox": [
+        85,
+        0,
+        159,
+        222
+      ],
+      "attempts": [
+        {
+          "prompt": "transparent glass bottle",
+          "score": 0.914,
+          "gate": "JUDGE",
+          "bbox": [
+            85,
+            0,
+            159,
+            222
+          ],
+          "area": 14710,
+          "mask_colours": {
+            "green": 0.004350781781101292,
+            "red": 0.010808973487423521
+          },
+          "judge": {
+            "answer": "yes",
+            "p_yes": 0.9986,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted": true,
+          "timings": {
+            "encode_s": 0.06,
+            "prompt_s": 0.45,
+            "judge_s": 0.36,
+            "total_s": 0.92
+          }
+        }
+      ],
+      "overlay": "overlays/0902_ep162_accept.png"
+    },
+    {
+      "session": "0902",
+      "episode": 167,
+      "frame": 432,
+      "accepted": true,
+      "chosen_prompt": "transparent glass bottle",
+      "score": 0.75,
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.9991,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "mask_colours": {
+        "green": 0.0,
+        "red": 6.486346241162354e-05
+      },
+      "bbox": [
+        83,
+        0,
+        162,
+        223
+      ],
+      "attempts": [
+        {
+          "prompt": "transparent glass bottle",
+          "score": 0.75,
+          "gate": "JUDGE",
+          "bbox": [
+            83,
+            0,
+            162,
+            223
+          ],
+          "area": 15417,
+          "mask_colours": {
+            "green": 0.0,
+            "red": 6.486346241162354e-05
+          },
+          "judge": {
+            "answer": "yes",
+            "p_yes": 0.9991,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted": true,
+          "timings": {
+            "encode_s": 0.07,
+            "prompt_s": 0.47,
+            "judge_s": 0.37,
+            "total_s": 0.95
+          }
+        }
+      ],
+      "overlay": "overlays/0902_ep167_accept.png"
+    },
+    {
+      "session": "0902",
+      "episode": 172,
+      "frame": 466,
+      "accepted": true,
+      "chosen_prompt": "transparent glass bottle",
+      "score": 0.914,
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.8993,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "mask_colours": {
+        "green": 0.004141826168810794,
+        "red": 0.015563225604016316
+      },
+      "bbox": [
+        84,
+        0,
+        162,
+        223
+      ],
+      "attempts": [
+        {
+          "prompt": "transparent glass bottle",
+          "score": 0.914,
+          "gate": "JUDGE",
+          "bbox": [
+            84,
+            0,
+            162,
+            223
+          ],
+          "area": 15935,
+          "mask_colours": {
+            "green": 0.004141826168810794,
+            "red": 0.015563225604016316
+          },
+          "judge": {
+            "answer": "yes",
+            "p_yes": 0.8993,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted": true,
+          "timings": {
+            "encode_s": 0.07,
+            "prompt_s": 0.48,
+            "judge_s": 0.4,
+            "total_s": 0.99
+          }
+        }
+      ],
+      "overlay": "overlays/0902_ep172_accept.png"
+    },
+    {
+      "session": "0902",
+      "episode": 176,
+      "frame": 404,
+      "accepted": true,
+      "chosen_prompt": "transparent glass bottle",
+      "score": 0.898,
+      "judge": {
+        "answer": "yes",
+        "p_yes": 1.0,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "mask_colours": {
+        "green": 0.0,
+        "red": 0.02122960746598276
+      },
+      "bbox": [
+        87,
+        0,
+        159,
+        223
+      ],
+      "attempts": [
+        {
+          "prompt": "transparent glass bottle",
+          "score": 0.898,
+          "gate": "JUDGE",
+          "bbox": [
+            87,
+            0,
+            159,
+            223
+          ],
+          "area": 14037,
+          "mask_colours": {
+            "green": 0.0,
+            "red": 0.02122960746598276
+          },
+          "judge": {
+            "answer": "yes",
+            "p_yes": 1.0,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted": true,
+          "timings": {
+            "encode_s": 0.06,
+            "prompt_s": 0.46,
+            "judge_s": 0.37,
+            "total_s": 0.93
+          }
+        }
+      ],
+      "overlay": "overlays/0902_ep176_accept.png"
+    },
+    {
+      "session": "0902",
+      "episode": 181,
+      "frame": 453,
+      "accepted": true,
+      "chosen_prompt": "transparent glass bottle",
+      "score": 0.852,
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.9991,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "mask_colours": {
+        "green": 0.0049634448990542625,
+        "red": 0.01857938158159501
+      },
+      "bbox": [
+        85,
+        0,
+        162,
+        222
+      ],
+      "attempts": [
+        {
+          "prompt": "transparent glass bottle",
+          "score": 0.852,
+          "gate": "JUDGE",
+          "bbox": [
+            85,
+            0,
+            162,
+            222
+          ],
+          "area": 14909,
+          "mask_colours": {
+            "green": 0.0049634448990542625,
+            "red": 0.01857938158159501
+          },
+          "judge": {
+            "answer": "yes",
+            "p_yes": 0.9991,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted": true,
+          "timings": {
+            "encode_s": 0.07,
+            "prompt_s": 0.48,
+            "judge_s": 0.41,
+            "total_s": 1.0
+          }
+        }
+      ],
+      "overlay": "overlays/0902_ep181_accept.png"
+    },
+    {
+      "session": "0902",
+      "episode": 186,
+      "frame": 404,
+      "accepted": true,
+      "chosen_prompt": "transparent glass bottle",
+      "score": 0.828,
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.9996,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "mask_colours": {
+        "green": 6.223549912870301e-05,
+        "red": 0.006596962907642519
+      },
+      "bbox": [
+        83,
+        0,
+        165,
+        223
+      ],
+      "attempts": [
+        {
+          "prompt": "transparent glass bottle",
+          "score": 0.828,
+          "gate": "JUDGE",
+          "bbox": [
+            83,
+            0,
+            165,
+            223
+          ],
+          "area": 16068,
+          "mask_colours": {
+            "green": 6.223549912870301e-05,
+            "red": 0.006596962907642519
+          },
+          "judge": {
+            "answer": "yes",
+            "p_yes": 0.9996,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted": true,
+          "timings": {
+            "encode_s": 0.07,
+            "prompt_s": 0.48,
+            "judge_s": 0.38,
+            "total_s": 0.98
+          }
+        }
+      ],
+      "overlay": "overlays/0902_ep186_accept.png"
+    },
+    {
+      "session": "0902",
+      "episode": 191,
+      "frame": 452,
+      "accepted": true,
+      "chosen_prompt": "transparent glass bottle",
+      "score": 0.797,
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.992,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "mask_colours": {
+        "green": 0.0,
+        "red": 0.0
+      },
+      "bbox": [
+        83,
+        0,
+        163,
+        222
+      ],
+      "attempts": [
+        {
+          "prompt": "transparent glass bottle",
+          "score": 0.797,
+          "gate": "JUDGE",
+          "bbox": [
+            83,
+            0,
+            163,
+            222
+          ],
+          "area": 13974,
+          "mask_colours": {
+            "green": 0.0,
+            "red": 0.0
+          },
+          "judge": {
+            "answer": "yes",
+            "p_yes": 0.992,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted": true,
+          "timings": {
+            "encode_s": 0.07,
+            "prompt_s": 0.48,
+            "judge_s": 0.41,
+            "total_s": 0.99
+          }
+        }
+      ],
+      "overlay": "overlays/0902_ep191_accept.png"
+    },
+    {
+      "session": "0902",
+      "episode": 196,
+      "frame": 398,
+      "accepted": false,
+      "chosen_prompt": "transparent glass bottle",
+      "score": 0,
+      "judge": null,
+      "mask_colours": {
+        "green": 0.0,
+        "red": 0.0
+      },
+      "bbox": null,
+      "attempts": [
+        {
+          "prompt": "transparent glass bottle",
+          "score": 0,
+          "gate": "NO_MASK",
+          "bbox": null,
+          "area": null,
+          "mask_colours": {
+            "green": 0.0,
+            "red": 0.0
+          },
+          "judge": null,
+          "accepted": false,
+          "timings": {
+            "encode_s": 0.06,
+            "prompt_s": 0.48
+          }
+        },
+        {
+          "prompt": "clear glass bottle",
+          "score": 0,
+          "gate": "NO_MASK",
+          "bbox": null,
+          "area": null,
+          "mask_colours": {
+            "green": 0.0,
+            "red": 0.0
+          },
+          "judge": null,
+          "accepted": false,
+          "timings": {
+            "encode_s": 0.08,
+            "prompt_s": 0.46
+          }
+        }
+      ],
+      "overlay": null
+    },
+    {
+      "session": "0902",
+      "episode": 201,
+      "frame": 412,
+      "accepted": true,
+      "chosen_prompt": "transparent glass bottle",
+      "score": 0.832,
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.9956,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "mask_colours": {
+        "green": 0.0,
+        "red": 0.012912664588766618
+      },
+      "bbox": [
+        85,
+        0,
+        163,
+        222
+      ],
+      "attempts": [
+        {
+          "prompt": "transparent glass bottle",
+          "score": 0.832,
+          "gate": "JUDGE",
+          "bbox": [
+            85,
+            0,
+            163,
+            222
+          ],
+          "area": 15721,
+          "mask_colours": {
+            "green": 0.0,
+            "red": 0.012912664588766618
+          },
+          "judge": {
+            "answer": "yes",
+            "p_yes": 0.9956,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted": true,
+          "timings": {
+            "encode_s": 0.07,
+            "prompt_s": 0.48,
+            "judge_s": 0.4,
+            "total_s": 0.99
+          }
+        }
+      ],
+      "overlay": "overlays/0902_ep201_accept.png"
+    },
+    {
+      "session": "0902",
+      "episode": 206,
+      "frame": 404,
+      "accepted": true,
+      "chosen_prompt": "transparent glass bottle",
+      "score": 0.898,
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.9999,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "mask_colours": {
+        "green": 0.00034804399276068494,
+        "red": 0.0009745231797299178
+      },
+      "bbox": [
+        85,
+        0,
+        163,
+        222
+      ],
+      "attempts": [
+        {
+          "prompt": "transparent glass bottle",
+          "score": 0.898,
+          "gate": "JUDGE",
+          "bbox": [
+            85,
+            0,
+            163,
+            222
+          ],
+          "area": 14366,
+          "mask_colours": {
+            "green": 0.00034804399276068494,
+            "red": 0.0009745231797299178
+          },
+          "judge": {
+            "answer": "yes",
+            "p_yes": 0.9999,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted": true,
+          "timings": {
+            "encode_s": 0.07,
+            "prompt_s": 0.49,
+            "judge_s": 0.37,
+            "total_s": 0.98
+          }
+        }
+      ],
+      "overlay": "overlays/0902_ep206_accept.png"
+    },
+    {
+      "session": "0902",
+      "episode": 210,
+      "frame": 411,
+      "accepted": true,
+      "chosen_prompt": "transparent glass bottle",
+      "score": 0.781,
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.9644,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "mask_colours": {
+        "green": 0.0,
+        "red": 0.0014764687788372808
+      },
+      "bbox": [
+        83,
+        0,
+        164,
+        223
+      ],
+      "attempts": [
+        {
+          "prompt": "transparent glass bottle",
+          "score": 0.781,
+          "gate": "JUDGE",
+          "bbox": [
+            83,
+            0,
+            164,
+            223
+          ],
+          "area": 16255,
+          "mask_colours": {
+            "green": 0.0,
+            "red": 0.0014764687788372808
+          },
+          "judge": {
+            "answer": "yes",
+            "p_yes": 0.9644,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted": true,
+          "timings": {
+            "encode_s": 0.06,
+            "prompt_s": 0.46,
+            "judge_s": 0.39,
+            "total_s": 0.94
+          }
+        }
+      ],
+      "overlay": "overlays/0902_ep210_accept.png"
+    },
+    {
+      "session": "0902",
+      "episode": 215,
+      "frame": 479,
+      "accepted": true,
+      "chosen_prompt": "transparent glass bottle",
+      "score": 0.926,
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.9999,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "mask_colours": {
+        "green": 0.0,
+        "red": 0.0
+      },
+      "bbox": [
+        85,
+        0,
+        161,
+        222
+      ],
+      "attempts": [
+        {
+          "prompt": "transparent glass bottle",
+          "score": 0.926,
+          "gate": "JUDGE",
+          "bbox": [
+            85,
+            0,
+            161,
+            222
+          ],
+          "area": 14197,
+          "mask_colours": {
+            "green": 0.0,
+            "red": 0.0
+          },
+          "judge": {
+            "answer": "yes",
+            "p_yes": 0.9999,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted": true,
+          "timings": {
+            "encode_s": 0.07,
+            "prompt_s": 0.48,
+            "judge_s": 0.4,
+            "total_s": 0.99
+          }
+        }
+      ],
+      "overlay": "overlays/0902_ep215_accept.png"
+    },
+    {
+      "session": "0902",
+      "episode": 220,
+      "frame": 477,
+      "accepted": true,
+      "chosen_prompt": "transparent glass bottle",
+      "score": 0.918,
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.998,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "mask_colours": {
+        "green": 0.002452720583489318,
+        "red": 0.014909959336474536
+      },
+      "bbox": [
+        84,
+        0,
+        162,
+        222
+      ],
+      "attempts": [
+        {
+          "prompt": "transparent glass bottle",
+          "score": 0.918,
+          "gate": "JUDGE",
+          "bbox": [
+            84,
+            0,
+            162,
+            222
+          ],
+          "area": 15493,
+          "mask_colours": {
+            "green": 0.002452720583489318,
+            "red": 0.014909959336474536
+          },
+          "judge": {
+            "answer": "yes",
+            "p_yes": 0.998,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted": true,
+          "timings": {
+            "encode_s": 0.06,
+            "prompt_s": 0.48,
+            "judge_s": 0.39,
+            "total_s": 0.97
+          }
+        }
+      ],
+      "overlay": "overlays/0902_ep220_accept.png"
+    },
+    {
+      "session": "0902",
+      "episode": 225,
+      "frame": 387,
+      "accepted": true,
+      "chosen_prompt": "transparent glass bottle",
+      "score": 0.887,
+      "judge": {
+        "answer": "yes",
+        "p_yes": 0.9994,
+        "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+      },
+      "mask_colours": {
+        "green": 0.0,
+        "red": 0.012442165812179566
+      },
+      "bbox": [
+        84,
+        0,
+        162,
+        223
+      ],
+      "attempts": [
+        {
+          "prompt": "transparent glass bottle",
+          "score": 0.887,
+          "gate": "JUDGE",
+          "bbox": [
+            84,
+            0,
+            162,
+            223
+          ],
+          "area": 15994,
+          "mask_colours": {
+            "green": 0.0,
+            "red": 0.012442165812179566
+          },
+          "judge": {
+            "answer": "yes",
+            "p_yes": 0.9994,
+            "query": "BE WTR transparent glass bottle with a white BE WTR label (not a green Sprite and not a red Coca-Cola bottle)"
+          },
+          "accepted": true,
+          "timings": {
+            "encode_s": 0.06,
+            "prompt_s": 0.48,
+            "judge_s": 0.39,
+            "total_s": 0.98
+          }
+        }
+      ],
+      "overlay": "overlays/0902_ep225_accept.png"
+    }
+  ]
+}

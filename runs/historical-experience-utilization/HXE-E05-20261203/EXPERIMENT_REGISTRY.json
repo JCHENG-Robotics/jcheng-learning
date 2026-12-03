@@ -1,0 +1,46 @@
+{
+  "schema": "jcheng.hxe.experiment-registry.v1",
+  "run": "HXE-E05-20261203",
+  "parent": "HXE-E04-20261203",
+  "protocol": "HXE-E05",
+  "experiments": [
+    {
+      "id": "E05-A",
+      "question": "Does a gripper-centred or tighter fixed crop beat centre70 on reverse identity without hurting forward/few-shot?",
+      "status": "done",
+      "data": "0818/0826/0902 identity caches; 6 label-free crops; reverse/forward/1-5-shot",
+      "result": {
+        "centre50_reverse": 0.9841,
+        "centre50_reverse_ci": [0.974, 0.993],
+        "centre50_forward": 0.8903,
+        "centre50_1shot": 0.9967,
+        "centre50_5shot": 0.9998,
+        "centre50_0818_bridge": 0.9549,
+        "centre70_reverse": 0.8372,
+        "centre70_forward": 0.8679,
+        "bottom70_reverse": 0.5911,
+        "top70_reverse": 0.6647
+      },
+      "artifact": "data/crop_grid.json",
+      "decision": "ADOPT centre50 as the identity crop baseline; REJECT bottom/gripper-centred fixed crops (they include fingers and cut the label)."
+    },
+    {
+      "id": "E05-B",
+      "question": "Does a task-specific detector or label-agnostic crop generalise beyond the label-centric centre50?",
+      "status": "not tested",
+      "data": "—",
+      "result": null,
+      "artifact": null,
+      "decision": "DEFER; COCO and colour-blob were rejected in E04. Needs task-specific boxes or a stronger open-vocabulary detector."
+    },
+    {
+      "id": "E05-C",
+      "question": "Does centre50 + 1-5 shot calibration survive a third 3-class session?",
+      "status": "blocked",
+      "data": "—",
+      "result": null,
+      "artifact": null,
+      "decision": "BLOCKED on a third 3-class session; 0818 is 2-class only."
+    }
+  ]
+}

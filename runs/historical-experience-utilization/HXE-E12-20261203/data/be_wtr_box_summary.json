@@ -1,0 +1,15 @@
+{
+  "count": 140,
+  "episodes": 25,
+  "skipped": [],
+  "bbox_area_fraction": {
+    "min": 0.07676977040816327,
+    "median": 0.37069515306122447,
+    "max": 0.4781967474489796,
+    "label_like_lt_15pct": 17,
+    "medium_15_30pct": 22,
+    "whole_bottle_ge_30pct": 101
+  },
+  "note": "boxes are inconsistent: label-like boxes (<15% area) and whole-bottle boxes (>=30%) are mixed; correct before training.",
+  "source": "HXE-E11 accepted BE WTR expansion; SAM3 pseudo-boxes"
+}

@@ -1,0 +1,43 @@
+{
+  "schema": "jcheng.hxe.experiment-registry.v1",
+  "run": "HXE-E07-20261203",
+  "parent": "HXE-E06-20261203",
+  "experiments": [
+    {
+      "id": "E07-A",
+      "question": "Can a pseudo-labelled YOLOv8n 3-class detector replace centre50 for product identity?",
+      "status": "done",
+      "data": "0826 <-> 0902; pseudo-boxes for Sprite/Coke, central box for BE WTR; 40 epochs",
+      "result": {
+        "forward_val_mAP50": 0.985,
+        "reverse_val_mAP50": 0.984,
+        "forward_episode_macro_f1": 0.5216,
+        "reverse_episode_macro_f1": 0.6528,
+        "forward_be_wtr_recall": 0.0,
+        "reverse_be_wtr_recall": 0.159,
+        "centre50_forward_macro_f1": 0.8903,
+        "centre50_reverse_macro_f1": 0.9841
+      },
+      "artifact": "data/detector_eval.json",
+      "decision": "REJECT the pseudo-label detector as a replacement; BE WTR clear bottle is not learnable from a central-box pseudo-label."
+    },
+    {
+      "id": "E07-B",
+      "question": "Does a hybrid detector (Coke/Sprite) + centre50 (BE WTR fallback) beat centre50 alone?",
+      "status": "not tested",
+      "data": "—",
+      "result": null,
+      "artifact": null,
+      "decision": "DEFER; requires a calibrated confidence gate and a per-class evaluation."
+    },
+    {
+      "id": "E07-C",
+      "question": "Does manual BE WTR boxes/segmentation fix the detector?",
+      "status": "blocked",
+      "data": "—",
+      "result": null,
+      "artifact": null,
+      "decision": "BLOCKED on manual/semi-manual annotation; the next detector attempt needs it."
+    }
+  ]
+}

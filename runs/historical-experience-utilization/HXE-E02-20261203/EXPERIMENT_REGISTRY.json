@@ -1,0 +1,47 @@
+{
+  "schema": "jcheng.hxe.experiment-registry.v1",
+  "run": "HXE-E02-20261203",
+  "parent": "HXE-20261203",
+  "protocol": "HXE-E02",
+  "experiments": [
+    {
+      "id": "E02-A",
+      "question": "Does the active-wrist near-grasp view carry product identity across sessions?",
+      "status": "done",
+      "data": "K27 0826 (train) -> 0902 (balanced holdout), 3 shared SKUs",
+      "result": {
+        "wrist_linear_macro_f1": 0.8466,
+        "wrist_prototype_macro_f1": 0.8886,
+        "front_linear_macro_f1": 0.1671,
+        "balanced_majority_macro_f1": 0.1667,
+        "wrist_front_linear_macro_f1": 0.2153,
+        "scratch_cnn_wrist_mean_macro_f1": 0.8168
+      },
+      "artifact": "data/results.json",
+      "decision": "ADOPT the active-wrist view for identity; REJECT the full front frame for cross-session identity"
+    },
+    {
+      "id": "E02-B",
+      "question": "Does few-shot calibration on the new session close the gap?",
+      "status": "done",
+      "data": "0902 calibration pool, 21 episodes per class; held-out 21 per class",
+      "result": {
+        "k1_linear_macro_f1": 0.8919,
+        "k5_linear_macro_f1": 0.9646,
+        "k10_linear_macro_f1": 0.9790,
+        "k5_prototype_macro_f1": 0.9267
+      },
+      "artifact": "data/results.json",
+      "decision": "ADOPT 5-shot calibration as the deployment candidate; no runtime integration yet"
+    },
+    {
+      "id": "E02-C",
+      "question": "Does vision improve action control on the corrected wrist view?",
+      "status": "not tested",
+      "data": "—",
+      "result": null,
+      "artifact": null,
+      "decision": "DEFER to E03; requires a state-ambiguous subset or closed-loop task success"
+    }
+  ]
+}
