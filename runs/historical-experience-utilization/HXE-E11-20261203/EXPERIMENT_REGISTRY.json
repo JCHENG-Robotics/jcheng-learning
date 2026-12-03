@@ -1,0 +1,16 @@
+{
+  "schema": "jcheng.hxe.experiment-registry.v1",
+  "run": "HXE-E11-20261203",
+  "parent": "HXE-E10-20261203",
+  "experiments": [
+    {
+      "id": "E11-A",
+      "question": "Does expanding SAM3 BE WTR labels to 8 frames/episode make the detector viable?",
+      "status": "blocked",
+      "data": "25 accepted 0826 BE WTR episodes -> 200 frames; 100 frames requested before the Orin disconnected",
+      "result": null,
+      "artifact": "data/run_status.json",
+      "decision": "BLOCKED on Orin recovery; no results saved, no retrain. Retry after local power/thermal/console check with per-frame checkpointing."
+    }
+  ]
+}
