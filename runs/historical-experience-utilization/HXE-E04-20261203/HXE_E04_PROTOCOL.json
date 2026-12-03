@@ -1,0 +1,54 @@
+{
+  "schema": "jcheng.hxe.experiment-protocol.v1",
+  "protocol_id": "HXE-E04",
+  "registered_at": "2026-12-03T14:38:00+08:00",
+  "status": "pre-registered; frozen before the reverse-calibration run",
+  "extends": "HXE-E03",
+  "experiments": [
+    {
+      "id": "E04-A",
+      "question": "Is the reverse (0902 -> 0826) identity failure explained by target occlusion in the active wrist view?",
+      "method": "colour visibility audit of the 50-90% wrist frames: green mask for Sprite, red mask for Coca-Cola; BE WTR is not colour-audited",
+      "thresholds": {
+        "visible": "target-colour pixel fraction >= 0.01",
+        "strong": ">= 0.03",
+        "wrong_dominant": "other colour >= 0.03 and > 1.5x target",
+        "episode_flagged": "visible_frac < 0.5 or wrong_dominant_frac > 0.3"
+      },
+      "data": "0818, 0826, 0902 identity caches (8 frames in 50-90% per episode)",
+      "decision_rule": {
+        "occlusion_explains_reverse": "0826 Sprite episodes are flagged at a high rate and the reverse fold's Sprite errors concentrate there",
+        "otherwise": "the reverse failure is not primarily target occlusion; test session shift / class prior / representation next"
+      }
+    },
+    {
+      "id": "E04-B",
+      "question": "Can the reverse gap be closed by few-shot calibration on 0826, or by adding target-visible 0818 episodes to training?",
+      "data": {
+        "source": "0902 balanced 42 episodes per class",
+        "bridge": "0818 episodes that pass the E04-A colour audit (Sprite all, Coca-Cola unflagged only)",
+        "target": "0826 all episodes (1,048 frames) or the E02 34-episode holdout (272 frames)",
+        "calibration": "k episodes per class from the 0826 training pool (97 episodes), k=1/5/10; 20 draws"
+      },
+      "conditions": [
+        "0902_all -> 0826_all",
+        "0902_balanced -> 0826_all",
+        "0902_balanced + 0818_visible -> 0826_all",
+        "0902_balanced + k 0826 episodes/class -> 0826 E02 holdout",
+        "k 0826 episodes/class only -> 0826 E02 holdout"
+      ],
+      "metrics": ["macro-F1", "per-class recall", "confusion matrix", "episode-bootstrap 95% CI"],
+      "decision_rule": {
+        "reverse_calibratable": "the 5-shot condition (0902 balanced + 5 0826 episodes/class) reaches macro-F1 >= 0.70 and every per-class recall >= 0.60 on the 0826 holdout",
+        "0818_bridge_helps": "adding target-visible 0818 improves 0902_balanced -> 0826_all macro-F1 by >= 0.05",
+        "otherwise": "the reverse gap is not a simple calibration/data-bridge problem; report the residual session/appearance gap"
+      }
+    }
+  ],
+  "limitations": [
+    "The colour audit is a proxy: a frame can contain both products, and BE WTR is not colour-audited.",
+    "0818 has no BE WTR, so it cannot contribute a 3-class bridge; its Coca-Cola episodes with flagged views are excluded.",
+    "The 0826 calibration episodes are used as few-shot labels; this is an offline simulation of a deployment calibration, not a measured deployment.",
+    "K27 state is a command cache; no task-success or real-robot claim."
+  ]
+}

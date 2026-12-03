@@ -1,0 +1,61 @@
+{
+  "schema": "jcheng.hxe.experiment-registry.v1",
+  "run": "HXE-E04-20261203",
+  "parent": "HXE-E03-20261203",
+  "protocol": "HXE-E04",
+  "experiments": [
+    {
+      "id": "E04-A",
+      "question": "Is the reverse (0902 -> 0826) identity failure explained by target occlusion in the active wrist view?",
+      "status": "done",
+      "data": "0818/0826/0902 identity caches; colour audit of 50-90% wrist frames",
+      "result": {
+        "0826_sprite_flagged": "0/40",
+        "0826_sprite_visible_frac": 1.0,
+        "0818_coke_flagged": "14/54",
+        "0818_ep2_target_red": 0.0064,
+        "0818_ep2_other_green": 0.2227,
+        "0818_ep2_visible_frac": 0.125,
+        "0902_coke_flagged": "8/42"
+      },
+      "artifact": "data/visibility.json",
+      "decision": "REJECT occlusion as the reverse-failure explanation; ADD a target-visibility gate and exclude flagged 0818 Coke episodes from any bridge."
+    },
+    {
+      "id": "E04-B",
+      "question": "Can the reverse gap be closed by few-shot calibration on 0826 or by adding target-visible 0818 episodes?",
+      "status": "done",
+      "data": "0902 balanced 42/class; 0818 target-visible; 0826 E02 holdout; 20 few-shot draws",
+      "result": {
+        "reverse_zero_shot_0902_all": 0.6171,
+        "reverse_0902_balanced": 0.6981,
+        "reverse_0902_balanced_plus_0818_visible": 0.9454,
+        "few_shot_k1_with_0902": 0.9519,
+        "few_shot_k5_with_0902": 0.9865,
+        "few_shot_k10_with_0902": 0.9897,
+        "centroid_0826_sprite_vs_0902_be_wtr": 0.870,
+        "centroid_0826_sprite_vs_0902_sprite": 0.864
+      },
+      "artifact": "data/reverse.json",
+      "decision": "ADOPT 1-5 shot calibration as the new-session recipe; INCUBATE the 0818 bridge as evidence of target-visible data value, not a general 3-class solution."
+    },
+    {
+      "id": "E04-C",
+      "question": "Does a detector or gripper-centred crop generalise the target-visibility gate beyond colour?",
+      "status": "not tested",
+      "data": "—",
+      "result": null,
+      "artifact": null,
+      "decision": "DEFER; colour handles Sprite/Coke but not BE WTR and cannot separate both-products-visible from target-visible."
+    },
+    {
+      "id": "E04-D",
+      "question": "Does the calibrated identity survive a third independent 3-class session?",
+      "status": "blocked",
+      "data": "—",
+      "result": null,
+      "artifact": null,
+      "decision": "BLOCKED on a third 3-class session; 0818 is 2-class only."
+    }
+  ]
+}
