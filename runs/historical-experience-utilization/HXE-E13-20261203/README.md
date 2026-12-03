@@ -1,0 +1,38 @@
+# HXE-E13-20261203 — DINOv2 reference matching (mock gallery)
+
+Offline only. No robot motion, no DDS, no device access.
+
+## Result in one line
+
+DINOv2 ViT-S/14 with **5 mock reference images per class** reaches **0.834
+(max) / 0.849 (prototype)** on 0826 -> 0902 and **0.978** on 0902 -> 0826;
+close to the centre50 classifier (0.890 / 0.984) without any 3-class training.
+
+## Start here
+
+- [HXE_E13_REPORT.md](HXE_E13_REPORT.md)
+- [data/dino_gallery.json](data/dino_gallery.json)
+- [scripts/hxe_e13_dino_gallery.py](scripts/hxe_e13_dino_gallery.py)
+
+## Next
+
+Send 1-10 product images per SKU under:
+
+```
+<data-root>/hxe-e13-20261203/references/
+  BE_WTR/
+  Coca-Cola/
+  Sprite/
+```
+
+Then we:
+1. load the operator gallery instead of the K27 mock gallery;
+2. add SAM3 `bottle` candidates (top-K masks);
+3. embed each bottle crop, match to the references, optionally Qwen-verify;
+4. report product ID + bbox + similarity, or `unknown`.
+
+## Boundary
+
+The current result is a mock-gallery test on K27 centre50 crops, not detected
+bottles. No operator images yet; no Qwen verification; no robot or production
+claim. DINOv2 weights stay in the local torch cache, not the repository.

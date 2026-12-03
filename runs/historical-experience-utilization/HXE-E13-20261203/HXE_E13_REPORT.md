@@ -1,0 +1,82 @@
+# HXE-E13 — DINOv2 reference-image product matching (mock gallery)
+
+> Offline only. No robot motion, no DDS, no device access. DINOv2 ViT-S/14
+> weights are in the local torch cache, not the repository.
+
+## 1. The proposed pipeline
+
+1. **Bottle proposal**: SAM3 `bottle` prompt (or a class-agnostic detector)
+   returns one or more bottle masks/boxes.
+2. **Crop** each candidate bottle.
+3. **DINOv2 embedding** of each crop.
+4. **Reference matching**: cosine similarity to the operator's product images
+   (one folder per SKU).
+5. **Verify**: threshold + optional Qwen judge; low similarity -> unknown.
+
+This replaces "train a 3-class detector on noisy pseudo-boxes" with
+"detect a bottle, then compare it to the real product references".
+
+## 2. Mock-gallery test (done)
+
+Because the operator's reference images are not sent yet, the gallery was built
+from K27 itself: 5 centre50 crops per class from one session; test on the other
+session. DINOv2 ViT-S/14, cosine similarity.
+
+| direction | max-similarity macro-F1 | prototype macro-F1 |
+|---|---:|---:|
+| 0826 gallery -> 0902 test | 0.834 | **0.849** |
+| 0902 gallery -> 0826 test | **0.978** | 0.978 |
+
+Per-class (max / prototype):
+
+| direction | BE WTR | Coca-Cola | Sprite |
+|---|---:|---:|---:|
+| 0826 -> 0902 | 0.857 / 0.720 | 0.970 / 0.982 | 0.673 / 0.848 |
+| 0902 -> 0826 | 0.998 / 1.000 | 0.942 / 0.939 | 0.994 / 0.994 |
+
+Reference: E05 centre50 classifier is 0.890 forward / 0.984 reverse. DINO with
+only 5 reference images per class is close on the reverse direction and lower on
+the forward Sprite class. The operator's clean product images should help.
+
+## 3. What is implemented / not yet
+
+Implemented:
+
+- `scripts/hxe_e13_dino_gallery.py` — DINOv2 ViT-S/14, centre50 crops, gallery
+  from K27, max-similarity and prototype matching.
+
+Not yet:
+
+- SAM3 `bottle` candidate extraction and top-K crops (the current advisor
+  returns the top-1 mask).
+- Loading the operator's reference directory instead of the K27 mock gallery.
+- Qwen verification of the matched crop.
+
+## 4. What the operator should send
+
+Put 1-10 images per product under:
+
+```
+<data-root>/hxe-e13-20261203/references/
+  BE_WTR/       clear BE WTR bottle
+  Coca-Cola/    Coca-Cola bottle
+  Sprite/       Sprite bottle
+```
+
+Plain or cluttered background is fine; the product must be visible. A zip is
+also fine. No images are committed to git.
+
+## 5. Verdict
+
+The DINOv2 reference-matching direction is **viable**: 0.85-0.98 with five mock
+references, comparable to centre50 on the reverse direction and only weaker on
+forward Sprite. The next step is to substitute the operator's product images and
+add the SAM3 bottle candidates; this is the right place to spend the next round,
+not more pseudo-box detector training.
+
+## 6. Limits
+
+- Mock gallery uses K27 centre50 crops, not detected bottles.
+- 5 references/class; no operator product images yet.
+- DINOv2 ViT-S/14 only; ViT-B/14 may improve fine-grained Sprite, at more VRAM.
+- No Qwen verification yet; no real robot or closed-loop claim.

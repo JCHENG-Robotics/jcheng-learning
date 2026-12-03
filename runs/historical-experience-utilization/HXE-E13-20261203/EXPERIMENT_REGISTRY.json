@@ -1,0 +1,43 @@
+{
+  "schema": "jcheng.hxe.experiment-registry.v1",
+  "run": "HXE-E13-20261203",
+  "parent": "HXE-E12-20261203",
+  "experiments": [
+    {
+      "id": "E13-A",
+      "question": "Does DINOv2 reference matching identify products across sessions with a few reference images?",
+      "status": "done (mock gallery)",
+      "data": "K27 0826 <-> 0902, 5 centre50 reference crops per class",
+      "result": {
+        "0826_to_0902_max": 0.8338,
+        "0826_to_0902_prototype": 0.8492,
+        "0902_to_0826_max": 0.9776,
+        "0902_to_0826_prototype": 0.9775,
+        "0826_to_0902_sprite_max": 0.673,
+        "0826_to_0902_sprite_prototype": 0.848,
+        "centre50_reference_forward": 0.890,
+        "centre50_reference_reverse": 0.984
+      },
+      "artifact": "data/dino_gallery.json",
+      "decision": "PROMISING; DINOv2 with 5 refs/class is close to centre50, especially reverse. Next: operator references + SAM3 bottle candidates + Qwen verification."
+    },
+    {
+      "id": "E13-B",
+      "question": "Does the operator product gallery improve the DINOv2 match?",
+      "status": "blocked",
+      "data": "operator reference images not sent yet",
+      "result": null,
+      "artifact": null,
+      "decision": "BLOCKED on 1-10 images per SKU under references/."
+    },
+    {
+      "id": "E13-C",
+      "question": "Does SAM3 bottle candidate + DINOv2 match + Qwen verification work end-to-end?",
+      "status": "not tested",
+      "data": "—",
+      "result": null,
+      "artifact": null,
+      "decision": "NEXT after E13-B; needs top-K mask output from the advisor."
+    }
+  ]
+}
