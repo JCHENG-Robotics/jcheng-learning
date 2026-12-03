@@ -1,0 +1,40 @@
+{
+  "schema": "jcheng.hxe.experiment-registry.v1",
+  "run": "HXE-E08-20261203",
+  "parent": "HXE-E07-20261203",
+  "experiments": [
+    {
+      "id": "E08-A",
+      "question": "Can the existing Orin SAM3+Qwen advisor produce usable BE WTR masks/boxes?",
+      "status": "done (small probe)",
+      "data": "0826/0902/0818 wrist frames; 17 first-run requests + 21 BE WTR prompt variants",
+      "result": {
+        "coke_sprite": "SAM3 0.89-0.97, Qwen yes; boxes sensible",
+        "be_wtr_transparent_glass": "2/4 probed frames accepted (0.809/0.84, Qwen yes)",
+        "be_wtr_water_or_clear_plastic": "mostly NO_MASK/SKIP/Qwen-no",
+        "be_wtr_bottle": "0.95+ score but can mask the wrong bottle; Qwen category-level yes",
+        "0818_ep2_coke": "0.695 SKIP; target Coke not recovered"
+      },
+      "artifact": "data/probe.json, data/prompt_variants.json",
+      "decision": "REJECT the current advisor as a BE WTR labeler; ACCEPT it as a Coke/Sprite mask source. Next: separate SAM prompt + SKU-specific judge, multi-mask, batch audit."
+    },
+    {
+      "id": "E08-B",
+      "question": "Does a SKU-specific Qwen judge + multi-mask selection make BE WTR labeling reliable?",
+      "status": "not tested",
+      "data": "—",
+      "result": null,
+      "artifact": null,
+      "decision": "DEFER; requires a modified advisor copy and a BE WTR batch with manual spot-check."
+    },
+    {
+      "id": "E08-C",
+      "question": "Do accepted SAM3 BE WTR masks improve the E07 detector?",
+      "status": "blocked",
+      "data": "—",
+      "result": null,
+      "artifact": null,
+      "decision": "BLOCKED on E08-B precision; only retrain if BE WTR mask precision >=80%."
+    }
+  ]
+}
