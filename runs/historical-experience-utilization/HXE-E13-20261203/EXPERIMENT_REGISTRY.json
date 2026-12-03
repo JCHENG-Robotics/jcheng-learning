@@ -24,11 +24,18 @@
     {
       "id": "E13-B",
       "question": "Does the operator product gallery improve the DINOv2 match?",
-      "status": "blocked",
-      "data": "operator reference images not sent yet",
-      "result": null,
-      "artifact": null,
-      "decision": "BLOCKED on 1-10 images per SKU under references/."
+      "status": "done for DINOv2 ViT-S; SigLIP 2 pending download",
+      "data": "6 operator images (2/class), centre-80% crop; K27 0826/0902 test",
+      "result": {
+        "operator_to_0902_max": 0.8469,
+        "operator_to_0902_prototype": 0.8746,
+        "operator_to_0826_max": 0.9063,
+        "operator_to_0826_prototype": 0.9523,
+        "centre50_reference_forward": 0.890,
+        "centre50_reference_reverse": 0.984
+      },
+      "artifact": "data/dino_gallery_operator.json",
+      "decision": "PROMISING; 2 refs/class already approach centre50. SigLIP 2 base (1.5 GB) is downloading; DINOv3 is gated."
     },
     {
       "id": "E13-C",

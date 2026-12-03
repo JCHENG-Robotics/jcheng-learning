@@ -1,0 +1,135 @@
+{
+  "n_ref": 5,
+  "ref_dir": "references",
+  "ref_crop": 0.8,
+  "directions": {
+    "operator_gallery -> 0902_test": {
+      "gallery": {
+        "images": 6,
+        "per_class": {
+          "BE WTR": 2,
+          "Coca-Cola": 2,
+          "Sprite": 2
+        }
+      },
+      "max_similarity": {
+        "macro_f1": 0.8469425095865022,
+        "accuracy": 0.8462301587301587,
+        "per_class_recall": {
+          "BE WTR": 0.7976190476190477,
+          "Coca-Cola": 0.9791666666666666,
+          "Sprite": 0.7619047619047619
+        },
+        "confusion_matrix": [
+          [
+            268,
+            39,
+            29
+          ],
+          [
+            0,
+            329,
+            7
+          ],
+          [
+            3,
+            77,
+            256
+          ]
+        ],
+        "n": 1008
+      },
+      "prototype": {
+        "macro_f1": 0.8746339667523296,
+        "accuracy": 0.8759920634920635,
+        "per_class_recall": {
+          "BE WTR": 0.7440476190476191,
+          "Coca-Cola": 0.9970238095238095,
+          "Sprite": 0.8869047619047619
+        },
+        "confusion_matrix": [
+          [
+            250,
+            48,
+            38
+          ],
+          [
+            0,
+            335,
+            1
+          ],
+          [
+            0,
+            38,
+            298
+          ]
+        ],
+        "n": 1008
+      }
+    },
+    "operator_gallery -> 0826_test": {
+      "gallery": {
+        "images": 6,
+        "per_class": {
+          "BE WTR": 2,
+          "Coca-Cola": 2,
+          "Sprite": 2
+        }
+      },
+      "max_similarity": {
+        "macro_f1": 0.9062846440509246,
+        "accuracy": 0.9093511450381679,
+        "per_class_recall": {
+          "BE WTR": 0.9575,
+          "Coca-Cola": 0.9298780487804879,
+          "Sprite": 0.828125
+        },
+        "confusion_matrix": [
+          [
+            383,
+            16,
+            1
+          ],
+          [
+            15,
+            305,
+            8
+          ],
+          [
+            5,
+            50,
+            265
+          ]
+        ],
+        "n": 1048
+      },
+      "prototype": {
+        "macro_f1": 0.9523116504644031,
+        "accuracy": 0.9522900763358778,
+        "per_class_recall": {
+          "BE WTR": 0.955,
+          "Coca-Cola": 0.9634146341463414,
+          "Sprite": 0.9375
+        },
+        "confusion_matrix": [
+          [
+            382,
+            16,
+            2
+          ],
+          [
+            12,
+            316,
+            0
+          ],
+          [
+            4,
+            16,
+            300
+          ]
+        ],
+        "n": 1048
+      }
+    }
+  }
+}

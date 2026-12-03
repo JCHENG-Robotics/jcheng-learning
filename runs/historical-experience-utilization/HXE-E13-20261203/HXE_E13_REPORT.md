@@ -38,6 +38,26 @@ Reference: E05 centre50 classifier is 0.890 forward / 0.984 reverse. DINO with
 only 5 reference images per class is close on the reverse direction and lower on
 the forward Sprite class. The operator's clean product images should help.
 
+
+## 2b. Operator reference gallery (DINOv2 ViT-S, 2 images/class)
+
+The six operator images (Coca-Cola / Sprite / BE WTR front+back) were used as
+the gallery, with a centre-80% crop; test on the K27 sessions.
+
+| direction | max macro-F1 | prototype macro-F1 |
+|---|---:|---:|
+| operator -> 0902 | 0.847 | **0.875** |
+| operator -> 0826 | 0.906 | **0.952** |
+
+Per-class (prototype): 0902 BE WTR 0.744 / Coke 0.997 / Sprite 0.887; 0826
+BE WTR 0.955 / Coke 0.963 / Sprite 0.938. Only two references per class and a
+different domain (hand-held vs wrist camera) already approach centre50
+(0.890 / 0.984).
+
+DINOv3 weights are gated (HF 401; Meta application). The selected public upgrade
+is SigLIP 2 base; its 1.5 GB weight download is in progress, then the same
+operator gallery will be re-run with `--model siglip2`.
+
 ## 3. What is implemented / not yet
 
 Implemented:

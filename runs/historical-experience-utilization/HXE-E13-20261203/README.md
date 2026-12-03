@@ -4,9 +4,10 @@ Offline only. No robot motion, no DDS, no device access.
 
 ## Result in one line
 
-DINOv2 ViT-S/14 with **5 mock reference images per class** reaches **0.834
-(max) / 0.849 (prototype)** on 0826 -> 0902 and **0.978** on 0902 -> 0826;
-close to the centre50 classifier (0.890 / 0.984) without any 3-class training.
+DINOv2 ViT-S with **2 operator reference images per class** reaches **0.875**
+(prototype) on 0902 and **0.952** on 0826; close to centre50 (0.890 / 0.984)
+without 3-class training. The public upgrade **SigLIP 2 base** is downloading
+(1.5 GB); DINOv3 weights are gated.
 
 ## Start here
 
