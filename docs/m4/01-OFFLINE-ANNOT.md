@@ -84,7 +84,7 @@ The 1015 corpus is already imported as `k27-20261015-dualarm-41` (41 eps /
   OpenCV 5.x; the AGX deployment used 8.3.241. The `annot` extra pins 8.3.241
   because 8.4.193 requires numpy>2.3.4 while this repository pins numpy==2.2.6;
   use 8.4.193 only in a separate environment. The `lerobot 0.6.1` wheel differs
-  from this repository's `lerobot==0.7.0` pin. The numbers above are not a claim
+  from this repository's `lerobot` 0.7.1 git pin. The numbers above are not a claim
   that the AGX stack is equivalent.
 
 ## 4. Tests and evidence

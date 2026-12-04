@@ -52,6 +52,10 @@ All notable changes to this project are documented here. Format based on
 
 ### Changed
 
+- The `lerobot` and `training` extras pin upstream `huggingface/lerobot`
+  commit `712d75a8` (version 0.7.1, the B3 `lerobot-k27` fork base) instead of
+  the PyPI 0.7.0 wheel; PyPI has no 0.7.1 release. `uv.lock` records the git
+  source, so installs stay reproducible without vendoring the fork.
 - Legacy K27 import accepts B3 `lerobot-k27` `.pos` feature names (the suffix
   is stripped before semantic-name mapping); B3-exported datasets import
   directly, while checkpoints still need the `k27_order` permutation.

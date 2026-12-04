@@ -28,10 +28,10 @@ experience = [
     "scikit-learn==1.9.1",
 ]
 lerobot = [
-    "lerobot[dataset]==0.7.0",
+    "lerobot[dataset] @ git+https://github.com/huggingface/lerobot@712d75a8ae62b1ddb9219992ad10c118241eb13a",
 ]
 training = [
-    "lerobot[training,smolvla]==0.7.0",
+    "lerobot[training,smolvla] @ git+https://github.com/huggingface/lerobot@712d75a8ae62b1ddb9219992ad10c118241eb13a",
 ]
 annot = [
     "av==15.1.0",

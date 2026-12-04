@@ -163,8 +163,10 @@ jcheng-learning/
 - Core: `PyYAML`, `pyarrow`, `numpy`, `Pillow`, `jsonschema`,
   `huggingface_hub`. No ROS, no torch and no GPU for the core path.
 - Optional `video` extra: `av==15.1.0` for AV1/MP4 decode.
-- Optional `lerobot` extra: `lerobot[dataset]==0.7.0` for the official writer
-  and compatibility oracle. It pulls torch; the core CI does not install it.
+- Optional `lerobot` extra: `lerobot[dataset] @ git+https://github.com/huggingface/lerobot@712d75a8ae62b1ddb9219992ad10c118241eb13a`
+  (upstream 0.7.1, the B3 fork base; PyPI has no 0.7.1 release) for the
+  official writer and compatibility oracle. It pulls torch; the core CI does
+  not install it.
 - Operator-side storage for datasets and model artifacts, outside this
   repository. Weight files belong in `/opt/jcheng/models/`; recordings and
   datasets never enter git.

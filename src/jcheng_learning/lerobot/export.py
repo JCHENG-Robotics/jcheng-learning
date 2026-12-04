@@ -41,7 +41,7 @@ def _lerobot():
         from lerobot.datasets.lerobot_dataset import LeRobotDataset
     except ImportError as exc:  # pragma: no cover - exercised by compat job
         raise DependencyError(
-            "lerobot[dataset]==0.7.0 is required for export; install the lerobot extra"
+            "the lerobot extra (lerobot 0.7.1) is required for export"
         ) from exc
     return LeRobotDataset
 

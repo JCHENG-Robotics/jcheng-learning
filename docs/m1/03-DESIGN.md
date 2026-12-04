@@ -412,7 +412,7 @@ jcheng-dataset hash <dataset-root>
 | extra | 依赖 | 版本 | 用途 |
 |---|---|---|---|
 | `video` | `av` | 15.1.0 | 解码 AV1/MP4；LeRobot 允许 ≥15,<16 |
-| `lerobot` | `lerobot[dataset]` | 0.7.0 | 官方写入/读取 oracle；含 pyarrow/datasets/av，会拉 torch |
+| `lerobot` | `lerobot[dataset]` | 0.7.1（git `712d75a8`） | 官方写入/读取 oracle；含 pyarrow/datasets/av，会拉 torch |
 | `test` | `pytest` / `pytest-cov` | 8.3.4 / 4.1.0 | CI |
 
 ### 5.3 锁与安装策略
@@ -429,7 +429,7 @@ jcheng-dataset hash <dataset-root>
 - **M1 核心路径可在无 torch、无 ROS、无 GPU 的机器上完整运行。**
 - LeRobot 0.7 要求 Python ≥3.12；机器人 Humble（3.10）不具备
   运行条件，M3 需另选推理位置（laptop / 3.12 容器 / ONNX）。
-- `lerobot==0.7.0` 是硬 pin；升级必须同时重跑 compat suite 并更新
+- `lerobot` 0.7.1（git commit `712d75a8`）是硬 pin；升级必须同时重跑 compat suite 并更新
   `docs/m1/02-LEROBOT-RESEARCH.md` 的版本基线。
 
 ## 6. 分阶段实施计划
@@ -601,7 +601,7 @@ jcheng-dataset hash <dataset-root>
 
 | ID | 风险 | 概率 | 影响 | 缓解 |
 |---|---|---|---|---|
-| R1 | LeRobot 0.7 仍在快速演进，API/格式变动 | 中 | 适配器返工 | 硬 pin 0.7.0；原生层解耦；compat suite 作为升级门 |
+| R1 | LeRobot 0.7 仍在快速演进，API/格式变动 | 中 | 适配器返工 | 硬 pin 0.7.1（git `712d75a8`）；原生层解耦；compat suite 作为升级门 |
 | R2 | 6 GB 显存无法按官方示例微调 SmolVLA | 高 | M2 计划变更 | M2 先做显存 MVE；降 batch/冻结/LoRA；失败则改用 ACT |
 | R3 | AV1 视频解码依赖系统 FFmpeg，CI 不可用 | 中 | 视频路径不可验收 | 默认 images 模式；`av` extra；inconclusive 不冒充通过 |
 | R4 | ArmPi 状态是命令缓存，own-real 数据科学性不足 | 高 | 训练数据无效 | `state.truth` 强制；own-real 需总线读；报告 degraded |

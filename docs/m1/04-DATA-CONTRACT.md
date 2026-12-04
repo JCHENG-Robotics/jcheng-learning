@@ -617,7 +617,7 @@ unmapped: []
 ```json
 {
   "schema": "jcheng.lerobot-export.v1",
-  "lerobot_version": "0.7.0",
+  "lerobot_version": "0.7.1",
   "codebase_version": "v3.0",
   "source": {"dataset_id": "...", "root_sha256": "sha256:..."},
   "fps": 10,
@@ -654,7 +654,7 @@ unmapped: []
 - `schema` 字符串带主版本；不兼容变更 = 新字符串（如
   `jcheng.dataset.v2`），旧文件继续按 v1 读取。
 - 新增可选字段 = 次版本，读取器忽略未知可选字段；新增必填字段 = 主版本。
-- LeRobot 侧 pin `0.7.0` / `codebase_version v3.0`；升级必须重跑 compat
+- LeRobot 侧 pin `0.7.1`（git commit `712d75a8`）/ `codebase_version v3.0`；升级必须重跑 compat
   suite，并更新 `docs/m1/02-LEROBOT-RESEARCH.md` 的基线。
 - 原生格式不承诺与 LeRobot 版本同步；适配器负责差异。
 

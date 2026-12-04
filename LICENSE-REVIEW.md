@@ -44,7 +44,7 @@ The review must decide before the ecosystem reaches v1.0 (M1 adds the offline de
 | jsonschema 4.26.0 | report/schema validation | MIT | Low |
 | huggingface_hub 2.4.0 | public dataset download, revision pin | Apache-2.0 | Low |
 | av 15.1.0 (extra) | AV1/MP4 decode | BSD-3-Clause | Low; FFmpeg build terms apply |
-| lerobot[dataset] 0.7.0 (extra) | official writer / compatibility oracle | Apache-2.0 | Keep notices; pulls torch |
+| lerobot[dataset] 0.7.1 (git 712d75a8, extra) | official writer / compatibility oracle | Apache-2.0 | Keep notices; pulls torch |
 | torch 2.15 (extra) | LeRobot runtime | BSD-3-Clause | Large; optional only |
 | ultralytics 8.3.241 (extra `annot`) | YOLO-World detector for K27 offline annotation/QA | AGPL-3.0 (code and weights) | High; optional/non-default; weights outside git; legal sign-off before runtime |
 | timm >=1.0 (extra `annot`) | DINOv2 brand embedding | Apache-2.0 code; weight card TBD | Low/medium; record the weight card |
