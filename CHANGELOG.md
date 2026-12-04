@@ -21,6 +21,11 @@ All notable changes to this project are documented here. Format based on
   software/simulation only — see `docs/RECORDING-SEMANTICS.md`, which also states
   what this layer does not do (no persistent spool, no multi-consumer arbitration,
   no hardware or replay run).
+- `jcheng_learning.lerobot.k27_media_gateway`: token media-gateway fetcher
+  (`K27MediaGateway`) with reference normalization, size/SHA-256 verification,
+  rgb8/z16 decoding, 4xx fail-fast and bounded 5xx/network retries; structurally
+  compatible with the `MediaFetcher` callable. See
+  `docs/K27-MEDIA-GATEWAY.md`.
 - `jcheng_learning.lerobot.k27_conversion`: conversion pre-flight
   (`validate_projection`, `projection_digest`, `conversion_plan`) with a
   deterministic `conversion_id`, source hashes, feature names and unique media
