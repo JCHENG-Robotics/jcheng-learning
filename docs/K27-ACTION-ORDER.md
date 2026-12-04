@@ -46,6 +46,14 @@ without loading tensors or importing torch/lerobot:
 
 The actual policy construction still lives behind the lerobot 0.7.x boundary.
 
+## Event mapping
+
+Sealed K27 events can be projected to the 16-D ecosystem order with
+`jcheng_learning.lerobot.k27_events` (`state_vector`, `action_vector`,
+`event_to_frame`). It accepts the B3 event fields and returns `L7, LG, R7, RG`;
+the pure projection does not read media or write a dataset. See
+[K27-EVENTS.md](K27-EVENTS.md).
+
 ## Boundary
 
 - The adapter and checkpoint validator are pure. The B3 checkpoint loader itself
