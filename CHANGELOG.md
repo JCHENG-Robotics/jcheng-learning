@@ -8,6 +8,11 @@ All notable changes to this project are documented here. Format based on
 
 ### Added
 
+- `jcheng_learning.lerobot.k27_writer`: native writer + retry record for a
+  projected K27 episode (`write_sealed_episode`): atomic temp/rename,
+  `started`/`converted`/`failed` record with conversion identity, idempotent
+  reuse and target protection; state/action-only (no media bytes). See
+  `docs/K27-EVENTS.md`.
 - `jcheng_learning.lerobot.k27_conversion`: conversion pre-flight
   (`validate_projection`, `projection_digest`, `conversion_plan`) with a
   deterministic `conversion_id`, source hashes, feature names and unique media
