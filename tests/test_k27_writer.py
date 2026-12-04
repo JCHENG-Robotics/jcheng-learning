@@ -1,9 +1,11 @@
+import hashlib
 import json
 from pathlib import Path
 
 import pytest
 
 from jcheng_learning.errors import DatasetError
+from jcheng_learning.lerobot.k27_media import MappingMediaFetcher
 from jcheng_learning.lerobot.k27_projection import load_sealed_episode, project_episode
 from jcheng_learning.lerobot.k27_writer import write_sealed_episode
 from jcheng_learning.native import NativeDatasetReader
@@ -67,6 +69,48 @@ def make_episode(tmp_path, *, episode_id="EP:01", opening=0.1):
     )
     sealed = load_sealed_episode(root)
     return sealed, project_episode(sealed)
+
+
+def make_media_episode(tmp_path, *, uri="media://f1.jpg"):
+    data = b"\xff\xd8fake-jpeg\xff\xd9"
+    sha = hashlib.sha256(data).hexdigest()
+    root = tmp_path / "sealed_media"
+    root.mkdir(parents=True)
+    (root / "manifest.json").write_text(
+        json.dumps(
+            {
+                "episode_id": "ep-media",
+                "started_timestamp_ns": 0,
+                "task": {"instruction": "pick"},
+                "success": True,
+            }
+        )
+    )
+    events = [
+        state_event(0),
+        command_event(20_000_000),
+        state_event(40_000_000),
+        state_event(80_000_000),
+        {
+            "type": "media_reference",
+            "sensor_id": "front",
+            "capture_timestamp_ns": 0,
+            "uri": uri,
+            "sha256": sha,
+            "content_size_bytes": len(data),
+        },
+        {
+            "type": "media_reference",
+            "sensor_id": "front",
+            "capture_timestamp_ns": 40_000_000,
+            "uri": uri,
+            "sha256": sha,
+            "content_size_bytes": len(data),
+        },
+    ]
+    (root / "events.jsonl").write_text("\n".join(json.dumps(e) for e in events) + "\n")
+    sealed = load_sealed_episode(root)
+    return sealed, project_episode(sealed, cameras=("front",)), data, uri
 
 
 def test_write_validates_and_records(tmp_path):
@@ -152,3 +196,31 @@ def test_wrong_profile_is_rejected(tmp_path):
             sealed, projected, out=tmp_path / "out", profile_id="piper_x",
             created_at=CREATED,
         )
+
+
+def test_media_verification_is_recorded(tmp_path):
+    sealed, projected, data, uri = make_media_episode(tmp_path)
+    fetcher = MappingMediaFetcher({uri: data})
+    result = write_sealed_episode(
+        sealed, projected, out=tmp_path / "out", created_at=CREATED,
+        media_fetcher=fetcher,
+    )
+    record = json.loads(result.record_path.read_text())
+    assert record["media_verification"]["verified"] == 1
+    assert record["media_verification"]["bytes"] == len(data)
+    assert fetcher.calls == 1
+
+
+def test_media_mismatch_fails_the_conversion(tmp_path):
+    sealed, projected, data, uri = make_media_episode(tmp_path)
+    with pytest.raises(DatasetError, match="sha256 mismatch"):
+        write_sealed_episode(
+            sealed, projected, out=tmp_path / "out", created_at=CREATED,
+            media_fetcher=MappingMediaFetcher({uri: b"x" * len(data)}),
+        )
+    records = list((tmp_path / "out").glob("*.conversion.json"))
+    assert len(records) == 1
+    record = json.loads(records[0].read_text())
+    assert record["state"] == "failed"
+    assert not [p for p in (tmp_path / "out").glob("k27-*") if p.is_dir()]
+    assert not list((tmp_path / "out").glob(".*.partial-*"))
