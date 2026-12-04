@@ -10,6 +10,8 @@ collection session, but cross-session transfer and action-control advantage were
 not established — how do we solve it?**
 
 E02–E17 answer it in three tracks: identity, action, and product detection.
+For the full chronological process, including failed runs and protocol fixes, see
+[HXE_EXPERIMENT_PROCESS-20261204.md](HXE_EXPERIMENT_PROCESS-20261204.md).
 
 ## 2. Identity track — the main positive result
 
