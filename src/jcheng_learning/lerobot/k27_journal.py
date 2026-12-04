@@ -20,7 +20,7 @@ import json
 import os
 import time
 from pathlib import Path
-from typing import Any, Mapping, Protocol
+from typing import Any, Callable, Mapping, Protocol
 
 
 class K27JournalError(RuntimeError):
@@ -358,9 +358,42 @@ class K27EventJournal:
         self._write_manifest("INCOMPLETE", reason)
 
 
+def record_episode(
+    transport: EventTransport,
+    directory: str | Path,
+    episode_id: str,
+    *,
+    timeout_s: float = 60.0,
+    poll_s: float = 0.2,
+    enable: Callable[[], None] | None = None,
+    disable: Callable[[], None] | None = None,
+    sleep=time.sleep,
+) -> Path:
+    """Record one episode through the journal, with transport enable/disable.
+
+    The journal completes before ``disable`` runs; a timeout leaves an
+    INCOMPLETE manifest and still disables the transport. A disable failure is
+    swallowed so it cannot mask the recording outcome.
+    """
+    journal = K27EventJournal(directory, episode_id)
+    if enable is not None:
+        enable()
+    try:
+        return journal.finish(
+            transport, timeout_s=timeout_s, poll_s=poll_s, sleep=sleep
+        )
+    finally:
+        if disable is not None:
+            try:
+                disable()
+            except Exception:
+                pass
+
+
 __all__ = [
     "EventTransport",
     "K27EventJournal",
     "K27JournalError",
     "K27JsonLineTransport",
+    "record_episode",
 ]

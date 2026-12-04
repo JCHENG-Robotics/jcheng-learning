@@ -6,6 +6,7 @@ from jcheng_learning.lerobot.k27_journal import (
     K27EventJournal,
     K27JournalError,
     K27JsonLineTransport,
+    record_episode,
 )
 
 
@@ -159,3 +160,50 @@ def test_json_line_transport_adapter():
         ("read", "token-1", "ep-1", 4, 8),
         ("ack", "token-1", "ep-1", 5),
     ]
+
+
+def test_record_episode_wraps_enable_disable(tmp_path):
+    calls = []
+    transport = FakeTransport(stream_events())
+    out = record_episode(
+        transport,
+        tmp_path / "ep",
+        "ep-1",
+        enable=lambda: calls.append("enable"),
+        disable=lambda: calls.append("disable"),
+    )
+    assert out == tmp_path / "ep"
+    assert calls == ["enable", "disable"]
+    manifest = json.loads((out / "manifest.json").read_text())
+    assert manifest["state"] == "COMPLETED"
+
+
+def test_record_episode_timeout_still_disables(tmp_path):
+    calls = []
+    transport = FakeTransport(stream_events()[:1], complete=False)
+    with pytest.raises(K27JournalError, match="did not complete"):
+        record_episode(
+            transport,
+            tmp_path / "ep",
+            "ep-1",
+            timeout_s=0.01,
+            poll_s=0.001,
+            enable=lambda: calls.append("enable"),
+            disable=lambda: calls.append("disable"),
+        )
+    assert calls == ["enable", "disable"]
+    manifest = json.loads((tmp_path / "ep" / "manifest.json").read_text())
+    assert manifest["state"] == "INCOMPLETE"
+
+
+def test_record_episode_enable_failure_skips_disable(tmp_path):
+    calls = []
+    with pytest.raises(RuntimeError, match="enable failed"):
+        record_episode(
+            FakeTransport(stream_events()),
+            tmp_path / "ep",
+            "ep-1",
+            enable=lambda: (_ for _ in ()).throw(RuntimeError("enable failed")),
+            disable=lambda: calls.append("disable"),
+        )
+    assert calls == []
