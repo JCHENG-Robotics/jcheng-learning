@@ -76,6 +76,15 @@ in the profile order. It never assumes a column order. Unknown names, missing
 names, duplicate semantic names and values outside the profile envelope are
 rejected fail-closed.
 
+## B3 (`lerobot-k27`) order
+
+The 3090 `lerobot-k27` fork keeps the grouped B3 order `L7, R7, LG, RG`
+(`K27_ACTION_FIELDS`), i.e. the 0814 source layout, not the ecosystem profile
+order `L7, LG, R7, RG`. A checkpoint or dataset crossing that boundary must
+permute explicitly; use `jcheng_learning.k27_order`
+(`b3_to_ecosystem` / `ecosystem_to_b3`, `validate_b3_action_names`). The module
+has no lerobot dependency. See [K27-ACTION-ORDER.md](K27-ACTION-ORDER.md).
+
 ## Truth and provenance
 
 - `source_class: own-real`
