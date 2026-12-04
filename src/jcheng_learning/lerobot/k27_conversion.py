@@ -107,9 +107,19 @@ def validate_projection(
         for role, ref in refs.items():
             if not isinstance(ref, dict):
                 raise ValueError(f"frame {index}: media {role!r} must be a mapping")
-            for key in ("sensor_id", "capture_timestamp_ns", "uri"):
-                if not ref.get(key):
-                    raise ValueError(f"frame {index}: media {role!r} missing {key}")
+            if not ref.get("sensor_id") or not ref.get("uri"):
+                raise ValueError(
+                    f"frame {index}: media {role!r} missing sensor_id/uri"
+                )
+            timestamp_ns = ref.get("capture_timestamp_ns")
+            if (
+                not isinstance(timestamp_ns, int)
+                or isinstance(timestamp_ns, bool)
+                or timestamp_ns < 0
+            ):
+                raise ValueError(
+                    f"frame {index}: media {role!r} missing/invalid capture_timestamp_ns"
+                )
             sha = str(ref.get("sha256", ""))
             if require_media_sha and not sha:
                 raise ValueError(f"frame {index}: media {role!r} missing sha256")

@@ -26,6 +26,21 @@ All notable changes to this project are documented here. Format based on
   rgb8/z16 decoding, 4xx fail-fast and bounded 5xx/network retries; structurally
   compatible with the `MediaFetcher` callable. See
   `docs/K27-MEDIA-GATEWAY.md`.
+- `jcheng_learning.lerobot.k27_writer` `attach_media=True`: decode the verified
+  media references and attach the camera images to the native frames (all
+  required profile cameras must be present); the native dataset is then
+  image-capable for the existing native-to-LeRobot export. Without it the
+  dataset remains state/action-only.
+- `jcheng_learning.lerobot.k27_media`: media-reference verification
+  (`MediaFetcher`, `LocalMediaFetcher`, `MappingMediaFetcher`,
+  `collect_media_refs`, `verify_media`) with size/SHA-256 checks; the writer
+  accepts an optional fetcher and records the verification report. See
+  `docs/K27-EVENTS.md`.
+- `jcheng_learning.lerobot.k27_writer`: native writer + retry record for a
+  projected K27 episode (`write_sealed_episode`): atomic temp/rename,
+  `started`/`converted`/`failed` record with conversion identity, idempotent
+  reuse and target protection; state/action-only (no media bytes). See
+  `docs/K27-EVENTS.md`.
 - `jcheng_learning.lerobot.k27_conversion`: conversion pre-flight
   (`validate_projection`, `projection_digest`, `conversion_plan`) with a
   deterministic `conversion_id`, source hashes, feature names and unique media
@@ -64,6 +79,8 @@ All notable changes to this project are documented here. Format based on
 - Legacy K27 import accepts B3 `lerobot-k27` `.pos` feature names (the suffix
   is stripped before semantic-name mapping); B3-exported datasets import
   directly, while checkpoints still need the `k27_order` permutation.
+- K27 conversion media validation accepts `capture_timestamp_ns=0` (zero is a
+  valid capture timestamp and is no longer rejected as missing).
 - `annot qa` v2: other-brand ambiguity requires a timed disappearance inside
   `drop_match_tol_s` (end-window absence alone is occlusion); the task brand's
   front drop time is a `drop_time_in_tol` diagnostic; the wrist decides
