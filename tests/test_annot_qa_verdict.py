@@ -1,4 +1,4 @@
-from jcheng_learning.annot.verdict import classify_verdict, drop_near_events
+from jcheng_learning.annot.verdict import classify_verdict, drop_near_events, wrist_band
 
 FPS = 25.0
 TOL = (-2.0, 2.5)
@@ -47,3 +47,12 @@ def test_drop_near_events_filters_far_and_missing():
     assert drop_near_events(13.0, events, *TOL, FPS) is True
     assert drop_near_events(9.0, events, *TOL, FPS) is False
     assert drop_near_events(None, events, *TOL, FPS) is False
+
+
+def test_wrist_band_per_brand_threshold():
+    assert wrist_band(0.232, 0.2, 0.2) == "ok"       # glass close-up
+    assert wrist_band(0.202, 0.2, 0.2) == "ok"       # fanta close-up
+    assert wrist_band(0.232, 0.3, 0.2) == "low"      # default threshold
+    assert wrist_band(0.0, 0.2, 0.2) == "unverified"  # no detection
+    assert wrist_band(0.25, 0.3, 0.2) == "low"
+

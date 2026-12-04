@@ -11,8 +11,9 @@
      失真，腕相机才是直接核验）。其它品牌只有在**有明确消失时刻且落在容差内**时
      才计为歧义（结束窗口不可见不等于被拿走）
   4. 腕部核验: 闭合 ±15 帧内, 动作臂 wrist 相机应检出任务品牌
-     (det_conf≥wrist_check_conf)；命中 [wrist_advisory_conf, wrist_check_conf)
-     记为 WRIST_LOW_CONF（advisory），只有完全未检出才算 WRIST_UNVERIFIED
+     (det_conf≥wrist_check_conf，支持 `wrist_check_conf_by_brand` 按品牌覆盖)；
+     命中 [wrist_advisory_conf, 阈值) 记为 WRIST_LOW_CONF（advisory），
+     只有完全未检出才算 WRIST_UNVERIFIED
   5. 歧义统计: 各品牌 margin<0.05 或颜色兜底占比
   6. FLAGGED episode 存复核图(front: 闭合前0.5s; wrist: 闭合时刻)
 
@@ -29,7 +30,7 @@ import pyarrow.parquet as pq
 from .common import (cam_file_episodes, gripper_close_events, load_dataset_meta,
                     load_frames_arrays, task_to_brand, load_config)
 from .detector import MARGIN
-from .verdict import classify_verdict, drop_near_events
+from .verdict import classify_verdict, drop_near_events, wrist_band
 
 FPS = 25.0
 CLUSTER_R = 50.0    # 起始窗口内框中心聚类半径(px)
@@ -170,6 +171,9 @@ def main(argv=None):
         other_near = len(other_near_brands)
 
         advisory_conf = float(cfg.get("wrist_advisory_conf", 0.2))
+        check_conf = float(
+            cfg.get("wrist_check_conf_by_brand", {}).get(tb, cfg["wrist_check_conf"])
+        )
         ev_info = []
         for t, arm in events:
             w = wrist[arm].get(ep, {})
@@ -178,10 +182,11 @@ def main(argv=None):
                 for bx in w.get(fr, []):
                     if bx["brand"] == tb and not bx["neg_hit"]:
                         w_conf = max(w_conf, bx["det_conf"])
-            w_ok = w_conf >= cfg["wrist_check_conf"]
-            w_low = advisory_conf <= w_conf < cfg["wrist_check_conf"]
-            ev_info.append({"frame": t, "arm": arm, "wrist_ok": w_ok,
-                            "wrist_low": w_low, "wrist_conf": round(w_conf, 3)})
+            band = wrist_band(w_conf, check_conf, advisory_conf)
+            ev_info.append({"frame": t, "arm": arm,
+                            "wrist_ok": band == "ok", "wrist_low": band == "low",
+                            "wrist_conf": round(w_conf, 3),
+                            "wrist_check_conf": check_conf})
 
         verdict = classify_verdict(
             events=ev_info, t_drop=t_drop, other_near=other_near,
