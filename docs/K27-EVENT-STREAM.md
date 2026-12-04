@@ -1,0 +1,36 @@
+# K27 event stream: ecosystem client vs B3 recorder
+
+The K27 event stream exists in three layers. The ecosystem had the transport and
+the recording state machine; the durable journal was the missing piece.
+
+| Layer | Ecosystem | B3 `lerobot-k27` |
+|---|---|---|
+| transport | `K27JsonLineClient` (`enable`/`read`/`ack`/`status` over Unix JSON-line) | `K27EventStreamClient` over the bridge |
+| recording state | `RecordingSession` (branch `feat/recording-session-semantics`): begin/append/finish/ack/abandon, capacity fail-closed, unaсked blocks new episode | `K27EventStreamRecorder` state machine around the journal |
+| durable journal | **missing** | append-only `events.jsonl`, fsync before ACK, `last_written`/`last_acked`/`pending_ack` state, tail repair, COMPLETE/INCOMPLETE manifest with events SHA-256 |
+| media/record loop | separate `annot`/writer layers | `record_k27_episode` + media fetcher |
+
+`K27EventJournal` fills the durable-journal gap without owning a socket or a
+session:
+
+- `append()` validates contiguous sequences and JSON payloads, writes each
+  event as a canonical JSON line and fsyncs before returning;
+- `ack()` persists `pending_ack`, calls the transport, then clears it;
+- `pump()` reads batches, appends, and ACKs only durably written events;
+- `finish()` waits for `complete`, then writes a COMPLETE manifest with the
+  events SHA-256; timeout writes an INCOMPLETE manifest and raises;
+- a partial trailing line from a crash is truncated before replay;
+- `K27JsonLineTransport` adapts the token-based `K27JsonLineClient`.
+
+```python
+from jcheng_learning.lerobot.k27_journal import K27EventJournal, K27JsonLineTransport
+
+transport = K27JsonLineTransport(client, token)
+journal = K27EventJournal("/data/episodes/ep-1", "ep-1")
+journal.pump(transport)
+journal.finish(transport, timeout_s=60)
+```
+
+The journal is transport-agnostic; compose it with `RecordingSession` for the
+episode state machine. It does not open a socket, fetch media or write a
+dataset.
