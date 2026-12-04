@@ -46,6 +46,11 @@ All notable changes to this project are documented here. Format based on
   `action_chunk_from_canonical`) in the ecosystem `L7, LG, R7, RG` order,
   producing `ercs.crosslayer.action_chunk.v1`; no torch/lerobot import and no
   device or admission side effects. See `docs/K27-POLICY-IO.md`.
+- `jcheng_learning.inference.k27_loader`: `load_k27_policy_runner` validates a
+  K27 checkpoint (16-D normalizer, B3 action order) before loading, corrects
+  only the in-memory feature shapes, and builds a lerobot 0.7.1
+  `PolicyRunner` with B3-order features; lerobot is imported lazily. See
+  `docs/K27-POLICY-IO.md`.
 - `jcheng_learning.lerobot.k27_conversion`: conversion pre-flight
   (`validate_projection`, `projection_digest`, `conversion_plan`) with a
   deterministic `conversion_id`, source hashes, feature names and unique media
