@@ -220,3 +220,21 @@ def test_action_chunk_policy_metadata_and_optional_fields():
     assert chunk["continuous_refill"] is True
     assert chunk["based_on_observation_id"] == 3
     assert chunk["sequence_id"] == 4
+
+
+def test_features_fit_the_pinned_lerobot_feature_spec():
+    pytest.importorskip("lerobot.inference")
+    from lerobot.inference import FeatureSpec
+
+    features, action = policy_features(("front",), image_size=(224, 224))
+    for feature in (*features, action):
+        spec = FeatureSpec(
+            name=feature.name,
+            shape=feature.shape,
+            dtype=feature.dtype,
+            kind=feature.kind,
+            names=feature.names,
+            semantics=feature.semantics,
+        )
+        assert spec.name == feature.name
+        assert tuple(spec.names) == feature.names
