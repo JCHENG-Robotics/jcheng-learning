@@ -617,7 +617,7 @@ unmapped: []
 ```json
 {
   "schema": "jcheng.lerobot-export.v1",
-  "lerobot_version": "0.7.0",
+  "lerobot_version": "0.7.1",
   "codebase_version": "v3.0",
   "source": {"dataset_id": "...", "root_sha256": "sha256:..."},
   "fps": 10,

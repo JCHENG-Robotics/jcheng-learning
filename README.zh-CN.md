@@ -140,7 +140,8 @@ jcheng-learning/
 - 核心依赖：`PyYAML`、`pyarrow`、`numpy`、`Pillow`、`jsonschema`、
   `huggingface_hub`。核心路径不需要 ROS、torch 或 GPU。
 - 可选 `video` extra：`av==15.1.0`，用于 AV1/MP4 解码。
-- 可选 `lerobot` extra：`lerobot[dataset]==0.7.0`，用于官方写入器和兼容性
+- 可选 `lerobot` extra：`lerobot[dataset] @ git+https://github.com/huggingface/lerobot@712d75a8ae62b1ddb9219992ad10c118241eb13a`
+  （上游 0.7.1，B3 fork 的基线；PyPI 没有 0.7.1 发布），用于官方写入器和兼容性
   oracle；它会拉 torch，核心 CI 不安装。
 - 数据集和模型产物存放在仓库外。权重放 `/opt/jcheng/models/`；录制和数据集
   永不进 git。
