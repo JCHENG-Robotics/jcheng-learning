@@ -17,6 +17,15 @@ def drop_near_events(drop_time_s, events, tol0, tol1, fps):
     )
 
 
+def wrist_band(conf, check_conf, advisory_conf):
+    """Classify a wrist target confidence: ok / low / unverified."""
+    if conf >= check_conf:
+        return "ok"
+    if conf >= advisory_conf:
+        return "low"
+    return "unverified"
+
+
 def classify_verdict(*, events, t_drop, other_near):
     """Return the per-episode QA verdict.
 
