@@ -9,9 +9,10 @@ It is a port of B3 ``lerobot-k27`` ``robots/k27/checkpoint.py`` without the B3
 ``K27_ACTION_FIELDS`` schema module. The module imports lerobot lazily inside
 ``load_k27_policy_runner`` so base installs and CI never load torch.
 
-The runner exposes **B3-order** state/action names (``L7, R7, LG, RG``), because
-that is the order the checkpoint was trained on. Convert actions with
-``ecosystem_to_b3`` (or pass ``B3_ACTION_FIELDS`` to
+The runner exposes the checkpoint's **raw action names** (for example
+``teleop_arm.left_arm_joint_1``) in B3 semantic order ``L7, R7, LG, RG``, because
+``PolicyRunner`` compares them verbatim with ``config.action_feature_names``.
+Convert actions with ``ecosystem_to_b3`` (or pass ``B3_ACTION_FIELDS`` to
 ``action_chunk_from_canonical``) at the bridge boundary.
 """
 
@@ -78,9 +79,9 @@ def load_k27_policy_runner(
 
     action_names = tuple(getattr(config, "action_feature_names", ()) or ())
     if action_names:
-        mapped_names = validate_b3_action_names(action_names)
+        validate_b3_action_names(action_names)
     else:
-        mapped_names = report.action_names_b3
+        action_names = report.action_names_b3
 
     config.pretrained_path = root
     config.device = device
@@ -108,7 +109,7 @@ def load_k27_policy_runner(
         postprocessor,
         action_interval=action_interval_s,
         features=features,
-        action_feature=replace(action_feature, names=mapped_names),
+        action_feature=replace(action_feature, names=action_names),
         modes=(ExecutionMode.CHUNK,),
     )
     return runner, config

@@ -6,6 +6,12 @@ import pytest
 
 from jcheng_learning.k27_order import B3_ACTION_FIELDS
 
+RAW_ACTION_NAMES = tuple(
+    f"teleop_arm.left_arm_joint_{i}" for i in range(1, 8)
+) + tuple(
+    f"teleop_arm.right_arm_joint_{i}" for i in range(1, 8)
+) + ("teleop_gripper.left_gripper", "teleop_gripper.right_gripper")
+
 pytest.importorskip("lerobot.policies")
 
 from lerobot.inference import FeatureSpec  # noqa: E402
@@ -61,7 +67,7 @@ class FakeFeature:
 
 class FakeConfig:
     type = "fake"
-    action_feature_names = B3_ACTION_FIELDS
+    action_feature_names = RAW_ACTION_NAMES
 
     def __init__(self):
         self.input_features = {"observation.state": FakeFeature((32,))}
@@ -142,7 +148,7 @@ def test_loader_corrects_features_and_builds_the_runner(tmp_path, monkeypatch):
         "rename_map": {}
     }
     assert runner.kwargs["action_interval"] == 0.04
-    assert runner.kwargs["action_feature"].names == B3_ACTION_FIELDS
+    assert runner.kwargs["action_feature"].names == RAW_ACTION_NAMES
     assert runner.kwargs["features"][0].names == B3_ACTION_FIELDS
     assert all(isinstance(feature, FeatureSpec) for feature in runner.kwargs["features"])
     assert [feature.name for feature in runner.kwargs["features"]] == [
