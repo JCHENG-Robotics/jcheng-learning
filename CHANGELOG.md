@@ -8,6 +8,11 @@ All notable changes to this project are documented here. Format based on
 
 ### Added
 
+- `jcheng_learning.lerobot.k27_writer` `attach_media=True`: decode the verified
+  media references and attach the camera images to the native frames (all
+  required profile cameras must be present); the native dataset is then
+  image-capable for the existing native-to-LeRobot export. Without it the
+  dataset remains state/action-only.
 - `jcheng_learning.lerobot.k27_media`: media-reference verification
   (`MediaFetcher`, `LocalMediaFetcher`, `MappingMediaFetcher`,
   `collect_media_refs`, `verify_media`) with size/SHA-256 checks; the writer

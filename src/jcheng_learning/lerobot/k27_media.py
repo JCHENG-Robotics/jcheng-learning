@@ -61,6 +61,22 @@ class MappingMediaFetcher:
             raise DatasetError(f"media not available: {uri}") from exc
 
 
+class CachingMediaFetcher:
+    """Fetch each URI once and reuse the bytes (verify + attach share them)."""
+
+    def __init__(self, fetcher: MediaFetcher) -> None:
+        self.fetcher = fetcher
+        self.cache: dict[str, bytes] = {}
+        self.calls = 0
+
+    def fetch(self, uri: str) -> bytes:
+        key = str(uri)
+        if key not in self.cache:
+            self.cache[key] = self.fetcher.fetch(key)
+            self.calls += 1
+        return self.cache[key]
+
+
 def collect_media_refs(projected: ProjectedEpisode) -> list[dict[str, Any]]:
     """Unique media references (by sha256, or uri when sha is empty)."""
     unique: dict[str, dict[str, Any]] = {}
@@ -124,6 +140,7 @@ def verify_media(
 
 
 __all__ = [
+    "CachingMediaFetcher",
     "LocalMediaFetcher",
     "MappingMediaFetcher",
     "MediaFetcher",
