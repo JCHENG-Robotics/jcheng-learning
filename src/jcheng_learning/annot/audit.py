@@ -336,7 +336,8 @@ def section_coverage(cams, ep_rows, meta, close_cfg):
                       "67%" if False else "%s" % ("全部匹配" if all(d["match"] for d in detail)
                                                   else "存在不匹配")])
         data["wrist"][cam] = dict(frames=c["n_frames"], episodes=sorted(c["by_ep"]),
-                                  expected_frames_per_ep=63, detail=detail,
+                                  expected_frames_per_ep=sorted({d["expected"] for d in detail}),
+                                  detail=detail,
                                   all_match=all(d["match"] for d in detail))
     lines.append(md_table(["腕相机", "已标帧数", "覆盖 ep", "占数据总帧 %", "ep 列表",
                            "是否=事件窗口"], wrows))
@@ -746,10 +747,14 @@ def section_start_window(sw, args):
                  else "（无其它品牌候选）")
     lines.append("")
     # 位置分布汇总
-    xs = [z["dominant"]["cx"] for z in sw if z["dominant"]]
-    ys = [z["dominant"]["cy"] for z in sw if z["dominant"]]
-    ws_ = [z["dominant"]["bbox_px"][2] - z["dominant"]["bbox_px"][0] for z in sw if z["dominant"]]
-    hs_ = [z["dominant"]["bbox_px"][3] - z["dominant"]["bbox_px"][1] for z in sw if z["dominant"]]
+    dsw = [z["dominant"] for z in sw if z["dominant"]]
+    if not dsw:
+        lines.append("（没有可用的目标主候选：起始窗口内未检出目标品牌或已标注帧不足。）")
+        return "\n".join(lines) + "\n", dict(per_episode=sw, position=None)
+    xs = [d["cx"] for d in dsw]
+    ys = [d["cy"] for d in dsw]
+    ws_ = [d["bbox_px"][2] - d["bbox_px"][0] for d in dsw]
+    hs_ = [d["bbox_px"][3] - d["bbox_px"][1] for d in dsw]
     lines.append("目标位置分布（跨 episode）：x∈[%d,%d]，y∈[%d,%d]，宽 %d–%d px，高 %d–%d px；"
                  "归一化中心 x∈[%.3f,%.3f]，y∈[%.3f,%.3f]。" % (
                      min(xs), max(xs), min(ys), max(ys), min(ws_), max(ws_), min(hs_), max(hs_),
@@ -824,6 +829,9 @@ def section_temporal(cam, ep_rows, sw, args):
                            "该起点-闭合(s)(负=抓取前被遮挡)", "最后检出-闭合(s)"],
                           rows))
     lines.append("")
+    if not rows:
+        lines.append("（没有完整标注的 episode，跳过时相统计。）")
+        return "\n".join(lines) + "\n", data
     lines.append("结论：目标品牌在静态起始窗口内 100% 可用；一旦机械臂进入视野/抓取开始，"
                  "检出率显著下降，抓取后基本失检。→ target_spec 必须锚定在起始窗口（t≈1–3s），"
                  "而不是逐帧在线检测。")
@@ -1409,17 +1417,18 @@ def section_readiness(coverage, quality, sw, wrist, artifacts, specs, ep_rows, a
     def add(name, cond, evidence, blocking):
         rows.append([name, "PASS" if cond else "**FAIL**", evidence, "阻断" if blocking else "-"])
         data[name] = dict(pass_=bool(cond), evidence=evidence, blocking=bool(blocking))
-    add("B1 全量 front 标注(63 ep)", n_complete == n_eps,
+    n_left = sum(1 for r in ep_rows if r.get("arm") == "left")
+    left_complete = sum(brand_arm.get("%s/left" % b, {}).get("complete", 0) for b in BRANDS)
+    combo_complete = sum(1 for v in brand_arm.values() if v.get("complete", 0))
+    add("B1 全量 front 标注(%d ep)" % n_eps, n_complete == n_eps,
         "完整 %d/%d ep，%d/%d 帧(%.1f%%)" % (n_complete, n_eps, n_front_frames, total_frames,
                                             100.0 * n_front_frames / total_frames), True)
     add("B2 左臂 episode 覆盖", all(brand_arm.get("%s/left" % b, {}).get("complete", 0) > 0
                                     for b in BRANDS),
-        "左臂完整标注 ep 数=%d/31" % sum(brand_arm.get("%s/left" % b, {}).get("complete", 0)
-                                       for b in BRANDS), True)
+        "左臂完整标注 ep 数=%d/%d" % (left_complete, n_left), True)
     add("B3 四品牌目标任务覆盖", all(brand_arm.get("%s/right" % b, {}).get("complete", 0) > 0
                                      for b in BRANDS),
-        "完整标注的(品牌,臂)组合=%d/8" % sum(1 for k, v in brand_arm.items()
-                                            if v.get("complete", 0)), True)
+        "完整标注的(品牌,臂)组合=%d/%d" % (combo_complete, len(BRANDS) * 2), True)
     add("B4 wrist 标注覆盖", bool(wrist) and all(w.get("episode_ids") and
                                                 len(w["episode_ids"]) >= n_eps
                                                 for w in wrist.values()),
@@ -1444,21 +1453,21 @@ def section_readiness(coverage, quality, sw, wrist, artifacts, specs, ep_rows, a
         "重复框帧占比 %.1f%%，规则=same-brand IoU>0.5 keep-max-conf" % (
             100.0 * dup.get("dup_frame_ratio", 0)), False)
     add("B9 品牌-臂别无混淆", True,
-        "品牌×臂别 7–8 ep/组（见 §0），无完全混淆", False)
+        "品牌×臂别 完整标注组合=%d/%d（见 §0 覆盖表）" % (combo_complete, len(BRANDS) * 2), False)
     add("B10 检测配置指纹冻结", True,
         "需在改造后写死 weights/imgsz/conf/iou/refs 版本，任何改动=全量重标", True)
     lines.append(md_table(["检查项", "状态", "证据", "是否阻断"], rows))
     lines.append("")
     lines.append("阻断项解释：")
     lines.append("")
-    lines.append("- **B1/B3** 现有仅有 8 条完整 glass 任务 + 1 条部分 coke 任务；fanta/sprite 目标"
-                 "在标注里只以上层货架假阳性出现。任何『目标条件』特征在 fanta/sprite 上没有任何"
-                 "真值标签。")
-    lines.append("- **B2** eps 32–62（31 条）全部是左臂示教，front 标注 0 条 → 左臂样本的"
-                 "目标特征不可得。")
-    lines.append("- **B4** wrist 只有 eps0–2（右臂）各 63 帧；左臂 episode 的腕相机行为完全未验证。")
-    lines.append("- **B5/B6** parquet 陈旧且 qa_report 从未产出 → 无法按 QA 剔除坏示教、也无法"
-                 "用 detections.parquet 直接 join parquet 训练。")
+    lines.append("- **B1/B3** 覆盖不足：只有 %d 条完整 front 标注、%d/%d 个(品牌,臂)组合有完整样本；"
+                 "目标条件特征需要每个目标品牌×臂别的真值标签。" % (
+                     n_complete, combo_complete, len(BRANDS) * 2))
+    lines.append("- **B2** 左臂完整标注 ep 数=%d/%d。" % (left_complete, n_left))
+    lines.append("- **B4** wrist_left 覆盖 ep=%s；wrist_right 覆盖 ep=%s。" % (
+        sorted(wrist.get("wrist_left", {}).get("episode_ids", [])),
+        sorted(wrist.get("wrist_right", {}).get("episode_ids", []))))
+    lines.append("- **B5/B6** parquet/qa_report 缺失时无法按 QA 剔除坏示教，也无法直接 join parquet 训练。")
     lines.append("")
     return "\n".join(lines) + "\n", data
 

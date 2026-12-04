@@ -20,6 +20,10 @@ All notable changes to this project are documented here. Format based on
 
 ### Changed
 
+- `annot audit` readiness labels are dataset-driven (episode/arm counts and
+  complete brand-arm combinations instead of the 1012 constants), and partial
+  runs without a complete start/end window skip the affected sections instead
+  of raising.
 - Added `release-policy.yaml`: the installed package version deliberately trails
   the repository `VERSION`, so `pyproject.toml` is declared a package source
   rather than a repository version source (REVR-01 B-18).
