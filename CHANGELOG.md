@@ -8,6 +8,10 @@ All notable changes to this project are documented here. Format based on
 
 ### Added
 
+- `jcheng_learning.lerobot.k27_conversion`: conversion pre-flight
+  (`validate_projection`, `projection_digest`, `conversion_plan`) with a
+  deterministic `conversion_id`, source hashes, feature names and unique media
+  requirements; no dataset writes. See `docs/K27-EVENTS.md`.
 - `jcheng_learning.lerobot.k27_projection`: sealed K27 episode projection
   (`load_sealed_episode`, `project_episode`) with command hold, teleop-hand
   gripper lane, ecosystem-order frames and nearest media-reference metadata;
