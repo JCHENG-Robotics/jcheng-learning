@@ -40,6 +40,24 @@ python -m jcheng_learning.annot.assemble
 python -m jcheng_learning.annot.qa
 ```
 
+The same entry points are wired into the dataset CLI (the `annot` subcommands
+lazy-import the extra, so the base `jcheng-dataset` install stays torch-free):
+
+```bash
+jcheng-dataset annot annotate --camera front
+jcheng-dataset annot annotate --camera wrist_left --only-episodes 0,3
+jcheng-dataset annot assemble
+jcheng-dataset annot qa
+jcheng-dataset annot audit --json out/audit.json
+```
+
+`annot audit` is the read-only port of the 5090 `audit_annotations.py`: it
+reads the dataset metadata, action stream and annotation outputs, prints the
+markdown report, and writes a machine-readable summary. Dataset root,
+annotation dir, brands and fps default to the config; the 1012-calibrated
+image/shelf constants can be overridden with `--image-size`, `--top-strip-y1`
+and `--shelf-band`.
+
 `load_config` expands the three environment variables and requires
 `K27_DATASET_ROOT`; `K27_ANNOT_OUT` defaults to `annot_out`. The 1015 profile is
 `src/jcheng_learning/annot/config/k27_bottle_fubin.yaml`.
@@ -82,6 +100,6 @@ The 1015 corpus is already imported as `k27-20261015-dualarm-41` (41 eps /
 ## 5. Boundaries
 
 - No weights, datasets, reference images or site credentials are landed.
-- No `jcheng-dataset` CLI wiring in this change; the modules are runnable with
-  `python -m`. A CLI subcommand can follow once the licence decision closes.
+- The `jcheng-dataset annot` subcommands are wired; the modules remain runnable
+  with `python -m`. The audit command is read-only and does not run a detector.
 - No robot access; no motion.

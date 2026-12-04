@@ -8,6 +8,11 @@ All notable changes to this project are documented here. Format based on
 
 ### Added
 
+- `jcheng-dataset annot {annotate,assemble,qa,audit}`: the K27 annotation and QA
+  entry points are wired into the dataset CLI with lazy imports, so a base
+  install never imports torch/ultralytics. `annot audit` is the read-only audit
+  port (dataset root, annotation dir, brands, fps and the 1012-calibrated image
+  constants are parameterized).
 - Optional `annot` extra: K27 offline bottle annotation and dataset QA
   (`jcheng_learning.annot`). Reads a LeRobot v3 root; no weights or datasets in
   git; Ultralytics YOLO-World is AGPL-3.0 and opt-in. See

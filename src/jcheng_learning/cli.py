@@ -263,6 +263,70 @@ def _cmd_convert(args: argparse.Namespace) -> int:
     return 0
 
 
+def _append_option(argv: list[str], flag: str, value) -> None:
+    if value is not None:
+        argv.extend([flag, str(value)])
+
+
+def _cmd_annot_annotate(args: argparse.Namespace) -> int:
+    from .annot.annotate import main as annotate_main
+
+    argv: list[str] = []
+    _append_option(argv, "--config", args.config)
+    argv.extend(["--camera", args.camera])
+    _append_option(argv, "--only-episodes", args.only_episodes)
+    if args.limit_model_frames:
+        _append_option(argv, "--limit-model-frames", args.limit_model_frames)
+    return int(annotate_main(argv) or 0)
+
+
+def _cmd_annot_assemble(args: argparse.Namespace) -> int:
+    from .annot.assemble import main as assemble_main
+
+    argv: list[str] = []
+    _append_option(argv, "--config", args.config)
+    return int(assemble_main(argv) or 0)
+
+
+def _cmd_annot_qa(args: argparse.Namespace) -> int:
+    from .annot.qa import main as qa_main
+
+    argv: list[str] = []
+    _append_option(argv, "--config", args.config)
+    _append_option(argv, "--only-episodes", args.only_episodes)
+    return int(qa_main(argv) or 0)
+
+
+def _cmd_annot_audit(args: argparse.Namespace) -> int:
+    from .annot.audit import main as audit_main
+
+    argv: list[str] = []
+    _append_option(argv, "--config", args.config)
+    _append_option(argv, "--dataset-root", args.dataset_root)
+    _append_option(argv, "--annot-dir", args.annot_dir)
+    _append_option(argv, "--brands", args.brands)
+    _append_option(argv, "--fps", args.fps)
+    _append_option(argv, "--top-strip-y1", args.top_strip_y1)
+    for flag, value in (
+        ("--image-size", args.image_size),
+        ("--shelf-band", args.shelf_band),
+        ("--start-window", args.start_window),
+        ("--end-window", args.end_window),
+    ):
+        if value is not None:
+            argv.extend([flag, *(str(item) for item in value)])
+    _append_option(argv, "--min-support", args.min_support)
+    _append_option(argv, "--close-hi", args.close_hi)
+    _append_option(argv, "--close-lo", args.close_lo)
+    _append_option(argv, "--close-hold", args.close_hold)
+    if args.verify_videos:
+        argv.append("--verify-videos")
+    _append_option(argv, "--json", args.json)
+    if args.no_report:
+        argv.append("--no-report")
+    return int(audit_main(argv) or 0)
+
+
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="jcheng-dataset")
     parser.add_argument("--version", action="version", version=__version__)
@@ -392,6 +456,53 @@ def _build_parser() -> argparse.ArgumentParser:
         help="comma-separated episode ids to export; default is every episode",
     )
     convert.set_defaults(func=_cmd_convert)
+
+    annot = subparsers.add_parser(
+        "annot", help="K27 bottle annotation / QA / audit (optional annot extra)"
+    )
+    annot_sub = annot.add_subparsers(dest="annot_command", required=True)
+
+    annotate = annot_sub.add_parser(
+        "annotate", help="label one camera with the two-stage detector"
+    )
+    annotate.add_argument("--config", default=None)
+    annotate.add_argument(
+        "--camera", required=True, choices=["front", "wrist_left", "wrist_right"]
+    )
+    annotate.add_argument("--only-episodes", default=None, help="comma-separated episode ids")
+    annotate.add_argument("--limit-model-frames", type=int, default=0)
+    annotate.set_defaults(func=_cmd_annot_annotate)
+
+    assemble = annot_sub.add_parser(
+        "assemble", help="join the JSONL annotations into detections.parquet"
+    )
+    assemble.add_argument("--config", default=None)
+    assemble.set_defaults(func=_cmd_annot_assemble)
+
+    qa = annot_sub.add_parser("qa", help="per-episode inventory / lift / wrist QA")
+    qa.add_argument("--config", default=None)
+    qa.add_argument("--only-episodes", default=None)
+    qa.set_defaults(func=_cmd_annot_qa)
+
+    audit = annot_sub.add_parser("audit", help="read-only audit of the annotation run")
+    audit.add_argument("--config", default=None)
+    audit.add_argument("--dataset-root", default=None)
+    audit.add_argument("--annot-dir", default=None)
+    audit.add_argument("--brands", default=None, help="comma list; default from the annotation")
+    audit.add_argument("--fps", type=float, default=None)
+    audit.add_argument("--image-size", type=int, nargs=2, default=None, metavar=("W", "H"))
+    audit.add_argument("--top-strip-y1", type=int, default=None)
+    audit.add_argument("--shelf-band", type=int, nargs=2, default=None)
+    audit.add_argument("--start-window", type=float, nargs=2, default=None)
+    audit.add_argument("--end-window", type=float, nargs=2, default=None)
+    audit.add_argument("--min-support", type=int, default=None)
+    audit.add_argument("--close-hi", type=float, default=None)
+    audit.add_argument("--close-lo", type=float, default=None)
+    audit.add_argument("--close-hold", type=int, default=None)
+    audit.add_argument("--verify-videos", action="store_true")
+    audit.add_argument("--json", default=None)
+    audit.add_argument("--no-report", action="store_true")
+    audit.set_defaults(func=_cmd_annot_audit)
 
     report = subparsers.add_parser("report", help="render a quality report")
     report.add_argument("report")

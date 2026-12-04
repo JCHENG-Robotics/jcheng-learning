@@ -71,11 +71,11 @@ def present_series(bframes, L, cx, cy, brand):
     return ser
 
 
-def main():
+def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default=os.path.join(os.path.dirname(__file__), "config", "k27_bottle_fubin.yaml"))
     ap.add_argument("--only-episodes", default=None)
-    args = ap.parse_args()
+    args = ap.parse_args(argv)
     cfg = load_config(args.config)
     root, out_dir = cfg["dataset_root"], cfg["out_dir"]
 

@@ -10,6 +10,7 @@ two-stage bottle detector and QAs each demonstration.
 - `annotate.py` — per-camera JSONL annotation with resume and wrist windows.
 - `assemble.py` — JSONL → `detections.parquet` (one row per box).
 - `qa.py` — per-episode QA: shelf inventory, lift time, wrist brand, ambiguity.
+- `audit.py` — read-only audit of the annotation run (no detector/torch).
 - `config/k27_bottle_fubin.yaml` — the 1015 profile; paths from the environment.
 
 ```bash
@@ -22,7 +23,16 @@ python -m jcheng_learning.annot.annotate --camera front
 python -m jcheng_learning.annot.annotate --camera wrist_left --only-episodes 0,3
 python -m jcheng_learning.annot.assemble
 python -m jcheng_learning.annot.qa
+
+# same entry points through the dataset CLI (lazy imports)
+jcheng-dataset annot annotate --camera front
+jcheng-dataset annot assemble
+jcheng-dataset annot qa
+jcheng-dataset annot audit --json out/audit.json
 ```
+
+`annot audit` is the read-only audit port (metadata + action stream +
+annotation outputs); it never loads a detector or torch.
 
 Licence/dataset: Ultralytics YOLO-World is **AGPL-3.0** (code and weights); the
 extra is optional/non-default, no weights or reference images are in git. The
