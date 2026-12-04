@@ -8,6 +8,9 @@ All notable changes to this project are documented here. Format based on
 
 ### Added
 
+- `jcheng_learning.inference.k27_checkpoint`: read-only K27 checkpoint metadata
+  validation (normalizer 16/16, B3 action order, in-memory feature-correction
+  flag) using only JSON and the safetensors header; no torch/lerobot.
 - `jcheng_learning.k27_order`: pure 16-D B3/ecosystem order permutation and
   checkpoint-name validation (`b3_to_ecosystem`, `ecosystem_to_b3`,
   `validate_b3_action_names`); no lerobot/torch dependency. See

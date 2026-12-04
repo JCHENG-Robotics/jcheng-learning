@@ -33,12 +33,25 @@ b3_fields_to_ecosystem_names(B3_ACTION_FIELDS) == ECOSYSTEM_ACTION_FIELDS
 The module has no lerobot/torch dependency; it is safe for base tooling and
 tests.
 
+## Checkpoint validation
+
+`jcheng_learning.inference.k27_checkpoint.validate_k27_checkpoint(path)` reads
+`policy_preprocessor.json`, `config.json` and the normalizer safetensors header
+without loading tensors or importing torch/lerobot:
+
+- normalizer `observation.state.q01` / `action.q01` must be 16-D;
+- `action_feature_names` must map to the B3 `L7, R7, LG, RG` order;
+- the report includes the ecosystem-order names and whether the config feature
+  shapes need in-memory correction; nothing is written.
+
+The actual policy construction still lives behind the lerobot 0.7.x boundary.
+
 ## Boundary
 
-- This is the adapter only. The B3 checkpoint loader itself depends on the
-  B3 fork's `PolicyRunner`/`FeatureSpec` (lerobot 0.7.1); the ecosystem pins
-  lerobot 0.7.0, so the loader is not imported until that compatibility is
-  resolved.
+- The adapter and checkpoint validator are pure. The B3 checkpoint loader itself
+  depends on the B3 fork's `PolicyRunner`/`FeatureSpec` (lerobot 0.7.1); the
+  ecosystem pins lerobot 0.7.0, so the loader is not imported until that
+  compatibility is resolved.
 - B3 `k27_robot` / `event_stream` / `policy_runtime` are not imported; they
   overlap with `jcheng-system` / `jcheng-learning` semantics and need a
   feature-level diff.
