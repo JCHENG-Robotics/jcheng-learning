@@ -41,6 +41,11 @@ All notable changes to this project are documented here. Format based on
   `started`/`converted`/`failed` record with conversion identity, idempotent
   reuse and target protection; state/action-only (no media bytes). See
   `docs/K27-EVENTS.md`.
+- `jcheng_learning.lerobot.k27_policy`: pure policy I/O adapters
+  (`policy_features`, `bridge_state_vector`, `observation_from_frame`,
+  `action_chunk_from_canonical`) in the ecosystem `L7, LG, R7, RG` order,
+  producing `ercs.crosslayer.action_chunk.v1`; no torch/lerobot import and no
+  device or admission side effects. See `docs/K27-POLICY-IO.md`.
 - `jcheng_learning.lerobot.k27_conversion`: conversion pre-flight
   (`validate_projection`, `projection_digest`, `conversion_plan`) with a
   deterministic `conversion_id`, source hashes, feature names and unique media
