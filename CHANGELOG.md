@@ -8,6 +8,10 @@ All notable changes to this project are documented here. Format based on
 
 ### Added
 
+- `jcheng_learning.k27_order`: pure 16-D B3/ecosystem order permutation and
+  checkpoint-name validation (`b3_to_ecosystem`, `ecosystem_to_b3`,
+  `validate_b3_action_names`); no lerobot/torch dependency. See
+  `docs/K27-ACTION-ORDER.md`.
 - `jcheng-dataset annot {annotate,assemble,qa,audit}`: the K27 annotation and QA
   entry points are wired into the dataset CLI with lazy imports, so a base
   install never imports torch/ultralytics. `annot audit` is the read-only audit
