@@ -8,6 +8,11 @@ All notable changes to this project are documented here. Format based on
 
 ### Added
 
+- `jcheng_learning.lerobot.k27_journal`: durable K27 event journal
+  (`K27EventJournal`, `K27JsonLineTransport`) with contiguous-sequence
+  validation, fsync-before-ACK ordering, pending-ACK state, crash tail repair
+  and COMPLETE/INCOMPLETE manifests; transport-agnostic. See
+  `docs/K27-EVENT-STREAM.md`.
 - `jcheng_learning.lerobot.k27_conversion`: conversion pre-flight
   (`validate_projection`, `projection_digest`, `conversion_plan`) with a
   deterministic `conversion_id`, source hashes, feature names and unique media
