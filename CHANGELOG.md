@@ -35,6 +35,9 @@ All notable changes to this project are documented here. Format based on
 
 ### Changed
 
+- Legacy K27 import accepts B3 `lerobot-k27` `.pos` feature names (the suffix
+  is stripped before semantic-name mapping); B3-exported datasets import
+  directly, while checkpoints still need the `k27_order` permutation.
 - `annot qa` v2: other-brand ambiguity requires a timed disappearance inside
   `drop_match_tol_s` (end-window absence alone is occlusion); the task brand's
   front drop time is a `drop_time_in_tol` diagnostic; the wrist decides

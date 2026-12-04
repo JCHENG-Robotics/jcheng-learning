@@ -11,7 +11,7 @@ import pyarrow.parquet as pq
 import pytest
 
 from jcheng_learning.errors import DatasetError
-from jcheng_learning.lerobot.legacy_k27 import import_legacy_k27_v3
+from jcheng_learning.lerobot.legacy_k27 import _semantic_name, import_legacy_k27_v3
 from jcheng_learning.native import NativeDatasetReader
 from jcheng_learning.profiles import load_profile
 from jcheng_learning.validate import validate_dataset
@@ -54,6 +54,13 @@ GROUPED_ACTION = (
     + ["teleop_gripper.left_gripper", "teleop_gripper.right_gripper"]
 )
 
+# B3 lerobot-k27 feature names use the .pos suffix and the grouped order.
+B3_FIELDS = (
+    [f"left_arm_joint_{i}.pos" for i in range(1, 8)]
+    + [f"right_arm_joint_{i}.pos" for i in range(1, 8)]
+    + ["left_gripper.pos", "right_gripper.pos"]
+)
+
 BASE = {
     "left_joint1": 1.5,
     "left_joint2": 1.0,
@@ -91,7 +98,7 @@ def _legacy_order(values: list[float], names: list[str]) -> list[float]:
     by_name = dict(zip(CANONICAL, values))
     result = []
     for name in names:
-        leaf = name.split(".")[-1]
+        leaf = name.removesuffix(".pos").split(".")[-1]
         for prefix, target in mapping.items():
             if leaf.startswith(prefix):
                 suffix = leaf[len(prefix):].lstrip("_")
@@ -133,10 +140,19 @@ def _encode_video(path: Path, frames: list[np.ndarray]) -> None:
 
 
 def _write_legacy(
-    root: Path, *, interleaved: bool, with_videos: bool, duplicate_frame: int | None = None
+    root: Path,
+    *,
+    interleaved: bool,
+    with_videos: bool,
+    duplicate_frame: int | None = None,
+    b3_pos: bool = False,
 ) -> Path:
-    state_names = INTERLEAVED_STATE if interleaved else GROUPED_STATE
-    action_names = INTERLEAVED_ACTION if interleaved else GROUPED_ACTION
+    if b3_pos:
+        state_names = B3_FIELDS
+        action_names = B3_FIELDS
+    else:
+        state_names = INTERLEAVED_STATE if interleaved else GROUPED_STATE
+        action_names = INTERLEAVED_ACTION if interleaved else GROUPED_ACTION
     root.mkdir(parents=True)
     (root / "meta" / "episodes").mkdir(parents=True)
     (root / "data" / "chunk-000").mkdir(parents=True)
@@ -302,6 +318,32 @@ def test_import_normalizes_both_layouts(tmp_path, interleaved):
     assert episodes[0].frames[1]["observation"]["state"] == pytest.approx(
         [BASE[name] + 0.01 for name in CANONICAL]
     )
+    report = validate_dataset(root).to_dict()
+    assert report["summary"]["result"] == "pass", [
+        (check["id"], check["status"], check["message"])
+        for check in report["checks"]
+        if check["status"] != "pass"
+    ]
+
+
+def test_semantic_name_accepts_b3_pos_suffix():
+    assert _semantic_name("left_arm_joint_1.pos") == "left_joint1"
+    assert _semantic_name("action.left_arm_joint_1.pos") == "left_joint1"
+    assert _semantic_name("right_gripper.pos") == "right_gripper"
+
+
+def test_import_accepts_b3_pos_names(tmp_path):
+    source = _write_legacy(
+        tmp_path / "source", interleaved=False, with_videos=False, b3_pos=True
+    )
+    root, digest = _import(source, tmp_path / "out")
+    reader = NativeDatasetReader(root)
+    assert reader.root_hash == digest
+    assert reader.manifest["state"]["names"] == CANONICAL
+    assert reader.manifest["action"]["names"] == CANONICAL
+    episodes = list(reader.episodes())
+    expected = [BASE[name] for name in CANONICAL]
+    assert episodes[0].frames[0]["observation"]["state"] == pytest.approx(expected)
     report = validate_dataset(root).to_dict()
     assert report["summary"]["result"] == "pass", [
         (check["id"], check["status"], check["message"])
