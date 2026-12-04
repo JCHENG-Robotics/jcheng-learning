@@ -41,6 +41,10 @@ All notable changes to this project are documented here. Format based on
   `started`/`converted`/`failed` record with conversion identity, idempotent
   reuse and target protection; state/action-only (no media bytes). See
   `docs/K27-EVENTS.md`.
+- `jcheng_learning.inference.k27_metrics`: bounded, in-memory K27 inference
+  latency/freshness window (`K27InferenceSample`, `K27InferenceMetrics`) with
+  p50/p95/p99 per stage, rejection rate and refusal counters; standard library
+  only. See `docs/K27-INFERENCE-METRICS.md`.
 - `jcheng_learning.lerobot.k27_conversion`: conversion pre-flight
   (`validate_projection`, `projection_digest`, `conversion_plan`) with a
   deterministic `conversion_id`, source hashes, feature names and unique media
