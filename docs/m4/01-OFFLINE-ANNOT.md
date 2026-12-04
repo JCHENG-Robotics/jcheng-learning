@@ -96,6 +96,19 @@ The 1015 corpus is already imported as `k27-20261015-dualarm-41` (41 eps /
   the base package or the base test suite.
 - A full 1015 annotation/QA run is external evidence (the dataset is 1.1 GB and
   internal); it is not part of this repository's tests.
+- 2026-12-04 real-data smoke: 1015 ep0 annotated on all three cameras with the
+  5090 `k27act312` env (torch 2.11 / ultralytics 8.4.193). `front` 586 frames /
+  4,593 boxes (2,676 kept, 0 duplicate kept); each wrist 63 frames (close-event
+  window). `annot assemble` writes 5,150 boxes to `detections.parquet`;
+  `annot qa` flags ep0 `WRIST_UNVERIFIED`; the audit exits 0 and reports B1
+  `1/41 ep`, B2 `1/20` left-arm eps, B4 fail (wrist covers only ep0), B5 pass
+  (586 jsonl = 586 parquet front frames), B6 pass (`qa_report.json` exists),
+  B7/B8 pass. The evidence (3 JSONLs, parquet, QA report, 34 KB audit JSON) is
+  project-workspace only (`phase1-piperx-absorb/verify-a1/k27_annot_smoke/`),
+  not distributed.
+- The audit skips the start/temporal sections when a partial run has no complete
+  window, and the readiness labels use the dataset's episode/arm counts (the
+  1012 constants 63 ep / 31 left-arm eps are no longer hardcoded).
 
 ## 5. Boundaries
 
