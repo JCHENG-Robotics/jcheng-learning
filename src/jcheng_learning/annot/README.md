@@ -10,6 +10,12 @@ two-stage bottle detector and QAs each demonstration.
 - `annotate.py` — per-camera JSONL annotation with resume and wrist windows.
 - `assemble.py` — JSONL → `detections.parquet` (one row per box).
 - `qa.py` — per-episode QA: shelf inventory, lift time, wrist brand, ambiguity.
+  QA v2 (2026-12-04): other-brand ambiguity requires a timed in-tolerance
+  disappearance; the front drop time is a diagnostic; the wrist uses a
+  per-brand `wrist_check_conf_by_brand` (glass/fanta 0.2), with
+  `[wrist_advisory_conf, threshold)` as `WRIST_LOW_CONF` (advisory). Close-up
+  reference crops were evaluated and rejected (cross-brand contamination).
+- `verdict.py` — pure verdict table for `qa.py` (no heavy imports).
 - `audit.py` — read-only audit of the annotation run (no detector/torch).
 - `config/k27_bottle_fubin.yaml` — the 1015 profile; paths from the environment.
 

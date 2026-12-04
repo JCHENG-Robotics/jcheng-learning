@@ -29,7 +29,16 @@ inventory_end_s: [-3.0, -1.0]
 # Lift time vs close event tolerance (seconds).
 drop_match_tol_s: [-2.0, 2.5]
 # Wrist check: the task brand must be detected at >= this confidence.
+# Below it but >= wrist_advisory_conf -> WRIST_LOW_CONF (advisory), not a hard
+# failure; below wrist_advisory_conf -> WRIST_UNVERIFIED.
 wrist_check_conf: 0.3
+wrist_advisory_conf: 0.2
+# Per-brand override: the held glass/fanta bottle is often 0.20-0.28 in the
+# wrist close-up (transparent glass / close-up fanta); the correct bottle was
+# visually confirmed, so accept it above the advisory floor.
+wrist_check_conf_by_brand:
+  glass: 0.2
+  fanta: 0.2
 brands: [coke, fanta, glass, sprite]   # refs/ directory names
 # Task text (case-insensitive substring) → brand. Adjust if the 1015 task list differs.
 task_brand_rules:

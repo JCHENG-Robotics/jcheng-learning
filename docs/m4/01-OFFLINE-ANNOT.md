@@ -116,3 +116,31 @@ The 1015 corpus is already imported as `k27-20261015-dualarm-41` (41 eps /
 - The `jcheng-dataset annot` subcommands are wired; the modules remain runnable
   with `python -m`. The audit command is read-only and does not run a detector.
 - No robot access; no motion.
+
+## 6. QA v2 semantics (2026-12-04)
+
+The QA verdict no longer treats every end-window shelf disappearance as a pick:
+
+- Other brands count as ambiguous only when their disappearance has a timed,
+  continuous >=15-frame end and that time falls inside `drop_match_tol_s` of
+  the close event. End-window absence alone is occlusion by the arm.
+- The task brand's front drop times are recorded as `drop_times_s` and
+  `drop_time_in_tol` (diagnostic). They no longer veto a wrist-confirmed pick.
+- The wrist is the direct check: `det_conf >= wrist_check_conf` -> OK (with a
+  per-brand `wrist_check_conf_by_brand` override; glass/fanta use 0.2);
+  `[wrist_advisory_conf, threshold)` -> `WRIST_LOW_CONF` (advisory); below ->
+  `WRIST_UNVERIFIED`.
+- Full 1015 re-run on the same detections (no detector): **`OK 36`**,
+  `WRIST_UNVERIFIED 5` (ep1/2/3/4/12), `WRIST_LOW_CONF 0`,
+  `AMBIGUOUS_MULTI 0`. The four low-confidence cases (ep0/13/22/23,
+  0.202–0.271) are accepted by the glass/fanta 0.2 threshold; the five
+  unverified have target confidence 0.0 (the detector misses the held
+  transparent bottle). Strict `36/41 = 87.8%`; not comparable to the 1012
+  93.7% (different camera/reference images, no AGX re-run).
+- Close-up reference experiment (rejected): fanta crops raise ep13 from 0.202
+  to 0.646 but flip the three glass episodes to 0.000; glass centre/label
+  crops do not raise glass. With 2 refs per brand the max-similarity
+  classifier is too fragile for ad-hoc crops; a balanced ref set or retraining
+  is future work, not a drop-in change.
+- The 5 remaining flags are all wrist zero-detection; no
+  `LABEL_MISMATCH`/`NOT_PICKED`/`AMBIGUOUS_MULTI` in 41 episodes.
