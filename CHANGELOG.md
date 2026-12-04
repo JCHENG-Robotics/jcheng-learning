@@ -28,10 +28,12 @@ All notable changes to this project are documented here. Format based on
   `drop_match_tol_s` (end-window absence alone is occlusion); the task brand's
   front drop time is a `drop_time_in_tol` diagnostic; the wrist decides
   OK/low/unverified (`wrist_advisory_conf`, plus a per-brand
-  `wrist_check_conf_by_brand` override; glass/fanta use 0.2). Full 1015
-  re-run: 36 OK / 5 `WRIST_UNVERIFIED` / 0 `WRIST_LOW_CONF` / 0
-  `AMBIGUOUS_MULTI`. Close-up reference crops were evaluated and rejected
-  (fanta improves, glass degrades).
+  `wrist_check_conf_by_brand` override; glass/fanta use 0.2). A centre-crop
+  fallback classifies the close-event wrist centre with the existing DINOv2
+  refs when YOLO has no target box. Full 1015: 41 OK / 0 flags (YOLO-only was
+  36/5; the five zero-detection episodes are verified by the centre crop).
+  Close-up reference crops and a low-conf wrist pass were evaluated and
+  rejected.
 - `annot audit` readiness labels are dataset-driven (episode/arm counts and
   complete brand-arm combinations instead of the 1012 constants), and partial
   runs without a complete start/end window skip the affected sections instead

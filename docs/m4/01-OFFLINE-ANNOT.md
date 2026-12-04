@@ -126,21 +126,26 @@ The QA verdict no longer treats every end-window shelf disappearance as a pick:
   the close event. End-window absence alone is occlusion by the arm.
 - The task brand's front drop times are recorded as `drop_times_s` and
   `drop_time_in_tol` (diagnostic). They no longer veto a wrist-confirmed pick.
-- The wrist is the direct check: `det_conf >= wrist_check_conf` -> OK (with a
-  per-brand `wrist_check_conf_by_brand` override; glass/fanta use 0.2);
+- The wrist is the direct check: YOLO `det_conf >= wrist_check_conf` -> OK
+  (per-brand `wrist_check_conf_by_brand`; glass/fanta use 0.2);
   `[wrist_advisory_conf, threshold)` -> `WRIST_LOW_CONF` (advisory); below ->
   `WRIST_UNVERIFIED`.
-- Full 1015 re-run on the same detections (no detector): **`OK 36`**,
-  `WRIST_UNVERIFIED 5` (ep1/2/3/4/12), `WRIST_LOW_CONF 0`,
-  `AMBIGUOUS_MULTI 0`. The four low-confidence cases (ep0/13/22/23,
-  0.202–0.271) are accepted by the glass/fanta 0.2 threshold; the five
-  unverified have target confidence 0.0 (the detector misses the held
-  transparent bottle). Strict `36/41 = 87.8%`; not comparable to the 1012
-  93.7% (different camera/reference images, no AGX re-run).
-- Close-up reference experiment (rejected): fanta crops raise ep13 from 0.202
-  to 0.646 but flip the three glass episodes to 0.000; glass centre/label
-  crops do not raise glass. With 2 refs per brand the max-similarity
-  classifier is too fragile for ad-hoc crops; a balanced ref set or retraining
-  is future work, not a drop-in change.
-- The 5 remaining flags are all wrist zero-detection; no
-  `LABEL_MISMATCH`/`NOT_PICKED`/`AMBIGUOUS_MULTI` in 41 episodes.
+- Wrist centre-crop fallback (`wrist_center_check`, default true): decode the
+  close-event wrist frame, crop the centre (x 0.20–0.80, y 0.30–1.00) and
+  classify it with the existing DINOv2 brand refs. The held bottle dominates
+  the centre; a task-brand hit is OK. It is a fallback when YOLO has no target
+  box/low confidence, not an override for a label mismatch.
+- Full 1015 re-run: **`OK 41 / 0 flags`**. YOLO-only was 36 OK / 5 unverified
+  (ep1/2/3/4/12, target conf 0.0); the centre-crop fallback verifies all five
+  (glass/fanta, margin 0.084–0.25). A single close-frame centre crop
+  classified 41/41 correctly against the task label; the 31-frame-per-episode
+  experiment had leave-one-episode-out 1.0 on the 36 OK episodes and 5/5 on the
+  held-out five.
+- Close-up reference and low-conf experiments (rejected): fanta crops raise
+  ep13 0.202→0.646 but flip the three glass episodes to 0.000; glass crops do
+  not help; a `conf=0.05` wrist pass finds target boxes for all five but three
+  are 1.2–1.4k px fragments / colour fallback. The centre-crop check is the
+  adopted wrist-specific verification.
+- No `LABEL_MISMATCH`/`NOT_PICKED`/`AMBIGUOUS_MULTI` in 41 episodes. The 1012
+  93.7% wrist figure is not directly comparable (different camera/refs, no AGX
+  re-run).

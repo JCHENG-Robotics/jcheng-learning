@@ -4,8 +4,9 @@ FPS = 25.0
 TOL = (-2.0, 2.5)
 
 
-def event(frame=325, wrist_ok=True, wrist_low=False):
-    return {"frame": frame, "wrist_ok": wrist_ok, "wrist_low": wrist_low}
+def event(frame=325, wrist_ok=True, wrist_low=False, wrist_center_ok=False):
+    return {"frame": frame, "wrist_ok": wrist_ok, "wrist_low": wrist_low,
+            "wrist_center_ok": wrist_center_ok}
 
 
 def verdict(**kwargs):
@@ -32,6 +33,10 @@ def test_wrist_low_conf_is_advisory():
 
 def test_wrist_unverified():
     assert verdict(events=[event(wrist_ok=False)]) == "WRIST_UNVERIFIED"
+
+
+def test_wrist_center_fallback_ok():
+    assert verdict(events=[event(wrist_ok=False, wrist_center_ok=True)]) == "OK"
 
 
 def test_label_mismatch():

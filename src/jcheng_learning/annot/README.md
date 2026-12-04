@@ -13,8 +13,10 @@ two-stage bottle detector and QAs each demonstration.
   QA v2 (2026-12-04): other-brand ambiguity requires a timed in-tolerance
   disappearance; the front drop time is a diagnostic; the wrist uses a
   per-brand `wrist_check_conf_by_brand` (glass/fanta 0.2), with
-  `[wrist_advisory_conf, threshold)` as `WRIST_LOW_CONF` (advisory). Close-up
-  reference crops were evaluated and rejected (cross-brand contamination).
+  `[wrist_advisory_conf, threshold)` as `WRIST_LOW_CONF` (advisory), plus a
+  centre-crop DINOv2 fallback (`wrist_center_check`) when YOLO has no box.
+  Close-up reference crops and a low-conf wrist pass were evaluated and
+  rejected.
 - `verdict.py` — pure verdict table for `qa.py` (no heavy imports).
 - `audit.py` — read-only audit of the annotation run (no detector/torch).
 - `config/k27_bottle_fubin.yaml` — the 1015 profile; paths from the environment.
