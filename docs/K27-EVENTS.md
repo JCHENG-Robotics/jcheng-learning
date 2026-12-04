@@ -71,6 +71,26 @@ The same sealed episode converted to the same repository keeps the identity; a
 changed event stream changes it. The dataset writer and retry record are still
 outside this module.
 
+## Native writer + retry
+
+`write_sealed_episode(sealed, projected, out=..., profile_id="jcr-mmr-002",
+fps=25)` writes one projected episode into the native store:
+
+- builds the conversion plan and writes `out/<dataset_id>` through
+  `NativeDatasetWriter`;
+- writes into `.<dataset_id>.partial-<uuid>` and atomically renames the
+  finalized dataset into place;
+- leaves `<dataset_id>.conversion.json` with `started`/`converted`/`failed`,
+  `conversion_id`, `root_hash` and the plan;
+- a converted target with a matching `conversion_id` and root hash is reused;
+  failed/started records may retry; a target without a matching record is
+  refused;
+- before the first admitted command the projected action is zero (hold), which
+  is outside the K27 profile envelope; the writer uses the measured state as
+  the effective pre-command action, while preserving teleop-hand gripper
+  values;
+- the native dataset is state/action-only; media bytes are not fetched.
+
 ## Boundary
 
 - Extended body/neck/chassis fields are not part of the 16-D ecosystem profile;
