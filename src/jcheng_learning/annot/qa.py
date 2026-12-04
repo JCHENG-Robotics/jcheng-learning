@@ -13,7 +13,8 @@
   4. 腕部核验: 闭合 ±15 帧内, 动作臂 wrist 相机应检出任务品牌
      (det_conf≥wrist_check_conf，支持 `wrist_check_conf_by_brand` 按品牌覆盖)；
      命中 [wrist_advisory_conf, 阈值) 记为 WRIST_LOW_CONF（advisory），
-     只有完全未检出才算 WRIST_UNVERIFIED
+     只有完全未检出才算 WRIST_UNVERIFIED。YOLO 无框/低置信时，用闭合帧的 wrist
+     中心 crop + 现有 DINOv2 品牌参考图做 fallback；中心 crop 命中任务品牌即 OK。
   5. 歧义统计: 各品牌 margin<0.05 或颜色兜底占比
   6. FLAGGED episode 存复核图(front: 闭合前0.5s; wrist: 闭合时刻)
 
@@ -29,7 +30,7 @@ import pyarrow.parquet as pq
 
 from .common import (cam_file_episodes, gripper_close_events, load_dataset_meta,
                     load_frames_arrays, task_to_brand, load_config)
-from .detector import MARGIN
+from .detector import MARGIN, TwoStageShelfDetector
 from .verdict import classify_verdict, drop_near_events, wrist_band
 
 FPS = 25.0
@@ -78,6 +79,40 @@ def present_series(bframes, L, cx, cy, brand):
     return ser
 
 
+def close_wrist_frames(info, eps, events_by_ep):
+    """ep -> BGR frame at the close event, decoded once per wrist video file.
+
+    Used by the wrist centre-crop check: the held bottle dominates the centre
+    of the wrist view, so a fixed centre crop is a reliable brand query even
+    when YOLO-World misses the transparent bottle.
+    """
+    by_cam = {}
+    for ep, events in events_by_ep.items():
+        if not events:
+            continue
+        t, arm = events[0]
+        cam = "wrist_left" if arm == "left" else "wrist_right"
+        files = cam_file_episodes(eps, info, cam)
+        for fidx, fdesc in files.items():
+            for e, ls, _le in fdesc["eps"]:
+                if e == ep:
+                    by_cam.setdefault((cam, fidx), []).append((ep, ls + t, fdesc["path"]))
+                    break
+    frames = {}
+    for _key, items in by_cam.items():
+        wanted = {j: ep for ep, j, _path in items}
+        cont = av.open(items[0][2])
+        stream = next(s for s in cont.streams if s.type == "video")
+        j = 0
+        for frame in cont.decode(stream):
+            ep = wanted.get(j)
+            if ep is not None:
+                frames[ep] = frame.to_ndarray(format="bgr24")
+            j += 1
+        cont.close()
+    return frames
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default=os.path.join(os.path.dirname(__file__), "config", "k27_bottle_fubin.yaml"))
@@ -110,6 +145,32 @@ def main(argv=None):
     if args.only_episodes:
         only_eps = {int(x) for x in args.only_episodes.split(",")}
 
+    info["_root"] = root
+    events_by_ep = {
+        ep: gripper_close_events(
+            data["action"][data["episode_index"] == ep], gc["hi"], gc["lo"], gc["hold_frames"]
+        )
+        for ep in range(len(eps["episode_index"]))
+    }
+    center_frames, center_det = {}, None
+    if cfg.get("wrist_center_check", True):
+        selected = {
+            ep: ev for ep, ev in events_by_ep.items()
+            if only_eps is None or ep in only_eps
+        }
+        try:
+            center_frames = close_wrist_frames(info, eps, selected)
+        except Exception as exc:  # keep QA usable without the wrist videos
+            print(f"wrist centre check disabled: {exc}")
+            center_frames = {}
+        if center_frames:
+            try:
+                center_det = TwoStageShelfDetector(
+                    cfg["weights"], cfg["refs_dir"], cfg["refs_neg_dir"]
+                )
+            except Exception as exc:  # keep QA usable without the detector weights
+                print(f"wrist centre check disabled: {exc}")
+
     amb_stats = {b: {"total": 0, "ambiguous": 0} for b in brands}
     for r in by_cam["front"]:
         if not r["neg_hit"] and r["brand"]:
@@ -124,8 +185,7 @@ def main(argv=None):
         task_text = eps["tasks"][ep][0]
         tb = task_to_brand(task_text, cfg["task_brand_rules"])
         L = eps["length"][ep]
-        act = data["action"][data["episode_index"] == ep]
-        events = gripper_close_events(act, gc["hi"], gc["lo"], gc["hold_frames"])
+        events = events_by_ep[ep]
         f_ep = front.get(ep, {})
 
         si0, si1 = int(s0 * FPS), int(s1 * FPS)
@@ -183,10 +243,23 @@ def main(argv=None):
                     if bx["brand"] == tb and not bx["neg_hit"]:
                         w_conf = max(w_conf, bx["det_conf"])
             band = wrist_band(w_conf, check_conf, advisory_conf)
+            center_ok, center_brand, center_margin = False, None, None
+            frame = center_frames.get(ep)
+            if frame is not None and center_det is not None:
+                h, w = frame.shape[:2]
+                crop = frame[int(h * 0.30):int(h * 1.0), int(w * 0.20):int(w * 0.80)]
+                res = center_det.classify_crops([crop])[0]
+                if res:
+                    center_brand, center_margin, _via = res
+                    center_ok = center_brand == tb
             ev_info.append({"frame": t, "arm": arm,
                             "wrist_ok": band == "ok", "wrist_low": band == "low",
                             "wrist_conf": round(w_conf, 3),
-                            "wrist_check_conf": check_conf})
+                            "wrist_check_conf": check_conf,
+                            "wrist_center_ok": center_ok,
+                            "wrist_center_brand": center_brand,
+                            "wrist_center_margin": (round(center_margin, 3)
+                                                    if center_margin is not None else None)})
 
         verdict = classify_verdict(
             events=ev_info, t_drop=t_drop, other_near=other_near,

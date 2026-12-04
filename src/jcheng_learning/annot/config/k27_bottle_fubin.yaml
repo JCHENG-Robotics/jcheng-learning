@@ -39,6 +39,11 @@ wrist_advisory_conf: 0.2
 wrist_check_conf_by_brand:
   glass: 0.2
   fanta: 0.2
+# Wrist centre-crop fallback: the held bottle dominates the centre of the
+# wrist view. When YOLO-World has no target box, classify the close-event
+# centre crop with the existing DINOv2 brand refs; a task-brand hit verifies
+# the pick. Disable with false when refs/videos are unavailable.
+wrist_center_check: true
 brands: [coke, fanta, glass, sprite]   # refs/ directory names
 # Task text (case-insensitive substring) → brand. Adjust if the 1015 task list differs.
 task_brand_rules:

@@ -31,14 +31,16 @@ def classify_verdict(*, events, t_drop, other_near):
 
     The wrist camera is the direct pick check, so it decides the OK/low/
     unverified branch; the front shelf-track drop time is a diagnostic
-    (``drop_time_in_tol``), not a hard verdict. ``other_near`` counts other
-    brands whose *timed* disappearance falls inside the close-event tolerance;
-    end-window absence alone is not enough (the arm occludes the shelf).
+    (``drop_time_in_tol``), not a hard verdict. ``wrist_center_ok`` is the
+    close-frame centre-crop brand fallback used when YOLO has no target box.
+    ``other_near`` counts other brands whose *timed* disappearance falls inside
+    the close-event tolerance; end-window absence alone is not enough (the arm
+    occludes the shelf).
     """
     if not events:
         return "NO_GRIPPER_EVENT"
     if t_drop >= 1 and other_near == 0:
-        if any(event.get("wrist_ok") for event in events):
+        if any(event.get("wrist_ok") or event.get("wrist_center_ok") for event in events):
             return "OK"
         if any(event.get("wrist_low") for event in events):
             return "WRIST_LOW_CONF"
