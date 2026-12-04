@@ -10,6 +10,14 @@ import pytest
 lerobot = pytest.importorskip("lerobot")
 
 
+def test_pinned_lerobot_is_at_least_0_7_1():
+    from importlib.metadata import version
+
+    from packaging.version import Version
+
+    assert Version(version("lerobot")) >= Version("0.7.1")
+
+
 def test_pinned_lerobot_exposes_the_inference_contract():
     from lerobot.inference import (
         ActionChunk,
