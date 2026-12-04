@@ -46,7 +46,9 @@ def test_export_without_lerobot_is_a_dependency_error(tmp_path, monkeypatch):
         image_size=(8, 8),
     )
     # Simulate a test-only environment even when the operator installed the
-    # optional lerobot extra in the same venv.
-    monkeypatch.setitem(sys.modules, "lerobot", None)
+    # optional lerobot extra in the same venv. Clear cached submodules too:
+    # another test module may already have imported lerobot.datasets.
+    for name in [key for key in sys.modules if key == "lerobot" or key.startswith("lerobot.")]:
+        monkeypatch.setitem(sys.modules, name, None)
     with pytest.raises(DependencyError, match="lerobot"):
         export_native_dataset(root, tmp_path / "export", include_images=False)
