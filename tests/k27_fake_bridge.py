@@ -1,0 +1,221 @@
+"""Deterministic in-process K27 bridge for Phase A controller tests.
+
+It implements the line-delimited JSON-RPC subset the controller uses:
+``k27.bridge.hello``, ``k27.capabilities``, ``k27.lease.*``,
+``k27.session.*``, ``k27.safety``, ``k27.vla.observation`` and
+``k27.action.*``. It never touches hardware.
+"""
+
+from __future__ import annotations
+
+import json
+import socketserver
+import tempfile
+import threading
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+
+
+def fake_observation(
+    *,
+    observation_id: int = 101,
+    anchor_ns: int = 1_000_000_000,
+    sensors: tuple[str, ...] = ("base_0_rgb", "left_wrist_0_rgb", "right_wrist_0_rgb"),
+    left: list[float] | None = None,
+    right: list[float] | None = None,
+    left_gripper: float = 0.1,
+    right_gripper: float = 0.2,
+) -> dict[str, Any]:
+    state = {
+        "left_arm": {"position": list(left if left is not None else [0.0] * 7)},
+        "right_arm": {"position": list(right if right is not None else [0.0] * 7)},
+        "left_gripper": {"opening": left_gripper},
+        "right_gripper": {"opening": right_gripper},
+    }
+    media = [
+        {
+            "media": {
+                "sensor_id": sensor,
+                "capture_timestamp_ns": anchor_ns - 50_000_000,
+                "uri": f"media://{sensor}/0.jpg",
+            }
+        }
+        for sensor in sensors
+    ]
+    return {
+        "observation_id": observation_id,
+        "anchor_timestamp_ns": anchor_ns,
+        "bridge_timestamp_ns": anchor_ns,
+        "served_timestamp_ns": anchor_ns,
+        "authorized_action_domain_mask": 60,
+        "robot": {
+            "complete": True,
+            "required_domain_mask": 60,
+            "state": state,
+        },
+        "media": media,
+    }
+
+
+@dataclass
+class FakeBridgeState:
+    observation: dict[str, Any] = field(default_factory=fake_observation)
+    safety: dict[str, Any] = field(
+        default_factory=lambda: {
+            "motion_blocked": False,
+            "software_estop": "NORMAL",
+            "physical_estop_active": False,
+        }
+    )
+    ack_mode: str = "accept"  # accept | reject | mismatch | error
+    observation_mode: str = "ok"  # ok | not_ready
+    lease_id: int = 100
+    session_id: int = 7
+    control_client_id: int = 3
+    bad_response_id: bool = False
+    hello: dict[str, Any] | None = None
+    calls: list[tuple[str, dict[str, Any]]] = field(default_factory=list)
+    submitted: list[dict[str, Any]] = field(default_factory=list)
+
+    def methods(self) -> list[str]:
+        return [method for method, _ in self.calls]
+
+
+class _FakeError(Exception):
+    def __init__(self, code: str, message: str = ""):
+        self.code = code
+        self.message = message or code
+
+
+class _Handler(socketserver.StreamRequestHandler):
+    def handle(self) -> None:
+        for raw in self.rfile:
+            if not raw.strip():
+                continue
+            request = json.loads(raw)
+            state: FakeBridgeState = self.server.state  # type: ignore[attr-defined]
+            method = str(request.get("method", ""))
+            params = request.get("params") or {}
+            state.calls.append((method, dict(params)))
+            response: dict[str, Any] = {"jsonrpc": "2.0", "id": request.get("id")}
+            if state.bad_response_id:
+                response["id"] = int(request.get("id", 0)) + 1
+            try:
+                response["result"] = self._dispatch(method, params, state)
+            except _FakeError as exc:
+                response["error"] = {
+                    "code": -32000,
+                    "message": exc.message,
+                    "data": {"code": exc.code},
+                }
+            self.wfile.write((json.dumps(response) + "\n").encode("utf-8"))
+            self.wfile.flush()
+
+    @staticmethod
+    def _dispatch(method: str, params: dict[str, Any], state: FakeBridgeState) -> dict[str, Any]:
+        if method == "k27.bridge.hello":
+            state.hello = dict(params)
+            return {"client_name": params.get("client_name", ""), "schema_version": "ercs.crosslayer.v1"}
+        if method == "k27.capabilities":
+            return {
+                "schema_version": "ercs.crosslayer.v1",
+                "domain_mask": 60,
+                "methods": [
+                    "k27.bridge.hello",
+                    "k27.capabilities",
+                    "k27.lease.acquire",
+                    "k27.lease.renew",
+                    "k27.lease.release",
+                    "k27.session.begin",
+                    "k27.session.end",
+                    "k27.safety",
+                    "k27.vla.observation",
+                    "k27.action.submit",
+                    "k27.action.status",
+                    "k27.action.cancel",
+                ],
+            }
+        if method == "k27.lease.acquire":
+            return {"lease_id": state.lease_id, "lease_ns": params.get("lease_ns", 0)}
+        if method == "k27.lease.renew":
+            if int(params.get("lease_id", 0)) != state.lease_id:
+                raise _FakeError("LEASE_INVALID", "lease id does not match")
+            return {"lease_id": state.lease_id, "renewed": True}
+        if method == "k27.lease.release":
+            return {"released": True}
+        if method == "k27.session.begin":
+            return {
+                "session_id": state.session_id,
+                "control_client_id": state.control_client_id,
+            }
+        if method == "k27.session.end":
+            return {"ended": True}
+        if method == "k27.safety":
+            return dict(state.safety)
+        if method == "k27.vla.observation":
+            if state.observation_mode == "not_ready":
+                raise _FakeError("NOT_READY", "no fresh observation")
+            observation = json.loads(json.dumps(state.observation))
+            observation["session_id"] = state.session_id
+            return observation
+        if method == "k27.action.submit":
+            state.submitted.append(dict(params))
+            if state.ack_mode == "reject":
+                return {"accepted": False, "status_code": "STALE"}
+            if state.ack_mode == "mismatch":
+                return {
+                    "accepted": True,
+                    "sequence_id": int(params.get("sequence_id", 0)) + 1,
+                    "observation_id": int(params.get("based_on_observation_id", 0)),
+                }
+            if state.ack_mode == "error":
+                raise _FakeError("LEASED", "action admission refused")
+            return {
+                "accepted": True,
+                "sequence_id": int(params.get("sequence_id", 0)),
+                "observation_id": int(params.get("based_on_observation_id", 0)),
+            }
+        if method == "k27.action.status":
+            return {"sequence_id": int(params.get("sequence_id", 0)), "status": "EXECUTING"}
+        if method == "k27.action.cancel":
+            return {"sequence_id": int(params.get("sequence_id", 0)), "canceled": True}
+        raise _FakeError("UNKNOWN_METHOD", method)
+
+
+class _Server(socketserver.ThreadingUnixStreamServer):
+    daemon_threads = True
+
+    def __init__(self, path: str, state: FakeBridgeState):
+        self.state = state
+        super().__init__(path, _Handler)
+
+
+class FakeK27Bridge:
+    """Start/stop a fake bridge on a temporary Unix socket."""
+
+    def __init__(self, state: FakeBridgeState | None = None):
+        self.state = state or FakeBridgeState()
+        self._dir = tempfile.TemporaryDirectory(prefix="fake-k27-bridge-")
+        self.path = str(Path(self._dir.name) / "bridge.sock")
+        self._server = _Server(self.path, self.state)
+        self._thread = threading.Thread(
+            target=self._server.serve_forever, name="fake-k27-bridge", daemon=True
+        )
+
+    def start(self) -> FakeK27Bridge:
+        self._thread.start()
+        return self
+
+    def close(self) -> None:
+        self._server.shutdown()
+        self._server.server_close()
+        self._thread.join(timeout=5)
+        Path(self.path).unlink(missing_ok=True)
+        self._dir.cleanup()
+
+    def __enter__(self) -> FakeK27Bridge:
+        return self.start()
+
+    def __exit__(self, *exc_info: Any) -> None:
+        self.close()
