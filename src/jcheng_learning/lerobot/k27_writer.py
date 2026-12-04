@@ -8,8 +8,10 @@ This is the writer half of the B3 conversion job:
 4. leave a ``.conversion.json`` record (started/converted/failed) next to the
    dataset so a retry is idempotent and a failure never corrupts the target.
 
-The sealed episode is read-only; media bytes are only verified when a fetcher
-is supplied (they are not decoded or attached to the native dataset here).
+The sealed episode is read-only. When ``attach_media=True`` and a fetcher is
+supplied, the referenced images are decoded and attached to the native frames
+(all required profile cameras must be present); otherwise media bytes are only
+verified.
 """
 
 from __future__ import annotations
@@ -19,8 +21,12 @@ import re
 import shutil
 import uuid
 from dataclasses import dataclass
+from io import BytesIO
 from pathlib import Path
 from typing import Any
+
+import numpy as np
+from PIL import Image
 
 from ..errors import DatasetError
 from ..io.hashing import root_hash
@@ -28,7 +34,7 @@ from ..native.writer import NativeDatasetWriter
 from ..profiles import load_profile
 from ..provenance import now_iso, software_block
 from .k27_conversion import conversion_plan
-from .k27_media import MediaFetcher, verify_media
+from .k27_media import CachingMediaFetcher, MediaFetcher, verify_media
 from .k27_projection import ProjectedEpisode, SealedEpisode
 
 RECORD_SCHEMA = "jcheng.k27.conversion_record.v1"
@@ -75,6 +81,14 @@ def _read_record(path: Path) -> dict[str, Any]:
     return payload
 
 
+def _decode_rgb(data: bytes, where: str) -> np.ndarray:
+    try:
+        with Image.open(BytesIO(data)) as image:
+            return np.asarray(image.convert("RGB"))
+    except Exception as exc:
+        raise DatasetError(f"cannot decode media {where}: {exc}") from exc
+
+
 def _outcome(manifest: dict[str, Any]) -> str:
     if "success" not in manifest:
         return "unknown"
@@ -113,6 +127,7 @@ def write_sealed_episode(
     license: str = "owner-authorized",
     consent: str = "not-recorded",
     media_fetcher: MediaFetcher | None = None,
+    attach_media: bool = False,
 ) -> ConversionResult:
     """Write one projected episode into ``out/<dataset_id>`` with a retry record.
 
@@ -125,6 +140,9 @@ def write_sealed_episode(
         raise DatasetError(
             f"K27 writer expects the {PROFILE_ID} profile, got {profile.id!r}"
         )
+    if attach_media and media_fetcher is None:
+        raise DatasetError("attach_media requires media_fetcher")
+    fetcher = CachingMediaFetcher(media_fetcher) if media_fetcher is not None else None
     plan = conversion_plan(sealed, projected, repo_id=profile.id)
     conversion_id = str(plan["conversion_id"])
     safe_id = dataset_id or f"k27-{conversion_id[:12]}"
@@ -188,8 +206,8 @@ def write_sealed_episode(
     _atomic_json(record_path, record)
     media_verification = None
     try:
-        if media_fetcher is not None:
-            media_verification = verify_media(projected, media_fetcher)
+        if fetcher is not None:
+            media_verification = verify_media(projected, fetcher)
         writer = NativeDatasetWriter(
             temporary_parent,
             safe_id,
@@ -258,7 +276,7 @@ def write_sealed_episode(
                     },
                 }
             ],
-            include_images=False,
+            include_images=attach_media,
         )
         writer.begin_episode(
             episode_id,
@@ -274,16 +292,26 @@ def write_sealed_episode(
                 command_seen = True
             elif not command_seen:
                 # Before the first admitted command the projected action is
-                # zero (hold/none); the native profile requires in-envelope
+                # zero (hold); the native profile requires in-envelope
                 # values, so the measured state is the effective action.
                 action = list(frame["state"])
                 if frame.get("gripper_action_source") == "teleop_hand_input":
                     action[7] = frame["action"][7]
                     action[15] = frame["action"][15]
+            images = None
+            if attach_media:
+                images = {}
+                for camera, ref in frame.get("media", {}).items():
+                    data = fetcher.fetch(ref["uri"])
+                    images[camera] = (
+                        _decode_rgb(data, ref["uri"]),
+                        int(ref["capture_timestamp_ns"]),
+                    )
             writer.add_frame(
                 t_ns=int(frame["timestamp_ns"]),
                 state=frame["state"],
                 action=action,
+                images=images,
                 truth="commanded",
             )
         writer.end_episode()
@@ -305,6 +333,7 @@ def write_sealed_episode(
         digest=digest,
         root_hash=root_hash(target),
         media_verification=media_verification,
+        attach_media=bool(attach_media),
         updated_at=now_iso(),
     )
     _atomic_json(record_path, record)

@@ -1,8 +1,11 @@
 import hashlib
 import json
+from io import BytesIO
 from pathlib import Path
 
+import numpy as np
 import pytest
+from PIL import Image
 
 from jcheng_learning.errors import DatasetError
 from jcheng_learning.lerobot.k27_media import MappingMediaFetcher
@@ -111,6 +114,56 @@ def make_media_episode(tmp_path, *, uri="media://f1.jpg"):
     (root / "events.jsonl").write_text("\n".join(json.dumps(e) for e in events) + "\n")
     sealed = load_sealed_episode(root)
     return sealed, project_episode(sealed, cameras=("front",)), data, uri
+
+
+def _jpeg(color):
+    buffer = BytesIO()
+    Image.new("RGB", (640, 480), color).save(buffer, format="JPEG", quality=90)
+    return buffer.getvalue()
+
+
+def make_image_episode(tmp_path):
+    root = tmp_path / "sealed_images"
+    root.mkdir(parents=True)
+    (root / "manifest.json").write_text(
+        json.dumps(
+            {
+                "episode_id": "ep-images",
+                "started_timestamp_ns": 0,
+                "task": {"instruction": "pick"},
+                "success": True,
+            }
+        )
+    )
+    cameras = ("front", "wrist_left", "wrist_right")
+    events = [
+        state_event(0),
+        command_event(20_000_000),
+        state_event(40_000_000),
+        state_event(80_000_000),
+    ]
+    blobs = {}
+    for camera_index, camera in enumerate(cameras):
+        for frame_index, ts_ns in enumerate((0, 40_000_000, 80_000_000)):
+            data = _jpeg((40 * frame_index + 10 * camera_index,
+                          100 + 20 * camera_index,
+                          150 + 30 * frame_index))
+            uri = f"media://{camera}/{frame_index}.jpg"
+            blobs[uri] = data
+            events.append(
+                {
+                    "type": "media_reference",
+                    "sensor_id": camera,
+                    "capture_timestamp_ns": ts_ns,
+                    "uri": uri,
+                    "sha256": hashlib.sha256(data).hexdigest(),
+                    "content_size_bytes": len(data),
+                }
+            )
+    (root / "events.jsonl").write_text("\n".join(json.dumps(e) for e in events) + "\n")
+    sealed = load_sealed_episode(root)
+    projected = project_episode(sealed, cameras=cameras)
+    return sealed, projected, blobs
 
 
 def test_write_validates_and_records(tmp_path):
@@ -224,3 +277,34 @@ def test_media_mismatch_fails_the_conversion(tmp_path):
     assert record["state"] == "failed"
     assert not [p for p in (tmp_path / "out").glob("k27-*") if p.is_dir()]
     assert not list((tmp_path / "out").glob(".*.partial-*"))
+
+
+def test_attach_media_writes_images(tmp_path):
+    sealed, projected, blobs = make_image_episode(tmp_path)
+    result = write_sealed_episode(
+        sealed, projected, out=tmp_path / "out", created_at=CREATED,
+        media_fetcher=MappingMediaFetcher(blobs), attach_media=True,
+    )
+    reader = NativeDatasetReader(result.root)
+    episode = next(iter(reader.episodes()))
+    assert episode.image(0, "front").shape == (480, 640, 3)
+    assert episode.image(1, "wrist_left").shape == (480, 640, 3)
+    assert episode.image(2, "wrist_right").shape == (480, 640, 3)
+    report = validate_dataset(result.root).to_dict()
+    assert report["summary"]["result"] == "pass", [
+        (check["id"], check["status"], check["message"])
+        for check in report["checks"]
+        if check["status"] != "pass"
+    ]
+    record = json.loads(result.record_path.read_text())
+    assert record["attach_media"] is True
+    assert record["media_verification"]["verified"] == 9
+
+
+def test_attach_media_requires_fetcher(tmp_path):
+    sealed, projected, _blobs = make_image_episode(tmp_path)
+    with pytest.raises(DatasetError, match="attach_media requires"):
+        write_sealed_episode(
+            sealed, projected, out=tmp_path / "out", created_at=CREATED,
+            attach_media=True,
+        )

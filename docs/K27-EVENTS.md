@@ -79,14 +79,18 @@ writer consumes them:
 - `MediaFetcher` protocol; `LocalMediaFetcher` fetches plain paths or
   `file://` URIs (with an optional root for relative paths);
   `MappingMediaFetcher` is the in-memory test/dry-run fetcher;
+  `CachingMediaFetcher` fetches each URI once for verify + attach;
 - `collect_media_refs` deduplicates by sha256 (or uri when sha is empty);
 - `verify_media` fetches each unique blob once, checks
   `content_size_bytes` and SHA-256, and returns `verified`/`bytes`/`refs`.
 
 `write_sealed_episode(..., media_fetcher=...)` runs the verification before
-writing and stores the report in the conversion record. Bytes are verified,
-not decoded or attached to the native dataset; image attachment is a separate
-step.
+writing and stores the report in the conversion record. With
+`attach_media=True` each referenced image is decoded and attached to its
+native frame; all required profile cameras must be present. The native
+dataset is then image-capable and can use the existing native-to-LeRobot export
+path. Without `attach_media` it stays state/action-only and bytes are merely
+verified.
 
 ## Native writer + retry
 
@@ -106,7 +110,8 @@ fps=25)` writes one projected episode into the native store:
   is outside the K27 profile envelope; the writer uses the measured state as
   the effective pre-command action, while preserving teleop-hand gripper
   values;
-- the native dataset is state/action-only; media bytes are not fetched.
+- with `attach_media=True` the native frames carry the decoded camera images;
+  otherwise the dataset is state/action-only.
 
 ## Boundary
 
