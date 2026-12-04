@@ -109,6 +109,16 @@ The 1015 corpus is already imported as `k27-20261015-dualarm-41` (41 eps /
   camera/reference images differ.
 - The full annotation/QA run is external evidence, not part of this
   repository's tests; the 1015 corpus is not copied into git.
+- 2026-12-04 real-data smoke: 1015 ep0 annotated on all three cameras with the
+  5090 `k27act312` env (torch 2.11 / ultralytics 8.4.193). `front` 586 frames /
+  4,593 boxes (2,676 kept, 0 duplicate kept); each wrist 63 frames (close-event
+  window). `annot assemble` writes 5,150 boxes to `detections.parquet`;
+  `annot qa` flags ep0 `WRIST_UNVERIFIED`; the audit exits 0 and reports B1
+  `1/41 ep`, B2 `1/20` left-arm eps, B4 fail (wrist covers only ep0), B5 pass
+  (586 jsonl = 586 parquet front frames), B6 pass (`qa_report.json` exists),
+  B7/B8 pass. The evidence (3 JSONLs, parquet, QA report, 34 KB audit JSON) is
+  project-workspace only (`phase1-piperx-absorb/verify-a1/k27_annot_smoke/`),
+  not distributed.
 - The audit skips the start/temporal sections when a partial run has no complete
   window, and the readiness labels use the dataset's episode/arm counts (the
   1012 constants 63 ep / 31 left-arm eps are no longer hardcoded).
@@ -119,3 +129,36 @@ The 1015 corpus is already imported as `k27-20261015-dualarm-41` (41 eps /
 - The `jcheng-dataset annot` subcommands are wired; the modules remain runnable
   with `python -m`. The audit command is read-only and does not run a detector.
 - No robot access; no motion.
+
+## 6. QA v2 semantics (2026-12-04)
+
+The QA verdict no longer treats every end-window shelf disappearance as a pick:
+
+- Other brands count as ambiguous only when their disappearance has a timed,
+  continuous >=15-frame end and that time falls inside `drop_match_tol_s` of
+  the close event. End-window absence alone is occlusion by the arm.
+- The task brand's front drop times are recorded as `drop_times_s` and
+  `drop_time_in_tol` (diagnostic). They no longer veto a wrist-confirmed pick.
+- The wrist is the direct check: YOLO `det_conf >= wrist_check_conf` -> OK
+  (per-brand `wrist_check_conf_by_brand`; glass/fanta use 0.2);
+  `[wrist_advisory_conf, threshold)` -> `WRIST_LOW_CONF` (advisory); below ->
+  `WRIST_UNVERIFIED`.
+- Wrist centre-crop fallback (`wrist_center_check`, default true): decode the
+  close-event wrist frame, crop the centre (x 0.20–0.80, y 0.30–1.00) and
+  classify it with the existing DINOv2 brand refs. The held bottle dominates
+  the centre; a task-brand hit is OK. It is a fallback when YOLO has no target
+  box/low confidence, not an override for a label mismatch.
+- Full 1015 re-run: **`OK 41 / 0 flags`**. YOLO-only was 36 OK / 5 unverified
+  (ep1/2/3/4/12, target conf 0.0); the centre-crop fallback verifies all five
+  (glass/fanta, margin 0.084–0.25). A single close-frame centre crop
+  classified 41/41 correctly against the task label; the 31-frame-per-episode
+  experiment had leave-one-episode-out 1.0 on the 36 OK episodes and 5/5 on the
+  held-out five.
+- Close-up reference and low-conf experiments (rejected): fanta crops raise
+  ep13 0.202→0.646 but flip the three glass episodes to 0.000; glass crops do
+  not help; a `conf=0.05` wrist pass finds target boxes for all five but three
+  are 1.2–1.4k px fragments / colour fallback. The centre-crop check is the
+  adopted wrist-specific verification.
+- No `LABEL_MISMATCH`/`NOT_PICKED`/`AMBIGUOUS_MULTI` in 41 episodes. The 1012
+  93.7% wrist figure is not directly comparable (different camera/refs, no AGX
+  re-run).

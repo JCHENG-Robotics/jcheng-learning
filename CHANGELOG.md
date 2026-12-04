@@ -8,6 +8,13 @@ All notable changes to this project are documented here. Format based on
 
 ### Added
 
+- `jcheng_learning.inference.k27_checkpoint`: read-only K27 checkpoint metadata
+  validation (normalizer 16/16, B3 action order, in-memory feature-correction
+  flag) using only JSON and the safetensors header; no torch/lerobot.
+- `jcheng_learning.k27_order`: pure 16-D B3/ecosystem order permutation and
+  checkpoint-name validation (`b3_to_ecosystem`, `ecosystem_to_b3`,
+  `validate_b3_action_names`); no lerobot/torch dependency. See
+  `docs/K27-ACTION-ORDER.md`.
 - `jcheng-dataset annot {annotate,assemble,qa,audit}`: the K27 annotation and QA
   entry points are wired into the dataset CLI with lazy imports, so a base
   install never imports torch/ultralytics. `annot audit` is the read-only audit
@@ -20,6 +27,16 @@ All notable changes to this project are documented here. Format based on
 
 ### Changed
 
+- `annot qa` v2: other-brand ambiguity requires a timed disappearance inside
+  `drop_match_tol_s` (end-window absence alone is occlusion); the task brand's
+  front drop time is a `drop_time_in_tol` diagnostic; the wrist decides
+  OK/low/unverified (`wrist_advisory_conf`, plus a per-brand
+  `wrist_check_conf_by_brand` override; glass/fanta use 0.2). A centre-crop
+  fallback classifies the close-event wrist centre with the existing DINOv2
+  refs when YOLO has no target box. Full 1015: 41 OK / 0 flags (YOLO-only was
+  36/5; the five zero-detection episodes are verified by the centre crop).
+  Close-up reference crops and a low-conf wrist pass were evaluated and
+  rejected.
 - `annot audit` readiness labels are dataset-driven (episode/arm counts and
   complete brand-arm combinations instead of the 1012 constants), and partial
   runs without a complete start/end window skip the affected sections instead
