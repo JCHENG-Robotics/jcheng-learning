@@ -36,6 +36,24 @@ Both vectors are returned in the ecosystem `k27_dual_arm` order
 (`left_arm_joint_1.pos` ...). Missing joints, missing commands and non-finite
 values are rejected.
 
+## Sealed-episode projection
+
+`load_sealed_episode(path)` reads `manifest.json` + `events.jsonl`.
+`project_episode(episode, cameras=...)` then returns frames and a sidecar:
+
+- `robot_state` events sorted by timestamp; state in the ecosystem order;
+- the last admitted `command` (`accepted_domain_mask & 12`) is held between
+  commands; invalid/missing command arms fall back to the previous action;
+- the separate `teleop_hand_input` lane overrides gripper action slots;
+- each frame carries the nearest media-reference metadata per camera
+  (uri/sha256/skew; bytes are fetched separately);
+- the sidecar records episode identity, state/action order, command
+  `raw_action`/lifecycle and per-frame action sources.
+
+No dataset write, no media decode, no event-stream consumption; B3
+`datasets/k27/conversion.py` remains a reference for the retryable conversion
+job.
+
 ## Boundary
 
 - Extended body/neck/chassis fields are not part of the 16-D ecosystem profile;

@@ -8,6 +8,10 @@ All notable changes to this project are documented here. Format based on
 
 ### Added
 
+- `jcheng_learning.lerobot.k27_projection`: sealed K27 episode projection
+  (`load_sealed_episode`, `project_episode`) with command hold, teleop-hand
+  gripper lane, ecosystem-order frames and nearest media-reference metadata;
+  no dataset write or media decode. See `docs/K27-EVENTS.md`.
 - `jcheng_learning.lerobot.k27_events`: pure sealed-event 16-D projection
   (`state_vector`, `action_vector`, `event_to_frame`) from the B3 event fields
   to the ecosystem `L7, LG, R7, RG` order; no media/dataset side effects. See
