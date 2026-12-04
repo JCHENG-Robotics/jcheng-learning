@@ -57,9 +57,10 @@ the pure projection does not read media or write a dataset. See
 ## Boundary
 
 - The adapter and checkpoint validator are pure. The B3 checkpoint loader itself
-  depends on the B3 fork's `PolicyRunner`/`FeatureSpec` (lerobot 0.7.1); the
-  ecosystem pins lerobot 0.7.0, so the loader is not imported until that
-  compatibility is resolved.
+  depends on the B3 fork's `PolicyRunner`/`FeatureSpec`; the ecosystem pins
+  upstream lerobot commit `712d75a8` (0.7.1), whose inference/policy surface is
+  import-verified by `tests/test_lerobot_loader_compat.py`. The B3 runtime still
+  lives outside this repository.
 - B3 `k27_robot` / `event_stream` / `policy_runtime` are not imported; they
   overlap with `jcheng-system` / `jcheng-learning` semantics and need a
   feature-level diff.

@@ -36,7 +36,7 @@ LeRobot 的 Parquet/MP4/训练基础设施。原生格式只负责“证据”�
 | D2 | 动作空间 | 每个机器人一个 `joint_position_absolute` 空间；ArmPi 动作向量为 5 关节 + 1 夹爪（6 维）；夹爪采用系统层 canonical `0.0 闭合 … 2.22 张开` | 决定数据集维度、归一化与未来策略头 |
 | D3 | 原生状态的“真值” | `state.truth` 必须显式声明 `measured / commanded`；ArmPi 若用 `/joint_states` 就是 `commanded`，报告标 `degraded` | 决定 own-real 数据能否用于 M2 训练 |
 | D4 | M1 公开数据集 | CI 用 `lerobot/pusht`（MIT，7.7 MB，206 eps）；验收用 `lerobot/svla_so101_pickplace`（Apache-2.0，86 MB，50 eps，真机 SO-101） | 决定网络/磁盘/许可证证据 |
-| D5 | 依赖策略 | 核心 `pyarrow/Pillow/numpy/PyYAML/jsonschema/huggingface_hub`；`lerobot[dataset]==0.7.0` 只进可选 extra，核心 CI 不装 torch | 决定 CI 时长与可复现性 |
+| D5 | 依赖策略 | 核心 `pyarrow/Pillow/numpy/PyYAML/jsonschema/huggingface_hub`；`lerobot` extra（0.7.1 git pin `712d75a8`）只进可选 extra，核心 CI 不装 torch | 决定 CI 时长与可复现性 |
 | D6 | 导出默认 | M1 默认 `images`（PNG，逐像素可核验），`videos` 仅作为 M2 规模选项；采样默认 `strict`（丢弃不齐帧，不插值） | 决定“转换前后一致性”的可证明性 |
 | D7 | 契约归属 | M1 不 bump `jcheng-interfaces`；`jcheng.dataset.v1` 先留在 learning；若 teleop/simulation 要写它，M1 验收时提交 interfaces 契约提案 | 决定是否触发跨仓库契约变更 |
 
