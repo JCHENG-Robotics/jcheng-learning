@@ -8,6 +8,10 @@ All notable changes to this project are documented here. Format based on
 
 ### Added
 
+- `jcheng_learning.lerobot.k27_events`: pure sealed-event 16-D projection
+  (`state_vector`, `action_vector`, `event_to_frame`) from the B3 event fields
+  to the ecosystem `L7, LG, R7, RG` order; no media/dataset side effects. See
+  `docs/K27-EVENTS.md`.
 - `jcheng_learning.inference.k27_checkpoint`: read-only K27 checkpoint metadata
   validation (normalizer 16/16, B3 action order, in-memory feature-correction
   flag) using only JSON and the safetensors header; no torch/lerobot.
