@@ -71,6 +71,23 @@ The same sealed episode converted to the same repository keeps the identity; a
 changed event stream changes it. The dataset writer and retry record are still
 outside this module.
 
+## Media verification
+
+`jcheng_learning.lerobot.k27_media` verifies the referenced blobs before the
+writer consumes them:
+
+- `MediaFetcher` protocol; `LocalMediaFetcher` fetches plain paths or
+  `file://` URIs (with an optional root for relative paths);
+  `MappingMediaFetcher` is the in-memory test/dry-run fetcher;
+- `collect_media_refs` deduplicates by sha256 (or uri when sha is empty);
+- `verify_media` fetches each unique blob once, checks
+  `content_size_bytes` and SHA-256, and returns `verified`/`bytes`/`refs`.
+
+`write_sealed_episode(..., media_fetcher=...)` runs the verification before
+writing and stores the report in the conversion record. Bytes are verified,
+not decoded or attached to the native dataset; image attachment is a separate
+step.
+
 ## Native writer + retry
 
 `write_sealed_episode(sealed, projected, out=..., profile_id="jcr-mmr-002",
