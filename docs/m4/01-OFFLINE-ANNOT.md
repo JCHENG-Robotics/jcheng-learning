@@ -94,8 +94,21 @@ The 1015 corpus is already imported as `k27-20261015-dualarm-41` (41 eps /
   Neither imports ultralytics.
 - The detector/QA modules require the `annot` extra; they are not imported by
   the base package or the base test suite.
-- A full 1015 annotation/QA run is external evidence (the dataset is 1.1 GB and
-  internal); it is not part of this repository's tests.
+- 2026-12-04 full 1015 run (41 episodes × 3 cameras, 5090 `k27act312`:
+  torch 2.11 / ultralytics 8.4.193). `front` 20,652 frames / 162,896 boxes
+  (91,536 kept); each wrist 2,583 frames (63-frame close-event window, all 41
+  episodes match the expected window). `annot assemble` writes 184,281 boxes
+  to `detections.parquet`; `annot qa` gives `OK 16 / AMBIGUOUS_MULTI 21 /
+  WRIST_UNVERIFIED 4`; the audit exits 0 with **B1–B10 pass** (B10 is a
+  "freeze the detector fingerprint" reminder, not an actual check). The
+  evidence (3 JSONLs, parquet, QA report, 383 KB audit JSON) is
+  project-workspace only
+  (`phase1-piperx-absorb/verify-a1/k27_annot_full/`), not distributed.
+- The 25 QA flags are quality flags: 21 brand-ambiguity, 4 wrist-unverified.
+  The 1012 delivery's 93.7% wrist verification is not an AGX re-run; the 1015
+  camera/reference images differ.
+- The full annotation/QA run is external evidence, not part of this
+  repository's tests; the 1015 corpus is not copied into git.
 - 2026-12-04 real-data smoke: 1015 ep0 annotated on all three cameras with the
   5090 `k27act312` env (torch 2.11 / ultralytics 8.4.193). `front` 586 frames /
   4,593 boxes (2,676 kept, 0 duplicate kept); each wrist 63 frames (close-event
