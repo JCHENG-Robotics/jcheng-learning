@@ -5,6 +5,7 @@ import pytest
 
 from jcheng_learning.errors import DatasetError
 from jcheng_learning.lerobot.k27_media import (
+    CachingMediaFetcher,
     LocalMediaFetcher,
     MappingMediaFetcher,
     collect_media_refs,
@@ -133,3 +134,12 @@ def test_collect_media_refs(tmp_path):
     assert len(refs) == 1
     assert refs[0]["sensor_id"] == "front"
     assert refs[0]["frames"] == 3
+
+
+def test_caching_fetcher_fetches_once():
+    inner = MappingMediaFetcher({"media://f1.jpg": DATA})
+    cached = CachingMediaFetcher(inner)
+    assert cached.fetch("media://f1.jpg") == DATA
+    assert cached.fetch("media://f1.jpg") == DATA
+    assert inner.calls == 1
+    assert cached.calls == 1
