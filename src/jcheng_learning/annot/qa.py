@@ -6,8 +6,13 @@
      终止窗口内每个位置若 60px 内已无该品牌框 → 该位置商品被取走。
      用位置匹配而非逐帧计数: 被拎走的瓶子仍可能出现在 front 画面(位置移动),
      逐帧计数会把取走抵消掉。
-  3. 时刻核验: 货架位置消失时刻应落在闭合事件 ±drop_match_tol_s 内
-  4. 腕部核验: 闭合 ±0.6s 内, 动作臂 wrist 相机应检出任务品牌(det_conf≥阈值)
+  3. 时刻核验: 任务品牌位置消失时刻应落在闭合事件 ±drop_match_tol_s 内；该结果作为
+     `drop_time_in_tol` 诊断量记录，不再直接否决（front 货架跟踪会因手臂遮挡/慢起升
+     失真，腕相机才是直接核验）。其它品牌只有在**有明确消失时刻且落在容差内**时
+     才计为歧义（结束窗口不可见不等于被拿走）
+  4. 腕部核验: 闭合 ±15 帧内, 动作臂 wrist 相机应检出任务品牌
+     (det_conf≥wrist_check_conf)；命中 [wrist_advisory_conf, wrist_check_conf)
+     记为 WRIST_LOW_CONF（advisory），只有完全未检出才算 WRIST_UNVERIFIED
   5. 歧义统计: 各品牌 margin<0.05 或颜色兜底占比
   6. FLAGGED episode 存复核图(front: 闭合前0.5s; wrist: 闭合时刻)
 
@@ -24,6 +29,7 @@ import pyarrow.parquet as pq
 from .common import (cam_file_episodes, gripper_close_events, load_dataset_meta,
                     load_frames_arrays, task_to_brand, load_config)
 from .detector import MARGIN
+from .verdict import classify_verdict, drop_near_events
 
 FPS = 25.0
 CLUSTER_R = 50.0    # 起始窗口内框中心聚类半径(px)
@@ -123,69 +129,80 @@ def main(argv=None):
 
         si0, si1 = int(s0 * FPS), int(s1 * FPS)
         ei0 = max(0, int(L + e0 * FPS))
-        shelf, drops, drop_times = {}, {}, {}
+        shelf, drops, drop_times_all = {}, {}, {b: [] for b in brands}
         for b in brands:
             start_boxes = [bx for fr in range(si0, si1) for bx in f_ep.get(fr, [])
                            if bx["brand"] == b and not bx["neg_hit"]]
             centers = cluster_centers(start_boxes)
             shelf[b] = len(centers)
-            gone, dt_s = 0, None
+            gone = 0
             for cx, cy, _n in centers:
                 ser = present_series(f_ep, L, cx, cy, b)
                 if any(ser[:si1]) and not any(ser[ei0:]):
                     gone += 1
-                    t_found = None
                     for t in range(L):
                         if ser[t]:
                             j = t
                             while j < L and ser[j]:
                                 j += 1
                             if j - t >= 15 and not any(ser[j:]):
-                                t_found = t / FPS
+                                # j is the first absent frame of the last run.
+                                drop_times_all[b].append(j / FPS)
                                 break
-                    if t_found is not None:
-                        dt_s = t_found if dt_s is None else min(dt_s, t_found)
             drops[b] = gone
-            drop_times[b] = dt_s
         t_drop = drops[tb]
-        other_max = max((drops[b] for b in brands if b != tb), default=0)
+        event_frames = [{"frame": t} for t, _arm in events]
+        event_times = [t / FPS for t, _arm in events]
+        drop_times = {}
+        for b in brands:
+            times = drop_times_all[b]
+            if times and event_times:
+                drop_times[b] = min(times, key=lambda x: min(abs(x - e) for e in event_times))
+            elif times:
+                drop_times[b] = min(times)
+            else:
+                drop_times[b] = None
+        other_near_brands = [
+            b for b in brands
+            if b != tb and drops[b] > 0
+            and any(drop_near_events(t, event_frames, tol0, tol1, FPS) for t in drop_times_all[b])
+        ]
+        other_near = len(other_near_brands)
 
+        advisory_conf = float(cfg.get("wrist_advisory_conf", 0.2))
         ev_info = []
         for t, arm in events:
             w = wrist[arm].get(ep, {})
-            w_ok = any(bx["brand"] == tb and not bx["neg_hit"]
-                       and bx["det_conf"] >= cfg["wrist_check_conf"]
-                       for fr in range(max(0, t - 15), min(L, t + 15)) for bx in w.get(fr, []))
-            ev_info.append({"frame": t, "arm": arm, "wrist_ok": w_ok})
+            w_conf = 0.0
+            for fr in range(max(0, t - 15), min(L, t + 15) + 1):
+                for bx in w.get(fr, []):
+                    if bx["brand"] == tb and not bx["neg_hit"]:
+                        w_conf = max(w_conf, bx["det_conf"])
+            w_ok = w_conf >= cfg["wrist_check_conf"]
+            w_low = advisory_conf <= w_conf < cfg["wrist_check_conf"]
+            ev_info.append({"frame": t, "arm": arm, "wrist_ok": w_ok,
+                            "wrist_low": w_low, "wrist_conf": round(w_conf, 3)})
 
-        if not events:
-            verdict = "NO_GRIPPER_EVENT"
-        elif t_drop >= 1 and other_max == 0:
-            dt_s = drop_times[tb]
-            in_win = (dt_s is None or
-                      any(ev["frame"] / FPS + tol0 <= dt_s <= ev["frame"] / FPS + tol1
-                          for ev in ev_info))
-            if not in_win:
-                verdict = "DROP_TIME_MISMATCH"
-            elif not any(ev["wrist_ok"] for ev in ev_info):
-                verdict = "WRIST_UNVERIFIED"
-            else:
-                verdict = "OK"
-        elif t_drop == 0 and other_max >= 1:
-            verdict = "LABEL_MISMATCH"
-        elif t_drop >= 1 and other_max >= 1:
-            verdict = "AMBIGUOUS_MULTI"
-        else:
-            verdict = "NOT_PICKED"
+        verdict = classify_verdict(
+            events=ev_info, t_drop=t_drop, other_near=other_near,
+        )
+        drop_time_in_tol = drop_near_events(
+            drop_times[tb], event_frames, tol0, tol1, FPS,
+        )
 
         rec = {"ep": ep, "task": task_text, "task_brand": tb, "length": L,
                "events": ev_info, "shelf_counts_start": shelf, "dropped": drops,
-               "drop_time_s": drop_times[tb], "verdict": verdict}
+               "drop_time_s": drop_times[tb],
+               "drop_times_s": sorted(round(t, 3) for t in drop_times_all[tb]),
+               "drop_time_in_tol": drop_time_in_tol,
+               "other_near_brands": other_near_brands,
+               "other_near_count": other_near, "verdict": verdict}
         report.append(rec)
         if verdict != "OK":
             flagged.append(rec)
         print(f"ep{ep:02d} {tb:7s} {verdict:18s} shelf={shelf} dropped={drops} "
-              f"events={[(e['frame'], e['arm'], e['wrist_ok']) for e in ev_info]}")
+              f"other_near={other_near_brands} "
+              f"events={[(e['frame'], e['arm'], e['wrist_ok'], e['wrist_low']) for e in ev_info]}")
 
     if flagged:
         dump_review(flagged, cfg, info, eps, front, wrist)

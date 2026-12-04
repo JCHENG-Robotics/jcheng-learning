@@ -116,3 +116,25 @@ The 1015 corpus is already imported as `k27-20261015-dualarm-41` (41 eps /
 - The `jcheng-dataset annot` subcommands are wired; the modules remain runnable
   with `python -m`. The audit command is read-only and does not run a detector.
 - No robot access; no motion.
+
+## 6. QA v2 semantics (2026-12-04)
+
+The QA verdict no longer treats every end-window shelf disappearance as a pick:
+
+- Other brands count as ambiguous only when their disappearance has a timed,
+  continuous >=15-frame end and that time falls inside `drop_match_tol_s` of
+  the close event. End-window absence alone is occlusion by the arm.
+- The task brand's front drop times are recorded as `drop_times_s` and
+  `drop_time_in_tol` (diagnostic). They no longer veto a wrist-confirmed pick.
+- The wrist is the direct check: `det_conf >= wrist_check_conf` -> OK;
+  `[wrist_advisory_conf, wrist_check_conf)` -> `WRIST_LOW_CONF` (advisory);
+  below -> `WRIST_UNVERIFIED`.
+- Full 1015 re-run on the same detections (no detector): `OK 32`,
+  `WRIST_LOW_CONF 4` (ep0/13/22/23), `WRIST_UNVERIFIED 5` (ep1/2/3/4/12),
+  `AMBIGUOUS_MULTI 0`. The three new unverified episodes (ep1/2/12) were
+  masked by the old ambiguous verdict (wrist confidence 0.0). Strict
+  `32/41 = 78.0%`; with low-confidence as advisory `36/41 = 87.8%`. Not
+  comparable to the 1012 93.7% (different camera/reference images, no AGX
+  re-run).
+- The 9 remaining flags are all wrist issues (4 low + 5 unverified); no
+  `LABEL_MISMATCH`/`NOT_PICKED`/`AMBIGUOUS_MULTI` in 41 episodes.
