@@ -54,3 +54,36 @@ whether the input columns were B3 or ecosystem order; gripper openings are
 clipped to `[0, 1]`. The bridge/Core still owns admission, deadline and units
 (`client_id`, `lease_id`, `action_domain`, `units` are passed through when
 given). The module never starts a policy or admits an action.
+
+## Checkpoint loader (optional `lerobot` extra)
+
+`jcheng_learning.inference.k27_loader.load_k27_policy_runner(checkpoint, ...)`
+is the runtime half of the validator. It imports lerobot lazily, so base
+installs and CI never load torch:
+
+1. `validate_k27_checkpoint` checks the normalizer dimensions and B3 action
+   order **before** any model is constructed;
+2. only the in-memory `config.input_features`/`output_features` shapes are
+   corrected when the exported metadata disagrees with the normalizer;
+3. the policy, pre/post-processors and `lerobot.inference.PolicyRunner` are
+   built with **B3-order** state/action features (`L7, R7, LG, RG`), because
+   that is the checkpoint's training order;
+4. the checkpoint files are never rewritten.
+
+```python
+from jcheng_learning.inference.k27_loader import load_k27_policy_runner
+
+runner, config = load_k27_policy_runner(
+    "/opt/jcheng/models/k27-pi05",
+    device="cpu",
+    camera_streams=("front", "wrist_left", "wrist_right"),
+    action_interval_s=0.04,
+)
+```
+
+The runner exposes B3-order columns. Use `ecosystem_to_b3` (or pass
+`B3_ACTION_FIELDS` to `action_chunk_from_canonical`) at the bridge boundary.
+The loader needs the pinned lerobot 0.7.1 extra; without it the import fails at
+call time, not at package import. Model construction itself is not exercised by
+the unit tests (they monkeypatch the lerobot classes); the metadata path is
+covered by `tests/test_k27_checkpoint.py`.
