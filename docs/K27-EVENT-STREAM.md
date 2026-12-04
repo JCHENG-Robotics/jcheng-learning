@@ -8,7 +8,7 @@ the recording state machine; the durable journal was the missing piece.
 | transport | `K27JsonLineClient` (`enable`/`read`/`ack`/`status` over Unix JSON-line) | `K27EventStreamClient` over the bridge |
 | recording state | `RecordingSession` (branch `feat/recording-session-semantics`): begin/append/finish/ack/abandon, capacity fail-closed, unaсked blocks new episode | `K27EventStreamRecorder` state machine around the journal |
 | durable journal | **missing** | append-only `events.jsonl`, fsync before ACK, `last_written`/`last_acked`/`pending_ack` state, tail repair, COMPLETE/INCOMPLETE manifest with events SHA-256 |
-| media/record loop | separate `annot`/writer layers | `record_k27_episode` + media fetcher |
+| media/record loop | `record_episode` (enable/`finish`/disable) + separate `annot`/writer layers | `record_k27_episode` + media fetcher |
 
 `K27EventJournal` fills the durable-journal gap without owning a socket or a
 session:
@@ -34,3 +34,23 @@ journal.finish(transport, timeout_s=60)
 The journal is transport-agnostic; compose it with `RecordingSession` for the
 episode state machine. It does not open a socket, fetch media or write a
 dataset.
+
+`record_episode()` is the one-episode recording helper: it enables the stream,
+drains it through `finish()`, and always disables it while propagating any
+error. If `enable()` itself fails, `disable()` is not called.
+
+```python
+from jcheng_learning.lerobot.k27_journal import record_episode
+
+out = record_episode(
+    transport,
+    "/data/episodes/ep-1",
+    "ep-1",
+    enable=lambda: client.enable("ep-1"),
+    disable=lambda: client.disable("ep-1"),
+    timeout_s=60,
+)
+```
+
+A timeout still calls `disable()` and leaves an INCOMPLETE manifest before
+raising, so a failed episode can never keep the stream enabled.
