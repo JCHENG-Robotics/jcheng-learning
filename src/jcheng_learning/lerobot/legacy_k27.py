@@ -43,6 +43,7 @@ _CAMERA_PREFIX = "observation.images."
 #   arm_left_joint_01 / arm_right_joint_02          (0813/0815)
 #   left_arm_joint_1 / right_arm_joint_7            (0814+)
 #   teleop_arm_left_joint_01 / teleop_arm_right_... (action side)
+#   left_arm_joint_1.pos / left_gripper.pos         (B3 lerobot-k27)
 _ARM_RE = re.compile(
     r"^(?:(?:teleop|robot)_arm_)?(?:arm_)?(left|right)(?:_arm)?_joint_?0*(\d+)$"
 )
@@ -66,8 +67,8 @@ def _task_text(value: object) -> str:
 
 
 def _semantic_name(name: str) -> str:
-    leaf = str(name).split(".")[-1].strip()
-    leaf = leaf.removesuffix(".pos")
+    raw = str(name).strip().removesuffix(".pos")
+    leaf = raw.split(".")[-1].strip()
     match = _ARM_RE.match(leaf)
     if match:
         side, number = match.group(1), int(match.group(2))
