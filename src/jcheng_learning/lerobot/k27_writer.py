@@ -8,8 +8,8 @@ This is the writer half of the B3 conversion job:
 4. leave a ``.conversion.json`` record (started/converted/failed) next to the
    dataset so a retry is idempotent and a failure never corrupts the target.
 
-The sealed episode is read-only; media bytes are not fetched (the native
-dataset is state/action-only here).
+The sealed episode is read-only; media bytes are only verified when a fetcher
+is supplied (they are not decoded or attached to the native dataset here).
 """
 
 from __future__ import annotations
@@ -28,6 +28,7 @@ from ..native.writer import NativeDatasetWriter
 from ..profiles import load_profile
 from ..provenance import now_iso, software_block
 from .k27_conversion import conversion_plan
+from .k27_media import MediaFetcher, verify_media
 from .k27_projection import ProjectedEpisode, SealedEpisode
 
 RECORD_SCHEMA = "jcheng.k27.conversion_record.v1"
@@ -111,6 +112,7 @@ def write_sealed_episode(
     authorization_ref: str | None = None,
     license: str = "owner-authorized",
     consent: str = "not-recorded",
+    media_fetcher: MediaFetcher | None = None,
 ) -> ConversionResult:
     """Write one projected episode into ``out/<dataset_id>`` with a retry record.
 
@@ -184,7 +186,10 @@ def write_sealed_episode(
         "plan": plan,
     }
     _atomic_json(record_path, record)
+    media_verification = None
     try:
+        if media_fetcher is not None:
+            media_verification = verify_media(projected, media_fetcher)
         writer = NativeDatasetWriter(
             temporary_parent,
             safe_id,
@@ -299,6 +304,7 @@ def write_sealed_episode(
         state="converted",
         digest=digest,
         root_hash=root_hash(target),
+        media_verification=media_verification,
         updated_at=now_iso(),
     )
     _atomic_json(record_path, record)
