@@ -8,6 +8,12 @@ All notable changes to this project are documented here. Format based on
 
 ### Added
 
+- `jcheng_learning.lerobot.k27_bridge` and `lerobot.k27_runtime`: Phase A of
+  the K27 live runtime — a line-delimited JSON-RPC bridge client and
+  `K27VlaController` (lease/session lifecycle, observation validation, policy
+  prediction, B3-order action-chunk projection, submit/ack correlation, fault
+  latch, timing samples). Exercised against a test fake bridge; no real bridge,
+  robot or motion. See `docs/K27-LIVE-RUNTIME.md`.
 - `native/session.py`: recording session gate for the native episode store. An
   episode is identified by `(episode_id, consumer_token)`; a sealed but
   unacknowledged episode blocks the next one; recording off keeps the same state
@@ -41,6 +47,16 @@ All notable changes to this project are documented here. Format based on
   `started`/`converted`/`failed` record with conversion identity, idempotent
   reuse and target protection; state/action-only (no media bytes). See
   `docs/K27-EVENTS.md`.
+- `jcheng_learning.lerobot.k27_policy`: pure policy I/O adapters
+  (`policy_features`, `bridge_state_vector`, `observation_from_frame`,
+  `action_chunk_from_canonical`) in the ecosystem `L7, LG, R7, RG` order,
+  producing `ercs.crosslayer.action_chunk.v1`; no torch/lerobot import and no
+  device or admission side effects. See `docs/K27-POLICY-IO.md`.
+- `jcheng_learning.inference.k27_loader`: `load_k27_policy_runner` validates a
+  K27 checkpoint (16-D normalizer, B3 action order) before loading, corrects
+  only the in-memory feature shapes, and builds a lerobot 0.7.1
+  `PolicyRunner` with B3-order features; lerobot is imported lazily. See
+  `docs/K27-POLICY-IO.md`.
 - `jcheng_learning.lerobot.k27_journal`: durable K27 event journal
   (`K27EventJournal`, `K27JsonLineTransport`, `record_episode`) with contiguous
   sequence validation, fsync-before-ACK ordering, pending-ACK state, crash tail
