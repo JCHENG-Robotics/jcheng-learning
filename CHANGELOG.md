@@ -8,6 +8,12 @@ All notable changes to this project are documented here. Format based on
 
 ### Added
 
+- `jcheng_learning.lerobot.k27_bridge` and `lerobot.k27_runtime`: Phase A of
+  the K27 live runtime — a line-delimited JSON-RPC bridge client and
+  `K27VlaController` (lease/session lifecycle, observation validation, policy
+  prediction, B3-order action-chunk projection, submit/ack correlation, fault
+  latch, timing samples). Exercised against a test fake bridge; no real bridge,
+  robot or motion. See `docs/K27-LIVE-RUNTIME.md`.
 - `native/session.py`: recording session gate for the native episode store. An
   episode is identified by `(episode_id, consumer_token)`; a sealed but
   unacknowledged episode blocks the next one; recording off keeps the same state

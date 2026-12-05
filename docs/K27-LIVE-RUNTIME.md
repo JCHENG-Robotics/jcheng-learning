@@ -1,0 +1,84 @@
+# K27 live runtime, Phase A
+
+Phase A wires the already-absorbed pieces to a **fake** K27 bridge. It proves
+the controller's protocol flow, observation validation, action projection,
+fault latching and refusal handling without a robot. It is not a hardware
+qualification and does not command motion.
+
+## Components
+
+| module | role |
+|---|---|
+| `lerobot.k27_bridge` | line-delimited JSON-RPC Unix-socket client (`k27.bridge.hello`, `k27.capabilities`, `k27.*`); sends `ercs.crosslayer.v1`; maps bridge errors to `K27BridgeError.code` |
+| `lerobot.k27_runtime` | `K27VlaController`: lease/session lifecycle, one-step inference, observation assembly, action chunk submission, fault latch, timing samples |
+| `tests/k27_fake_bridge` | deterministic fake bridge (test-only): hello, capabilities, lease renew/acquire/release, session begin/end, safety, VLA observation, action submit/status/cancel |
+
+The controller accepts any predictor with `predict(observation)`; a real
+`lerobot.inference.PolicyRunner` from `inference.k27_loader` works because its
+default mode is CHUNK. Media is fetched by a caller-supplied callable, so the
+live gateway (`lerobot.k27_media_gateway`) or a local mapping fetcher can be
+used without changing the controller.
+
+## One-step flow
+
+```
+k27.bridge.hello → k27.capabilities
+k27.lease.acquire → k27.session.begin
+per step:
+  k27.lease.renew
+  k27.safety                         # blocked/estop latches a fault
+  k27.vla.observation
+    session_id == session
+    observation_id > 0, anchor_timestamp_ns > 0
+    robot.complete, required domain mask, authorized action mask
+    16-D state (B3 order), all cameras present, capture_ns <= anchor
+  predictor.predict(snapshot)
+  action_chunk_from_canonical(B3 order, deadline, lease/client/policy ids)
+  k27.action.submit
+    accepted + sequence/observation correlation
+```
+
+`k27.action.status` / `k27.action.cancel` are exposed as `status()` / `cancel()`.
+
+## Fault semantics
+
+| event | latched? |
+|---|---|
+| `NOT_READY` observation | no (`K27NotReady`); metrics `record_not_ready` |
+| safety blocked / safety query failed | yes (`K27SafetyStop`) |
+| lease renew/acquire failed | yes (`K27LeaseError`) |
+| observation incomplete/media stale/missing | yes (`K27ObservationError`) |
+| predictor error / invalid chunk / non-finite | yes (`K27PolicyOutputError`) |
+| prediction timeout | yes (`K27InferenceTimeout`); use a **fresh** predictor |
+| submit error | yes (bridge error propagates) |
+| K27 rejects the chunk | yes (`K27ActionRejected`, carries ack + chunk) |
+| ack correlation mismatch | yes (`K27RuntimeError`) |
+
+`clear_fault()` is explicit. A fault never auto-recovers: the operator must
+re-establish safety/lease first. Metrics are optional and structurally
+compatible with `inference.k27_metrics.K27InferenceMetrics` (`record`,
+`record_failure`, `record_not_ready`).
+
+## What Phase A does not do
+
+- no real bridge, no Native SDK, no robot, no motion authorization;
+- no real camera capture (tests return zero images);
+- no live recording loop composition (journal/writer/media gateway exist but
+  are not wired into the controller yet);
+- no timing calibration against the real bridge clock.
+
+Phase B needs the real endpoint, a powered-but-not-moving bridge, the camera
+sensor-id map and the checkpoint; it then runs observation + prediction with
+action submission disabled, followed by an operator-authorized low-speed step.
+
+## Tests
+
+```bash
+uv run --frozen --extra test python -m pytest -q tests/test_k27_runtime.py
+```
+
+25 cases: client handshake/error/id mismatch, lease/session lifecycle,
+end-to-end chunk build, sequence/timing, `NOT_READY`, safety stop, media
+missing/after-anchor, unauthorized domain, incomplete observation, rejection,
+ack mismatch, submit/lease/predict failures and timeout, bad action shape,
+non-finite actions, `manage_lease=False`.
