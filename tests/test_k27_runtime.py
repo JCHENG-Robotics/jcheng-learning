@@ -472,6 +472,29 @@ def test_non_positive_sequence_is_rejected(factory):
         controller.infer_once(task="pick", sequence_id=0)
 
 
+def test_runtime_samples_feed_the_inference_metrics(factory, bridge):
+    metrics_module = pytest.importorskip("jcheng_learning.inference.k27_metrics")
+    metrics = metrics_module.K27InferenceMetrics(max_samples=8)
+    controller = factory(metrics=metrics)
+    controller.infer_once(task="pick")
+    controller.infer_once(task="pick")
+    summary = metrics.summary()
+    assert summary["count"] == 2
+    assert summary["accepted"] == 2
+    assert summary["rejected"] == 0
+    assert summary["total_s"]["p50"] > 0
+    assert summary["failures"] == {}
+
+    bridge.state.ack_mode = "reject"
+    with pytest.raises(K27ActionRejected):
+        controller.infer_once(task="pick")
+    summary = metrics.summary()
+    assert summary["count"] == 3
+    assert summary["accepted"] == 2
+    assert summary["rejected"] == 1
+    assert summary["rejection_rate"] == pytest.approx(1 / 3)
+
+
 def test_disconnected_controller_is_rejected(bridge):
     controller = K27VlaController(
         K27BridgeClient(bridge.path, timeout_s=5),
