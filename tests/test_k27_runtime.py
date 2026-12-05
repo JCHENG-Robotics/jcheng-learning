@@ -103,14 +103,16 @@ def factory(bridge):
 def test_client_handshake_capabilities_and_close(bridge):
     client = K27BridgeClient(bridge.path, timeout_s=5)
     client.connect()
-    hello = client.handshake(client_name="tests", source="pytest", lease_bound=True)
+    hello = client.handshake(client_name="tests", source="VLA", role="VLA_POLICY", lease_bound=True)
     assert hello["schema_version"] == "ercs.crosslayer.v1"
     capabilities = client.call("k27.capabilities")
-    assert capabilities["domain_mask"] == 60
+    assert capabilities["capabilities"]["enabled_domain_mask"] == 60
+    assert capabilities["capabilities"]["hardware_domain_mask"] == 0
     assert bridge.state.hello == {
         "schema_version": "ercs.crosslayer.v1",
         "client_name": "tests",
-        "source": "pytest",
+        "source": "VLA",
+        "role": "VLA_POLICY",
         "lease_bound": True,
     }
     client.close()
@@ -124,6 +126,39 @@ def test_client_reports_bridge_error_codes(bridge):
         client.call("k27.lease.renew", {"lease_id": 999})
     assert caught.value.code == "LEASE_INVALID"
     client.close()
+
+
+def test_fake_bridge_rejects_invalid_hello_identity(bridge):
+    client = K27BridgeClient(bridge.path, timeout_s=5)
+    client.connect()
+    with pytest.raises(K27BridgeError) as caught:
+        client.handshake(client_name="bad", source="jcheng-learning", lease_bound=True)
+    assert caught.value.code == "INVALID_REQUEST"
+    client.close()
+
+    client = K27BridgeClient(bridge.path, timeout_s=5)
+    client.connect()
+    with pytest.raises(K27BridgeError) as caught:
+        client.handshake(client_name="bad", source="VLA", lease_bound=False)
+    assert caught.value.code == "INVALID_REQUEST"
+    client.close()
+
+
+def test_controller_rejects_an_invalid_configured_source(bridge):
+    client = K27BridgeClient(bridge.path, timeout_s=5)
+    controller = K27VlaController(
+        client,
+        Predictor(),
+        media_fetcher,
+        IDENTITY,
+        camera_map=CAMERAS,
+        image_size=IMAGE_SIZE,
+        source="jcheng-learning",
+    )
+    with pytest.raises(K27BridgeError) as caught:
+        controller.connect()
+    assert caught.value.code == "INVALID_REQUEST"
+    controller.disconnect(close_client=True)
 
 
 def test_client_rejects_a_mismatched_response_id(bridge):
@@ -153,6 +188,9 @@ def test_connect_acquires_lease_and_session_and_disconnect_releases(factory, bri
     assert controller.lease_id == 100
     assert controller.client_id == 3
     assert bridge.state.calls[0][0] == "k27.bridge.hello"
+    assert bridge.state.hello["source"] == "VLA"
+    assert bridge.state.hello["role"] == "VLA_POLICY"
+    assert bridge.state.hello["lease_bound"] is True
     assert [method for method, _ in bridge.state.calls[:4]] == [
         "k27.bridge.hello",
         "k27.capabilities",
@@ -170,6 +208,8 @@ def test_connect_acquires_lease_and_session_and_disconnect_releases(factory, bri
 def test_connect_without_lease_uses_lease_id_zero(factory, bridge):
     controller = factory(manage_lease=False)
     assert controller.lease_id is None
+    assert bridge.state.hello["source"] == "NONE"
+    assert bridge.state.hello["lease_bound"] is False
     begin = next(params for method, params in bridge.state.calls if method == "k27.session.begin")
     assert begin["lease_id"] == 0
     result = controller.infer_once(task="pick")
@@ -210,6 +250,17 @@ def test_infer_once_builds_and_submits_a_chunk(factory, bridge):
     assert result.timings["media_skew_s"] == pytest.approx(0.05)
     assert result.timings["observation_age_s"] >= 0
     assert result.deadline_ns > result.source_timestamp_ns
+
+
+def test_dry_run_builds_the_chunk_without_submitting(factory, bridge):
+    metrics = Metrics()
+    controller = factory(metrics=metrics)
+    result = controller.infer_once(task="pick", submit=False)
+    assert result.submitted is False
+    assert result.ack == {}
+    assert result.action_chunk["sequence_id"] == 1
+    assert bridge.state.submitted == []
+    assert metrics.samples == []
 
 
 def test_each_step_advances_the_sequence(factory, bridge):
@@ -261,6 +312,58 @@ def test_not_ready_does_not_latch(factory, bridge):
     assert metrics.not_ready == 1
     bridge.state.observation_mode = "ok"
     assert controller.infer_once(task="pick").sequence_id == 1
+
+
+def test_infer_next_polls_until_ready(factory, bridge):
+    metrics = Metrics()
+    controller = factory(metrics=metrics)
+    bridge.state.not_ready_times = 2
+    now = [0.0]
+    sleeps = []
+
+    def sleep(seconds):
+        sleeps.append(seconds)
+        now[0] += seconds
+
+    result = controller.infer_next(
+        task="pick",
+        timeout_s=1.0,
+        poll_s=0.01,
+        sleep=sleep,
+        clock=lambda: now[0],
+    )
+    assert result is not None and result.sequence_id == 1
+    assert sleeps == [0.01, 0.01]
+    assert metrics.not_ready == 2
+    assert controller.fault is None
+
+
+def test_infer_next_times_out_without_latching(factory, bridge):
+    controller = factory()
+    bridge.state.observation_mode = "not_ready"
+    now = [0.0]
+
+    def sleep(seconds):
+        now[0] += seconds
+
+    result = controller.infer_next(
+        task="pick",
+        timeout_s=0.03,
+        poll_s=0.01,
+        sleep=sleep,
+        clock=lambda: now[0],
+    )
+    assert result is None
+    assert controller.fault is None
+    assert now[0] == pytest.approx(0.03)
+
+
+def test_infer_next_validates_timeouts(factory):
+    controller = factory()
+    with pytest.raises(ValueError, match="timeout_s must be finite and positive"):
+        controller.infer_next(task="pick", timeout_s=0)
+    with pytest.raises(ValueError, match="poll_s must be finite and positive"):
+        controller.infer_next(task="pick", timeout_s=1, poll_s=0)
 
 
 def test_missing_media_latches(factory, bridge):
@@ -367,6 +470,29 @@ def test_non_positive_sequence_is_rejected(factory):
     controller = factory()
     with pytest.raises(ValueError, match="sequence_id must be positive"):
         controller.infer_once(task="pick", sequence_id=0)
+
+
+def test_runtime_samples_feed_the_inference_metrics(factory, bridge):
+    metrics_module = pytest.importorskip("jcheng_learning.inference.k27_metrics")
+    metrics = metrics_module.K27InferenceMetrics(max_samples=8)
+    controller = factory(metrics=metrics)
+    controller.infer_once(task="pick")
+    controller.infer_once(task="pick")
+    summary = metrics.summary()
+    assert summary["count"] == 2
+    assert summary["accepted"] == 2
+    assert summary["rejected"] == 0
+    assert summary["total_s"]["p50"] > 0
+    assert summary["failures"] == {}
+
+    bridge.state.ack_mode = "reject"
+    with pytest.raises(K27ActionRejected):
+        controller.infer_once(task="pick")
+    summary = metrics.summary()
+    assert summary["count"] == 3
+    assert summary["accepted"] == 2
+    assert summary["rejected"] == 1
+    assert summary["rejection_rate"] == pytest.approx(1 / 3)
 
 
 def test_disconnected_controller_is_rejected(bridge):

@@ -12,6 +12,7 @@ predictor (see ``inference.k27_loader``); its default execution mode is CHUNK.
 
 from __future__ import annotations
 
+import math
 import time
 from dataclasses import dataclass
 from threading import Thread
@@ -126,6 +127,7 @@ class K27InferenceResult:
     source_timestamp_ns: int
     deadline_ns: int
     timings: dict[str, float]
+    submitted: bool = True
 
 
 class K27VlaController:
@@ -152,7 +154,8 @@ class K27VlaController:
         renew_lease_each_step: bool = True,
         session_name: str = "jcheng-k27-vla",
         client_name: str = "jcheng-learning",
-        source: str = "jcheng-learning",
+        source: str = "VLA",
+        role: str = "VLA_POLICY",
         metrics: Any | None = None,
     ):
         if not camera_map:
@@ -192,6 +195,7 @@ class K27VlaController:
         self.session_name = session_name
         self.client_name = client_name
         self.source = source
+        self.role = role
         self.metrics = metrics
 
         self.lease_id: int | None = None
@@ -230,7 +234,8 @@ class K27VlaController:
             if callable(handshake):
                 handshake(
                     client_name=self.client_name,
-                    source=self.source,
+                    source=self.source if self.manage_lease else "NONE",
+                    role=self.role,
                     lease_bound=self.manage_lease,
                 )
             self.capabilities = self.client.call("k27.capabilities")
@@ -304,6 +309,7 @@ class K27VlaController:
         mode: str = "latest",
         after_observation_id: int = 0,
         sequence_id: int | None = None,
+        submit: bool = True,
     ) -> K27InferenceResult:
         if not self.connected:
             raise K27RuntimeError("K27 VLA controller is not connected")
@@ -398,6 +404,30 @@ class K27VlaController:
             self._trip(f"policy output invalid: {exc}")
             raise K27PolicyOutputError(f"policy output cannot be projected: {exc}") from exc
 
+        if not submit:
+            total_s = time.monotonic() - step_started
+            return K27InferenceResult(
+                observation_id=observation_id,
+                sequence_id=sequence,
+                session_id=int(self.session_id or 0),
+                action_chunk=chunk,
+                ack={},
+                observation=dict(observation),
+                source_timestamp_ns=source_timestamp_ns,
+                deadline_ns=deadline_ns,
+                timings={
+                    "safety_s": safety_s,
+                    "observation_s": observation_s,
+                    "media_s": media_s,
+                    "prediction_s": prediction_s,
+                    "submit_s": 0.0,
+                    "total_s": total_s,
+                    "observation_age_s": observation_age_s,
+                    "media_skew_s": media_skew_s,
+                },
+                submitted=False,
+            )
+
         submit_started = time.monotonic()
         try:
             ack = self.client.call("k27.action.submit", chunk)
@@ -447,6 +477,43 @@ class K27VlaController:
                 "served_ns": float(served_ns),
             },
         )
+
+    def infer_next(
+        self,
+        *,
+        task: str,
+        after_observation_id: int | None = None,
+        timeout_s: float,
+        poll_s: float = 0.05,
+        sleep: Callable[[float], None] = time.sleep,
+        clock: Callable[[], float] = time.monotonic,
+        submit: bool = True,
+    ) -> K27InferenceResult | None:
+        """Poll for a newer observation and infer once.
+
+        A K27 ``NOT_READY`` response is the normal non-blocking result and does
+        not latch a fault. Returns ``None`` when no newer observation arrives
+        before ``timeout_s``.
+        """
+        if not math.isfinite(timeout_s) or timeout_s <= 0:
+            raise ValueError("timeout_s must be finite and positive")
+        if not math.isfinite(poll_s) or poll_s <= 0:
+            raise ValueError("poll_s must be finite and positive")
+        after = self.last_observation_id if after_observation_id is None else int(after_observation_id)
+        deadline = clock() + timeout_s
+        while True:
+            try:
+                return self.infer_once(
+                    task=task,
+                    mode="next",
+                    after_observation_id=after,
+                    submit=submit,
+                )
+            except K27NotReady:
+                pass
+            if clock() >= deadline:
+                return None
+            sleep(min(poll_s, max(0.0, deadline - clock())))
 
     def cancel(self, sequence_id: int) -> dict[str, Any]:
         if not self.connected:
@@ -632,7 +699,26 @@ class K27VlaController:
             )
         except ValueError as exc:
             raise K27ObservationError(f"K27 observation cannot be assembled: {exc}") from exc
-        return observation_id, anchor_ns, snapshot
+        return observation_id, anchor_ns, self._policy_snapshot(snapshot)
+
+    @staticmethod
+    def _policy_snapshot(snapshot: Any) -> Any:
+        """Use lerobot's ObservationSnapshot when it is installed.
+
+        The pure policy adapter returns its own dataclass; a real
+        ``PolicyRunner`` expects the upstream type (it reads ``task_version``
+        and freezes camera buffers).
+        """
+        try:
+            from lerobot.inference import ObservationSnapshot
+        except ImportError:
+            return snapshot
+        return ObservationSnapshot(
+            features=snapshot.features,
+            capture_time=snapshot.capture_time,
+            task=snapshot.task,
+            observation_id=snapshot.observation_id,
+        )
 
 
 __all__ = [
