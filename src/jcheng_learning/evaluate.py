@@ -30,6 +30,54 @@ from .version import __version__
 
 SPLITS = ("held_out", "train")
 SAMPLE_MODES = ("sequential", "uniform")
+EVAL_CONTRACT = "unit-consistent-v1"
+UNIT_METRIC_KEYS = {"rad": "joint", "m": "gripper"}
+
+
+def parse_action_units(text: str) -> tuple[str, ...]:
+    """Parse a comma-separated per-dimension unit list with explicit schema."""
+    units = tuple(item.strip() for item in text.split(","))
+    if not units or any(not item for item in units):
+        raise UsageError("--action-units must be a non-empty comma-separated list")
+    for item in units:
+        if not item.replace("_", "").isalpha():
+            raise UsageError(f"invalid unit token: {item!r}")
+    return units
+
+
+def _parse_action_names(text: str) -> tuple[str, ...]:
+    names = tuple(item.strip() for item in text.split(","))
+    if not names or any(not item for item in names):
+        raise UsageError("--action-names must be a non-empty comma-separated list")
+    return names
+
+
+def action_schema(
+    *,
+    action_dim: int,
+    features: dict[str, Any],
+    units: tuple[str, ...] | None,
+    names: tuple[str, ...] | None,
+) -> tuple[tuple[str, ...], tuple[str, ...]] | None:
+    """Resolve the action dimension names and physical units.
+
+    Names come from the LeRobot metadata when present. Units are never
+    inferred: the caller must pass them explicitly, otherwise the legacy
+    mixed-unit output is emitted unchanged and unit-consistent metrics are
+    omitted.
+    """
+    if units is None and names is None:
+        return None
+    if units is None or names is None:
+        raise UsageError("--action-units and --action-names must be passed together")
+    if len(units) != action_dim or len(names) != action_dim:
+        raise UsageError(
+            f"action schema length {len(units)}/{len(names)} does not match action_dim {action_dim}"
+        )
+    meta_names = features.get("action", {}).get("names")
+    if meta_names and tuple(meta_names) != tuple(names):
+        raise UsageError("--action-names does not match the dataset action names")
+    return tuple(names), tuple(units)
 
 
 def _version(name: str) -> str:
@@ -121,6 +169,9 @@ def frame_error_stats(
     prediction: Any,
     truth: Any,
     pad: Any | None = None,
+    *,
+    action_names: tuple[str, ...] | None = None,
+    action_units: tuple[str, ...] | None = None,
 ) -> dict[str, Any]:
     """Compare a predicted action window with the recorded window.
 
@@ -158,7 +209,8 @@ def frame_error_stats(
     if not valid.any():
         raise DatasetError("action window has no unpadded step")
     step_mae = abs_error.mean(axis=1)
-    return {
+    squared = error**2
+    stats = {
         "steps": steps,
         "action_mae": float(abs_error.mean()),
         "action_rmse": float(np.sqrt((error**2).mean())),
@@ -179,6 +231,32 @@ def frame_error_stats(
         "dim_mae": abs_error.mean(axis=0).tolist(),
         "dim_mae_valid": abs_error[valid].mean(axis=0).tolist(),
     }
+    if action_names is not None and action_units is not None:
+        if len(action_names) != abs_error.shape[1] or len(action_units) != abs_error.shape[1]:
+            raise DatasetError("action schema does not match the action dimension")
+        stats["action_names"] = list(action_names)
+        stats["action_units"] = list(action_units)
+        stats["dim_rmse"] = [
+            float(np.sqrt(np.mean(squared[:, dim]))) for dim in range(abs_error.shape[1])
+        ]
+        stats["dim_rmse_valid"] = [
+            float(np.sqrt(np.mean(squared[valid][:, dim]))) for dim in range(abs_error.shape[1])
+        ]
+        unit_metrics: dict[str, dict[str, float]] = {}
+        for unit in sorted(set(action_units)):
+            dims = [i for i, value in enumerate(action_units) if value == unit]
+            unit_metrics[unit] = {
+                "mae": float(abs_error[:, dims].mean()),
+                "rmse": float(np.sqrt(np.mean(squared[:, dims]))),
+                "mae_valid": float(abs_error[valid][:, dims].mean()),
+                "rmse_valid": float(np.sqrt(np.mean(squared[valid][:, dims]))),
+                "dimensions": dims,
+            }
+        stats["unit_metrics"] = unit_metrics
+        stats["signed_error"] = error.tolist()
+        stats["abs_error"] = abs_error.tolist()
+        stats["squared_error"] = squared.tolist()
+    return stats
 
 
 def evaluate_checkpoint(
@@ -191,6 +269,8 @@ def evaluate_checkpoint(
     split: str = "held_out",
     sample_mode: str = "sequential",
     jsonl_out: Path | None = None,
+    action_units: tuple[str, ...] | None = None,
+    action_names: tuple[str, ...] | None = None,
 ) -> dict[str, Any]:
     if split not in SPLITS:
         raise UsageError(f"unknown split: {split}")
@@ -227,6 +307,29 @@ def evaluate_checkpoint(
     camera_count = len(
         [key for key in info["features"] if key.startswith("observation.images.")]
     )
+    schema = None
+    if action_units is not None or action_names is not None:
+        shape = info["features"].get("action", {}).get("shape")
+        if not shape:
+            raise UsageError(
+                "unit-consistent evaluation requires the dataset action shape"
+            )
+        schema = action_schema(
+            action_dim=int(shape[0]),
+            features=info["features"],
+            units=action_units,
+            names=action_names,
+        )
+    unit_abs_sum: dict[str, float] = {}
+    unit_abs_count: dict[str, int] = {}
+    unit_sq_sum: dict[str, float] = {}
+    unit_sq_count: dict[str, int] = {}
+    unit_abs_sum_valid: dict[str, float] = {}
+    unit_abs_count_valid: dict[str, int] = {}
+    unit_sq_sum_valid: dict[str, float] = {}
+    unit_sq_count_valid: dict[str, int] = {}
+    per_dim_sq: list[list[float]] = []
+    per_dim_sq_valid: list[list[float]] = []
     indices = _select_indices(len(dataset), samples, sample_mode, seed)
     rmse_frames: list[float] = []
     rmse_valid_frames: list[float] = []
@@ -245,6 +348,8 @@ def evaluate_checkpoint(
     dataset_info_sha = "sha256:" + file_sha256(Path(val_root) / "meta" / "info.json")
     for position, index in enumerate(indices):
         sample = _rename_cameras(dict(dataset[index]), camera_count)
+        episode_index = sample.get("episode_index")
+        frame_index = sample.get("frame_index")
         ground_truth = sample.pop("action")
         pad = sample.pop("action_is_pad", None)
         batch = preprocess(sample)
@@ -253,7 +358,13 @@ def evaluate_checkpoint(
         if prediction.ndim == 3:
             prediction = prediction[0]
         prediction = prediction.detach().float().cpu().numpy()
-        stats = frame_error_stats(prediction, ground_truth, pad)
+        stats = frame_error_stats(
+            prediction,
+            ground_truth,
+            pad,
+            action_names=schema[0] if schema else None,
+            action_units=schema[1] if schema else None,
+        )
         if not stats["valid_mask"][0]:
             raise DatasetError(
                 "chunk step 0 is padded; the first-step metric is undefined"
@@ -275,26 +386,76 @@ def evaluate_checkpoint(
         for step, value in enumerate(stats["step_mae"]):
             if stats["valid_mask"][step]:
                 step_values[step].append(value)
-        samples_rows.append(
-            {
-                "schema": "jcheng.m2.eval.sample.v1",
-                "sample_id": f"seed{seed}-sample{position:04d}",
-                "sample_index": int(index),
-                "split": split,
-                "sample_mode": sample_mode,
-                "seed": seed,
-                "steps": stats["steps"],
-                "action_dim": len(stats["dim_mae"]),
-                "action_mae_rad": stats["action_mae"],
-                "action_rmse_rad": stats["action_rmse"],
-                "action_mae_first_step_rad": float(stats["step_mae"][0]),
-                "action_mae_rad_valid": stats["action_mae_valid"],
-                "action_rmse_rad_valid": stats["action_rmse_valid"],
-                "padded_steps": stats["padded_steps"],
-                "checkpoint_sha256": checkpoint_sha,
-                "dataset_info_sha256": dataset_info_sha,
-            }
-        )
+        row: dict[str, Any] = {
+            "schema": "jcheng.m2.eval.sample.v1",
+            "sample_id": f"seed{seed}-sample{position:04d}",
+            "sample_index": int(index),
+            "episode_index": None if episode_index is None else int(episode_index),
+            "frame_index": None if frame_index is None else int(frame_index),
+            "split": split,
+            "sample_mode": sample_mode,
+            "seed": seed,
+            "steps": stats["steps"],
+            "action_dim": len(stats["dim_mae"]),
+            "action_mae_rad": stats["action_mae"],
+            "action_rmse_rad": stats["action_rmse"],
+            "action_mae_first_step_rad": float(stats["step_mae"][0]),
+            "action_mae_rad_valid": stats["action_mae_valid"],
+            "action_rmse_rad_valid": stats["action_rmse_valid"],
+            "padded_steps": stats["padded_steps"],
+            "checkpoint_sha256": checkpoint_sha,
+            "dataset_info_sha256": dataset_info_sha,
+        }
+        row["legacy_action_mae_mixed_unit"] = stats["action_mae"]
+        row["legacy_action_rmse_mixed_unit"] = stats["action_rmse"]
+        if schema is not None:
+            valid_mask = np.asarray(stats["valid_mask"], dtype=bool)
+            for unit, values in stats["unit_metrics"].items():
+                key = UNIT_METRIC_KEYS.get(unit, unit)
+                unit_abs_sum[unit] = unit_abs_sum.get(unit, 0.0) + float(
+                    np.abs(np.asarray(stats["signed_error"], dtype=np.float64))[:, values["dimensions"]].sum()
+                )
+                unit_abs_count[unit] = unit_abs_count.get(unit, 0) + int(
+                    np.asarray(stats["signed_error"]).shape[0] * len(values["dimensions"])
+                )
+                unit_sq_sum[unit] = unit_sq_sum.get(unit, 0.0) + float(
+                    np.asarray(stats["squared_error"], dtype=np.float64)[:, values["dimensions"]].sum()
+                )
+                unit_sq_count[unit] = unit_sq_count.get(unit, 0) + int(
+                    np.asarray(stats["squared_error"]).shape[0] * len(values["dimensions"])
+                )
+                unit_abs_sum_valid[unit] = unit_abs_sum_valid.get(unit, 0.0) + float(
+                    np.abs(np.asarray(stats["signed_error"], dtype=np.float64))[valid_mask][:, values["dimensions"]].sum()
+                )
+                unit_abs_count_valid[unit] = unit_abs_count_valid.get(unit, 0) + int(
+                    valid_mask.sum() * len(values["dimensions"])
+                )
+                unit_sq_sum_valid[unit] = unit_sq_sum_valid.get(unit, 0.0) + float(
+                    np.asarray(stats["squared_error"], dtype=np.float64)[valid_mask][:, values["dimensions"]].sum()
+                )
+                unit_sq_count_valid[unit] = unit_sq_count_valid.get(unit, 0) + int(
+                    valid_mask.sum() * len(values["dimensions"])
+                )
+                row[f"{key}_mae_{unit}"] = values["mae"]
+                row[f"{key}_rmse_{unit}"] = values["rmse"]
+                row[f"{key}_mae_{unit}_valid"] = values["mae_valid"]
+                row[f"{key}_rmse_{unit}_valid"] = values["rmse_valid"]
+            if not per_dim_sq:
+                per_dim_sq = [[] for _ in stats["dim_rmse"]]
+                per_dim_sq_valid = [[] for _ in stats["dim_rmse"]]
+            squared = np.asarray(stats["squared_error"], dtype=np.float64)
+            for dim in range(squared.shape[1]):
+                per_dim_sq[dim].append(float(squared[:, dim].mean()))
+                per_dim_sq_valid[dim].append(float(squared[valid_mask][:, dim].mean()))
+            row["action_names"] = stats["action_names"]
+            row["action_units"] = stats["action_units"]
+            row["prediction"] = prediction[: stats["steps"]].tolist()
+            row["target"] = np.asarray(ground_truth, dtype=np.float32)[: stats["steps"]].tolist()
+            row["signed_error"] = stats["signed_error"]
+            row["abs_error"] = stats["abs_error"]
+            row["squared_error"] = stats["squared_error"]
+            row["valid_mask"] = stats["valid_mask"]
+        samples_rows.append(row)
     if not samples_rows:
         raise DatasetError("evaluation produced no samples")
     metrics = {
@@ -316,6 +477,44 @@ def evaluate_checkpoint(
         ],
         "count_by_step": [len(values) for values in step_values],
     }
+    if schema is not None:
+        unit_consistent: dict[str, Any] = {
+            "contract": EVAL_CONTRACT,
+            "action_names": list(schema[0]),
+            "action_units": list(schema[1]),
+            "per_unit": {},
+            "per_dim_mae": metrics["per_dim_mae"],
+            "per_dim_mae_valid": metrics["per_dim_mae_valid"],
+            "per_dim_rmse": [
+                float(np.sqrt(np.mean(values))) if values else None
+                for values in per_dim_sq
+            ],
+            "per_dim_rmse_valid": [
+                float(np.sqrt(np.mean(values))) if values else None
+                for values in per_dim_sq_valid
+            ],
+        }
+        for unit in sorted(unit_abs_sum):
+            unit_consistent["per_unit"][unit] = {
+                "mae": unit_abs_sum[unit] / unit_abs_count[unit],
+                "rmse": float(np.sqrt(unit_sq_sum[unit] / unit_sq_count[unit])),
+                "mae_valid": unit_abs_sum_valid[unit] / unit_abs_count_valid[unit],
+                "rmse_valid": float(
+                    np.sqrt(unit_sq_sum_valid[unit] / unit_sq_count_valid[unit])
+                ),
+            }
+            key = UNIT_METRIC_KEYS.get(unit, unit)
+            for suffix in ("mae", "rmse", "mae_valid", "rmse_valid"):
+                metrics[f"{key}_{suffix}_{unit}"] = unit_consistent["per_unit"][unit][suffix]
+        metrics["unit_consistent"] = unit_consistent
+    metrics["legacy_mixed_unit"] = {
+        "action_mae": metrics["action_mae"],
+        "action_rmse": metrics["action_rmse"],
+        "note": (
+            "legacy aggregate: mean over dimensions with mixed physical units; "
+            "not a pure-rad or unit-consistent metric"
+        ),
+    }
     source_class = _source_class(Path(val_root))
     payload: dict[str, Any] = {
         "schema": "jcheng.m2.eval.v1",
@@ -334,6 +533,12 @@ def evaluate_checkpoint(
             "sample_mode": sample_mode,
         },
         "metrics": metrics,
+        "evaluation_contract": EVAL_CONTRACT if schema is not None else "legacy-v1",
+        "action_schema": (
+            None
+            if schema is None
+            else {"names": list(schema[0]), "units": list(schema[1])}
+        ),
         "limitations": _limitations(source_class, split=split),
     }
     out = Path(out)
@@ -373,6 +578,16 @@ def build_parser() -> argparse.ArgumentParser:
         "--sample-mode", choices=list(SAMPLE_MODES), default="sequential"
     )
     teacher.add_argument("--jsonl", default=None, help="write per-sample JSONL")
+    teacher.add_argument(
+        "--action-names",
+        default=None,
+        help="comma-separated action dimension names (must match the dataset)",
+    )
+    teacher.add_argument(
+        "--action-units",
+        default=None,
+        help="comma-separated units per action dimension, e.g. rad,rad,rad,rad,rad,rad,m",
+    )
 
     roll = sub.add_parser(
         "rollout", help="shadow rollout diagnostics (not acceptance)"
@@ -408,6 +623,12 @@ def _cmd_eval(args: argparse.Namespace) -> int:
         split=args.split,
         sample_mode=args.sample_mode,
         jsonl_out=Path(args.jsonl) if args.jsonl else None,
+        action_units=(
+            parse_action_units(args.action_units) if args.action_units else None
+        ),
+        action_names=(
+            _parse_action_names(args.action_names) if args.action_names else None
+        ),
     )
     print(json.dumps(payload, indent=2, sort_keys=True))
     return 0

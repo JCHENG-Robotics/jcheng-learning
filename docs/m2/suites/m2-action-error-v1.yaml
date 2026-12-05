@@ -6,22 +6,40 @@ data_source: recorded
 description: >-
   Formal offline action-error suite for an ArmPi policy. Input is one JSONL row
   per held-out frame, produced by jcheng-eval with a fixed inference seed and a
-  checkpoint whose SHA-256 is recorded. Teacher-forced only; no success rate.
+  checkpoint whose SHA-256 is recorded. Joint metrics are radians; the gripper
+  metric is metres and is never thresholded against a radian value.
+  Teacher-forced only; no success rate.
 min_samples: 30
 metrics:
-  - id: action_mae_rad
+  - id: joint_mae_rad
     kind: scalar
-    source: action_mae_rad
+    source: joint_mae_rad
     aggregate: mean
     unit: rad
-  - id: action_rmse_rad
+    source_unit: rad
+  - id: joint_rmse_rad
     kind: scalar
-    source: action_rmse_rad
+    source: joint_rmse_rad
     aggregate: mean
     unit: rad
+    source_unit: rad
+  - id: gripper_mae_m
+    kind: scalar
+    source: gripper_mae_m
+    aggregate: mean
+    unit: m
+    source_unit: m
+  - id: gripper_rmse_m
+    kind: scalar
+    source: gripper_rmse_m
+    aggregate: mean
+    unit: m
+    source_unit: m
 thresholds: []
 limitations:
   - Thresholds must be registered here before the held-out data is collected.
   - Empty thresholds make the benchmark result inconclusive, not pass.
+  - Legacy action_mae_rad/action_rmse_rad are mixed-unit and are not suite inputs.
+  - RMSE is aggregated as the mean of per-frame RMSE, not a pooled RMSE.
   - own-real data must have state.truth_source=bus_read.
   - No hardware motion, closed-loop success or safety claim.
