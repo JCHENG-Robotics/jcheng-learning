@@ -126,6 +126,7 @@ class K27InferenceResult:
     source_timestamp_ns: int
     deadline_ns: int
     timings: dict[str, float]
+    submitted: bool = True
 
 
 class K27VlaController:
@@ -152,7 +153,8 @@ class K27VlaController:
         renew_lease_each_step: bool = True,
         session_name: str = "jcheng-k27-vla",
         client_name: str = "jcheng-learning",
-        source: str = "jcheng-learning",
+        source: str = "VLA",
+        role: str = "VLA_POLICY",
         metrics: Any | None = None,
     ):
         if not camera_map:
@@ -192,6 +194,7 @@ class K27VlaController:
         self.session_name = session_name
         self.client_name = client_name
         self.source = source
+        self.role = role
         self.metrics = metrics
 
         self.lease_id: int | None = None
@@ -230,7 +233,8 @@ class K27VlaController:
             if callable(handshake):
                 handshake(
                     client_name=self.client_name,
-                    source=self.source,
+                    source=self.source if self.manage_lease else "NONE",
+                    role=self.role,
                     lease_bound=self.manage_lease,
                 )
             self.capabilities = self.client.call("k27.capabilities")
@@ -304,6 +308,7 @@ class K27VlaController:
         mode: str = "latest",
         after_observation_id: int = 0,
         sequence_id: int | None = None,
+        submit: bool = True,
     ) -> K27InferenceResult:
         if not self.connected:
             raise K27RuntimeError("K27 VLA controller is not connected")
@@ -397,6 +402,30 @@ class K27VlaController:
             self._metric("record_failure", "projection")
             self._trip(f"policy output invalid: {exc}")
             raise K27PolicyOutputError(f"policy output cannot be projected: {exc}") from exc
+
+        if not submit:
+            total_s = time.monotonic() - step_started
+            return K27InferenceResult(
+                observation_id=observation_id,
+                sequence_id=sequence,
+                session_id=int(self.session_id or 0),
+                action_chunk=chunk,
+                ack={},
+                observation=dict(observation),
+                source_timestamp_ns=source_timestamp_ns,
+                deadline_ns=deadline_ns,
+                timings={
+                    "safety_s": safety_s,
+                    "observation_s": observation_s,
+                    "media_s": media_s,
+                    "prediction_s": prediction_s,
+                    "submit_s": 0.0,
+                    "total_s": total_s,
+                    "observation_age_s": observation_age_s,
+                    "media_skew_s": media_skew_s,
+                },
+                submitted=False,
+            )
 
         submit_started = time.monotonic()
         try:
