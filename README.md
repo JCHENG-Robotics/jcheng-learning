@@ -2,10 +2,10 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-> Status: **Experimental** as of 2026-12-03. Version 0.3.0 release candidate, pin
-> `jcheng-interfaces` v0.5.0. The installed package version deliberately trails
-> the repository `VERSION` and is declared in `release-policy.yaml` (a package
-> source, not a repository version source).
+> Status: **Experimental** as of 2026-12-06. Version 0.3.0 release candidate,
+> pin `jcheng-interfaces` v0.5.0. The installed package version deliberately
+> trails the repository `VERSION` and is declared in `release-policy.yaml` (a
+> package source, not a repository version source).
 > M1 offline dataset infrastructure is complete; the formal M2 run produced a
 > hashed SmolVLA checkpoint, a seed-0 reproducibility rerun with bit-identical
 > weights and a held-out teacher-forced evaluation. The formal benchmark gate
@@ -23,9 +23,24 @@
 > repository (system mock/local, perception relay) but are not deployed on the
 > cell, and the node's camera keys are still placeholders. It has no policy in
 > the tree, no device access and no motion authority.
-> An optional `annot` extra (2026-12-03) adds the K27 offline bottle annotation
-> and dataset-QA pipeline; it is non-default, reads a LeRobot v3 root, and keeps
-> no weights or datasets in git.
+> Since 2026-12-05 the K27 sealed-episode path is absorbed as pure, testable
+> modules: sealed events → 16-D ecosystem order (`L7, LG, R7, RG`), episode
+> projection, conversion pre-flight, native writer with retry records and
+> optional verified media attachment, a durable event journal (fsync before
+> ACK, crash-tail repair, COMPLETE/INCOMPLETE manifests), a token media-gateway
+> fetcher, pure policy I/O adapters, and a read-only checkpoint validator. A
+> Phase A live-runtime skeleton (`K27VlaController`) is exercised only against
+> a **fake** bridge; a Phase B dry run used the real C++ bridge with a fake
+> backend and no hardware. A recording session gate adds `(episode_id,
+> consumer_token)` identity, unacked-episode blocking and a fail-closed buffer.
+> The `lerobot` extras pin upstream 0.7.1 (git commit `712d75a8`). Evaluation
+> metrics are now unit-explicit (joint rad, gripper m) with per-frame
+> per-dimension evidence. The optional `annot` extra adds K27 offline bottle
+> annotation and dataset QA (QA v2 with timed ambiguity and a wrist
+> centre-crop fallback); the full 1015-corpus run is recorded outside git, and
+> HXE E02–E17 experimental evidence is recorded under
+> `runs/historical-experience-utilization/`.
+> No policy-quality, hardware or motion claim follows from these offline paths.
 > English canonical; the Chinese README is a translation.
 
 `jcheng-learning` is the L3 learning capability of the JCHENG ecosystem. Its
@@ -136,8 +151,10 @@ jcheng-learning/
 ├── capability.yaml                # admission manifest (offline, hardware_access: none)
 ├── src/jcheng_learning/
 │   ├── cli.py                     # jcheng-dataset
-│   ├── native/                    # native reader/writer
-│   ├── lerobot/                   # v3 reader, importer, exporter
+│   ├── native/                    # native reader/writer, recording session gate
+│   ├── lerobot/                   # v3 reader/importer/exporter, K27 conversion,
+│   │                              #   journal, media gateway, policy I/O, runtime
+│   ├── inference/                 # fail-closed core, K27 checkpoint/loader, metrics
 │   ├── validate/                  # DQ-* engine and report
 │   ├── annot/                     # optional K27 offline annotation + QA (annot extra)
 │   ├── profiles/                  # robot-adapter.yaml files + registry
@@ -230,7 +247,15 @@ The operator-run compatibility suite is in [compat/](compat/README.md).
 
 | Claim | Status | Evidence |
 |---|---|---|
-| Repository gate and unit tests pass | Verified (L0/L1, 2026-11-30) | [evidence/20261126_m1/](evidence/20261126_m1/README.md); 152 passed in the gate environment (148 passed / 4 skipped with the test-only extra, where `lerobot`/`av` are absent) |
+| Repository gate and unit tests pass | Verified (L0/L1, 2026-12-06) | `bash scripts/check_repo_gate.sh`: 376 passed / 11 skipped in the locked test environment; gate OK |
+| K27 sealed-episode conversion (events → 16-D ecosystem order, projection, pre-flight, writer/retry, media verification) | Verified (L1, 2026-12-05) | `src/jcheng_learning/lerobot/k27_{events,projection,conversion,writer,media}.py`; `tests/test_k27_*`; `docs/K27-EVENTS.md` |
+| Durable K27 event journal (fsync-before-ACK, crash-tail repair, manifests) | Verified (L1, 2026-12-05) | `src/jcheng_learning/lerobot/k27_journal.py`; `tests/test_k27_journal.py`; `docs/K27-EVENT-STREAM.md` |
+| Token media-gateway fetcher | Verified (L1, 2026-12-04) | `src/jcheng_learning/lerobot/k27_media_gateway.py`; `tests/test_k27_media_gateway.py`; no live gateway was contacted |
+| Pure policy I/O adapters and checkpoint metadata validation | Verified (L1, 2026-12-05) | `lerobot/k27_policy.py`; `inference/k27_checkpoint.py`; `tests/test_k27_policy.py`, `test_k27_checkpoint.py` |
+| Phase A K27 live-runtime skeleton | Verified (L1, fake bridge only, 2026-12-05) | `lerobot/k27_runtime.py`; `tests/test_k27_runtime.py`; `docs/K27-LIVE-RUNTIME.md`; no real bridge or motion |
+| Recording session gate (identity, unacked blocking, fail-closed buffer) | Verified (L1, 2026-12-04) | `src/jcheng_learning/native/session.py`; 14 tests; `docs/RECORDING-SEMANTICS.md` |
+| Unit-consistent evaluation metrics with frame-level evidence | Verified (L1, 2026-12-05) | `src/jcheng_learning/evaluate.py`; `tests/test_eval_units.py`; joint rad and gripper m |
+| LeRobot 0.7.1 pin | Verified (L0, 2026-12-04) | `pyproject.toml` git source `712d75a8`; `uv.lock`; loader smoke |
 | Isolated regression baseline | Verified (L1, 2026-11-27) | [docs/REGRESSION-20261127.md](docs/REGRESSION-20261127.md); 68 tests, gate OK |
 | Contract pin `jcheng-interfaces` `>=0.5,<0.6` | Verified (L0, 2026-11-30) | `capability.yaml`; `tests/test_contract.py` |
 | M2 `piper_x` profile 1.1.0 (firmware envelope + 2026-11-30 calibration ids) | Verified (L1, 2026-11-30) | `src/jcheng_learning/profiles/piper_x.yaml`; `configs/m2/piper-x-own-real-v1.yaml`; `tests/test_own_real_import.py` |
@@ -240,11 +265,12 @@ The operator-run compatibility suite is in [compat/](compat/README.md).
 | M3 runtime adapter smoke (formal checkpoint) | Verified (L1, 2026-11-30) | frame 0: `(50, 7)`, MAE 0.0628 rad; one frame, not an evaluation; [evidence/20261130_m3-adapter-smoke/](evidence/20261130_m3-adapter-smoke/README.md) |
 | M3 mock closed loop (intent → system intake) | Verified (L2, 2026-11-30) | sim plant + formal checkpoint + `ep_0050` frames: 16 intents → 85 `JOINT_STEP`s, all `COMPLETED`, 0 stale refusals, clean node shutdown; mock only, not policy quality or hardware; [evidence/20261130_m3-closed-loop/](evidence/20261130_m3-closed-loop/README.md) |
 | M0 scaffold and admission manifest | Verified (L0/L1, 2026-11-26) | `evidence/20261126_scaffold/`; CI run 45733617970 |
-| Native dataset schema, validator and CLI | Verified (L1, 2026-11-26) | `evidence/20261126_m1/`; 65 tests at M1 acceptance (152 collected on current `main`) |
+| Native dataset schema, validator and CLI | Verified (L1, 2026-11-26) | `evidence/20261126_m1/`; 65 tests at M1 acceptance (376 passed / 11 skipped on current `main`) |
 | Own-real LeRobot v3 import (video decode, dedup, measurements) | Verified (L1, 2026-11-29) | `tests/test_own_real_import.py`; [evidence/20261129_m2-formal-entry/](evidence/20261129_m2-formal-entry/README.md) |
 | Legacy K27 dual-arm import (16-dim, two layouts, image dedup) | Verified (L1, 2026-12-02) | `jcr-mmr-002` profile (alias `k27_dual_arm`); `tests/test_legacy_k27_import.py`; real 0813 ep0 / 0826 ep74 slices pass; [docs/LEGACY-K27.md](docs/LEGACY-K27.md) |
 | Fubin K27 corpus import (2026-09..11, 468 eps) | Verified (L1, 2026-12-03) | `jcr-mmr-002` 0.2.0 envelope + provenance overrides; 5 native datasets, 468 eps / 295,831 frames, all quality `pass`; [docs/FUBIN-K27.md](docs/FUBIN-K27.md) |
-| K27 offline bottle annotation and dataset QA (`annot` extra) | Verified (L1, 2026-12-03) | `src/jcheng_learning/annot/`; 6 new tests (full suite 222 passed via the repository gate); [docs/m4/01-OFFLINE-ANNOT.md](docs/m4/01-OFFLINE-ANNOT.md) |
+| K27 offline bottle annotation and dataset QA (`annot` extra) | Verified (L1, 2026-12-05) | `src/jcheng_learning/annot/`; QA v2 (timed other-brand ambiguity, wrist-first verdicts, centre-crop fallback); full 1015 run 41 OK / 0 flags on the same detections; [docs/m4/01-OFFLINE-ANNOT.md](docs/m4/01-OFFLINE-ANNOT.md) |
+| HXE E02–E17 historical-experience experiments | Evidence recorded (2026-12-03/04); research only | `runs/historical-experience-utilization/`; no policy-quality or hardware claim |
 | Package version policy (`release-policy.yaml`) | Verified (L0, 2026-12-03) | `release-policy.yaml`; `pyproject.toml` is a package source, not a repository version source |
 | Formal M2 config, frozen split and dry-run | Verified (L1, 2026-11-29) | `tests/test_m2_formal.py`; `configs/m2/piper-x-own-real-v1.yaml`; [evidence/20261129_m2-formal-entry/](evidence/20261129_m2-formal-entry/README.md) |
 | Formal M2 dataset accepted (51 own-real episodes) | Verified (L1, 2026-11-30) | quality `pass`, 0 errors / 0 warnings; `evidence/20261129_m2-formal-entry/own-real-piper_x-20261129-000004.quality.json` |

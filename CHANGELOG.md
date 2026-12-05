@@ -8,12 +8,31 @@ All notable changes to this project are documented here. Format based on
 
 ### Added
 
+- `jcheng_learning.evaluate`: unit-consistent action metrics with explicit
+  action names and units (`joint_*` in rad, `gripper_*` in m) and per-frame,
+  per-dimension evidence so a result can be recomputed independently. Legacy
+  mixed-unit fields are preserved and labelled; a separate
+  `m2-action-error-unit-v1` suite is added and the frozen
+  `m2-action-error-v2` suite is untouched. See `tests/test_eval_units.py`.
+- HXE E02–E17 historical-experience experiment evidence (2026-12-03/04):
+  active-wrist identity, session-held-out and action evidence, target-visibility
+  probes, detector/gallery/backbone comparisons, top-K selection and a BE-WTR
+  fallback, with a chronological process record. Research evidence only; no
+  policy-quality or hardware claim. See
+  `runs/historical-experience-utilization/`.
 - `jcheng_learning.lerobot.k27_bridge` and `lerobot.k27_runtime`: Phase A of
   the K27 live runtime — a line-delimited JSON-RPC bridge client and
   `K27VlaController` (lease/session lifecycle, observation validation, policy
   prediction, B3-order action-chunk projection, submit/ack correlation, fault
   latch, timing samples). Exercised against a test fake bridge; no real bridge,
   robot or motion. See `docs/K27-LIVE-RUNTIME.md`.
+- K27 Phase B dry run (2026-12-05): the real C++ bridge was run with a fake
+  backend (no hardware) and the controller completed hello, lease, session,
+  observation validation and a `submit=False` chunk; a second fake-backend run
+  with `submit=True` was accepted and cancelled. A real `ckpt_pi05_1003_20000`
+  checkpoint was later loaded on CPU with lerobot 0.7.1 against an in-process
+  fake bridge and produced a 50-knot chunk. These are dry runs only: no real
+  endpoint, camera capture, motion or hardware qualification is claimed.
 - `native/session.py`: recording session gate for the native episode store. An
   episode is identified by `(episode_id, consumer_token)`; a sealed but
   unacknowledged episode blocks the next one; recording off keeps the same state

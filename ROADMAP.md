@@ -1,6 +1,6 @@
 # jcheng-learning roadmap
 
-> Status: **v0.3.0 release candidate** as of 2026-12-03, pin `jcheng-interfaces` v0.5.0. M1
+> Status: **v0.3.0 release candidate** as of 2026-12-06, pin `jcheng-interfaces` v0.5.0. M1
 > offline dataset infrastructure is complete and verified at L1, and the legacy
 > K27 dual-arm corpus (A17) now imports through a semantic-name importer. The formal M2
 > run, seed-0 reproducibility rerun and held-out evaluation are recorded; the
@@ -10,10 +10,16 @@
 > adapter and the R8b observation-bound refill envelope are in place; the node
 > publishes bounded intent but has no consumer in this repository, its camera
 > keys are placeholders, and the domain-42 relays exist outside it without a
-> cell deployment. An optional `annot` extra adds the K27 offline bottle
-> annotation and dataset-QA pipeline, and `release-policy.yaml` declares the
-> installed package version as a source that deliberately trails `VERSION`. No
-> policy-quality claim or hardware access.
+> cell deployment. The K27 sealed-episode conversion path is absorbed as pure
+> modules (events → 16-D ecosystem order, projection, pre-flight, native writer
+> with retry records, media verification, durable journal, token media gateway,
+> policy I/O adapters, checkpoint metadata validation). A Phase A live runtime
+> is exercised against a fake bridge only; a Phase B dry run used a fake backend
+> with no hardware. A recording session gate adds episode identity, unacked
+> blocking and a fail-closed buffer. The `lerobot` extras pin upstream 0.7.1,
+> evaluation metrics are unit-explicit with frame-level evidence, and the
+> optional `annot` extra now has QA v2 and a full 1015-corpus run. HXE E02–E17
+> experimental evidence is recorded. No policy-quality claim or hardware access.
 
 ## Current state
 
@@ -40,8 +46,16 @@
 | Legacy K27 dual-arm corpus import (A17) | Complete, offline (2026-12-02): `k27_dual_arm` 16-dim profile, both 2026-08/09 layouts, 978 eps / 565,253 frames into 8 native datasets, all valid | `src/jcheng_learning/lerobot/legacy_k27.py`; `docs/LEGACY-K27.md` |
 | D15 canonical event stream and K27 JSON-line adapter | Complete, offline (2026-12-02): strict sequences, fsync-before-ACK, crash repair, ACK reconciliation | `src/jcheng_learning/lerobot/event_stream.py`, `k27_stream.py`; `docs/event-stream.md`, `docs/k27-stream-adapter.md` |
 | R8b observation-bound refill envelope | Complete, offline (2026-12-02): generation per observation, ACK subset reconciliation, C5 deferral | `src/jcheng_learning/refill.py`; `docs/refill.md` |
-| K27 offline bottle annotation and dataset QA (`annot` extra) | Complete, offline (2026-12-03): non-default optional extra; five modules, 1015 config, 6 tests; no weights/datasets in git; AGPL-3.0 YOLO-World is opt-in | `src/jcheng_learning/annot/`; `docs/m4/01-OFFLINE-ANNOT.md` |
+| K27 offline bottle annotation and dataset QA (`annot` extra) | Complete, offline (2026-12-05): non-default extra; QA v2 timed ambiguity, wrist-first verdicts and centre-crop fallback; full 1015 run 41 OK / 0 flags on the same detections; no weights/datasets in git; AGPL-3.0 YOLO-World is opt-in | `src/jcheng_learning/annot/`; `docs/m4/01-OFFLINE-ANNOT.md` |
 | Package version policy | Complete (2026-12-03): `pyproject.toml` declared a package source; `jcheng-ops` reports a note, not drift | `release-policy.yaml`; `src/jcheng_learning/version.py` |
+| K27 sealed-episode conversion (events → 16-D, projection, pre-flight, writer/retry, media verify) | Complete, offline (2026-12-05): pure modules; atomic write and retry record; no media decode unless requested | `src/jcheng_learning/lerobot/k27_{events,projection,conversion,writer,media}.py`; `docs/K27-EVENTS.md` |
+| K27 durable event journal | Complete, offline (2026-12-05): contiguous sequences, fsync before ACK, crash-tail repair, COMPLETE/INCOMPLETE; no socket ownership | `src/jcheng_learning/lerobot/k27_journal.py`; `docs/K27-EVENT-STREAM.md` |
+| Token media-gateway fetcher | Complete, offline unit-tested (2026-12-04); no live gateway contacted | `src/jcheng_learning/lerobot/k27_media_gateway.py`; `docs/K27-MEDIA-GATEWAY.md` |
+| Pure policy I/O adapters and checkpoint metadata validation | Complete, offline (2026-12-05): ecosystem order, `ercs.crosslayer.action_chunk.v1`; metadata read without torch | `lerobot/k27_policy.py`; `inference/k27_checkpoint.py`; `docs/K27-POLICY-IO.md` |
+| K27 live runtime Phase A | Complete, fake bridge only (2026-12-05): lease/session, observation validation, submit/ack, fault latch; no hardware | `lerobot/k27_runtime.py`; `tests/test_k27_runtime.py`; `docs/K27-LIVE-RUNTIME.md` |
+| Recording session gate | Complete, offline (2026-12-04): `(episode_id, consumer_token)`, unacked blocking, fail-closed buffer, crashed/failed recovery | `src/jcheng_learning/native/session.py`; `docs/RECORDING-SEMANTICS.md` |
+| Unit-consistent evaluation metrics | Complete (2026-12-05): explicit joint rad / gripper m, per-frame per-dimension evidence; frozen v2 untouched | `src/jcheng_learning/evaluate.py`; `tests/test_eval_units.py` |
+| LeRobot 0.7.1 pin | Complete (2026-12-04): git source `712d75a8`; PyPI has no 0.7.1 | `pyproject.toml`; `uv.lock` |
 | System intake and domain-42 relay deployment | Not done here (2026-11-30): system intake is mock/local; the state and camera relays are implemented but not deployed on the cell | `jcheng-system` `docs/SKILL-INTAKE.md`; `jcheng-perception` `docs/RELAY.md` |
 | Camera-key binding (`top`/`left_wrist` -> cell sources) | Not started; deployment decision, not a rename | `docs/m3/01-NODE.md` |
 | Hardware acceptance | Not started (M4) | — |
@@ -108,6 +122,11 @@
 3. **Keep the split frozen.** A change to the dataset, split or budget needs a
    new config version and a new train record; do not edit v1 in place. A v2
    training run must use a new held-out episode (`ep_0050` is now used).
+4. **K27 live runtime Phase B.** The controller, journal, writer, media
+   gateway and policy adapters are in place and the dry run used a fake
+   backend. Phase B needs the real endpoint, a powered-but-not-moving bridge,
+   the camera sensor-id map and an operator-authorized low-speed step. None of
+   this is claimed by the current evidence.
 
 ## Out of scope
 
@@ -125,8 +144,8 @@
   `sha256:d2185f4036e1c246c51d916c98c601811b7b9f458abeb770a9f7dab36e972027`.
 - `jcheng-system` API `>=0.1,<0.2` from M3; the system layer remains the only
   origin of motion.
-- LeRobot `0.7.0` / dataset `v3.0` for the optional compatibility path; the core
-  path does not import torch.
+- LeRobot `0.7.1` (git commit `712d75a8`) / dataset `v3.0` for the optional
+  compatibility and training path; the core path does not import torch.
 - External dataset and model storage; `/opt/jcheng/models/` for weights.
 - Real-robot work requires separate, explicit operator authorization per
   session and is never triggered by CI or unattended runs.

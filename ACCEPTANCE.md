@@ -2,7 +2,8 @@
 
 > Status: **pass (M1 pass L1) as of 2026-11-26; M2 inconclusive as of 2026-11-30;
 > v0.3.0 release candidate reuses this evidence;
-> M3 partial/L1 plus offline A17/D15/R8b and the `annot` extra as of 2026-12-03.**
+> M3 partial/L1 plus offline A17/D15/R8b, the `annot` extra (QA v2 / 1015 run)
+> and the K27 offline conversion/journal/runtime surfaces as of 2026-12-06.**
 > Version: v0.3.0 (repository; the installed package version trails it by policy),
 > pin `jcheng-interfaces` v0.5.0. Operator: JerichoCheng.
 > Reviewer: pending.
@@ -28,8 +29,10 @@
 | Gate | Command | Level | Result | Evidence |
 |---|---|---|---|---|
 | Repository gate | `bash scripts/check_repo_gate.sh` | L0 | pass | `evidence/20261126_m1/gate.txt` |
-| Unit/integration tests | `bash scripts/check_repo_gate.sh` | L1 | pass (222 passed in the gate environment, 2026-12-03; the gate syncs the `test`/`annot` extras, a bare `pytest` needs them) | `tests/`; `docs/REGRESSION-20261127.md` |
-| K27 offline annotation/QA (`annot`) | `bash scripts/check_repo_gate.sh` (annot extra) | L1 | pass (6 new tests; full 222-test suite green, 2026-12-03) | `src/jcheng_learning/annot/`; `tests/`; `docs/m4/01-OFFLINE-ANNOT.md` |
+| Unit/integration tests | `bash scripts/check_repo_gate.sh` | L1 | pass (376 passed / 11 skipped in the locked test environment, 2026-12-06; `lerobot`/`av`-dependent tests skip) | `tests/`; gate output |
+| K27 offline annotation/QA (`annot`) | `bash scripts/check_repo_gate.sh` (annot extra) | L1 | pass (QA v2 and 1015 run, 2026-12-05) | `src/jcheng_learning/annot/`; `tests/`; `docs/m4/01-OFFLINE-ANNOT.md` |
+| K27 conversion/journal/runtime units | `pytest tests/test_k27_*.py tests/test_recording_session.py tests/test_eval_units.py` | L1 | pass (2026-12-06); no real bridge, gateway or device | `src/jcheng_learning/lerobot/k27_*`; `native/session.py`; `evaluate.py` |
+| LeRobot 0.7.1 pin | `pyproject.toml` / `uv.lock` | L0 | pass (git source `712d75a8`, 2026-12-04) | `pyproject.toml`; `uv.lock` |
 | Release policy | `cat release-policy.yaml` | L0 | pass (pyproject declared a package source) | `release-policy.yaml` |
 | Isolated regression baseline | `uv sync --frozen --extra test` in a `/tmp` venv, then `python -m pytest` + gate | L0/L1 | pass (68 tests, gate OK, 2026-11-27) | `docs/REGRESSION-20261127.md`; `evidence/20261127_regression/summary.txt` |
 | Contract pin (v0.5.0) | `pytest tests/test_contract.py` | L0 | pass | `capability.yaml`; `tests/test_contract.py` |
@@ -65,7 +68,15 @@
 | The capability pin and contract hash match interfaces v0.5.0 | L0 | `tests/test_contract.py`; `capability.yaml` |
 | The locked dependency set installs with `--frozen` on Python 3.12 and the 68 offline tests pass in an isolated venv | L1 | `docs/REGRESSION-20261127.md` |
 | The M2.0 train/eval harness modules run without torch (rehearsal, not a policy) | L1 | `evidence/20261126_m2-rehearsal/`; 3 harness tests |
-| The K27 offline annotation/QA modules parse config, map task→brand, detect gripper-close and assemble JSONL→parquet without absolute 5090 paths | L1 | `src/jcheng_learning/annot/`; 6 tests; `docs/m4/01-OFFLINE-ANNOT.md` |
+| The K27 offline annotation/QA modules parse config, map task→brand, detect gripper-close and assemble JSONL→parquet without absolute 5090 paths | L1 | `src/jcheng_learning/annot/`; tests; `docs/m4/01-OFFLINE-ANNOT.md` |
+| Sealed K27 events map to the 16-D ecosystem order, and projection/pre-flight derive a deterministic conversion identity | L1 | `lerobot/k27_events.py`, `k27_projection.py`, `k27_conversion.py`; tests |
+| The K27 writer writes atomically with retry records, protects a mismatched target and optionally verifies and attaches media | L1 | `lerobot/k27_writer.py`, `k27_media.py`; tests; no media bytes unless `attach_media=True` |
+| The K27 journal fsyncs before ACK, repairs a partial tail and writes COMPLETE/INCOMPLETE manifests | L1 | `lerobot/k27_journal.py`; 9 journal tests |
+| The token media gateway normalizes references, verifies size/SHA-256, decodes rgb8/z16 and fails fast on 4xx | L1 | `lerobot/k27_media_gateway.py`; tests; no live endpoint contacted |
+| Pure policy I/O adapters emit ecosystem-order features and `ercs.crosslayer.action_chunk.v1` without torch/lerobot | L1 | `lerobot/k27_policy.py`; tests |
+| The checkpoint validator reads normalizer/config/safetensors headers and rejects a wrong 16-D or B3 order without loading the model | L1 | `inference/k27_checkpoint.py`; tests |
+| The recording session gate enforces opener identity, blocks an unacked sealed episode and fails closed on a full buffer | L1 | `native/session.py`; 14 tests |
+| Evaluation metrics carry explicit units and per-frame per-dimension evidence | L1 | `evaluate.py`; `tests/test_eval_units.py`; legacy fields labelled |
 
 ## 3. Not verified
 
@@ -81,6 +92,11 @@
 | Hardware behavior | No session; the node has no hardware path | Nothing to validate on the robot |
 | K27 annotation quality and detector accuracy | The pipeline is offline and covered by unit tests, but no dataset or weights ship in git and no accuracy metric was measured | Detection/QA accuracy on the 1015 corpus is unmeasured here |
 | Ultralytics AGPL-3.0 compliance | YOLO-World is AGPL-3.0 and opt-in; legal sign-off is required before a runtime default or redistributed image | Licence obligation on any redistributed detector/weights |
+| K27 real bridge and Phase B motion | Phase A is a fake bridge; the Phase B dry run used a fake backend with `hardware_domain_mask=0`; no real endpoint, camera capture or motion | The live transport and a low-speed step remain unverified |
+| Token media gateway against a live endpoint | Only unit tests with a fake transport; no gateway or secret was used | URL/redirect/auth behaviour on the real service is unverified |
+| Checkpoint loading on this host | `k27_loader` imports lerobot lazily; tests that need lerobot skip in the locked test environment | Loader behaviour with the real 0.7.1 stack is only recorded in external dry-run evidence |
+| Annotation/detector accuracy | The 1015 QA run is recorded outside git on fixed detections; no accuracy metric is asserted here | Detection quality on new captures is unmeasured |
+| HXE E02–E17 results | Research evidence under `runs/`; no frozen evaluation or policy training | Not a policy-quality result |
 
 ## 4. Limitations
 
@@ -355,7 +371,7 @@ benchmark pass on the new holdout is still required to close M2.
 | D15 event stream | `pytest tests/test_event_stream.py` | L1 | pass (14 mock-transport tests: strict sequences, fsync-before-ACK, crash repair, ACK reconciliation) | `src/jcheng_learning/lerobot/event_stream.py`; `docs/event-stream.md` |
 | D15 K27 JSON-line adapter | `pytest tests/test_k27_stream.py` | L1 | pass (11 fake-bridge tests incl. recorder round-trip) | `docs/k27-stream-adapter.md` |
 | R8b refill envelope | `pytest tests/test_refill.py` | L1 | pass (10 tests: generation per observation, stale/foreign ACK, over-acceptance) | `docs/refill.md` |
-| Full suite and gate | `bash scripts/check_repo_gate.sh` | L1 | pass (207 tests, 2026-12-02) | gate output |
+| Full suite and gate | `bash scripts/check_repo_gate.sh` | L1 | pass (376 passed / 11 skipped, 2026-12-06; 207 at the 2026-12-02 snapshot) | gate output |
 
 ### 9.2 Verified claims
 
@@ -375,3 +391,41 @@ benchmark pass on the new holdout is still required to close M2.
 | K27 Native IPC bridge | Only the JSON-line adapter exists; the vendor IPC bridge is not implemented | The legacy robot transport is not exercised |
 | Full A17 policy use | The corpus is imported and validated; no training or evaluation on it is claimed | Data availability is not a policy result |
 | Refill at runtime | Offline producer/ACK only; no DDS runtime, model or system consumer is wired | Continuous refill is not demonstrated on the cell |
+
+## 10. K27 offline conversion, journal and runtime surfaces (2026-12-05)
+
+> Result: **pass at L1** for the offline/pure surfaces. Phase A/B runtime
+> evidence is fake-bridge/fake-backend only; no real K27 endpoint, camera
+> capture, motion authorization or hardware qualification is claimed.
+
+| Gate | Command | Level | Result | Evidence |
+|---|---|---|---|---|
+| Sealed-event projection | `pytest tests/test_k27_events.py tests/test_k27_projection.py` | L1 | pass — 16-D ecosystem order, command hold, media metadata only | `docs/K27-EVENTS.md` |
+| Conversion pre-flight | `pytest tests/test_k27_conversion.py` | L1 | pass — contiguous frames, monotonic time, finite 16-D, deterministic `conversion_id` | same |
+| Native writer/retry | `pytest tests/test_k27_writer.py` | L1 | pass — atomic temp/rename, idempotent reuse, target protection, failed-record retry | same |
+| Durable journal | `pytest tests/test_k27_journal.py` | L1 | pass — 9 tests; contiguous/fsync/ACK/manifests/tail repair | `docs/K27-EVENT-STREAM.md` |
+| Media gateway | `pytest tests/test_k27_media_gateway.py` | L1 | pass — normalize/verify/decode/retry; fake transport | `docs/K27-MEDIA-GATEWAY.md` |
+| Policy I/O and loader | `pytest tests/test_k27_policy.py tests/test_k27_loader.py` | L1 | pass — pure adapters; loader test skips without lerobot | `docs/K27-POLICY-IO.md` |
+| Checkpoint validation | `pytest tests/test_k27_checkpoint.py` | L1 | pass — 16/16 normalizer, B3 order, no model load | `inference/k27_checkpoint.py` |
+| Live runtime Phase A | `pytest tests/test_k27_runtime.py` | L1 | pass — fake bridge; lease/session/fault/ack semantics | `docs/K27-LIVE-RUNTIME.md` |
+| Recording session gate | `pytest tests/test_recording_session.py` | L1 | pass — 14 tests | `docs/RECORDING-SEMANTICS.md` |
+
+Not verified: real bridge reconnect/fault behaviour, media gateway against the
+live service, model loading/throughput on the target GPU, one real
+operator-authorized step and any motion path.
+
+## 11. Annotation QA v2 and evaluation metrics (2026-12-05)
+
+> Result: **pass at L1** for QA v2 and unit-consistent metrics. The 1015 run
+> used fixed detections and is recorded outside git; no detector accuracy or
+> policy-quality claim follows.
+
+| Gate | Command | Level | Result | Evidence |
+|---|---|---|---|---|
+| QA v2 | `pytest tests/test_annot_qa_verdict.py` | L1 | pass — timed other-brand ambiguity, wrist-first verdict, centre-crop fallback | `src/jcheng_learning/annot/qa.py`; `docs/m4/01-OFFLINE-ANNOT.md` |
+| Full 1015 run | same detections, QA v1 vs v2 | L1 | v1 16 OK / 21 AMBIGUOUS / 4 UNVERIFIED → v2 centre-crop 41 OK / 0 flags | external run record |
+| Unit-consistent metrics | `pytest tests/test_eval_units.py` | L1 | pass — joint rad / gripper m, per-frame per-dimension evidence, legacy fields labelled | `evaluate.py` |
+| Frozen suite | `m2-action-error-v2` untouched | L0 | unchanged (`f9917ef0…`) | `docs/m2/suites/` |
+
+Not verified: detector accuracy on new captures, QA verdicts on unseen brands,
+and a benchmark pass (M2 remains `inconclusive`).
