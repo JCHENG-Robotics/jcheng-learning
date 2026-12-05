@@ -12,6 +12,7 @@ predictor (see ``inference.k27_loader``); its default execution mode is CHUNK.
 
 from __future__ import annotations
 
+import math
 import time
 from dataclasses import dataclass
 from threading import Thread
@@ -476,6 +477,43 @@ class K27VlaController:
                 "served_ns": float(served_ns),
             },
         )
+
+    def infer_next(
+        self,
+        *,
+        task: str,
+        after_observation_id: int | None = None,
+        timeout_s: float,
+        poll_s: float = 0.05,
+        sleep: Callable[[float], None] = time.sleep,
+        clock: Callable[[], float] = time.monotonic,
+        submit: bool = True,
+    ) -> K27InferenceResult | None:
+        """Poll for a newer observation and infer once.
+
+        A K27 ``NOT_READY`` response is the normal non-blocking result and does
+        not latch a fault. Returns ``None`` when no newer observation arrives
+        before ``timeout_s``.
+        """
+        if not math.isfinite(timeout_s) or timeout_s <= 0:
+            raise ValueError("timeout_s must be finite and positive")
+        if not math.isfinite(poll_s) or poll_s <= 0:
+            raise ValueError("poll_s must be finite and positive")
+        after = self.last_observation_id if after_observation_id is None else int(after_observation_id)
+        deadline = clock() + timeout_s
+        while True:
+            try:
+                return self.infer_once(
+                    task=task,
+                    mode="next",
+                    after_observation_id=after,
+                    submit=submit,
+                )
+            except K27NotReady:
+                pass
+            if clock() >= deadline:
+                return None
+            sleep(min(poll_s, max(0.0, deadline - clock())))
 
     def cancel(self, sequence_id: int) -> dict[str, Any]:
         if not self.connected:

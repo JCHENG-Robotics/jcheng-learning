@@ -39,6 +39,9 @@ per step:
 ```
 
 `k27.action.status` / `k27.action.cancel` are exposed as `status()` / `cancel()`.
+`infer_next(task=..., timeout_s=..., poll_s=...)` polls `NOT_READY` without
+latching and returns `None` when no newer observation arrives; `sleep` and
+`clock` are injectable for tests.
 
 The hello identity is protocol-constrained: `source` is `VLA` and `role` is
 `VLA_POLICY` for a lease-bound controller; with `manage_lease=False` the source
@@ -88,9 +91,12 @@ started on the 3090 at `/tmp/k27-phaseb-bridge.sock`. The controller connected
 with source `VLA` / role `VLA_POLICY`, acquired lease 43, opened session 501,
 received observation 1001 with a 16-D state and a 4x4 `head_rgb` image, and
 built a 2-knot dry-run chunk with `submit=False`. Timings: observation ~0.14 ms,
-media ~0.08 ms, prediction ~0.01 ms, observation age ~1.1 ms; disconnect ended
-the session and released the lease with no fault. No action was submitted and
-no hardware was present.
+media ~0.08 ms, prediction ~0.01 ms, observation age ~1.1 ms. A second run with
+`submit=True` (still `--fake`, no hardware) was accepted: `accepted=true`,
+`accepted_knot_count=2`, `lifecycle_state=ACCEPTED`, `status=ACCEPTED`, then
+`cancel` returned `ok=true`; the fake backend has `hardware_domain_mask=0`, so
+no motion was possible. Disconnect ended the session and released the lease
+with no fault.
 
 ## Tests
 
@@ -98,8 +104,8 @@ no hardware was present.
 uv run --frozen --extra test python -m pytest -q tests/test_k27_runtime.py
 ```
 
-26 cases: client handshake/error/id mismatch, lease/session lifecycle,
+29 cases: client handshake/error/id mismatch, lease/session lifecycle,
 end-to-end chunk build, sequence/timing, `NOT_READY`, safety stop, media
 missing/after-anchor, unauthorized domain, incomplete observation, rejection,
 ack mismatch, submit/lease/predict failures and timeout, bad action shape,
-non-finite actions, `manage_lease=False`, dry-run without submit.
+non-finite actions, `manage_lease=False`, dry-run without submit, `infer_next` polling/timeout.

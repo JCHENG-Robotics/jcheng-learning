@@ -70,6 +70,7 @@ class FakeBridgeState:
     )
     ack_mode: str = "accept"  # accept | reject | mismatch | error
     observation_mode: str = "ok"  # ok | not_ready
+    not_ready_times: int = 0
     lease_id: int = 100
     session_id: int = 7
     control_client_id: int = 3
@@ -154,6 +155,9 @@ class _Handler(socketserver.StreamRequestHandler):
         if method == "k27.safety":
             return dict(state.safety)
         if method == "k27.vla.observation":
+            if state.not_ready_times > 0:
+                state.not_ready_times -= 1
+                raise _FakeError("NOT_READY", "no fresh observation")
             if state.observation_mode == "not_ready":
                 raise _FakeError("NOT_READY", "no fresh observation")
             observation = json.loads(json.dumps(state.observation))

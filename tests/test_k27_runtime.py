@@ -279,6 +279,58 @@ def test_not_ready_does_not_latch(factory, bridge):
     assert controller.infer_once(task="pick").sequence_id == 1
 
 
+def test_infer_next_polls_until_ready(factory, bridge):
+    metrics = Metrics()
+    controller = factory(metrics=metrics)
+    bridge.state.not_ready_times = 2
+    now = [0.0]
+    sleeps = []
+
+    def sleep(seconds):
+        sleeps.append(seconds)
+        now[0] += seconds
+
+    result = controller.infer_next(
+        task="pick",
+        timeout_s=1.0,
+        poll_s=0.01,
+        sleep=sleep,
+        clock=lambda: now[0],
+    )
+    assert result is not None and result.sequence_id == 1
+    assert sleeps == [0.01, 0.01]
+    assert metrics.not_ready == 2
+    assert controller.fault is None
+
+
+def test_infer_next_times_out_without_latching(factory, bridge):
+    controller = factory()
+    bridge.state.observation_mode = "not_ready"
+    now = [0.0]
+
+    def sleep(seconds):
+        now[0] += seconds
+
+    result = controller.infer_next(
+        task="pick",
+        timeout_s=0.03,
+        poll_s=0.01,
+        sleep=sleep,
+        clock=lambda: now[0],
+    )
+    assert result is None
+    assert controller.fault is None
+    assert now[0] == pytest.approx(0.03)
+
+
+def test_infer_next_validates_timeouts(factory):
+    controller = factory()
+    with pytest.raises(ValueError, match="timeout_s must be finite and positive"):
+        controller.infer_next(task="pick", timeout_s=0)
+    with pytest.raises(ValueError, match="poll_s must be finite and positive"):
+        controller.infer_next(task="pick", timeout_s=1, poll_s=0)
+
+
 def test_missing_media_latches(factory, bridge):
     bridge.state.observation = fake_observation(sensors=("base_0_rgb", "left_wrist_0_rgb"))
     controller = factory()
