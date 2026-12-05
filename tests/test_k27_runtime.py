@@ -153,6 +153,9 @@ def test_connect_acquires_lease_and_session_and_disconnect_releases(factory, bri
     assert controller.lease_id == 100
     assert controller.client_id == 3
     assert bridge.state.calls[0][0] == "k27.bridge.hello"
+    assert bridge.state.hello["source"] == "VLA"
+    assert bridge.state.hello["role"] == "VLA_POLICY"
+    assert bridge.state.hello["lease_bound"] is True
     assert [method for method, _ in bridge.state.calls[:4]] == [
         "k27.bridge.hello",
         "k27.capabilities",
@@ -170,6 +173,8 @@ def test_connect_acquires_lease_and_session_and_disconnect_releases(factory, bri
 def test_connect_without_lease_uses_lease_id_zero(factory, bridge):
     controller = factory(manage_lease=False)
     assert controller.lease_id is None
+    assert bridge.state.hello["source"] == "NONE"
+    assert bridge.state.hello["lease_bound"] is False
     begin = next(params for method, params in bridge.state.calls if method == "k27.session.begin")
     assert begin["lease_id"] == 0
     result = controller.infer_once(task="pick")
@@ -210,6 +215,17 @@ def test_infer_once_builds_and_submits_a_chunk(factory, bridge):
     assert result.timings["media_skew_s"] == pytest.approx(0.05)
     assert result.timings["observation_age_s"] >= 0
     assert result.deadline_ns > result.source_timestamp_ns
+
+
+def test_dry_run_builds_the_chunk_without_submitting(factory, bridge):
+    metrics = Metrics()
+    controller = factory(metrics=metrics)
+    result = controller.infer_once(task="pick", submit=False)
+    assert result.submitted is False
+    assert result.ack == {}
+    assert result.action_chunk["sequence_id"] == 1
+    assert bridge.state.submitted == []
+    assert metrics.samples == []
 
 
 def test_each_step_advances_the_sequence(factory, bridge):

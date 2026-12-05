@@ -40,6 +40,16 @@ per step:
 
 `k27.action.status` / `k27.action.cancel` are exposed as `status()` / `cancel()`.
 
+The hello identity is protocol-constrained: `source` is `VLA` and `role` is
+`VLA_POLICY` for a lease-bound controller; with `manage_lease=False` the source
+must be `NONE`. Other strings are rejected by the bridge with
+`INVALID_REQUEST`.
+
+For a read-only / prediction-only step use `infer_once(..., submit=False)`: the
+controller still renews the lease, checks safety, validates the observation and
+builds the chunk, but never calls `k27.action.submit`; the result has
+`submitted=False`, an empty `ack`, and no latency sample is recorded.
+
 ## Fault semantics
 
 | event | latched? |
@@ -71,14 +81,25 @@ Phase B needs the real endpoint, a powered-but-not-moving bridge, the camera
 sensor-id map and the checkpoint; it then runs observation + prediction with
 action submission disabled, followed by an operator-authorized low-speed step.
 
+## Phase B dry-run result (2026-12-05)
+
+A real `k27_lerobot_bridge --fake` (C++ bridge, fake backend; no hardware) was
+started on the 3090 at `/tmp/k27-phaseb-bridge.sock`. The controller connected
+with source `VLA` / role `VLA_POLICY`, acquired lease 43, opened session 501,
+received observation 1001 with a 16-D state and a 4x4 `head_rgb` image, and
+built a 2-knot dry-run chunk with `submit=False`. Timings: observation ~0.14 ms,
+media ~0.08 ms, prediction ~0.01 ms, observation age ~1.1 ms; disconnect ended
+the session and released the lease with no fault. No action was submitted and
+no hardware was present.
+
 ## Tests
 
 ```bash
 uv run --frozen --extra test python -m pytest -q tests/test_k27_runtime.py
 ```
 
-25 cases: client handshake/error/id mismatch, lease/session lifecycle,
+26 cases: client handshake/error/id mismatch, lease/session lifecycle,
 end-to-end chunk build, sequence/timing, `NOT_READY`, safety stop, media
 missing/after-anchor, unauthorized domain, incomplete observation, rejection,
 ack mismatch, submit/lease/predict failures and timeout, bad action shape,
-non-finite actions, `manage_lease=False`.
+non-finite actions, `manage_lease=False`, dry-run without submit.
