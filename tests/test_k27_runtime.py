@@ -103,14 +103,16 @@ def factory(bridge):
 def test_client_handshake_capabilities_and_close(bridge):
     client = K27BridgeClient(bridge.path, timeout_s=5)
     client.connect()
-    hello = client.handshake(client_name="tests", source="pytest", lease_bound=True)
+    hello = client.handshake(client_name="tests", source="VLA", role="VLA_POLICY", lease_bound=True)
     assert hello["schema_version"] == "ercs.crosslayer.v1"
     capabilities = client.call("k27.capabilities")
-    assert capabilities["domain_mask"] == 60
+    assert capabilities["capabilities"]["enabled_domain_mask"] == 60
+    assert capabilities["capabilities"]["hardware_domain_mask"] == 0
     assert bridge.state.hello == {
         "schema_version": "ercs.crosslayer.v1",
         "client_name": "tests",
-        "source": "pytest",
+        "source": "VLA",
+        "role": "VLA_POLICY",
         "lease_bound": True,
     }
     client.close()
@@ -124,6 +126,39 @@ def test_client_reports_bridge_error_codes(bridge):
         client.call("k27.lease.renew", {"lease_id": 999})
     assert caught.value.code == "LEASE_INVALID"
     client.close()
+
+
+def test_fake_bridge_rejects_invalid_hello_identity(bridge):
+    client = K27BridgeClient(bridge.path, timeout_s=5)
+    client.connect()
+    with pytest.raises(K27BridgeError) as caught:
+        client.handshake(client_name="bad", source="jcheng-learning", lease_bound=True)
+    assert caught.value.code == "INVALID_REQUEST"
+    client.close()
+
+    client = K27BridgeClient(bridge.path, timeout_s=5)
+    client.connect()
+    with pytest.raises(K27BridgeError) as caught:
+        client.handshake(client_name="bad", source="VLA", lease_bound=False)
+    assert caught.value.code == "INVALID_REQUEST"
+    client.close()
+
+
+def test_controller_rejects_an_invalid_configured_source(bridge):
+    client = K27BridgeClient(bridge.path, timeout_s=5)
+    controller = K27VlaController(
+        client,
+        Predictor(),
+        media_fetcher,
+        IDENTITY,
+        camera_map=CAMERAS,
+        image_size=IMAGE_SIZE,
+        source="jcheng-learning",
+    )
+    with pytest.raises(K27BridgeError) as caught:
+        controller.connect()
+    assert caught.value.code == "INVALID_REQUEST"
+    controller.disconnect(close_client=True)
 
 
 def test_client_rejects_a_mismatched_response_id(bridge):

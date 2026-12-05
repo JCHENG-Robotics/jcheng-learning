@@ -17,6 +17,21 @@ from pathlib import Path
 from typing import Any
 
 
+SOURCE_VALUES = {"NONE", "DEBUG", "VLA", "TELEOP", "TASK", "SAFETY", "SESSION_HOLD"}
+ROLE_VALUES = {
+    "OBSERVER",
+    "MANUAL_CONTROL",
+    "TELEOP_SESSION",
+    "VLA_POLICY",
+    "BODY_POSTURE",
+    "NAVIGATION",
+    "COMPONENT_CONTROL",
+    "COMPONENT_TEST",
+    "SESSION_HOLD",
+    "SAFETY",
+}
+
+
 def fake_observation(
     *,
     observation_id: int = 101,
@@ -117,11 +132,32 @@ class _Handler(socketserver.StreamRequestHandler):
     def _dispatch(method: str, params: dict[str, Any], state: FakeBridgeState) -> dict[str, Any]:
         if method == "k27.bridge.hello":
             state.hello = dict(params)
-            return {"client_name": params.get("client_name", ""), "schema_version": "ercs.crosslayer.v1"}
+            source = params.get("source")
+            role = params.get("role")
+            lease_bound = bool(params.get("lease_bound", False))
+            if source is not None and source not in SOURCE_VALUES:
+                raise _FakeError("INVALID_REQUEST", "hello.source is invalid")
+            if not lease_bound and source not in (None, "NONE"):
+                raise _FakeError("INVALID_REQUEST", "non-lease-bound clients must use source NONE")
+            if role is not None and role not in ROLE_VALUES:
+                raise _FakeError("INVALID_REQUEST", "hello.role is invalid")
+            return {
+                "client_id": 7,
+                "client_name": params.get("client_name", ""),
+                "lease_bound": lease_bound,
+                "role": role,
+                "source": source,
+                "schema_version": "ercs.crosslayer.v1",
+            }
         if method == "k27.capabilities":
             return {
                 "schema_version": "ercs.crosslayer.v1",
-                "domain_mask": 60,
+                "capabilities": {
+                    "schema": "k27_control_capabilities_v2",
+                    "enabled_domain_mask": 60,
+                    "hardware_domain_mask": 0,
+                    "simulation_domain_mask": 60,
+                },
                 "methods": [
                     "k27.bridge.hello",
                     "k27.capabilities",
@@ -163,7 +199,7 @@ class _Handler(socketserver.StreamRequestHandler):
             observation = json.loads(json.dumps(state.observation))
             observation["session_id"] = state.session_id
             return observation
-        if method == "k27.action.submit":
+        if method in ("k27.action.submit", "k27.vla.action.submit"):
             state.submitted.append(dict(params))
             if state.ack_mode == "reject":
                 return {"accepted": False, "status_code": "STALE"}

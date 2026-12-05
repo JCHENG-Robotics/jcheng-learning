@@ -11,7 +11,7 @@ qualification and does not command motion.
 |---|---|
 | `lerobot.k27_bridge` | line-delimited JSON-RPC Unix-socket client (`k27.bridge.hello`, `k27.capabilities`, `k27.*`); sends `ercs.crosslayer.v1`; maps bridge errors to `K27BridgeError.code` |
 | `lerobot.k27_runtime` | `K27VlaController`: lease/session lifecycle, one-step inference, observation assembly, action chunk submission, fault latch, timing samples |
-| `tests/k27_fake_bridge` | deterministic fake bridge (test-only): hello, capabilities, lease renew/acquire/release, session begin/end, safety, VLA observation, action submit/status/cancel |
+| `tests/k27_fake_bridge` | deterministic fake bridge (test-only): hello (same source/role enum and lease-bound rule as the C++ bridge), nested capabilities, lease renew/acquire/release, session begin/end, safety, VLA observation, action submit/status/cancel (both `k27.action.*` and `k27.vla.action.*` aliases) |
 
 The controller accepts any predictor with `predict(observation)`; a real
 `lerobot.inference.PolicyRunner` from `inference.k27_loader` works because its
@@ -104,8 +104,8 @@ with no fault.
 uv run --frozen --extra test python -m pytest -q tests/test_k27_runtime.py
 ```
 
-29 cases: client handshake/error/id mismatch, lease/session lifecycle,
+31 cases: client handshake/error/id mismatch, lease/session lifecycle,
 end-to-end chunk build, sequence/timing, `NOT_READY`, safety stop, media
 missing/after-anchor, unauthorized domain, incomplete observation, rejection,
 ack mismatch, submit/lease/predict failures and timeout, bad action shape,
-non-finite actions, `manage_lease=False`, dry-run without submit, `infer_next` polling/timeout.
+non-finite actions, `manage_lease=False`, dry-run without submit, `infer_next` polling/timeout, invalid hello source/role.
