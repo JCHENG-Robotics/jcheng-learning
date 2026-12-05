@@ -699,7 +699,26 @@ class K27VlaController:
             )
         except ValueError as exc:
             raise K27ObservationError(f"K27 observation cannot be assembled: {exc}") from exc
-        return observation_id, anchor_ns, snapshot
+        return observation_id, anchor_ns, self._policy_snapshot(snapshot)
+
+    @staticmethod
+    def _policy_snapshot(snapshot: Any) -> Any:
+        """Use lerobot's ObservationSnapshot when it is installed.
+
+        The pure policy adapter returns its own dataclass; a real
+        ``PolicyRunner`` expects the upstream type (it reads ``task_version``
+        and freezes camera buffers).
+        """
+        try:
+            from lerobot.inference import ObservationSnapshot
+        except ImportError:
+            return snapshot
+        return ObservationSnapshot(
+            features=snapshot.features,
+            capture_time=snapshot.capture_time,
+            task=snapshot.task,
+            observation_id=snapshot.observation_id,
+        )
 
 
 __all__ = [

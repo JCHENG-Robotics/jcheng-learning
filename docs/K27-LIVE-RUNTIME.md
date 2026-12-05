@@ -98,6 +98,19 @@ media ~0.08 ms, prediction ~0.01 ms, observation age ~1.1 ms. A second run with
 no motion was possible. Disconnect ended the session and released the lease
 with no fault.
 
+## Real-policy dry run (2026-12-05)
+
+The real `ckpt_pi05_1003_20000` (`pretrained_model_ema`) was loaded on the 5090
+(CPU) with `lerobot 0.7.1` and passed to the controller as the predictor, using
+an in-process fake bridge and synthetic zero images. `infer_once(submit=False)`
+returned a 50-knot chunk with real joint values (prediction ~2.03 s on CPU,
+observation age ~0.2 ms, media skew 0.05 s). The first attempt found a real
+integration bug: the pure adapter's `PolicyObservation` lacks
+`task_version`, which `lerobot.inference.PolicyRunner` expects; the controller
+now converts to the upstream `ObservationSnapshot` when lerobot is installed
+and keeps the pure dataclass otherwise. Evidence:
+`phase1-piperx-absorb/verify-a1/k27_real_policy_20261205/`.
+
 ## Tests
 
 ```bash
