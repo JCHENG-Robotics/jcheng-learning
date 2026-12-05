@@ -111,6 +111,19 @@ now converts to the upstream `ObservationSnapshot` when lerobot is installed
 and keeps the pure dataclass otherwise. Evidence:
 `phase1-piperx-absorb/verify-a1/k27_real_policy_20261205/`.
 
+## Live recording composition
+
+`record_episode(..., during=run_controller)` (journal PR #52) is the recording
+entry point: it enables the event stream, runs the controller loop, then
+finishes and ACKs the journal before disabling the stream. A callback failure
+marks the journal INCOMPLETE and still disables the stream.
+
+A local merge of the journal and runtime branches was verified with a fake
+event transport: `enable → during → disable`, journal `COMPLETED` with
+`last_written=3` / `last_acked=3`, and one controller step with sequence 1 and a
+2-knot chunk. Evidence:
+`phase1-piperx-absorb/verify-a1/k27_live_recording_20261205/`.
+
 ## Tests
 
 ```bash
