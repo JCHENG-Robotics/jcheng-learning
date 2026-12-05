@@ -366,6 +366,7 @@ def record_episode(
     timeout_s: float = 60.0,
     poll_s: float = 0.2,
     enable: Callable[[], None] | None = None,
+    during: Callable[[], Any] | None = None,
     disable: Callable[[], None] | None = None,
     sleep=time.sleep,
 ) -> Path:
@@ -374,11 +375,27 @@ def record_episode(
     The journal completes before ``disable`` runs; a timeout leaves an
     INCOMPLETE manifest and still disables the transport. A disable failure is
     swallowed so it cannot mask the recording outcome.
+
+    ``during`` is the live-work hook: it runs after ``enable`` and before
+    ``finish``, so a caller can run the controller/inference loop while the
+    event stream records. If it raises, the journal is marked INCOMPLETE and
+    the transport is still disabled.
     """
     journal = K27EventJournal(directory, episode_id)
     if enable is not None:
         enable()
     try:
+        if during is not None:
+            try:
+                during()
+            except BaseException as exc:
+                try:
+                    journal.mark_incomplete(
+                        f"recording callback failed: {type(exc).__name__}: {exc}"
+                    )
+                except Exception:
+                    pass
+                raise
         return journal.finish(
             transport, timeout_s=timeout_s, poll_s=poll_s, sleep=sleep
         )

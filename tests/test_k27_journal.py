@@ -207,3 +207,41 @@ def test_record_episode_enable_failure_skips_disable(tmp_path):
             disable=lambda: calls.append("disable"),
         )
     assert calls == []
+
+
+def test_record_episode_runs_during_between_enable_and_finish(tmp_path):
+    calls = []
+    transport = FakeTransport(stream_events())
+
+    def during():
+        calls.append("during")
+        assert not (tmp_path / "ep" / "manifest.json").exists()
+
+    out = record_episode(
+        transport,
+        tmp_path / "ep",
+        "ep-1",
+        enable=lambda: calls.append("enable"),
+        during=during,
+        disable=lambda: calls.append("disable"),
+    )
+    assert calls == ["enable", "during", "disable"]
+    manifest = json.loads((out / "manifest.json").read_text())
+    assert manifest["state"] == "COMPLETED"
+
+
+def test_record_episode_during_failure_marks_incomplete_and_disables(tmp_path):
+    calls = []
+    with pytest.raises(RuntimeError, match="during failed"):
+        record_episode(
+            FakeTransport(stream_events()),
+            tmp_path / "ep",
+            "ep-1",
+            enable=lambda: calls.append("enable"),
+            during=lambda: (_ for _ in ()).throw(RuntimeError("during failed")),
+            disable=lambda: calls.append("disable"),
+        )
+    assert calls == ["enable", "disable"]
+    manifest = json.loads((tmp_path / "ep" / "manifest.json").read_text())
+    assert manifest["state"] == "INCOMPLETE"
+    assert "recording callback failed" in manifest["outcome"]

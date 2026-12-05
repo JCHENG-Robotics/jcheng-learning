@@ -54,3 +54,24 @@ out = record_episode(
 
 A timeout still calls `disable()` and leaves an INCOMPLETE manifest before
 raising, so a failed episode can never keep the stream enabled.
+
+`during` is the live-work hook: it runs after `enable()` and before `finish()`,
+so a controller/inference loop can run while the event stream records. If it
+raises, the journal is marked INCOMPLETE and the transport is still disabled.
+
+```python
+def run_episode():
+    with controller:                       # K27VlaController from #55
+        while not done:
+            controller.infer_next(task="pick", timeout_s=1.0)
+
+record_episode(
+    transport, "/data/episodes/ep-1", "ep-1",
+    enable=lambda: client.enable("ep-1"),
+    during=run_episode,
+    disable=lambda: client.disable("ep-1"),
+)
+```
+
+The event stream is still recorded by the bridge/K27 side; `during` only keeps
+the live loop running for the duration of the episode.
