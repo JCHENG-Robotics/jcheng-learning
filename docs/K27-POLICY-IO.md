@@ -67,7 +67,10 @@ installs and CI never load torch:
    corrected when the exported metadata disagrees with the normalizer;
 3. the policy, pre/post-processors and `lerobot.inference.PolicyRunner` are
    built with **B3-order** state/action features (`L7, R7, LG, RG`), because
-   that is the checkpoint's training order;
+   that is the checkpoint's training order; the action feature keeps the
+   checkpoint's **raw** names (for example `teleop_arm.left_arm_joint_1`),
+   because `PolicyRunner` compares them verbatim with
+   `config.action_feature_names`;
 4. the checkpoint files are never rewritten.
 
 ```python
@@ -81,8 +84,9 @@ runner, config = load_k27_policy_runner(
 )
 ```
 
-The runner exposes B3-order columns. Use `ecosystem_to_b3` (or pass
-`B3_ACTION_FIELDS` to `action_chunk_from_canonical`) at the bridge boundary.
+The runner exposes B3-order columns with the checkpoint's raw names. Use
+`ecosystem_to_b3` (or pass `B3_ACTION_FIELDS` to `action_chunk_from_canonical`)
+at the bridge boundary.
 The loader needs the pinned lerobot 0.7.1 extra; without it the import fails at
 call time, not at package import. Model construction itself is not exercised by
 the unit tests (they monkeypatch the lerobot classes); the metadata path is
