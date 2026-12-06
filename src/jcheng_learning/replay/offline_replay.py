@@ -144,10 +144,11 @@ def replay_observation(
     episode_id: str | None = None,
     *,
     verify: bool = True,
+    _reader: NativeDatasetReader | None = None,
 ) -> ReplayReport:
     """Re-emit one real episode's recorded observation stream (read-only)."""
 
-    reader = NativeDatasetReader(Path(root), verify=verify)
+    reader = _reader or NativeDatasetReader(Path(root), verify=verify)
     manifest = reader.manifest
     names = tuple(str(name) for name in manifest["state"]["names"])
     units = tuple(str(unit) for unit in manifest["state"].get("units", []))
@@ -252,6 +253,24 @@ def replay_observation(
         digest=_digest(samples),
         truth_labels=tuple(sorted(truth_labels)),
     )
+
+
+def replay_all(root: str | Path, *, verify: bool = True) -> list[ReplayReport]:
+    """Replay every episode of a dataset with one integrity verification.
+
+    The dataset SHA256SUMS are checked once; each episode then reuses the same
+    reader, which keeps a full-dataset batch practical.
+    """
+
+    reader = NativeDatasetReader(Path(root), verify=verify)
+    reports: list[ReplayReport] = []
+    for episode in reader.episodes():
+        reports.append(
+            replay_observation(
+                root, episode.episode_id, verify=verify, _reader=reader
+            )
+        )
+    return reports
 
 
 def load_recorded_commands(root: str | Path, episode_id: str | None = None) -> list[ReplaySample]:
