@@ -1,0 +1,303 @@
+{
+  "data_scale": {
+    "10": {
+      "1": {
+        "mean_arm_mae_rad": 0.3822054934955882,
+        "mean_gripper_mae_m": 0.0283435600636914,
+        "retrieval_arm_mae_rad": 0.17061452018404522,
+        "retrieval_gripper_mae_m": 0.011178317906888221,
+        "zoh_arm_mae_rad": 0.006885461090078463,
+        "zoh_gripper_mae_m": 0.000541386070261474
+      },
+      "8": {
+        "mean_arm_mae_rad": 0.38066250950381797,
+        "mean_gripper_mae_m": 0.028331746609324825,
+        "retrieval_arm_mae_rad": 0.19793190589729237,
+        "retrieval_gripper_mae_m": 0.015315903958063601,
+        "zoh_arm_mae_rad": 0.05269260594085346,
+        "zoh_gripper_mae_m": 0.004424945682736954
+      }
+    },
+    "20": {
+      "1": {
+        "mean_arm_mae_rad": 0.37678631742220386,
+        "mean_gripper_mae_m": 0.02884803139742838,
+        "retrieval_arm_mae_rad": 0.16773800250310433,
+        "retrieval_gripper_mae_m": 0.01122582345450068,
+        "zoh_arm_mae_rad": 0.006885461090078463,
+        "zoh_gripper_mae_m": 0.000541386070261474
+      },
+      "8": {
+        "mean_arm_mae_rad": 0.3751310165632228,
+        "mean_gripper_mae_m": 0.02881946733530815,
+        "retrieval_arm_mae_rad": 0.2008506636850758,
+        "retrieval_gripper_mae_m": 0.014563022435982719,
+        "zoh_arm_mae_rad": 0.05269260594085346,
+        "zoh_gripper_mae_m": 0.004424945682736954
+      }
+    },
+    "36": {
+      "1": {
+        "mean_arm_mae_rad": 0.3742760372450441,
+        "mean_gripper_mae_m": 0.028305471383639914,
+        "retrieval_arm_mae_rad": 0.12179348556203788,
+        "retrieval_gripper_mae_m": 0.008221317510381408,
+        "zoh_arm_mae_rad": 0.006885461090078463,
+        "zoh_gripper_mae_m": 0.000541386070261474
+      },
+      "8": {
+        "mean_arm_mae_rad": 0.37269692544936983,
+        "mean_gripper_mae_m": 0.02829516589110126,
+        "retrieval_arm_mae_rad": 0.15460938097198768,
+        "retrieval_gripper_mae_m": 0.013360742591343703,
+        "zoh_arm_mae_rad": 0.05269260594085346,
+        "zoh_gripper_mae_m": 0.004424945682736954
+      }
+    }
+  },
+  "dataset_fingerprint": "sha256:262318c97331a89ed7161b5d3d438cb4cf4bf4e9c0c6398421739834baf36859",
+  "dataset_id": "own-real-piper_x-20261129-000004",
+  "frozen_k": 9,
+  "limitations": [
+    "One operator session and one scene; no session- or scene-held-out split exists.",
+    "Action prediction is not task success, grasp success or real-robot performance.",
+    "The retrieval index uses commanded action, not measured next state.",
+    "Episode bootstrap treats episodes as exchangeable; the split is not random over sessions."
+  ],
+  "not_ready": {
+    "cross_device_transfer": "only one device (piper_x) and one operator session are present locally",
+    "failure_prediction": "no failure labels or outcome labels in the shipped native dataset",
+    "phase_recognition": "no phase labels on disk; labels.jsonl is absent"
+  },
+  "protocol_id": "OCU-B01",
+  "split_manifest_hash": "sha256:cdf1e58bad1185700d2e6d2fc8d9661331d34cdea7d6a9c436f47cae4b29a53b",
+  "test": {
+    "episodes": {
+      "test": 7,
+      "train": 36,
+      "validation": 8
+    },
+    "mean_over_seeds": {
+      "1": {
+        "mean_arm_mae_rad": {
+          "mean": 0.3730159835432949,
+          "std": 0.0009512219454610373
+        },
+        "retrieval_arm_mae_rad": {
+          "mean": 0.13058243270035147,
+          "std": 0.010838191959263886
+        },
+        "retrieval_gripper_mae_m": {
+          "mean": 0.008211383884535347,
+          "std": 0.0009065105676625647
+        },
+        "zoh_arm_mae_rad": {
+          "mean": 0.006885461090078464,
+          "std": 1.0622968402425924e-18
+        },
+        "zoh_gripper_mae_m": {
+          "mean": 0.000541386070261474,
+          "std": 0.0
+        }
+      },
+      "8": {
+        "mean_arm_mae_rad": {
+          "mean": 0.3714595773206923,
+          "std": 0.0009867991272884489
+        },
+        "retrieval_arm_mae_rad": {
+          "mean": 0.16122540724094256,
+          "std": 0.010466933882901396
+        },
+        "retrieval_gripper_mae_m": {
+          "mean": 0.013122569813586627,
+          "std": 0.001273044659900795
+        },
+        "zoh_arm_mae_rad": {
+          "mean": 0.05269260594085346,
+          "std": 0.0
+        },
+        "zoh_gripper_mae_m": {
+          "mean": 0.004424945682736954,
+          "std": 0.0
+        }
+      }
+    },
+    "paired_seed0": {
+      "1": {
+        "arm": {
+          "ci95_high": 0.17439698578209328,
+          "ci95_low": 0.06497891209978833,
+          "episodes": 7,
+          "mean": 0.1159598792305608
+        },
+        "gripper": {
+          "ci95_high": 0.01277652699814765,
+          "ci95_low": 0.004786057105738372,
+          "episodes": 7,
+          "mean": 0.008506122179206993
+        }
+      },
+      "8": {
+        "arm": {
+          "ci95_high": 0.1672089870643229,
+          "ci95_low": 0.04319068986099407,
+          "episodes": 7,
+          "mean": 0.10041687912717359
+        },
+        "gripper": {
+          "ci95_high": 0.015843919968754366,
+          "ci95_low": 0.004545336884712003,
+          "episodes": 7,
+          "mean": 0.009792951218288748
+        }
+      }
+    },
+    "runs": [
+      {
+        "horizon": 1,
+        "mean_arm_mae_rad": 0.37191839798699106,
+        "retrieval_arm_mae_rad": 0.12284534032063923,
+        "retrieval_gripper_mae_m": 0.00904750824946847,
+        "seed": 0,
+        "train_episodes": 29,
+        "zoh_arm_mae_rad": 0.006885461090078463,
+        "zoh_gripper_mae_m": 0.000541386070261474
+      },
+      {
+        "horizon": 8,
+        "mean_arm_mae_rad": 0.37032045898353566,
+        "retrieval_arm_mae_rad": 0.15310948506802707,
+        "retrieval_gripper_mae_m": 0.014217896901025703,
+        "seed": 0,
+        "train_episodes": 29,
+        "zoh_arm_mae_rad": 0.05269260594085346,
+        "zoh_gripper_mae_m": 0.004424945682736954
+      },
+      {
+        "horizon": 1,
+        "mean_arm_mae_rad": 0.37360086855706004,
+        "retrieval_arm_mae_rad": 0.142969749698059,
+        "retrieval_gripper_mae_m": 0.007247947111481919,
+        "seed": 1,
+        "train_episodes": 29,
+        "zoh_arm_mae_rad": 0.006885461090078463,
+        "zoh_gripper_mae_m": 0.000541386070261474
+      },
+      {
+        "horizon": 8,
+        "mean_arm_mae_rad": 0.372053210917248,
+        "retrieval_arm_mae_rad": 0.17303936989853302,
+        "retrieval_gripper_mae_m": 0.011725885283822807,
+        "seed": 1,
+        "train_episodes": 29,
+        "zoh_arm_mae_rad": 0.05269260594085346,
+        "zoh_gripper_mae_m": 0.004424945682736954
+      },
+      {
+        "horizon": 1,
+        "mean_arm_mae_rad": 0.3735286840858336,
+        "retrieval_arm_mae_rad": 0.12593220808235617,
+        "retrieval_gripper_mae_m": 0.008338696292655653,
+        "seed": 2,
+        "train_episodes": 29,
+        "zoh_arm_mae_rad": 0.006885461090078463,
+        "zoh_gripper_mae_m": 0.000541386070261474
+      },
+      {
+        "horizon": 8,
+        "mean_arm_mae_rad": 0.3720050620612931,
+        "retrieval_arm_mae_rad": 0.15752736675626755,
+        "retrieval_gripper_mae_m": 0.013423927255911369,
+        "seed": 2,
+        "train_episodes": 29,
+        "zoh_arm_mae_rad": 0.05269260594085346,
+        "zoh_gripper_mae_m": 0.004424945682736954
+      }
+    ]
+  },
+  "time_block_split": {
+    "aggregates": {
+      "1": {
+        "mean_arm_mae_rad": 0.3813558302952831,
+        "mean_gripper_mae_m": 0.025335173788582764,
+        "retrieval_arm_mae_rad": 0.07695398482945615,
+        "retrieval_gripper_mae_m": 0.00486873627774023,
+        "zoh_arm_mae_rad": 0.006754011681054872,
+        "zoh_gripper_mae_m": 0.00042470331447411723
+      },
+      "8": {
+        "mean_arm_mae_rad": 0.38077963584140584,
+        "mean_gripper_mae_m": 0.02530138233620089,
+        "retrieval_arm_mae_rad": 0.1107175445793187,
+        "retrieval_gripper_mae_m": 0.007458499049364288,
+        "zoh_arm_mae_rad": 0.051718012585036985,
+        "zoh_gripper_mae_m": 0.003452291261432145
+      }
+    },
+    "counts": {
+      "test": 5,
+      "train": 36,
+      "validation": 10
+    },
+    "manifest_hash": "sha256:d294c21e6c06cb7c548219d5a34b33bf676875e85d656d8ca760733cdd18d4bb"
+  },
+  "validation": {
+    "mean_by_k": {
+      "1": 0.1192811314721182,
+      "3": 0.1135787245492905,
+      "5": 0.1081577380214404,
+      "9": 0.10504078067834496
+    },
+    "table": [
+      {
+        "arm_mae_rad": 0.1026528835781694,
+        "horizon": 1,
+        "k": 1,
+        "zoh_arm_mae_rad": 0.006827631600188231
+      },
+      {
+        "arm_mae_rad": 0.135909379366067,
+        "horizon": 8,
+        "k": 1,
+        "zoh_arm_mae_rad": 0.05210861612921323
+      },
+      {
+        "arm_mae_rad": 0.09786511608468307,
+        "horizon": 1,
+        "k": 3,
+        "zoh_arm_mae_rad": 0.006827631600188231
+      },
+      {
+        "arm_mae_rad": 0.12929233301389792,
+        "horizon": 8,
+        "k": 3,
+        "zoh_arm_mae_rad": 0.05210861612921323
+      },
+      {
+        "arm_mae_rad": 0.09396054751372138,
+        "horizon": 1,
+        "k": 5,
+        "zoh_arm_mae_rad": 0.006827631600188231
+      },
+      {
+        "arm_mae_rad": 0.12235492852915941,
+        "horizon": 8,
+        "k": 5,
+        "zoh_arm_mae_rad": 0.05210861612921323
+      },
+      {
+        "arm_mae_rad": 0.09172737755939517,
+        "horizon": 1,
+        "k": 9,
+        "zoh_arm_mae_rad": 0.006827631600188231
+      },
+      {
+        "arm_mae_rad": 0.11835418379729476,
+        "horizon": 8,
+        "k": 9,
+        "zoh_arm_mae_rad": 0.05210861612921323
+      }
+    ]
+  }
+}

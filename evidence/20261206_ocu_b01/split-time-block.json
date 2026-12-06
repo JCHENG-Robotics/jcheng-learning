@@ -1,0 +1,206 @@
+{
+  "block_size": 5,
+  "counts": {
+    "test": 5,
+    "train": 36,
+    "validation": 10
+  },
+  "dataset_fingerprint": "sha256:262318c97331a89ed7161b5d3d438cb4cf4bf4e9c0c6398421739834baf36859",
+  "dataset_id": "own-real-piper_x-20261129-000004",
+  "exclusions": [],
+  "grouping_availability": {
+    "device": false,
+    "episode": true,
+    "near_duplicate": true,
+    "operator": false,
+    "scene": false,
+    "session": false,
+    "time_block": true
+  },
+  "groups": [
+    {
+      "episodes": [
+        "ep_0000",
+        "ep_0001",
+        "ep_0002",
+        "ep_0003",
+        "ep_0004"
+      ],
+      "group": 0
+    },
+    {
+      "episodes": [
+        "ep_0005",
+        "ep_0006",
+        "ep_0007",
+        "ep_0008",
+        "ep_0009"
+      ],
+      "group": 1
+    },
+    {
+      "episodes": [
+        "ep_0010",
+        "ep_0011",
+        "ep_0012",
+        "ep_0013",
+        "ep_0014"
+      ],
+      "group": 2
+    },
+    {
+      "episodes": [
+        "ep_0015",
+        "ep_0016",
+        "ep_0017",
+        "ep_0018",
+        "ep_0019"
+      ],
+      "group": 3
+    },
+    {
+      "episodes": [
+        "ep_0020",
+        "ep_0021",
+        "ep_0022",
+        "ep_0023",
+        "ep_0024"
+      ],
+      "group": 4
+    },
+    {
+      "episodes": [
+        "ep_0025",
+        "ep_0026",
+        "ep_0027",
+        "ep_0028",
+        "ep_0029"
+      ],
+      "group": 5
+    },
+    {
+      "episodes": [
+        "ep_0030",
+        "ep_0031",
+        "ep_0032",
+        "ep_0033",
+        "ep_0034"
+      ],
+      "group": 6
+    },
+    {
+      "episodes": [
+        "ep_0035",
+        "ep_0036",
+        "ep_0037",
+        "ep_0038",
+        "ep_0039"
+      ],
+      "group": 7
+    },
+    {
+      "episodes": [
+        "ep_0040",
+        "ep_0041",
+        "ep_0042",
+        "ep_0043",
+        "ep_0044"
+      ],
+      "group": 8
+    },
+    {
+      "episodes": [
+        "ep_0045",
+        "ep_0046",
+        "ep_0047",
+        "ep_0048",
+        "ep_0049"
+      ],
+      "group": 9
+    },
+    {
+      "episodes": [
+        "ep_0050"
+      ],
+      "group": 10
+    }
+  ],
+  "leakage_checks": {
+    "cross_split_near_duplicates": [],
+    "episode_overlap": [],
+    "group_overlap": []
+  },
+  "manifest_hash": "sha256:d294c21e6c06cb7c548219d5a34b33bf676875e85d656d8ca760733cdd18d4bb",
+  "mode": "time_block",
+  "near_duplicate_threshold": null,
+  "notes": [
+    "Native PiPER metadata carries no dataset-level session/device/scene id; only one operator_session_id is present, so session- and scene-held-out splits are NOT_APPLICABLE for this dataset.",
+    "The split unit is the group; frames are never assigned individually."
+  ],
+  "ratios": [
+    0.7,
+    0.15,
+    0.15
+  ],
+  "schema": "jcheng.split_manifest.v1",
+  "seed": 20261206,
+  "splits": {
+    "test": [
+      "ep_0015",
+      "ep_0016",
+      "ep_0017",
+      "ep_0018",
+      "ep_0019"
+    ],
+    "train": [
+      "ep_0000",
+      "ep_0001",
+      "ep_0002",
+      "ep_0003",
+      "ep_0004",
+      "ep_0005",
+      "ep_0006",
+      "ep_0007",
+      "ep_0008",
+      "ep_0009",
+      "ep_0025",
+      "ep_0026",
+      "ep_0027",
+      "ep_0028",
+      "ep_0029",
+      "ep_0030",
+      "ep_0031",
+      "ep_0032",
+      "ep_0033",
+      "ep_0034",
+      "ep_0035",
+      "ep_0036",
+      "ep_0037",
+      "ep_0038",
+      "ep_0039",
+      "ep_0040",
+      "ep_0041",
+      "ep_0042",
+      "ep_0043",
+      "ep_0044",
+      "ep_0045",
+      "ep_0046",
+      "ep_0047",
+      "ep_0048",
+      "ep_0049",
+      "ep_0050"
+    ],
+    "validation": [
+      "ep_0010",
+      "ep_0011",
+      "ep_0012",
+      "ep_0013",
+      "ep_0014",
+      "ep_0020",
+      "ep_0021",
+      "ep_0022",
+      "ep_0023",
+      "ep_0024"
+    ]
+  }
+}
