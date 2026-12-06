@@ -75,6 +75,10 @@ All notable changes to this project are documented here. Format based on
   `started`/`converted`/`failed` record with conversion identity, idempotent
   reuse and target protection; state/action-only (no media bytes). See
   `docs/K27-EVENTS.md`.
+- `jcheng_learning.inference.k27_metrics`: bounded, in-memory K27 inference
+  latency/freshness window (`K27InferenceSample`, `K27InferenceMetrics`) with
+  p50/p95/p99 per stage, rejection rate and refusal counters; standard library
+  only. See `docs/K27-INFERENCE-METRICS.md`.
 - `jcheng_learning.lerobot.k27_policy`: pure policy I/O adapters
   (`policy_features`, `bridge_state_vector`, `observation_from_frame`,
   `action_chunk_from_canonical`) in the ecosystem `L7, LG, R7, RG` order,
