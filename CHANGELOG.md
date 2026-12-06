@@ -6,6 +6,13 @@ All notable changes to this project are documented here. Format based on
 
 ## [Unreleased]
 
+- OCU Closure L3 (2026-12-06, offline): read-only historical observation replay
+  over the native reader, with deterministic content digest and strict mode
+  separation (observation / recorded command / counterfactual-not-implemented).
+  One real episode replays at 511/511 frames with a 0.0 state reconstruction
+  error. No publisher or motion authority. Adds `jcheng_learning.replay` and
+  `scripts/ocu_l3_replay_evidence.py`.
+
 ### Added
 
 - OCU Generation-1 historical-experience utilization (2026-12-06): a native
