@@ -1,0 +1,39 @@
+{
+  "hardware_access": false,
+  "offline_only": true,
+  "replay": {
+    "action_alignment_max_abs_diff": 0.6662794952120572,
+    "dataset_id": "own-real-piper_x-20261129-000004",
+    "dataset_root_hash": "262318c97331a89ed7161b5d3d438cb4cf4bf4e9c0c6398421739834baf36859",
+    "digest": "sha256:52d33095770269193d6741193ddc0698b0d1b15178b8d140522a000144a3d4b7",
+    "duration_ns": 17000000000,
+    "episode_id": "ep_0000",
+    "frame_count": 511,
+    "hardware_access": false,
+    "joint_names": [
+      "joint1",
+      "joint2",
+      "joint3",
+      "joint4",
+      "joint5",
+      "joint6",
+      "gripper"
+    ],
+    "max_dt_ns": 33333334,
+    "mean_dt_ns": 33333333.333333332,
+    "mode": "OBSERVATION",
+    "monotonic": true,
+    "motion_authority": "none",
+    "nominal_fps": 30.0,
+    "replay_is_live_robot_experiment": false,
+    "source_class": "own-real",
+    "state_measurement_max_abs_diff": 0.0,
+    "truth_labels": [
+      "measured"
+    ],
+    "valid_frames": 511
+  },
+  "replay_checked_twice": true,
+  "task": "OCU-20261206-CLOSURE",
+  "workstream": "L3"
+}
