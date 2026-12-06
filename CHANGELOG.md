@@ -8,6 +8,15 @@ All notable changes to this project are documented here. Format based on
 
 ### Added
 
+- OCU Generation-1 historical-experience utilization (2026-12-06): a native
+  dataset inventory and quality summary, leakage-safe episode/time-block/
+  near-duplicate split manifests (`jcheng.split_manifest.v1`), and the
+  OCU-B01 cross-episode retrieval experiment on the measured PiPER X dataset.
+  The experiment is a negative result — zero-order hold beats nearest-state
+  retrieval at horizons 1 and 8 — and failure/phase hypotheses are recorded
+  NOT_READY for missing labels. No device, DDS, policy or motion path is added.
+  See `docs/ocu/B01-HISTORICAL-RETRIEVAL.md` and
+  `evidence/20261206_ocu_b01/`.
 - `jcheng_learning.evaluate`: unit-consistent action metrics with explicit
   action names and units (`joint_*` in rad, `gripper_*` in m) and per-frame,
   per-dimension evidence so a result can be recomputed independently. Legacy

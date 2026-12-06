@@ -1,0 +1,30 @@
+{
+  "coverage_gaps": [
+    "no quality report for the raw LeRobot root",
+    "no quality report for the tray-pose roots",
+    "K27/Fubin corpora are not on this disk"
+  ],
+  "rejected_candidate": {
+    "first_warning": null,
+    "id": "own-real-piper_x-20261129-000003",
+    "report_path": "/home/jerichocheng/datasets/own-real-piper_x-20261129-000003.quality.json",
+    "result": "degraded",
+    "usable_for_training": false,
+    "warnings": 1
+  },
+  "schema": "jcheng.experience.dataset_quality_summary.v1",
+  "selected_dataset": {
+    "checks": 53,
+    "duration_s": 480.043,
+    "errors": 0,
+    "id": "own-real-piper_x-20261129-000004",
+    "report_path": "/home/jerichocheng/datasets/own-real-piper_x-20261129-000004.quality.json",
+    "result": "pass",
+    "root_sha256": "sha256:262318c97331a89ed7161b5d3d438cb4cf4bf4e9c0c6398421739834baf36859",
+    "run_deterministic": true,
+    "skipped": 5,
+    "skipped_checks": [],
+    "usable_for_training": true,
+    "warnings": 0
+  }
+}

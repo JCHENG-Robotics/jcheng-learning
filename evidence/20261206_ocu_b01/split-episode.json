@@ -1,0 +1,406 @@
+{
+  "block_size": null,
+  "counts": {
+    "test": 7,
+    "train": 36,
+    "validation": 8
+  },
+  "dataset_fingerprint": "sha256:262318c97331a89ed7161b5d3d438cb4cf4bf4e9c0c6398421739834baf36859",
+  "dataset_id": "own-real-piper_x-20261129-000004",
+  "exclusions": [],
+  "grouping_availability": {
+    "device": false,
+    "episode": true,
+    "near_duplicate": true,
+    "operator": false,
+    "scene": false,
+    "session": false,
+    "time_block": true
+  },
+  "groups": [
+    {
+      "episodes": [
+        "ep_0000"
+      ],
+      "group": 0
+    },
+    {
+      "episodes": [
+        "ep_0001"
+      ],
+      "group": 1
+    },
+    {
+      "episodes": [
+        "ep_0002"
+      ],
+      "group": 2
+    },
+    {
+      "episodes": [
+        "ep_0003"
+      ],
+      "group": 3
+    },
+    {
+      "episodes": [
+        "ep_0004"
+      ],
+      "group": 4
+    },
+    {
+      "episodes": [
+        "ep_0005"
+      ],
+      "group": 5
+    },
+    {
+      "episodes": [
+        "ep_0006"
+      ],
+      "group": 6
+    },
+    {
+      "episodes": [
+        "ep_0007"
+      ],
+      "group": 7
+    },
+    {
+      "episodes": [
+        "ep_0008"
+      ],
+      "group": 8
+    },
+    {
+      "episodes": [
+        "ep_0009"
+      ],
+      "group": 9
+    },
+    {
+      "episodes": [
+        "ep_0010"
+      ],
+      "group": 10
+    },
+    {
+      "episodes": [
+        "ep_0011"
+      ],
+      "group": 11
+    },
+    {
+      "episodes": [
+        "ep_0012"
+      ],
+      "group": 12
+    },
+    {
+      "episodes": [
+        "ep_0013"
+      ],
+      "group": 13
+    },
+    {
+      "episodes": [
+        "ep_0014"
+      ],
+      "group": 14
+    },
+    {
+      "episodes": [
+        "ep_0015"
+      ],
+      "group": 15
+    },
+    {
+      "episodes": [
+        "ep_0016"
+      ],
+      "group": 16
+    },
+    {
+      "episodes": [
+        "ep_0017"
+      ],
+      "group": 17
+    },
+    {
+      "episodes": [
+        "ep_0018"
+      ],
+      "group": 18
+    },
+    {
+      "episodes": [
+        "ep_0019"
+      ],
+      "group": 19
+    },
+    {
+      "episodes": [
+        "ep_0020"
+      ],
+      "group": 20
+    },
+    {
+      "episodes": [
+        "ep_0021"
+      ],
+      "group": 21
+    },
+    {
+      "episodes": [
+        "ep_0022"
+      ],
+      "group": 22
+    },
+    {
+      "episodes": [
+        "ep_0023"
+      ],
+      "group": 23
+    },
+    {
+      "episodes": [
+        "ep_0024"
+      ],
+      "group": 24
+    },
+    {
+      "episodes": [
+        "ep_0025"
+      ],
+      "group": 25
+    },
+    {
+      "episodes": [
+        "ep_0026"
+      ],
+      "group": 26
+    },
+    {
+      "episodes": [
+        "ep_0027"
+      ],
+      "group": 27
+    },
+    {
+      "episodes": [
+        "ep_0028"
+      ],
+      "group": 28
+    },
+    {
+      "episodes": [
+        "ep_0029"
+      ],
+      "group": 29
+    },
+    {
+      "episodes": [
+        "ep_0030"
+      ],
+      "group": 30
+    },
+    {
+      "episodes": [
+        "ep_0031"
+      ],
+      "group": 31
+    },
+    {
+      "episodes": [
+        "ep_0032"
+      ],
+      "group": 32
+    },
+    {
+      "episodes": [
+        "ep_0033"
+      ],
+      "group": 33
+    },
+    {
+      "episodes": [
+        "ep_0034"
+      ],
+      "group": 34
+    },
+    {
+      "episodes": [
+        "ep_0035"
+      ],
+      "group": 35
+    },
+    {
+      "episodes": [
+        "ep_0036"
+      ],
+      "group": 36
+    },
+    {
+      "episodes": [
+        "ep_0037"
+      ],
+      "group": 37
+    },
+    {
+      "episodes": [
+        "ep_0038"
+      ],
+      "group": 38
+    },
+    {
+      "episodes": [
+        "ep_0039"
+      ],
+      "group": 39
+    },
+    {
+      "episodes": [
+        "ep_0040"
+      ],
+      "group": 40
+    },
+    {
+      "episodes": [
+        "ep_0041"
+      ],
+      "group": 41
+    },
+    {
+      "episodes": [
+        "ep_0042"
+      ],
+      "group": 42
+    },
+    {
+      "episodes": [
+        "ep_0043"
+      ],
+      "group": 43
+    },
+    {
+      "episodes": [
+        "ep_0044"
+      ],
+      "group": 44
+    },
+    {
+      "episodes": [
+        "ep_0045"
+      ],
+      "group": 45
+    },
+    {
+      "episodes": [
+        "ep_0046"
+      ],
+      "group": 46
+    },
+    {
+      "episodes": [
+        "ep_0047"
+      ],
+      "group": 47
+    },
+    {
+      "episodes": [
+        "ep_0048"
+      ],
+      "group": 48
+    },
+    {
+      "episodes": [
+        "ep_0049"
+      ],
+      "group": 49
+    },
+    {
+      "episodes": [
+        "ep_0050"
+      ],
+      "group": 50
+    }
+  ],
+  "leakage_checks": {
+    "cross_split_near_duplicates": [],
+    "episode_overlap": [],
+    "group_overlap": []
+  },
+  "manifest_hash": "sha256:cdf1e58bad1185700d2e6d2fc8d9661331d34cdea7d6a9c436f47cae4b29a53b",
+  "mode": "episode",
+  "near_duplicate_threshold": null,
+  "notes": [
+    "Native PiPER metadata carries no dataset-level session/device/scene id; only one operator_session_id is present, so session- and scene-held-out splits are NOT_APPLICABLE for this dataset.",
+    "The split unit is the group; frames are never assigned individually."
+  ],
+  "ratios": [
+    0.7,
+    0.15,
+    0.15
+  ],
+  "schema": "jcheng.split_manifest.v1",
+  "seed": 20261206,
+  "splits": {
+    "test": [
+      "ep_0001",
+      "ep_0013",
+      "ep_0033",
+      "ep_0036",
+      "ep_0039",
+      "ep_0041",
+      "ep_0042"
+    ],
+    "train": [
+      "ep_0000",
+      "ep_0002",
+      "ep_0003",
+      "ep_0004",
+      "ep_0005",
+      "ep_0006",
+      "ep_0007",
+      "ep_0008",
+      "ep_0009",
+      "ep_0010",
+      "ep_0014",
+      "ep_0015",
+      "ep_0016",
+      "ep_0018",
+      "ep_0019",
+      "ep_0020",
+      "ep_0021",
+      "ep_0022",
+      "ep_0023",
+      "ep_0025",
+      "ep_0026",
+      "ep_0027",
+      "ep_0028",
+      "ep_0029",
+      "ep_0030",
+      "ep_0031",
+      "ep_0034",
+      "ep_0035",
+      "ep_0038",
+      "ep_0043",
+      "ep_0044",
+      "ep_0045",
+      "ep_0047",
+      "ep_0048",
+      "ep_0049",
+      "ep_0050"
+    ],
+    "validation": [
+      "ep_0011",
+      "ep_0012",
+      "ep_0017",
+      "ep_0024",
+      "ep_0032",
+      "ep_0037",
+      "ep_0040",
+      "ep_0046"
+    ]
+  }
+}

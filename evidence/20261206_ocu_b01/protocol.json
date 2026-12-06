@@ -1,0 +1,88 @@
+{
+  "dataset_fingerprint": "sha256:262318c97331a89ed7161b5d3d438cb4cf4bf4e9c0c6398421739834baf36859",
+  "dataset_id": "own-real-piper_x-20261129-000004",
+  "frozen_at": "2026-12-06T04:27:04.006827+00:00",
+  "horizons": [
+    1,
+    8
+  ],
+  "index_stride": 2,
+  "k_grid": [
+    1,
+    3,
+    5,
+    9
+  ],
+  "primary_metric": "arm_mae_rad (joints 1-6), mean over test episodes",
+  "protocol_id": "OCU-B01",
+  "query_stride": 5,
+  "question": "Does cross-episode state retrieval beat zero-order hold for future action prediction?",
+  "run_seeds": [
+    0,
+    1,
+    2
+  ],
+  "split": {
+    "test": [
+      "ep_0001",
+      "ep_0013",
+      "ep_0033",
+      "ep_0036",
+      "ep_0039",
+      "ep_0041",
+      "ep_0042"
+    ],
+    "train": [
+      "ep_0000",
+      "ep_0002",
+      "ep_0003",
+      "ep_0004",
+      "ep_0005",
+      "ep_0006",
+      "ep_0007",
+      "ep_0008",
+      "ep_0009",
+      "ep_0010",
+      "ep_0014",
+      "ep_0015",
+      "ep_0016",
+      "ep_0018",
+      "ep_0019",
+      "ep_0020",
+      "ep_0021",
+      "ep_0022",
+      "ep_0023",
+      "ep_0025",
+      "ep_0026",
+      "ep_0027",
+      "ep_0028",
+      "ep_0029",
+      "ep_0030",
+      "ep_0031",
+      "ep_0034",
+      "ep_0035",
+      "ep_0038",
+      "ep_0043",
+      "ep_0044",
+      "ep_0045",
+      "ep_0047",
+      "ep_0048",
+      "ep_0049",
+      "ep_0050"
+    ],
+    "validation": [
+      "ep_0011",
+      "ep_0012",
+      "ep_0017",
+      "ep_0024",
+      "ep_0032",
+      "ep_0037",
+      "ep_0040",
+      "ep_0046"
+    ]
+  },
+  "split_seed": 20261206,
+  "status": "pre_registered",
+  "success_criterion": "retrieval arm MAE lower than ZOH with a paired episode 95% CI excluding 0",
+  "train_fraction": 0.8
+}
