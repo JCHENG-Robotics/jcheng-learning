@@ -72,3 +72,13 @@ def test_real_dataset_if_available() -> None:
     assert report["frame_count"] >= 1
     # Repeated replay must produce the same digest.
     assert report["digest"] == replay_observation(root, "ep_0000").to_dict()["digest"]
+
+
+def test_replay_all_covers_every_episode(dataset: Path) -> None:
+    from jcheng_learning.replay import replay_all
+
+    reports = replay_all(dataset)
+    assert reports
+    assert len({report.episode_id for report in reports}) == len(reports)
+    assert all(report.motion_authority == "none" for report in reports)
+    assert all(report.monotonic for report in reports)

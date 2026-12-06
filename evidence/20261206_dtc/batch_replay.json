@@ -1,0 +1,482 @@
+{
+  "all_monotonic": true,
+  "coverage": 1.0,
+  "dataset_fingerprint": "262318c97331a89ed7161b5d3d438cb4cf4bf4e9c0c6398421739834baf36859",
+  "dataset_id": "own-real-piper_x-20261129-000004",
+  "digests_unique": true,
+  "episodes": [
+    {
+      "digest": "sha256:52d33095770269193d6741193ddc0698b0d1b15178b8d140522a000144a3d4b7",
+      "duration_ns": 17000000000,
+      "episode_id": "ep_0000",
+      "frame_count": 511,
+      "monotonic": true,
+      "state_measurement_max_abs_diff": 0.0,
+      "valid_frames": 511
+    },
+    {
+      "digest": "sha256:c78e44c9820dc3ef5ae3a960a85b914b9f5b91ebc574e449d7ce951f19d564e7",
+      "duration_ns": 14066666667,
+      "episode_id": "ep_0001",
+      "frame_count": 423,
+      "monotonic": true,
+      "state_measurement_max_abs_diff": 0.0,
+      "valid_frames": 423
+    },
+    {
+      "digest": "sha256:d0a0ad8757e67d9e7adb23c986ead04111a504ddd3b3ff152eb12ab0605e9925",
+      "duration_ns": 15833333333,
+      "episode_id": "ep_0002",
+      "frame_count": 476,
+      "monotonic": true,
+      "state_measurement_max_abs_diff": 0.0,
+      "valid_frames": 476
+    },
+    {
+      "digest": "sha256:561b52cfef3998888fc626c597d8ab3c866d88adf0940d0ebaee0b0eb9cd6d1b",
+      "duration_ns": 12900000000,
+      "episode_id": "ep_0003",
+      "frame_count": 388,
+      "monotonic": true,
+      "state_measurement_max_abs_diff": 0.0,
+      "valid_frames": 388
+    },
+    {
+      "digest": "sha256:52f03d3b536b7559a4e4ecc95d0ed178cc1dba8dee9385f1704e8dc9bd8ed684",
+      "duration_ns": 17766666667,
+      "episode_id": "ep_0004",
+      "frame_count": 534,
+      "monotonic": true,
+      "state_measurement_max_abs_diff": 0.0,
+      "valid_frames": 534
+    },
+    {
+      "digest": "sha256:2861850f64340bbbb4cb5ba03ef64f4affd20e42b71a167d97936a4b3fe18007",
+      "duration_ns": 17800000000,
+      "episode_id": "ep_0005",
+      "frame_count": 535,
+      "monotonic": true,
+      "state_measurement_max_abs_diff": 0.0,
+      "valid_frames": 535
+    },
+    {
+      "digest": "sha256:7b152689fec45de89d8801e44fa3f5874352ec1929de9066fbf3dfaec5ab0215",
+      "duration_ns": 17833333333,
+      "episode_id": "ep_0006",
+      "frame_count": 536,
+      "monotonic": true,
+      "state_measurement_max_abs_diff": 0.0,
+      "valid_frames": 536
+    },
+    {
+      "digest": "sha256:5acdb47ea279d4ba833f4cd0ac598fad7556a20016c087ea8fbd02f8af09dbdd",
+      "duration_ns": 17066666667,
+      "episode_id": "ep_0007",
+      "frame_count": 513,
+      "monotonic": true,
+      "state_measurement_max_abs_diff": 0.0,
+      "valid_frames": 513
+    },
+    {
+      "digest": "sha256:0ab8bc5a023cea9eadd21c59076b3b6ccfb00c3cb52b82f615d4da1b98c8837c",
+      "duration_ns": 15766666667,
+      "episode_id": "ep_0008",
+      "frame_count": 474,
+      "monotonic": true,
+      "state_measurement_max_abs_diff": 0.0,
+      "valid_frames": 474
+    },
+    {
+      "digest": "sha256:4a776dfd87b546d31ced2eecc22736c4a7bc99c4d6b5f156e2878b5b0166a81f",
+      "duration_ns": 15533333333,
+      "episode_id": "ep_0009",
+      "frame_count": 467,
+      "monotonic": true,
+      "state_measurement_max_abs_diff": 0.0,
+      "valid_frames": 467
+    },
+    {
+      "digest": "sha256:6bea645eee633edd86207163c3e2763f1ee9d08b45c943ed11ca8382ff910c6c",
+      "duration_ns": 15333333333,
+      "episode_id": "ep_0010",
+      "frame_count": 461,
+      "monotonic": true,
+      "state_measurement_max_abs_diff": 0.0,
+      "valid_frames": 461
+    },
+    {
+      "digest": "sha256:daebb8958c50099b9f13cc77ad827348bd7336b78281fd5d28416b562b35b5a4",
+      "duration_ns": 20833333333,
+      "episode_id": "ep_0011",
+      "frame_count": 626,
+      "monotonic": true,
+      "state_measurement_max_abs_diff": 0.0,
+      "valid_frames": 626
+    },
+    {
+      "digest": "sha256:e344a8b4737f31b3f2fbcddd6330ff010b0ed2c1ba055472b71af35472bbfdd7",
+      "duration_ns": 15433333333,
+      "episode_id": "ep_0012",
+      "frame_count": 464,
+      "monotonic": true,
+      "state_measurement_max_abs_diff": 0.0,
+      "valid_frames": 464
+    },
+    {
+      "digest": "sha256:99078ee602c76a6ff32fb3195548aee212b4798064c13b57ae8e231d9d070d9f",
+      "duration_ns": 15233333333,
+      "episode_id": "ep_0013",
+      "frame_count": 458,
+      "monotonic": true,
+      "state_measurement_max_abs_diff": 0.0,
+      "valid_frames": 458
+    },
+    {
+      "digest": "sha256:77ac508901fed6e68a5e7af438cf4bffecd551590e2dec86bb0a69870b6df23a",
+      "duration_ns": 16666666667,
+      "episode_id": "ep_0014",
+      "frame_count": 501,
+      "monotonic": true,
+      "state_measurement_max_abs_diff": 0.0,
+      "valid_frames": 501
+    },
+    {
+      "digest": "sha256:c5bc6eb8bac24eb9e3d676b4efec6b3512681e28acdee3dc40fbd0672e00f406",
+      "duration_ns": 16500000000,
+      "episode_id": "ep_0015",
+      "frame_count": 496,
+      "monotonic": true,
+      "state_measurement_max_abs_diff": 0.0,
+      "valid_frames": 496
+    },
+    {
+      "digest": "sha256:0fb31e99f4ce483f22d925218d588b433890fd80e8ca70b96a9364689e0cb40c",
+      "duration_ns": 17300000000,
+      "episode_id": "ep_0016",
+      "frame_count": 520,
+      "monotonic": true,
+      "state_measurement_max_abs_diff": 0.0,
+      "valid_frames": 520
+    },
+    {
+      "digest": "sha256:e07569c76db72198851314321e36aceb0c39e7844f5585d2d39e637e3b1d6d37",
+      "duration_ns": 17633333333,
+      "episode_id": "ep_0017",
+      "frame_count": 530,
+      "monotonic": true,
+      "state_measurement_max_abs_diff": 0.0,
+      "valid_frames": 530
+    },
+    {
+      "digest": "sha256:180c003dbd1b5a06d2580ede1825b078c16aad8bdeb83422f46f5223635d3f03",
+      "duration_ns": 17733333333,
+      "episode_id": "ep_0018",
+      "frame_count": 533,
+      "monotonic": true,
+      "state_measurement_max_abs_diff": 0.0,
+      "valid_frames": 533
+    },
+    {
+      "digest": "sha256:60c4f5543de115de7a1f7d5622966395060a04f55ecc432a0846b072d33683ff",
+      "duration_ns": 20366666667,
+      "episode_id": "ep_0019",
+      "frame_count": 612,
+      "monotonic": true,
+      "state_measurement_max_abs_diff": 0.0,
+      "valid_frames": 612
+    },
+    {
+      "digest": "sha256:124f587a7e554ce301eb520d71a25dccfa41aadd35ff947803a38a694124fcde",
+      "duration_ns": 18000000000,
+      "episode_id": "ep_0020",
+      "frame_count": 541,
+      "monotonic": true,
+      "state_measurement_max_abs_diff": 0.0,
+      "valid_frames": 541
+    },
+    {
+      "digest": "sha256:0755e6daecf6a1e041b9937fbea324e21ca85f73535add2f7e6808e69b28edb4",
+      "duration_ns": 18833333333,
+      "episode_id": "ep_0021",
+      "frame_count": 566,
+      "monotonic": true,
+      "state_measurement_max_abs_diff": 0.0,
+      "valid_frames": 566
+    },
+    {
+      "digest": "sha256:514306f166e94a803591bca8f2714914583b80265b4ba384407455a63876d86a",
+      "duration_ns": 16500000000,
+      "episode_id": "ep_0022",
+      "frame_count": 496,
+      "monotonic": true,
+      "state_measurement_max_abs_diff": 0.0,
+      "valid_frames": 496
+    },
+    {
+      "digest": "sha256:0bfcd57e7110b34b3eb54b1447a8c5e1f98881d75118e15f4067e5daea2f4684",
+      "duration_ns": 17700000000,
+      "episode_id": "ep_0023",
+      "frame_count": 532,
+      "monotonic": true,
+      "state_measurement_max_abs_diff": 0.0,
+      "valid_frames": 532
+    },
+    {
+      "digest": "sha256:fa26837e7b5ea9c0a3583358c9f4a8032e866c8ea73926c72b6c4a0ad80156e3",
+      "duration_ns": 18433333333,
+      "episode_id": "ep_0024",
+      "frame_count": 554,
+      "monotonic": true,
+      "state_measurement_max_abs_diff": 0.0,
+      "valid_frames": 554
+    },
+    {
+      "digest": "sha256:bd4fe771ae01eb5175b8c49bd9ad898ce4893bd995977a6cf196ea9b7378ca1d",
+      "duration_ns": 19000000000,
+      "episode_id": "ep_0025",
+      "frame_count": 571,
+      "monotonic": true,
+      "state_measurement_max_abs_diff": 0.0,
+      "valid_frames": 571
+    },
+    {
+      "digest": "sha256:bb339e23a298552a56da5c351de96f759b449bfb9b3a0789ca7df6043032bb44",
+      "duration_ns": 18933333333,
+      "episode_id": "ep_0026",
+      "frame_count": 569,
+      "monotonic": true,
+      "state_measurement_max_abs_diff": 0.0,
+      "valid_frames": 569
+    },
+    {
+      "digest": "sha256:e31ac345932eecca42bed26cb6576ae1509a28e97a2cafa6d2016b7b95d1ca45",
+      "duration_ns": 12533333333,
+      "episode_id": "ep_0027",
+      "frame_count": 377,
+      "monotonic": true,
+      "state_measurement_max_abs_diff": 0.0,
+      "valid_frames": 377
+    },
+    {
+      "digest": "sha256:22fdab47b6b5e6c2ad70c9a89814657d5d7d27847e299211a73f22dc53627728",
+      "duration_ns": 16700000000,
+      "episode_id": "ep_0028",
+      "frame_count": 502,
+      "monotonic": true,
+      "state_measurement_max_abs_diff": 0.0,
+      "valid_frames": 502
+    },
+    {
+      "digest": "sha256:2c7dac443a4129cd90ea9c8a4883ab14fa739562b18b6e42df59fa2274d743c3",
+      "duration_ns": 16100000000,
+      "episode_id": "ep_0029",
+      "frame_count": 484,
+      "monotonic": true,
+      "state_measurement_max_abs_diff": 0.0,
+      "valid_frames": 484
+    },
+    {
+      "digest": "sha256:d3d87fda8495a06d3c8130b71f33024c6ada0f95e3b1e3febdad93f44a33d570",
+      "duration_ns": 13900000000,
+      "episode_id": "ep_0030",
+      "frame_count": 418,
+      "monotonic": true,
+      "state_measurement_max_abs_diff": 0.0,
+      "valid_frames": 418
+    },
+    {
+      "digest": "sha256:9913e3d1c9776b966f56866e3dfd2414a565104f61fcf9a9c0409e593563fbbf",
+      "duration_ns": 15833333333,
+      "episode_id": "ep_0031",
+      "frame_count": 476,
+      "monotonic": true,
+      "state_measurement_max_abs_diff": 0.0,
+      "valid_frames": 476
+    },
+    {
+      "digest": "sha256:4fd75c851b688b4ef0270c8405a24ddf843535a9b678ee61520e9943f868fe3c",
+      "duration_ns": 15533333333,
+      "episode_id": "ep_0032",
+      "frame_count": 467,
+      "monotonic": true,
+      "state_measurement_max_abs_diff": 0.0,
+      "valid_frames": 467
+    },
+    {
+      "digest": "sha256:7b614705a60d5b5b3afabfd7a0b84df1fd8d57bac693320d05be700c915242bc",
+      "duration_ns": 16533333333,
+      "episode_id": "ep_0033",
+      "frame_count": 497,
+      "monotonic": true,
+      "state_measurement_max_abs_diff": 0.0,
+      "valid_frames": 497
+    },
+    {
+      "digest": "sha256:095a131cf1fe60328e1ba4a10acf3f2ab5fc9dafcfb5993dff1d82240fa195fe",
+      "duration_ns": 12900000000,
+      "episode_id": "ep_0034",
+      "frame_count": 388,
+      "monotonic": true,
+      "state_measurement_max_abs_diff": 0.0,
+      "valid_frames": 388
+    },
+    {
+      "digest": "sha256:8ea41d9b1834822a8825de857ebb1103a785bf10d02adf1d7ab3169eafdd15dd",
+      "duration_ns": 15800000000,
+      "episode_id": "ep_0035",
+      "frame_count": 475,
+      "monotonic": true,
+      "state_measurement_max_abs_diff": 0.0,
+      "valid_frames": 475
+    },
+    {
+      "digest": "sha256:301598bd673012eb3a3c11053ab298647c542c31e347c91d1d1a09a6857339ee",
+      "duration_ns": 21833333333,
+      "episode_id": "ep_0036",
+      "frame_count": 656,
+      "monotonic": true,
+      "state_measurement_max_abs_diff": 0.0,
+      "valid_frames": 656
+    },
+    {
+      "digest": "sha256:eda72ce9609b27e6382369224aaaa0a76ddf8edca6f10c3200eb219cb4db2e97",
+      "duration_ns": 15233333333,
+      "episode_id": "ep_0037",
+      "frame_count": 458,
+      "monotonic": true,
+      "state_measurement_max_abs_diff": 0.0,
+      "valid_frames": 458
+    },
+    {
+      "digest": "sha256:a59eeff54cb64a35c8516422947ec37798614a94617f14d9723825cc77ab01fd",
+      "duration_ns": 18266666667,
+      "episode_id": "ep_0038",
+      "frame_count": 549,
+      "monotonic": true,
+      "state_measurement_max_abs_diff": 0.0,
+      "valid_frames": 549
+    },
+    {
+      "digest": "sha256:60e656330ddb3c8ac3afb1b1d3724bb79bccdea0c448ad533418cf7befc2dd9a",
+      "duration_ns": 24300000000,
+      "episode_id": "ep_0039",
+      "frame_count": 730,
+      "monotonic": true,
+      "state_measurement_max_abs_diff": 0.0,
+      "valid_frames": 730
+    },
+    {
+      "digest": "sha256:67bffa9cc15befa05edf2e7f1f7649b662ff2588b09c5c994b668574682a5748",
+      "duration_ns": 19666666667,
+      "episode_id": "ep_0040",
+      "frame_count": 591,
+      "monotonic": true,
+      "state_measurement_max_abs_diff": 0.0,
+      "valid_frames": 591
+    },
+    {
+      "digest": "sha256:98e199dd5f4d8257bae3b9850ed671dd64c2151f690c7f854b3227cc6baece99",
+      "duration_ns": 18800000000,
+      "episode_id": "ep_0041",
+      "frame_count": 565,
+      "monotonic": true,
+      "state_measurement_max_abs_diff": 0.0,
+      "valid_frames": 565
+    },
+    {
+      "digest": "sha256:0855912f541d62c150955674045a10ca68744bbcdebd803e35c57d5798648ce7",
+      "duration_ns": 14100000000,
+      "episode_id": "ep_0042",
+      "frame_count": 424,
+      "monotonic": true,
+      "state_measurement_max_abs_diff": 0.0,
+      "valid_frames": 424
+    },
+    {
+      "digest": "sha256:c5d81924dda45a47be8043e611a1af76e2f1ef9113d136693513d9e64f246b6e",
+      "duration_ns": 17333333333,
+      "episode_id": "ep_0043",
+      "frame_count": 521,
+      "monotonic": true,
+      "state_measurement_max_abs_diff": 0.0,
+      "valid_frames": 521
+    },
+    {
+      "digest": "sha256:4f4879127f52a4a2ba2b8b38ec724eb5db7ac51b616b17b4ed27e454e0d9874d",
+      "duration_ns": 15800000000,
+      "episode_id": "ep_0044",
+      "frame_count": 475,
+      "monotonic": true,
+      "state_measurement_max_abs_diff": 0.0,
+      "valid_frames": 475
+    },
+    {
+      "digest": "sha256:a44a80e99eaf1f2da051915c3489d66322daf75f271c11066abc6156e96c017e",
+      "duration_ns": 13900000000,
+      "episode_id": "ep_0045",
+      "frame_count": 418,
+      "monotonic": true,
+      "state_measurement_max_abs_diff": 0.0,
+      "valid_frames": 418
+    },
+    {
+      "digest": "sha256:b38d62ed6a5366f5131fc27dca7d24fb887704aaf4ce907b9494ae00752fc7cf",
+      "duration_ns": 14266666667,
+      "episode_id": "ep_0046",
+      "frame_count": 429,
+      "monotonic": true,
+      "state_measurement_max_abs_diff": 0.0,
+      "valid_frames": 429
+    },
+    {
+      "digest": "sha256:f6dbc027d8fe53339abff202895c2d09cad3f44d7566c23411d55123bf1a424c",
+      "duration_ns": 13333333333,
+      "episode_id": "ep_0047",
+      "frame_count": 401,
+      "monotonic": true,
+      "state_measurement_max_abs_diff": 0.0,
+      "valid_frames": 401
+    },
+    {
+      "digest": "sha256:90eae41ea1a455c1e147ce358a1ac7a6392e14f370849b934dd516e0f7d9d6e3",
+      "duration_ns": 15500000000,
+      "episode_id": "ep_0048",
+      "frame_count": 466,
+      "monotonic": true,
+      "state_measurement_max_abs_diff": 0.0,
+      "valid_frames": 466
+    },
+    {
+      "digest": "sha256:e20ba9ca7080f3f6e44e7d35f4d385560585f5fef99b93048f1e98c2b92adf70",
+      "duration_ns": 16600000000,
+      "episode_id": "ep_0049",
+      "frame_count": 499,
+      "monotonic": true,
+      "state_measurement_max_abs_diff": 0.0,
+      "valid_frames": 499
+    },
+    {
+      "digest": "sha256:cebbb30ed63d35d33d217ed7f1b33b01010f82d87cf46c87e2c6fa61164d7312",
+      "duration_ns": 12900000000,
+      "episode_id": "ep_0050",
+      "frame_count": 388,
+      "monotonic": true,
+      "state_measurement_max_abs_diff": 0.0,
+      "valid_frames": 388
+    }
+  ],
+  "episodes_failed": 0,
+  "episodes_replayed": 51,
+  "episodes_total": 51,
+  "failures": [],
+  "frames_total": 25541,
+  "hardware_access": false,
+  "max_state_reconstruction_error": 0.0,
+  "mode": "OBSERVATION",
+  "motion_authority": "none",
+  "offline_only": true,
+  "source_class": "own-real",
+  "task": "DTC-20261206-G1",
+  "unique_digests": 51,
+  "workstream": "E-batch-replay"
+}

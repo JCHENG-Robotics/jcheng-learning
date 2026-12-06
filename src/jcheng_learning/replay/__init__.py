@@ -5,6 +5,7 @@ from .offline_replay import (
     ReplayReport,
     ReplaySample,
     load_recorded_commands,
+    replay_all,
     replay_observation,
 )
 
@@ -13,5 +14,6 @@ __all__ = [
     "ReplayReport",
     "ReplaySample",
     "load_recorded_commands",
+    "replay_all",
     "replay_observation",
 ]
