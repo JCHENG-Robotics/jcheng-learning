@@ -2,7 +2,7 @@
 
 **简体中文** | [English](README.md)
 
-> 状态：**实验性**，2026-12-03。版本 0.3.0 release candidate，pin
+> 状态：**实验性**，2026-12-06。版本 0.3.0 release candidate，pin
 > `jcheng-interfaces` v0.5.0。已安装包版本有意落后于仓库 `VERSION`，并在
 > `release-policy.yaml` 中声明为包源、而非仓库版本源。
 > M1 离线数据基础设施已完成；正式 M2 训练产出了带哈希的 SmolVLA checkpoint、
@@ -18,8 +18,19 @@
 > 中继已分别在本仓库之外的 system（mock/本机）与 perception（中继）落地，但
 > 尚未在单元上部署，节点相机 key 仍是占位名。
 > 仍然没有策略文件、没有设备访问、没有运动权限。
-> 可选的 `annot` extra（2026-12-03）加入 K27 离线瓶子标注与数据集 QA 流水线；
-> 非默认、读取 LeRobot v3 根目录，权重与数据集均不入库。
+> 自 2026-12-05 起，K27 封存事件路径被吸收为纯模块：事件 → 16 维生态顺序
+> （`L7, LG, R7, RG`）、episode 投影、转换预检、带重试记录的原生写入器与可选
+> 媒体校验附加、持久事件日志（先 fsync 后 ACK、崩溃尾修复、COMPLETE/
+> INCOMPLETE 清单）、token 媒体网关抓取器、纯策略 I/O 适配器与只读
+> checkpoint 校验。Phase A 实时运行时骨架（`K27VlaController`）仅对**假**
+> bridge 验证；Phase B dry-run 使用真实 C++ bridge 的 fake backend，无硬件。
+> 录制会话门禁加入 `(episode_id, consumer_token)` 身份、未 ACK episode 阻塞与
+> 缓冲满 fail-closed。`lerobot` extra 固定上游 0.7.1（git `712d75a8`）。评估
+> 指标改为显式单位（关节 rad、夹爪 m）并带逐帧逐维证据。可选 `annot` extra
+> 加入 K27 离线瓶子标注与数据集 QA（QA v2：带时间窗的歧义判定与腕部中心裁剪
+> 兜底）；1015 全量运行记录在仓库外，HXE E02–E17 实验证据记录在
+> `runs/historical-experience-utilization/`。
+> 这些离线路径不构成策略质量、硬件或运动声明。
 > 本文为英文主文档的中文对照；如有歧义，以英文版为准。
 
 `jcheng-learning` 是 JCHENG 生态的 L3 学习能力。职责是把录制的机器人 episode
@@ -114,9 +125,11 @@ jcheng-learning/
 ├── capability.yaml                # 准入清单（offline，hardware_access: none）
 ├── src/jcheng_learning/
 │   ├── cli.py                     # jcheng-dataset
-│   ├── native/                    # 原生读写
-│   ├── lerobot/                   # v3 读取、导入、导出
+│   ├── native/                    # 原生读写、录制会话门禁
+│   ├── lerobot/                   # v3 读取/导入/导出、K27 转换/日志/媒体/策略 I/O/运行时
+│   ├── inference/                 # fail-closed 核心、K27 checkpoint/loader、metrics
 │   ├── validate/                  # DQ-* 引擎与报告
+│   ├── annot/                     # 可选 K27 离线标注 + QA（annot extra）
 │   ├── profiles/                  # robot-adapter.yaml + registry
 │   └── schemas/                   # JSON Schema
 ├── tests/                         # 单元、CLI、原生、LeRobot 读取/导入测试
@@ -204,7 +217,15 @@ uv run jcheng-train formal \
 
 | 声明 | 状态 | 证据 |
 |---|---|---|
-| 仓库门禁与单元测试通过 | Verified（L0/L1，2026-11-30） | [evidence/20261126_m1/](evidence/20261126_m1/README.md)；148 项测试 |
+| 仓库门禁与单元测试通过 | Verified（L0/L1，2026-12-06） | `bash scripts/check_repo_gate.sh`：376 passed / 11 skipped；门禁通过 |
+| K27 封存事件转换（16 维生态顺序、投影、预检、写入/重试、媒体校验） | Verified（L1，2026-12-05） | `lerobot/k27_{events,projection,conversion,writer,media}.py`；`docs/K27-EVENTS.md` |
+| K27 持久事件日志 | Verified（L1，2026-12-05） | `lerobot/k27_journal.py`；先 fsync 后 ACK、尾修复、清单；`docs/K27-EVENT-STREAM.md` |
+| token 媒体网关抓取器 | Verified（L1，2026-12-04） | `lerobot/k27_media_gateway.py`；未连接真实网关 |
+| 纯策略 I/O 适配器与 checkpoint 元数据校验 | Verified（L1，2026-12-05） | `lerobot/k27_policy.py`；`inference/k27_checkpoint.py` |
+| Phase A K27 实时运行时 | Verified（L1，仅假 bridge，2026-12-05） | `lerobot/k27_runtime.py`；`docs/K27-LIVE-RUNTIME.md`；无真实 bridge 或运动 |
+| 录制会话门禁 | Verified（L1，2026-12-04） | `native/session.py`；14 项测试；`docs/RECORDING-SEMANTICS.md` |
+| 单位一致的评估指标 | Verified（L1，2026-12-05） | `evaluate.py`；关节 rad、夹爪 m、逐帧逐维证据 |
+| LeRobot 0.7.1 固定 | Verified（L0，2026-12-04） | `pyproject.toml` git `712d75a8`；`uv.lock` |
 | 隔离环境回归基线 | Verified（L1，2026-11-27） | [docs/REGRESSION-20261127.md](docs/REGRESSION-20261127.md)；68 项测试，门禁通过 |
 | 契约 pin `jcheng-interfaces` `>=0.5,<0.6` | Verified（L0，2026-11-30） | `capability.yaml`；`tests/test_contract.py` |
 | M3 ROS-free 推理核心 | Verified（L1，2026-11-30） | 32 项测试；无话题、DDS、租约或模型加载；[docs/m3/00-PLAN.md](docs/m3/00-PLAN.md) |
@@ -213,7 +234,7 @@ uv run jcheng-train formal \
 | M3 运行时 adapter smoke（正式 checkpoint） | Verified（L1，2026-11-30） | frame 0：`(50, 7)`、MAE 0.0628 rad；单帧，不是评测；[evidence/20261130_m3-adapter-smoke/](evidence/20261130_m3-adapter-smoke/README.md) |
 | M3 mock 闭环（intent → system intake） | Verified（L2，2026-11-30） | sim plant + 正式 checkpoint + `ep_0050` 帧：16 个 intent → 85 个 `JOINT_STEP`，全部 `COMPLETED`，0 个 stale 拒绝，节点干净退出；仅 mock，不是策略质量或硬件声明；[evidence/20261130_m3-closed-loop/](evidence/20261130_m3-closed-loop/README.md) |
 | M0 scaffold 与准入清单 | Verified（L0/L1，2026-11-26） | `evidence/20261126_scaffold/`；CI run 45733617970 |
-| 原生数据集 schema、校验器与 CLI | Verified（L1，2026-11-26） | `evidence/20261126_m1/`；M1 验收时 65 个测试（当前 152 个） |
+| 原生数据集 schema、校验器与 CLI | Verified（L1，2026-11-26） | `evidence/20261126_m1/`；M1 验收时 65 个测试（当前 376 passed / 11 skipped） |
 | own-real LeRobot v3 导入（视频解码、去重、measurements） | Verified（L1，2026-11-29） | `tests/test_own_real_import.py`；[evidence/20261129_m2-formal-entry/](evidence/20261129_m2-formal-entry/README.md) |
 | 正式 M2 配置、冻结划分与 dry-run | Verified（L1，2026-11-29） | `tests/test_m2_formal.py`；`configs/m2/piper-x-own-real-v1.yaml`；[evidence/20261129_m2-formal-entry/](evidence/20261129_m2-formal-entry/README.md) |
 | 正式 M2 数据集准入（51 集 own-real） | Verified（L1，2026-11-30） | 质量 `pass`，0 errors / 0 warnings；`evidence/20261129_m2-formal-entry/own-real-piper_x-20261129-000004.quality.json` |
@@ -228,6 +249,8 @@ uv run jcheng-train formal \
 | shadow rollout 与训练/留出过拟合诊断 | Verified（L1，2026-11-30） | feedback MAE 0.462 rad；chunked 0.065→0.253 rad；train/holdout 0.76；仅诊断，不是验收；[evidence/20261130_m2-diagnostics/](evidence/20261130_m2-diagnostics/README.md) |
 | 策略推理意图（运行时） | Partially verified（L2，2026-11-30） | 节点、契约与 mock 闭环已验证；生产域 42 中继与部署 Unverified；[evidence/20261130_m3-closed-loop/](evidence/20261130_m3-closed-loop/README.md) |
 | 硬件行为 | Unverified | 无 L5 会话；M1/M2 不接触机器人 |
+| K27 离线标注与数据集 QA（`annot` extra） | Verified（L1，2026-12-05） | QA v2 时间窗歧义、腕部优先判定、中心裁剪兜底；1015 全量 41 OK / 0 flags（固定检测结果） |
+| HXE E02–E17 历史经验实验 | 已记录（2026-12-03/04）；仅研究 | `runs/historical-experience-utilization/`；无策略质量或硬件声明 |
 | M2.0 排练 harness（不是策略） | Verified（L1，2026-11-26） | `evidence/20261126_m2-rehearsal/`；`evidence/20261126_m2-mve0/` |
 | M2 多 seed 稳定性 + suite 提案 | Verified（L1，2026-11-26） | `evidence/20261126_m2-sweep/`；`docs/m2/BENCHMARK-PROPOSAL.md` |
 
