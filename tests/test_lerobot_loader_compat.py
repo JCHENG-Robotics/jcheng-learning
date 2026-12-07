@@ -2,7 +2,7 @@
 
 The base test environment does not install the optional `lerobot` extra, so this
 module skips there. In the extra it proves the inference/policy surface that B3
-`lerobot-k27` uses is importable from the pinned upstream commit.
+`lerobot-jcr-mmr-002` uses is importable from the pinned upstream commit.
 """
 
 import pytest

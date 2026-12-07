@@ -1,7 +1,7 @@
 # HXE-E03 — session-held-out identity and state-ambiguous action
 
 > Pre-registered protocol `HXE_E03_PROTOCOL.json`. Offline only; no real robot,
-> no DDS path, no external upload. K27 state is a command cache and the task
+> no DDS path, no external upload. JCR-MMR-002 state is a command cache and the task
 > labels are strings, not measured success.
 
 ## 1. Questions
@@ -77,18 +77,18 @@ Two audit findings matter:
 - Gripper-event F1 tells the same story: state 0.398, history 0.556, vision
   0.119-0.227.
 
-### 3.3 Is K27 state-ambiguous at all?
+### 3.3 Is JCR-MMR-002 state-ambiguous at all?
 
 The secondary definition found the nearest cross-class state neighbour in
 standardised 16-D state space. The 10th-percentile distance is **1.037**, not a
 near-duplicate; there are no pairs with near-identical state. The primary
 subset is therefore "high state-only error", not a designed counterfactual
-(state held fixed, object changed). K27 cannot answer the strong form of the
+(state held fixed, object changed). JCR-MMR-002 cannot answer the strong form of the
 action question.
 
 ### 3.4 Verdict
 
-**No vision action advantage on K27, even with the active wrist and the
+**No vision action advantage on JCR-MMR-002, even with the active wrist and the
 high-state-error subset.** The command cache plus action history dominates;
 visual features add noise. This is consistent with E01's action result and
 with the HXE recommendation: the next action test must be a closed-loop
@@ -181,13 +181,13 @@ outside the repository.
 
 ## 7. Limits
 
-- K27 labels are episode-level task strings; no per-frame instance annotation,
+- JCR-MMR-002 labels are episode-level task strings; no per-frame instance annotation,
   no measured success, no closed-loop signal.
 - The 50-90% identity window and the 10-90% action window are heuristics. The
   identity view is not target-safe in every session (0818 ep2 is the concrete
   counterexample).
 - The action subset is defined by high state-only error, not a designed
-  counterfactual; K27 has no near-identical state pairs (10th-percentile
+  counterfactual; JCR-MMR-002 has no near-identical state pairs (10th-percentile
   cross-class distance 1.037 standardised units).
 - The reverse identity failure may improve with more 0826 Sprite data, a
   target-aware crop, or a third independent session; none of those were

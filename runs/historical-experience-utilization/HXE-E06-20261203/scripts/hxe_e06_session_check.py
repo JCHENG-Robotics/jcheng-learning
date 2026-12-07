@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""HXE-E06: offline count/camera/class check for a captured K27-style session.
+"""HXE-E06: offline count/camera/class check for a captured JCR_MMR_002-style session.
 
 Does not touch the robot, DDS or any device. Reads a LeRobot v3 root and prints
 a JSON summary with errors and warnings.
@@ -56,9 +56,9 @@ def main() -> int:
     if fps is None or not (20 <= float(fps) <= 35):
         warnings.append(f"unexpected fps: {fps}")
     if state_dim not in (None, 16):
-        warnings.append(f"state dim {state_dim} != 16 (K27 profile)")
+        warnings.append(f"state dim {state_dim} != 16 (JCR_MMR_002 profile)")
     if action_dim not in (None, 16):
-        warnings.append(f"action dim {action_dim} != 16 (K27 profile)")
+        warnings.append(f"action dim {action_dim} != 16 (JCR_MMR_002 profile)")
 
     ep_files = glob.glob(str(root / "meta/episodes/*"))
     if not ep_files:

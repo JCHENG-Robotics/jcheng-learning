@@ -6,7 +6,7 @@
    action comparison used wrist_left and a command-cache state. Use wrist_right
    and a state-ambiguous subset (same state, different correct action by object
    position/identity) or a closed-loop task-success signal. Do not scale ACT on
-   the full-frame K27 protocol.
+   the full-frame JCR-MMR-002 protocol.
 2. **Keep the 5-shot calibration recipe as the deployment candidate.** Five
    episodes per class on a new session reached 0.965 macro-F1 with frozen
    features. No runtime integration until a perception/identity surface is

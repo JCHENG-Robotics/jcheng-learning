@@ -914,17 +914,17 @@
   ],
   "not_local": [
     {
-      "corpus": "K27 A17 legacy",
+      "corpus": "JCR-MMR-002 A17 legacy",
       "episodes": 978,
       "reason": "external operator path; only HXM/HXE derived artifacts are available"
     },
     {
-      "corpus": "K27 A18 Fubin",
+      "corpus": "JCR-MMR-002 A18 Owner-Teleop",
       "episodes": 468,
       "reason": "external operator path"
     },
     {
-      "corpus": "K27 sessions 0826/0902 images",
+      "corpus": "JCR-MMR-002 sessions 0826/0902 images",
       "reason": "HXE image caches live outside the repository and are not redistributed"
     }
   ],

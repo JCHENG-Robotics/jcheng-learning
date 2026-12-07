@@ -2,7 +2,7 @@
   "coverage_gaps": [
     "no quality report for the raw LeRobot root",
     "no quality report for the tray-pose roots",
-    "K27/Fubin corpora are not on this disk"
+    "JCR-MMR-002/Owner-Teleop corpora are not on this disk"
   ],
   "rejected_candidate": {
     "first_warning": null,

@@ -1,6 +1,6 @@
 {
   "schema": "jcheng.hxm.cross-embodiment-se3.v1",
-  "truth": "URDF model poses; K27 signs/zeros and AR5 identity unverified; no real robot",
+  "truth": "URDF model poses; JCR-MMR-002 signs/zeros and AR5 identity unverified; no real robot",
   "base_frame": {
     "hypothesis": "yaw 90 deg",
     "source": "fitted on one calibration episode",

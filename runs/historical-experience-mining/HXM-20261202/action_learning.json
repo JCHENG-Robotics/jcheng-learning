@@ -111,10 +111,10 @@
       "test_chunk_smoothness": 0.0063629150390625,
       "test_vel_p99_violation_frac": 0.0,
       "test_acc_p99_violation_frac": 0.0,
-      "extra_k27-20260827-0828-bewtr-200_mae": 0.020941605791449547,
-      "extra_k27-20260827-0828-bewtr-200_mae_h8": 0.03223000094294548,
-      "extra_k27-20260827-0831-cumulative-226_mae": 0.017367159947752953,
-      "extra_k27-20260827-0831-cumulative-226_mae_h8": 0.027629999443888664
+      "extra_jcr-mmr-002-20260827-0828-bewtr-200_mae": 0.020941605791449547,
+      "extra_jcr-mmr-002-20260827-0828-bewtr-200_mae_h8": 0.03223000094294548,
+      "extra_jcr-mmr-002-20260827-0831-cumulative-226_mae": 0.017367159947752953,
+      "extra_jcr-mmr-002-20260827-0831-cumulative-226_mae_h8": 0.027629999443888664
     },
     {
       "run_id": "mlp-c1-1796223796",
@@ -153,10 +153,10 @@
       "test_continuity_delta": 0.006249847821891308,
       "test_vel_p99_violation_frac": 0.0,
       "test_acc_p99_violation_frac": 0.0,
-      "extra_k27-20260827-0828-bewtr-200_mae": 0.009549031034111977,
-      "extra_k27-20260827-0828-bewtr-200_mae_h8": 0.009549999609589577,
-      "extra_k27-20260827-0831-cumulative-226_mae": 0.007752649486064911,
-      "extra_k27-20260827-0831-cumulative-226_mae_h8": 0.00774999987334013
+      "extra_jcr-mmr-002-20260827-0828-bewtr-200_mae": 0.009549031034111977,
+      "extra_jcr-mmr-002-20260827-0828-bewtr-200_mae_h8": 0.009549999609589577,
+      "extra_jcr-mmr-002-20260827-0831-cumulative-226_mae": 0.007752649486064911,
+      "extra_jcr-mmr-002-20260827-0831-cumulative-226_mae_h8": 0.00774999987334013
     },
     {
       "run_id": "mlp-c16-1796223812",
@@ -211,10 +211,10 @@
       "test_chunk_smoothness": 0.008065219037234783,
       "test_vel_p99_violation_frac": 0.0,
       "test_acc_p99_violation_frac": 0.0,
-      "extra_k27-20260827-0828-bewtr-200_mae": 0.04075850173830986,
-      "extra_k27-20260827-0828-bewtr-200_mae_h8": 0.06689000129699707,
-      "extra_k27-20260827-0831-cumulative-226_mae": 0.03541151061654091,
-      "extra_k27-20260827-0831-cumulative-226_mae_h8": 0.05844999849796295
+      "extra_jcr-mmr-002-20260827-0828-bewtr-200_mae": 0.04075850173830986,
+      "extra_jcr-mmr-002-20260827-0828-bewtr-200_mae_h8": 0.06689000129699707,
+      "extra_jcr-mmr-002-20260827-0831-cumulative-226_mae": 0.03541151061654091,
+      "extra_jcr-mmr-002-20260827-0831-cumulative-226_mae_h8": 0.05844999849796295
     },
     {
       "run_id": "gru-c8-1796223831",
@@ -261,10 +261,10 @@
       "test_chunk_smoothness": 0.005844020284712315,
       "test_vel_p99_violation_frac": 0.0,
       "test_acc_p99_violation_frac": 0.0,
-      "extra_k27-20260827-0828-bewtr-200_mae": 0.026119835674762726,
-      "extra_k27-20260827-0828-bewtr-200_mae_h8": 0.03488999977707863,
-      "extra_k27-20260827-0831-cumulative-226_mae": 0.02079463005065918,
-      "extra_k27-20260827-0831-cumulative-226_mae_h8": 0.028999999165534973
+      "extra_jcr-mmr-002-20260827-0828-bewtr-200_mae": 0.026119835674762726,
+      "extra_jcr-mmr-002-20260827-0828-bewtr-200_mae_h8": 0.03488999977707863,
+      "extra_jcr-mmr-002-20260827-0831-cumulative-226_mae": 0.02079463005065918,
+      "extra_jcr-mmr-002-20260827-0831-cumulative-226_mae_h8": 0.028999999165534973
     },
     {
       "run_id": "gru-c16-1796223855",
@@ -319,10 +319,10 @@
       "test_chunk_smoothness": 0.008003459312021732,
       "test_vel_p99_violation_frac": 0.0,
       "test_acc_p99_violation_frac": 0.0,
-      "extra_k27-20260827-0828-bewtr-200_mae": 0.044145744293928146,
-      "extra_k27-20260827-0828-bewtr-200_mae_h8": 0.06871999800205231,
-      "extra_k27-20260827-0831-cumulative-226_mae": 0.036778926849365234,
-      "extra_k27-20260827-0831-cumulative-226_mae_h8": 0.05866999924182892
+      "extra_jcr-mmr-002-20260827-0828-bewtr-200_mae": 0.044145744293928146,
+      "extra_jcr-mmr-002-20260827-0828-bewtr-200_mae_h8": 0.06871999800205231,
+      "extra_jcr-mmr-002-20260827-0831-cumulative-226_mae": 0.036778926849365234,
+      "extra_jcr-mmr-002-20260827-0831-cumulative-226_mae_h8": 0.05866999924182892
     },
     {
       "run_id": "tcn-c8-1796223914",
@@ -369,10 +369,10 @@
       "test_chunk_smoothness": 0.006178343202918768,
       "test_vel_p99_violation_frac": 0.0,
       "test_acc_p99_violation_frac": 0.0,
-      "extra_k27-20260827-0828-bewtr-200_mae": 0.01841648295521736,
-      "extra_k27-20260827-0828-bewtr-200_mae_h8": 0.02735999971628189,
-      "extra_k27-20260827-0831-cumulative-226_mae": 0.014207392930984497,
-      "extra_k27-20260827-0831-cumulative-226_mae_h8": 0.02266000024974346
+      "extra_jcr-mmr-002-20260827-0828-bewtr-200_mae": 0.01841648295521736,
+      "extra_jcr-mmr-002-20260827-0828-bewtr-200_mae_h8": 0.02735999971628189,
+      "extra_jcr-mmr-002-20260827-0831-cumulative-226_mae": 0.014207392930984497,
+      "extra_jcr-mmr-002-20260827-0831-cumulative-226_mae_h8": 0.02266000024974346
     },
     {
       "run_id": "tcn-c16-1796223943",
@@ -427,10 +427,10 @@
       "test_chunk_smoothness": 0.00896390713751316,
       "test_vel_p99_violation_frac": 0.0,
       "test_acc_p99_violation_frac": 0.0,
-      "extra_k27-20260827-0828-bewtr-200_mae": 0.03503452613949776,
-      "extra_k27-20260827-0828-bewtr-200_mae_h8": 0.059130001813173294,
-      "extra_k27-20260827-0831-cumulative-226_mae": 0.028909320011734962,
-      "extra_k27-20260827-0831-cumulative-226_mae_h8": 0.051089998334646225
+      "extra_jcr-mmr-002-20260827-0828-bewtr-200_mae": 0.03503452613949776,
+      "extra_jcr-mmr-002-20260827-0828-bewtr-200_mae_h8": 0.059130001813173294,
+      "extra_jcr-mmr-002-20260827-0831-cumulative-226_mae": 0.028909320011734962,
+      "extra_jcr-mmr-002-20260827-0831-cumulative-226_mae_h8": 0.051089998334646225
     },
     {
       "run_id": "transformer-c8-1796224027",
@@ -477,10 +477,10 @@
       "test_chunk_smoothness": 0.004181974101811647,
       "test_vel_p99_violation_frac": 0.0,
       "test_acc_p99_violation_frac": 0.0,
-      "extra_k27-20260827-0828-bewtr-200_mae": 0.01760290563106537,
-      "extra_k27-20260827-0828-bewtr-200_mae_h8": 0.028349999338388443,
-      "extra_k27-20260827-0831-cumulative-226_mae": 0.015211276710033417,
-      "extra_k27-20260827-0831-cumulative-226_mae_h8": 0.02476000040769577
+      "extra_jcr-mmr-002-20260827-0828-bewtr-200_mae": 0.01760290563106537,
+      "extra_jcr-mmr-002-20260827-0828-bewtr-200_mae_h8": 0.028349999338388443,
+      "extra_jcr-mmr-002-20260827-0831-cumulative-226_mae": 0.015211276710033417,
+      "extra_jcr-mmr-002-20260827-0831-cumulative-226_mae_h8": 0.02476000040769577
     },
     {
       "run_id": "transformer-c16-1796224095",
@@ -535,10 +535,10 @@
       "test_chunk_smoothness": 0.0053962585516273975,
       "test_vel_p99_violation_frac": 0.0,
       "test_acc_p99_violation_frac": 0.0,
-      "extra_k27-20260827-0828-bewtr-200_mae": 0.034492239356040955,
-      "extra_k27-20260827-0828-bewtr-200_mae_h8": 0.06139000132679939,
-      "extra_k27-20260827-0831-cumulative-226_mae": 0.0301591195166111,
-      "extra_k27-20260827-0831-cumulative-226_mae_h8": 0.05457000061869621
+      "extra_jcr-mmr-002-20260827-0828-bewtr-200_mae": 0.034492239356040955,
+      "extra_jcr-mmr-002-20260827-0828-bewtr-200_mae_h8": 0.06139000132679939,
+      "extra_jcr-mmr-002-20260827-0831-cumulative-226_mae": 0.0301591195166111,
+      "extra_jcr-mmr-002-20260827-0831-cumulative-226_mae_h8": 0.05457000061869621
     },
     {
       "run_id": "diffusion-c8-1796224224",
@@ -585,10 +585,10 @@
       "test_chunk_smoothness": 0.03753054887056351,
       "test_vel_p99_violation_frac": 0.0,
       "test_acc_p99_violation_frac": 0.0,
-      "extra_k27-20260827-0828-bewtr-200_mae": 0.0825672447681427,
-      "extra_k27-20260827-0828-bewtr-200_mae_h8": 0.1148499995470047,
-      "extra_k27-20260827-0831-cumulative-226_mae": 0.07650202512741089,
-      "extra_k27-20260827-0831-cumulative-226_mae_h8": 0.10617999732494354
+      "extra_jcr-mmr-002-20260827-0828-bewtr-200_mae": 0.0825672447681427,
+      "extra_jcr-mmr-002-20260827-0828-bewtr-200_mae_h8": 0.1148499995470047,
+      "extra_jcr-mmr-002-20260827-0831-cumulative-226_mae": 0.07650202512741089,
+      "extra_jcr-mmr-002-20260827-0831-cumulative-226_mae_h8": 0.10617999732494354
     }
   ],
   "rollout": {

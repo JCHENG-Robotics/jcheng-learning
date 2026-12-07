@@ -2885,7 +2885,7 @@
           "max_step": 0.03724327455481247,
           "frames": 2864,
           "terminal": "COMPLETED",
-          "dataset": "k27-20260812-dualarm-123",
+          "dataset": "jcr-mmr-002-20260812-dualarm-123",
           "episode": "ep_0000",
           "source_frames": 942
         },
@@ -5408,7 +5408,7 @@
           "max_step": 0.027351876297793787,
           "frames": 2511,
           "terminal": "COMPLETED",
-          "dataset": "k27-20260814-coke-17",
+          "dataset": "jcr-mmr-002-20260814-coke-17",
           "episode": "ep_0000",
           "source_frames": 826
         },
@@ -7694,7 +7694,7 @@
           "max_step": 0.03474971231153301,
           "frames": 2274,
           "terminal": "COMPLETED",
-          "dataset": "k27-20260815-dualarm-117",
+          "dataset": "jcr-mmr-002-20260815-dualarm-117",
           "episode": "ep_0017",
           "source_frames": 748
         },
@@ -9202,7 +9202,7 @@
           "max_step": 0.02962956053756155,
           "frames": 1496,
           "terminal": "COMPLETED",
-          "dataset": "k27-20260817-coke-29",
+          "dataset": "jcr-mmr-002-20260817-coke-29",
           "episode": "ep_0000",
           "source_frames": 492
         },
@@ -10381,7 +10381,7 @@
           "max_step": 0.0349637503075968,
           "frames": 1167,
           "terminal": "COMPLETED",
-          "dataset": "k27-20260818-coke-sprite-102",
+          "dataset": "jcr-mmr-002-20260818-coke-sprite-102",
           "episode": "ep_0000",
           "source_frames": 384
         },
@@ -11797,7 +11797,7 @@
           "max_step": 0.038656639433064494,
           "frames": 1404,
           "terminal": "COMPLETED",
-          "dataset": "k27-20260819-0826-cumulative-181",
+          "dataset": "jcr-mmr-002-20260819-0826-cumulative-181",
           "episode": "ep_0000",
           "source_frames": 462
         },
@@ -13812,7 +13812,7 @@
           "max_step": 0.02420598422209945,
           "frames": 2003,
           "terminal": "COMPLETED",
-          "dataset": "k27-20260827-0828-bewtr-200",
+          "dataset": "jcr-mmr-002-20260827-0828-bewtr-200",
           "episode": "ep_0000",
           "source_frames": 659
         },
@@ -15493,7 +15493,7 @@
           "max_step": 0.03353543022125147,
           "frames": 1669,
           "terminal": "COMPLETED",
-          "dataset": "k27-20260827-0831-cumulative-226",
+          "dataset": "jcr-mmr-002-20260827-0831-cumulative-226",
           "episode": "ep_0000",
           "source_frames": 549
         }
@@ -15506,7 +15506,7 @@
       "median_fraction_frames_above_0.08": 0.0030369387303693872,
       "details": [
         {
-          "dataset": "k27-20260812-dualarm-123",
+          "dataset": "jcr-mmr-002-20260812-dualarm-123",
           "episode": "ep_0000",
           "probe_frame": 250,
           "step_rad": 0.11331295967102051,
@@ -15514,7 +15514,7 @@
           "message": "start distance 0.113 rad"
         },
         {
-          "dataset": "k27-20260814-coke-17",
+          "dataset": "jcr-mmr-002-20260814-coke-17",
           "episode": "ep_0000",
           "probe_frame": 629,
           "step_rad": 0.08321601152420044,
@@ -15522,7 +15522,7 @@
           "message": "start distance 0.083 rad"
         },
         {
-          "dataset": "k27-20260815-dualarm-117",
+          "dataset": "jcr-mmr-002-20260815-dualarm-117",
           "episode": "ep_0017",
           "probe_frame": 450,
           "step_rad": 0.10573774576187134,
@@ -15530,7 +15530,7 @@
           "message": "start distance 0.106 rad"
         },
         {
-          "dataset": "k27-20260817-coke-29",
+          "dataset": "jcr-mmr-002-20260817-coke-29",
           "episode": "ep_0000",
           "probe_frame": 62,
           "step_rad": 0.09021627902984619,
@@ -15538,7 +15538,7 @@
           "message": "start distance 0.090 rad"
         },
         {
-          "dataset": "k27-20260818-coke-sprite-102",
+          "dataset": "jcr-mmr-002-20260818-coke-sprite-102",
           "episode": "ep_0000",
           "probe_frame": 12,
           "step_rad": 0.10644316673278809,
@@ -15546,7 +15546,7 @@
           "message": "start distance 0.106 rad"
         },
         {
-          "dataset": "k27-20260819-0826-cumulative-181",
+          "dataset": "jcr-mmr-002-20260819-0826-cumulative-181",
           "episode": "ep_0000",
           "probe_frame": 58,
           "step_rad": 0.11764699593186378,
@@ -15554,7 +15554,7 @@
           "message": "start distance 0.118 rad"
         },
         {
-          "dataset": "k27-20260827-0828-bewtr-200",
+          "dataset": "jcr-mmr-002-20260827-0828-bewtr-200",
           "episode": "ep_0000",
           "probe_frame": 332,
           "step_rad": 0.07364799454808235,
@@ -15562,7 +15562,7 @@
           "message": null
         },
         {
-          "dataset": "k27-20260827-0831-cumulative-226",
+          "dataset": "jcr-mmr-002-20260827-0831-cumulative-226",
           "episode": "ep_0000",
           "probe_frame": 389,
           "step_rad": 0.10207499563694,
@@ -15728,7 +15728,7 @@
       "max_right_step_rad": 0.08847761154174805,
       "details": [
         {
-          "dataset": "k27-20260812-dualarm-123",
+          "dataset": "jcr-mmr-002-20260812-dualarm-123",
           "episode": "ep_0000",
           "left_max_step": 0.03571845591068268,
           "right_max_step": 0.029617629945278168,
@@ -15736,7 +15736,7 @@
           "note": "both arms ride one atomic multi-joint frame; source timestamps are shared"
         },
         {
-          "dataset": "k27-20260814-coke-17",
+          "dataset": "jcr-mmr-002-20260814-coke-17",
           "episode": "ep_0000",
           "left_max_step": 0.07352989912033081,
           "right_max_step": 0.08321601152420044,
@@ -15744,7 +15744,7 @@
           "note": "both arms ride one atomic multi-joint frame; source timestamps are shared"
         },
         {
-          "dataset": "k27-20260815-dualarm-117",
+          "dataset": "jcr-mmr-002-20260815-dualarm-117",
           "episode": "ep_0017",
           "left_max_step": 0.10573774576187134,
           "right_max_step": 0.08847761154174805,
@@ -15752,7 +15752,7 @@
           "note": "both arms ride one atomic multi-joint frame; source timestamps are shared"
         },
         {
-          "dataset": "k27-20260817-coke-29",
+          "dataset": "jcr-mmr-002-20260817-coke-29",
           "episode": "ep_0000",
           "left_max_step": 0.09021627902984619,
           "right_max_step": 0.07094466686248779,
@@ -15760,7 +15760,7 @@
           "note": "both arms ride one atomic multi-joint frame; source timestamps are shared"
         },
         {
-          "dataset": "k27-20260818-coke-sprite-102",
+          "dataset": "jcr-mmr-002-20260818-coke-sprite-102",
           "episode": "ep_0000",
           "left_max_step": 0.10644316673278809,
           "right_max_step": 0.07321569323539734,
@@ -15768,7 +15768,7 @@
           "note": "both arms ride one atomic multi-joint frame; source timestamps are shared"
         },
         {
-          "dataset": "k27-20260819-0826-cumulative-181",
+          "dataset": "jcr-mmr-002-20260819-0826-cumulative-181",
           "episode": "ep_0000",
           "left_max_step": 0.07661992311477661,
           "right_max_step": 0.07302457094192505,
@@ -15776,7 +15776,7 @@
           "note": "both arms ride one atomic multi-joint frame; source timestamps are shared"
         },
         {
-          "dataset": "k27-20260827-0828-bewtr-200",
+          "dataset": "jcr-mmr-002-20260827-0828-bewtr-200",
           "episode": "ep_0000",
           "left_max_step": 0.0667039006948471,
           "right_max_step": 0.06546735763549805,
@@ -15784,7 +15784,7 @@
           "note": "both arms ride one atomic multi-joint frame; source timestamps are shared"
         },
         {
-          "dataset": "k27-20260827-0831-cumulative-226",
+          "dataset": "jcr-mmr-002-20260827-0831-cumulative-226",
           "episode": "ep_0000",
           "left_max_step": 0.08371689915657043,
           "right_max_step": 0.07446783781051636,
@@ -15806,7 +15806,7 @@
         "median_fraction_frames_above_0.08": 0.0030369387303693872,
         "details": [
           {
-            "dataset": "k27-20260812-dualarm-123",
+            "dataset": "jcr-mmr-002-20260812-dualarm-123",
             "episode": "ep_0000",
             "probe_frame": 250,
             "step_rad": 0.11331295967102051,
@@ -15814,7 +15814,7 @@
             "message": "start distance 0.113 rad"
           },
           {
-            "dataset": "k27-20260814-coke-17",
+            "dataset": "jcr-mmr-002-20260814-coke-17",
             "episode": "ep_0000",
             "probe_frame": 629,
             "step_rad": 0.08321601152420044,
@@ -15822,7 +15822,7 @@
             "message": "start distance 0.083 rad"
           },
           {
-            "dataset": "k27-20260815-dualarm-117",
+            "dataset": "jcr-mmr-002-20260815-dualarm-117",
             "episode": "ep_0017",
             "probe_frame": 450,
             "step_rad": 0.10573774576187134,
@@ -15830,7 +15830,7 @@
             "message": "start distance 0.106 rad"
           },
           {
-            "dataset": "k27-20260817-coke-29",
+            "dataset": "jcr-mmr-002-20260817-coke-29",
             "episode": "ep_0000",
             "probe_frame": 62,
             "step_rad": 0.09021627902984619,
@@ -15838,7 +15838,7 @@
             "message": "start distance 0.090 rad"
           },
           {
-            "dataset": "k27-20260818-coke-sprite-102",
+            "dataset": "jcr-mmr-002-20260818-coke-sprite-102",
             "episode": "ep_0000",
             "probe_frame": 12,
             "step_rad": 0.10644316673278809,
@@ -15846,7 +15846,7 @@
             "message": "start distance 0.106 rad"
           },
           {
-            "dataset": "k27-20260819-0826-cumulative-181",
+            "dataset": "jcr-mmr-002-20260819-0826-cumulative-181",
             "episode": "ep_0000",
             "probe_frame": 58,
             "step_rad": 0.11764699593186378,
@@ -15854,7 +15854,7 @@
             "message": "start distance 0.118 rad"
           },
           {
-            "dataset": "k27-20260827-0828-bewtr-200",
+            "dataset": "jcr-mmr-002-20260827-0828-bewtr-200",
             "episode": "ep_0000",
             "probe_frame": 332,
             "step_rad": 0.07364799454808235,
@@ -15862,7 +15862,7 @@
             "message": null
           },
           {
-            "dataset": "k27-20260827-0831-cumulative-226",
+            "dataset": "jcr-mmr-002-20260827-0831-cumulative-226",
             "episode": "ep_0000",
             "probe_frame": 389,
             "step_rad": 0.10207499563694,

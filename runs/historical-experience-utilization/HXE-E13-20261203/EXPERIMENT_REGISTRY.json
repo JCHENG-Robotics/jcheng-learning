@@ -7,7 +7,7 @@
       "id": "E13-A",
       "question": "Does DINOv2 reference matching identify products across sessions with a few reference images?",
       "status": "done (mock gallery)",
-      "data": "K27 0826 <-> 0902, 5 centre50 reference crops per class",
+      "data": "JCR-MMR-002 0826 <-> 0902, 5 centre50 reference crops per class",
       "result": {
         "0826_to_0902_max": 0.8338,
         "0826_to_0902_prototype": 0.8492,
@@ -25,7 +25,7 @@
       "id": "E13-B",
       "question": "Does the operator product gallery improve the DINOv2 match?",
       "status": "done for DINOv2 ViT-S; SigLIP 2 tested in E13-D",
-      "data": "6 operator images (2/class), centre-80% crop; K27 0826/0902 test",
+      "data": "6 operator images (2/class), centre-80% crop; JCR-MMR-002 0826/0902 test",
       "result": {
         "operator_to_0902_max": 0.8469,
         "operator_to_0902_prototype": 0.8746,
@@ -50,7 +50,7 @@
       "id": "E13-D",
       "question": "Does SigLIP 2 base beat DINOv2 for the operator reference gallery?",
       "status": "done (negative)",
-      "data": "operator gallery 2 images/class, centre-80% crop; K27 0826/0902",
+      "data": "operator gallery 2 images/class, centre-80% crop; JCR-MMR-002 0826/0902",
       "result": {
         "operator_to_0902_max": 0.7786,
         "operator_to_0902_prototype": 0.7779,
@@ -68,7 +68,7 @@
       "id": "E13-E",
       "question": "Does DINOv2 ViT-B/14 beat ViT-S on the operator gallery?",
       "status": "done (negative)",
-      "data": "operator gallery 2 images/class, centre-80% crop; K27 0826/0902",
+      "data": "operator gallery 2 images/class, centre-80% crop; JCR-MMR-002 0826/0902",
       "result": {
         "operator_to_0902_max": 0.834,
         "operator_to_0902_prototype": 0.83,

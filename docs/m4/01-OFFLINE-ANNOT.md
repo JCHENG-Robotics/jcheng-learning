@@ -1,17 +1,17 @@
-# K27 offline bottle annotation and QA
+# JCR-MMR-002 offline bottle annotation and QA
 
 - **Type**: optional code/config landing (`annot` extra); **not** a runtime default
 - **Date**: 2026-12-03
-- **Source**: 5090 `~/PycharmProjects/K27-Agent/k27_agent/offline_annot/`
+- **Source**: 5090 `~/PycharmProjects/JCR-MMR-002-Agent/jcr_mmr_002_agent/offline_annot/`
   (`common.py`, `detector.py`, `annotate.py`, `assemble.py`, `qa.py`,
-  `config.yaml`) plus `k27_agent/tools/audit_annotations.py` (read-only audit,
+  `config.yaml`) plus `jcr_mmr_002_agent/tools/audit_annotations.py` (read-only audit,
   not landed here)
-- **Related**: [`docs/FUBIN-K27.md`](../FUBIN-K27.md) (the imported corpus),
+- **Related**: [`docs/OWNER-TELEOP-JCR-MMR-002.md`](../OWNER-TELEOP-JCR-MMR-002.md) (the imported corpus),
   [`LICENSE-REVIEW.md`](../../LICENSE-REVIEW.md), the 5090 `HANDOFF_5090.md`
 
 ## 1. What it does
 
-The pipeline labels the K27 shelf-bottle datasets and QAs each demonstration:
+The pipeline labels the JCR-MMR-002 shelf-bottle datasets and QAs each demonstration:
 
 | Module | Role |
 |---|---|
@@ -30,9 +30,9 @@ root, and the landed profile targets the 1015 corpus.
 
 ```bash
 pip install -e '.[annot]'          # optional; pulls torch/timm/ultralytics/opencv/av
-export K27_DATASET_ROOT=/path/to/1015
-export K27_AGENT_ROOT=/path/to/K27-Agent
-export K27_ANNOT_OUT=/path/to/out
+export JCR_MMR_002_DATASET_ROOT=/path/to/1015
+export JCR_MMR_002_AGENT_ROOT=/path/to/JCR-MMR-002-Agent
+export JCR_MMR_002_ANNOT_OUT=/path/to/out
 
 python -m jcheng_learning.annot.annotate --camera front
 python -m jcheng_learning.annot.annotate --camera wrist_left --only-episodes 0,3
@@ -59,10 +59,10 @@ image/shelf constants can be overridden with `--image-size`, `--top-strip-y1`
 and `--shelf-band`.
 
 `load_config` expands the three environment variables and requires
-`K27_DATASET_ROOT`; `K27_ANNOT_OUT` defaults to `annot_out`. The 1015 profile is
-`src/jcheng_learning/annot/config/k27_bottle_fubin.yaml`.
+`JCR_MMR_002_DATASET_ROOT`; `JCR_MMR_002_ANNOT_OUT` defaults to `annot_out`. The 1015 profile is
+`src/jcheng_learning/annot/config/jcr_mmr_002_bottle_owner-teleop.yaml`.
 
-The 1015 corpus is already imported as `k27-20261015-dualarm-41` (41 eps /
+The 1015 corpus is already imported as `jcr-mmr-002-20261015-dualarm-41` (41 eps /
 20,652 frames); do not copy the dataset again. The older 1012-color corpus
 (63 eps / 38,067 frames) is the source of the original config; its partial
 `offline_annot/out/` run is stale and must not be resumed.
@@ -76,7 +76,7 @@ The 1015 corpus is already imported as `k27-20261015-dualarm-41` (41 eps /
   runtime default or image that contains Ultralytics.
 - **DINOv2** is Apache-2.0 code (timm); its weight card terms should be recorded
   before redistribution.
-- **1015** is Fubin-collected: `owner-authorized`, `consent: not-recorded`,
+- **1015** is OwnerTeleop-collected: `owner-authorized`, `consent: not-recorded`,
   `redistribution: none`; internal-only. Annotation outputs inherit this.
 - The brand reference images have no recorded provenance; do not redistribute
   them.
@@ -94,7 +94,7 @@ The 1015 corpus is already imported as `k27-20261015-dualarm-41` (41 eps /
   Neither imports ultralytics.
 - The detector/QA modules require the `annot` extra; they are not imported by
   the base package or the base test suite.
-- 2026-12-04 full 1015 run (41 episodes × 3 cameras, 5090 `k27act312`:
+- 2026-12-04 full 1015 run (41 episodes × 3 cameras, 5090 `jcr-mmr-002act312`:
   torch 2.11 / ultralytics 8.4.193). `front` 20,652 frames / 162,896 boxes
   (91,536 kept); each wrist 2,583 frames (63-frame close-event window, all 41
   episodes match the expected window). `annot assemble` writes 184,281 boxes
@@ -103,21 +103,21 @@ The 1015 corpus is already imported as `k27-20261015-dualarm-41` (41 eps /
   "freeze the detector fingerprint" reminder, not an actual check). The
   evidence (3 JSONLs, parquet, QA report, 383 KB audit JSON) is
   project-workspace only
-  (`phase1-piperx-absorb/verify-a1/k27_annot_full/`), not distributed.
+  (`phase1-piperx-absorb/verify-a1/jcr_mmr_002_annot_full/`), not distributed.
 - The 25 QA flags are quality flags: 21 brand-ambiguity, 4 wrist-unverified.
   The 1012 delivery's 93.7% wrist verification is not an AGX re-run; the 1015
   camera/reference images differ.
 - The full annotation/QA run is external evidence, not part of this
   repository's tests; the 1015 corpus is not copied into git.
 - 2026-12-04 real-data smoke: 1015 ep0 annotated on all three cameras with the
-  5090 `k27act312` env (torch 2.11 / ultralytics 8.4.193). `front` 586 frames /
+  5090 `jcr-mmr-002act312` env (torch 2.11 / ultralytics 8.4.193). `front` 586 frames /
   4,593 boxes (2,676 kept, 0 duplicate kept); each wrist 63 frames (close-event
   window). `annot assemble` writes 5,150 boxes to `detections.parquet`;
   `annot qa` flags ep0 `WRIST_UNVERIFIED`; the audit exits 0 and reports B1
   `1/41 ep`, B2 `1/20` left-arm eps, B4 fail (wrist covers only ep0), B5 pass
   (586 jsonl = 586 parquet front frames), B6 pass (`qa_report.json` exists),
   B7/B8 pass. The evidence (3 JSONLs, parquet, QA report, 34 KB audit JSON) is
-  project-workspace only (`phase1-piperx-absorb/verify-a1/k27_annot_smoke/`),
+  project-workspace only (`phase1-piperx-absorb/verify-a1/jcr_mmr_002_annot_smoke/`),
   not distributed.
 - The audit skips the start/temporal sections when a partial run has no complete
   window, and the readiness labels use the dataset's episode/arm counts (the

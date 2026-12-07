@@ -168,7 +168,7 @@
     }
   ],
   "raw_data": {
-    "path": "$HXE_PIPER_ROOT / $HXE_K27_ROOT",
+    "path": "$HXE_PIPER_ROOT / $HXE_JCR-MMR-002_ROOT",
     "read_only": true,
     "redistribution": "none"
   }

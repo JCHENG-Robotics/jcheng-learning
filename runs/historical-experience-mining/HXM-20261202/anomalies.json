@@ -3,7 +3,7 @@
   "flagged": 20,
   "top": [
     {
-      "episode": "k27-20260812-dualarm-123/ep_0051",
+      "episode": "jcr-mmr-002-20260812-dualarm-123/ep_0051",
       "task": "dual arm manipulation",
       "score": 0.5981,
       "reasons": [
@@ -17,7 +17,7 @@
       "gaps_gt_100ms": 48
     },
     {
-      "episode": "k27-20260817-coke-29/ep_0026",
+      "episode": "jcr-mmr-002-20260817-coke-29/ep_0026",
       "task": "Take a 500ml bottle of Coca-Cola from the shelf",
       "score": 0.5964,
       "reasons": [],
@@ -27,7 +27,7 @@
       "gaps_gt_100ms": 0
     },
     {
-      "episode": "k27-20260812-dualarm-123/ep_0034",
+      "episode": "jcr-mmr-002-20260812-dualarm-123/ep_0034",
       "task": "dual arm manipulation",
       "score": 0.5953,
       "reasons": [
@@ -41,7 +41,7 @@
       "gaps_gt_100ms": 44
     },
     {
-      "episode": "k27-20260817-coke-29/ep_0016",
+      "episode": "jcr-mmr-002-20260817-coke-29/ep_0016",
       "task": "Take a 500ml bottle of Coca-Cola from the shelf",
       "score": 0.5931,
       "reasons": [],
@@ -51,7 +51,7 @@
       "gaps_gt_100ms": 0
     },
     {
-      "episode": "k27-20260812-dualarm-123/ep_0039",
+      "episode": "jcr-mmr-002-20260812-dualarm-123/ep_0039",
       "task": "dual arm manipulation",
       "score": 0.5926,
       "reasons": [
@@ -65,7 +65,7 @@
       "gaps_gt_100ms": 35
     },
     {
-      "episode": "k27-20260817-coke-29/ep_0023",
+      "episode": "jcr-mmr-002-20260817-coke-29/ep_0023",
       "task": "Take a 500ml bottle of Coca-Cola from the shelf",
       "score": 0.5918,
       "reasons": [],
@@ -75,7 +75,7 @@
       "gaps_gt_100ms": 0
     },
     {
-      "episode": "k27-20260812-dualarm-123/ep_0026",
+      "episode": "jcr-mmr-002-20260812-dualarm-123/ep_0026",
       "task": "dual arm manipulation",
       "score": 0.5863,
       "reasons": [
@@ -88,7 +88,7 @@
       "gaps_gt_100ms": 47
     },
     {
-      "episode": "k27-20260812-dualarm-123/ep_0121",
+      "episode": "jcr-mmr-002-20260812-dualarm-123/ep_0121",
       "task": "dual arm manipulation",
       "score": 0.5837,
       "reasons": [
@@ -102,7 +102,7 @@
       "gaps_gt_100ms": 59
     },
     {
-      "episode": "k27-20260814-coke-17/ep_0004",
+      "episode": "jcr-mmr-002-20260814-coke-17/ep_0004",
       "task": "Take a 500ml bottle of Coca-Cola from the shelf",
       "score": 0.5805,
       "reasons": [],
@@ -112,7 +112,7 @@
       "gaps_gt_100ms": 0
     },
     {
-      "episode": "k27-20260817-coke-29/ep_0027",
+      "episode": "jcr-mmr-002-20260817-coke-29/ep_0027",
       "task": "Take a 500ml bottle of Coca-Cola from the shelf",
       "score": 0.5786,
       "reasons": [],
@@ -122,7 +122,7 @@
       "gaps_gt_100ms": 0
     },
     {
-      "episode": "k27-20260812-dualarm-123/ep_0050",
+      "episode": "jcr-mmr-002-20260812-dualarm-123/ep_0050",
       "task": "dual arm manipulation",
       "score": 0.5783,
       "reasons": [
@@ -136,7 +136,7 @@
       "gaps_gt_100ms": 59
     },
     {
-      "episode": "k27-20260812-dualarm-123/ep_0111",
+      "episode": "jcr-mmr-002-20260812-dualarm-123/ep_0111",
       "task": "dual arm manipulation",
       "score": 0.5771,
       "reasons": [
@@ -150,7 +150,7 @@
       "gaps_gt_100ms": 48
     },
     {
-      "episode": "k27-20260817-coke-29/ep_0018",
+      "episode": "jcr-mmr-002-20260817-coke-29/ep_0018",
       "task": "Take a 500ml bottle of Coca-Cola from the shelf",
       "score": 0.5765,
       "reasons": [],
@@ -160,7 +160,7 @@
       "gaps_gt_100ms": 0
     },
     {
-      "episode": "k27-20260812-dualarm-123/ep_0031",
+      "episode": "jcr-mmr-002-20260812-dualarm-123/ep_0031",
       "task": "dual arm manipulation",
       "score": 0.5757,
       "reasons": [
@@ -173,7 +173,7 @@
       "gaps_gt_100ms": 39
     },
     {
-      "episode": "k27-20260812-dualarm-123/ep_0104",
+      "episode": "jcr-mmr-002-20260812-dualarm-123/ep_0104",
       "task": "dual arm manipulation",
       "score": 0.5757,
       "reasons": [
@@ -185,7 +185,7 @@
       "gaps_gt_100ms": 0
     },
     {
-      "episode": "k27-20260812-dualarm-123/ep_0060",
+      "episode": "jcr-mmr-002-20260812-dualarm-123/ep_0060",
       "task": "dual arm manipulation",
       "score": 0.5748,
       "reasons": [
@@ -199,7 +199,7 @@
       "gaps_gt_100ms": 51
     },
     {
-      "episode": "k27-20260817-coke-29/ep_0024",
+      "episode": "jcr-mmr-002-20260817-coke-29/ep_0024",
       "task": "Take a 500ml bottle of Coca-Cola from the shelf",
       "score": 0.5733,
       "reasons": [],
@@ -209,7 +209,7 @@
       "gaps_gt_100ms": 0
     },
     {
-      "episode": "k27-20260812-dualarm-123/ep_0061",
+      "episode": "jcr-mmr-002-20260812-dualarm-123/ep_0061",
       "task": "dual arm manipulation",
       "score": 0.5723,
       "reasons": [
@@ -222,7 +222,7 @@
       "gaps_gt_100ms": 53
     },
     {
-      "episode": "k27-20260812-dualarm-123/ep_0043",
+      "episode": "jcr-mmr-002-20260812-dualarm-123/ep_0043",
       "task": "dual arm manipulation",
       "score": 0.5718,
       "reasons": [
@@ -234,7 +234,7 @@
       "gaps_gt_100ms": 18
     },
     {
-      "episode": "k27-20260812-dualarm-123/ep_0023",
+      "episode": "jcr-mmr-002-20260812-dualarm-123/ep_0023",
       "task": "dual arm manipulation",
       "score": 0.5711,
       "reasons": [
@@ -246,7 +246,7 @@
       "gaps_gt_100ms": 45
     },
     {
-      "episode": "k27-20260812-dualarm-123/ep_0108",
+      "episode": "jcr-mmr-002-20260812-dualarm-123/ep_0108",
       "task": "dual arm manipulation",
       "score": 0.5692,
       "reasons": [
@@ -258,7 +258,7 @@
       "gaps_gt_100ms": 0
     },
     {
-      "episode": "k27-20260812-dualarm-123/ep_0054",
+      "episode": "jcr-mmr-002-20260812-dualarm-123/ep_0054",
       "task": "dual arm manipulation",
       "score": 0.5683,
       "reasons": [
@@ -270,7 +270,7 @@
       "gaps_gt_100ms": 21
     },
     {
-      "episode": "k27-20260815-dualarm-117/ep_0051",
+      "episode": "jcr-mmr-002-20260815-dualarm-117/ep_0051",
       "task": "dual arm manipulation",
       "score": 0.5681,
       "reasons": [],
@@ -280,7 +280,7 @@
       "gaps_gt_100ms": 0
     },
     {
-      "episode": "k27-20260812-dualarm-123/ep_0042",
+      "episode": "jcr-mmr-002-20260812-dualarm-123/ep_0042",
       "task": "dual arm manipulation",
       "score": 0.5669,
       "reasons": [
@@ -292,7 +292,7 @@
       "gaps_gt_100ms": 50
     },
     {
-      "episode": "k27-20260817-coke-29/ep_0020",
+      "episode": "jcr-mmr-002-20260817-coke-29/ep_0020",
       "task": "Take a 500ml bottle of Coca-Cola from the shelf",
       "score": 0.5663,
       "reasons": [],

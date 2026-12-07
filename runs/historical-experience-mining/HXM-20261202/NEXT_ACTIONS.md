@@ -28,7 +28,7 @@
 
 ## P2 — research bets
 
-1. **Calibrated K27 -> PiPER retargeting.** Measure the AR5 signs/zeros and the
+1. **Calibrated JCR-MMR-002 -> PiPER retargeting.** Measure the AR5 signs/zeros and the
    cell frame, then replace the fitted 180-degree yaw with a measured transform.
    Orientation and the 7th joint remain open.
 2. **Bimanual coordination model.** The L4-R4 coupling (r=0.61) and 45%
@@ -42,6 +42,6 @@
 
 - Any real-robot motion from this run. No per-session operator authorization was
   given and none is implied by the offline results.
-- Absolute pose or metric TCP claims from the K27 command cache.
+- Absolute pose or metric TCP claims from the JCR-MMR-002 command cache.
 - Registering any primitive as a production skill.
 - Publishing data, checkpoints or the corpus to an external service.

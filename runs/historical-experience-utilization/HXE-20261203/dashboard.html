@@ -16,18 +16,18 @@ code{background:#0e1528;padding:1px 5px;border-radius:4px}
 <div class=muted>HXE-20261203 · offline · no real-robot motion · no external upload</div></header><main>
 <h2>At a glance</h2><div class=grid>
 <div class=card><div class=muted>prior PRs merged</div><div class=kpi>4 / 5</div><div class=muted>research #31 open</div></div>
-<div class=card><div class=muted>cross-dataset</div><div class=kpi>2</div><div class=muted>PiPER 51 eps · K27 181 eps</div></div>
+<div class=card><div class=muted>cross-dataset</div><div class=kpi>2</div><div class=muted>PiPER 51 eps · JCR-MMR-002 181 eps</div></div>
 <div class=card><div class=muted>regression full</div><div class=kpi>32/32</div><div class=muted>nominal COMPLETED, 5.476 s</div></div>
 <div class=card><div class=muted>vision object F1</div><div class=kpi>0.557</div><div class=muted>shuffled 0.178</div></div>
 <div class=card><div class=muted>vision action h8</div><div class=kpi>0.1206</div><div class=muted>no-vision 0.0666</div></div>
 <div class=card><div class=muted>PiPER mainline</div><div class=kpi>offline</div><div class=muted>place not seated · no motion</div></div>
 </div>
 <h2>Cross-dataset pipeline</h2>
-<div class=two><figure><img src="figures/task_a_comparison.png"><figcaption>PiPER X vs K27 workload and segment counts</figcaption></figure>
+<div class=two><figure><img src="figures/task_a_comparison.png"><figcaption>PiPER X vs JCR-MMR-002 workload and segment counts</figcaption></figure>
 <figure><img src="figures/task_a_path.png"><figcaption>Dimensionless path amount</figcaption></figure></div>
 <table><thead><tr><th>source</th><th>eps/frames</th><th>truth</th><th>segments/ep</th><th>normalised speed p95</th></tr></thead><tbody>
 <tr><td>PiPER X</td><td>51/25541</td><td>measured</td><td>19.1</td><td>0.647</td></tr>
-<tr><td>K27 0826</td><td>181/86791</td><td>commanded</td><td>17.9</td><td>0.417</td></tr>
+<tr><td>JCR-MMR-002 0826</td><td>181/86791</td><td>commanded</td><td>17.9</td><td>0.417</td></tr>
 </tbody></table>
 <h2>Vision ablation</h2>
 <table><thead><tr><th>condition</th><th>MAE h1</th><th>MAE h8</th><th>gripper F1</th></tr></thead><tbody><tr><td>action_history</td><td>0.0677</td><td>0.0787</td><td>0.404</td></tr><tr><td>no_vision</td><td>0.0526</td><td>0.0666</td><td>0.426</td></tr><tr><td>shuffled_vision</td><td>0.1224</td><td>0.1266</td><td>0.338</td></tr><tr><td>vision</td><td>0.1147</td><td>0.1206</td><td>0.299</td></tr></tbody></table>
@@ -35,7 +35,7 @@ code{background:#0e1528;padding:1px 5px;border-radius:4px}
 <div class=two><figure><img src="figures/e01_object_test.png"><figcaption>Object macro-F1, in-distribution</figcaption></figure>
 <figure><img src="figures/e01_mae_h8.png"><figcaption>Action MAE at horizon 8 by condition</figcaption></figure></div>
 <h2>Adoption</h2>
-<table><thead><tr><th>item</th><th>repo</th><th>decision</th></tr></thead><tbody><tr><td>experience pipeline (merged)</td><td>jcheng-learning</td><td><span class='badge ADOPT'>ADOPT</span></td></tr><tr><td>K27 + PiPER cross-dataset validation</td><td>jcheng-learning</td><td><span class='badge ADOPT'>ADOPT</span></td></tr><tr><td>historical regression harness</td><td>jcheng-system</td><td><span class='badge ADOPT'>ADOPT</span></td></tr><tr><td>PiPER jaw offset + mainline status</td><td>jcheng-system</td><td><span class='badge ADOPT'>ADOPT</span></td></tr><tr><td>vision contribution protocol</td><td>jcheng-learning</td><td><span class='badge INCUBATE'>INCUBATE</span></td></tr><tr><td>visual policy / ACT</td><td>jcheng-learning</td><td><span class='badge INCUBATE'>INCUBATE</span></td></tr><tr><td>candidate motion primitives</td><td>jcheng-learning</td><td><span class='badge INCUBATE'>INCUBATE</span></td></tr><tr><td>PiPER place closed loop</td><td>jcheng-system</td><td><span class='badge DEFER'>DEFER</span></td></tr><tr><td>PiPER 10-20 Hz servo</td><td>jcheng-perception</td><td><span class='badge DEFER'>DEFER</span></td></tr><tr><td>collision / AR5 calibration</td><td>jcheng-devices</td><td><span class='badge DEFER'>DEFER</span></td></tr><tr><td>raw historical replay without resampling</td><td>jcheng-system</td><td><span class='badge REJECT'>REJECT</span></td></tr><tr><td>vision superiority claim</td><td>jcheng-learning</td><td><span class='badge DEFER'>DEFER</span></td></tr></tbody></table>
+<table><thead><tr><th>item</th><th>repo</th><th>decision</th></tr></thead><tbody><tr><td>experience pipeline (merged)</td><td>jcheng-learning</td><td><span class='badge ADOPT'>ADOPT</span></td></tr><tr><td>JCR-MMR-002 + PiPER cross-dataset validation</td><td>jcheng-learning</td><td><span class='badge ADOPT'>ADOPT</span></td></tr><tr><td>historical regression harness</td><td>jcheng-system</td><td><span class='badge ADOPT'>ADOPT</span></td></tr><tr><td>PiPER jaw offset + mainline status</td><td>jcheng-system</td><td><span class='badge ADOPT'>ADOPT</span></td></tr><tr><td>vision contribution protocol</td><td>jcheng-learning</td><td><span class='badge INCUBATE'>INCUBATE</span></td></tr><tr><td>visual policy / ACT</td><td>jcheng-learning</td><td><span class='badge INCUBATE'>INCUBATE</span></td></tr><tr><td>candidate motion primitives</td><td>jcheng-learning</td><td><span class='badge INCUBATE'>INCUBATE</span></td></tr><tr><td>PiPER place closed loop</td><td>jcheng-system</td><td><span class='badge DEFER'>DEFER</span></td></tr><tr><td>PiPER 10-20 Hz servo</td><td>jcheng-perception</td><td><span class='badge DEFER'>DEFER</span></td></tr><tr><td>collision / AR5 calibration</td><td>jcheng-devices</td><td><span class='badge DEFER'>DEFER</span></td></tr><tr><td>raw historical replay without resampling</td><td>jcheng-system</td><td><span class='badge REJECT'>REJECT</span></td></tr><tr><td>vision superiority claim</td><td>jcheng-learning</td><td><span class='badge DEFER'>DEFER</span></td></tr></tbody></table>
 <h2>Reports</h2>
 <ul><li><a href="UTILIZATION_REPORT.md">UTILIZATION_REPORT.md</a></li>
 <li><a href="CROSS_DATASET_VALIDATION.md">CROSS_DATASET_VALIDATION.md</a></li>
@@ -43,5 +43,5 @@ code{background:#0e1528;padding:1px 5px;border-radius:4px}
 <li><a href="VISUAL_CONTRIBUTION_REPORT.md">VISUAL_CONTRIBUTION_REPORT.md</a></li>
 <li><a href="MAINLINE_READINESS.md">MAINLINE_READINESS.md</a></li>
 <li><a href="NEXT_ACTIONS.md">NEXT_ACTIONS.md</a></li></ul>
-<p class=muted>All figures/tables from real run artifacts. K27 state is a command cache; no physical accuracy or task-success claim.</p>
+<p class=muted>All figures/tables from real run artifacts. JCR-MMR-002 state is a command cache; no physical accuracy or task-success claim.</p>
 </main></body></html>

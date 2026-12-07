@@ -1,7 +1,7 @@
 # HXE-E06 third-session manifest template. Fill on the operator machine; do not
 # commit a completed manifest with personal data or absolute paths.
 
-session_id: k27-YYYYMMDD-<slug>
+session_id: jcr-mmr-002-YYYYMMDD-<slug>
 date: YYYY-MM-DD
 operator: <name>
 authorization_ref: <per-session authorization id>

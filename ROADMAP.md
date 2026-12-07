@@ -2,7 +2,7 @@
 
 > Status: **v0.3.0 release candidate** as of 2026-12-06, pin `jcheng-interfaces` v0.5.0. M1
 > offline dataset infrastructure is complete and verified at L1, and the legacy
-> K27 dual-arm corpus (A17) now imports through a semantic-name importer. The formal M2
+> JCR-MMR-002 dual-arm corpus (A17) now imports through a semantic-name importer. The formal M2
 > run, seed-0 reproducibility rerun and held-out evaluation are recorded; the
 > formal benchmark gate is `inconclusive` because the frozen suite has no
 > thresholds. The M3 ROS-free core, `SkillIntent` mapping, Jazzy intent node,
@@ -10,7 +10,7 @@
 > adapter and the R8b observation-bound refill envelope are in place; the node
 > publishes bounded intent but has no consumer in this repository, its camera
 > keys are placeholders, and the domain-42 relays exist outside it without a
-> cell deployment. The K27 sealed-episode conversion path is absorbed as pure
+> cell deployment. The JCR-MMR-002 sealed-episode conversion path is absorbed as pure
 > modules (events → 16-D ecosystem order, projection, pre-flight, native writer
 > with retry records, media verification, durable journal, token media gateway,
 > policy I/O adapters, checkpoint metadata validation). A Phase A live runtime
@@ -43,16 +43,16 @@
 | M3 runtime adapter smoke | Complete, L1 (2026-11-30): formal checkpoint, one held-out frame, `(50, 7)`, MAE 0.0628 rad; one frame, not an evaluation | `scripts/smoke_skill_adapter.py`; `evidence/20261130_m3-adapter-smoke/` |
 | M3 mock closed loop (intent → system intake) | Complete, L2 (2026-11-30): sim plant + formal checkpoint; 85 bounded `JOINT_STEP`s all `COMPLETED`; integration only | `evidence/20261130_m3-closed-loop/` |
 | Contract pin `jcheng-interfaces` `>=0.5,<0.6` | Complete (2026-11-30) | `capability.yaml`; `tests/test_contract.py` |
-| Legacy K27 dual-arm corpus import (A17) | Complete, offline (2026-12-02): `k27_dual_arm` 16-dim profile, both 2026-08/09 layouts, 978 eps / 565,253 frames into 8 native datasets, all valid | `src/jcheng_learning/lerobot/legacy_k27.py`; `docs/LEGACY-K27.md` |
-| D15 canonical event stream and K27 JSON-line adapter | Complete, offline (2026-12-02): strict sequences, fsync-before-ACK, crash repair, ACK reconciliation | `src/jcheng_learning/lerobot/event_stream.py`, `k27_stream.py`; `docs/event-stream.md`, `docs/k27-stream-adapter.md` |
+| Legacy JCR-MMR-002 dual-arm corpus import (A17) | Complete, offline (2026-12-02): `jcr-mmr-002` 16-dim profile, both 2026-08/09 layouts, 978 eps / 565,253 frames into 8 native datasets, all valid | `src/jcheng_learning/lerobot/legacy_jcr-mmr-002.py`; `docs/LEGACY-JCR-MMR-002.md` |
+| D15 canonical event stream and JCR-MMR-002 JSON-line adapter | Complete, offline (2026-12-02): strict sequences, fsync-before-ACK, crash repair, ACK reconciliation | `src/jcheng_learning/lerobot/event_stream.py`, `jcr-mmr-002_stream.py`; `docs/event-stream.md`, `docs/jcr-mmr-002-stream-adapter.md` |
 | R8b observation-bound refill envelope | Complete, offline (2026-12-02): generation per observation, ACK subset reconciliation, C5 deferral | `src/jcheng_learning/refill.py`; `docs/refill.md` |
-| K27 offline bottle annotation and dataset QA (`annot` extra) | Complete, offline (2026-12-05): non-default extra; QA v2 timed ambiguity, wrist-first verdicts and centre-crop fallback; full 1015 run 41 OK / 0 flags on the same detections; no weights/datasets in git; AGPL-3.0 YOLO-World is opt-in | `src/jcheng_learning/annot/`; `docs/m4/01-OFFLINE-ANNOT.md` |
+| JCR-MMR-002 offline bottle annotation and dataset QA (`annot` extra) | Complete, offline (2026-12-05): non-default extra; QA v2 timed ambiguity, wrist-first verdicts and centre-crop fallback; full 1015 run 41 OK / 0 flags on the same detections; no weights/datasets in git; AGPL-3.0 YOLO-World is opt-in | `src/jcheng_learning/annot/`; `docs/m4/01-OFFLINE-ANNOT.md` |
 | Package version policy | Complete (2026-12-03): `pyproject.toml` declared a package source; `jcheng-ops` reports a note, not drift | `release-policy.yaml`; `src/jcheng_learning/version.py` |
-| K27 sealed-episode conversion (events → 16-D, projection, pre-flight, writer/retry, media verify) | Complete, offline (2026-12-05): pure modules; atomic write and retry record; no media decode unless requested | `src/jcheng_learning/lerobot/k27_{events,projection,conversion,writer,media}.py`; `docs/K27-EVENTS.md` |
-| K27 durable event journal | Complete, offline (2026-12-05): contiguous sequences, fsync before ACK, crash-tail repair, COMPLETE/INCOMPLETE; no socket ownership | `src/jcheng_learning/lerobot/k27_journal.py`; `docs/K27-EVENT-STREAM.md` |
-| Token media-gateway fetcher | Complete, offline unit-tested (2026-12-04); no live gateway contacted | `src/jcheng_learning/lerobot/k27_media_gateway.py`; `docs/K27-MEDIA-GATEWAY.md` |
-| Pure policy I/O adapters and checkpoint metadata validation | Complete, offline (2026-12-05): ecosystem order, `ercs.crosslayer.action_chunk.v1`; metadata read without torch | `lerobot/k27_policy.py`; `inference/k27_checkpoint.py`; `docs/K27-POLICY-IO.md` |
-| K27 live runtime Phase A | Complete, fake bridge only (2026-12-05): lease/session, observation validation, submit/ack, fault latch; no hardware | `lerobot/k27_runtime.py`; `tests/test_k27_runtime.py`; `docs/K27-LIVE-RUNTIME.md` |
+| JCR-MMR-002 sealed-episode conversion (events → 16-D, projection, pre-flight, writer/retry, media verify) | Complete, offline (2026-12-05): pure modules; atomic write and retry record; no media decode unless requested | `src/jcheng_learning/lerobot/jcr-mmr-002_{events,projection,conversion,writer,media}.py`; `docs/JCR-MMR-002-EVENTS.md` |
+| JCR-MMR-002 durable event journal | Complete, offline (2026-12-05): contiguous sequences, fsync before ACK, crash-tail repair, COMPLETE/INCOMPLETE; no socket ownership | `src/jcheng_learning/lerobot/jcr-mmr-002_journal.py`; `docs/JCR-MMR-002-EVENT-STREAM.md` |
+| Token media-gateway fetcher | Complete, offline unit-tested (2026-12-04); no live gateway contacted | `src/jcheng_learning/lerobot/jcr-mmr-002_media_gateway.py`; `docs/JCR-MMR-002-MEDIA-GATEWAY.md` |
+| Pure policy I/O adapters and checkpoint metadata validation | Complete, offline (2026-12-05): ecosystem order, `ercs.crosslayer.action_chunk.v1`; metadata read without torch | `lerobot/jcr-mmr-002_policy.py`; `inference/jcr-mmr-002_checkpoint.py`; `docs/JCR-MMR-002-POLICY-IO.md` |
+| JCR-MMR-002 live runtime Phase A | Complete, fake bridge only (2026-12-05): lease/session, observation validation, submit/ack, fault latch; no hardware | `lerobot/jcr-mmr-002_runtime.py`; `tests/test_jcr-mmr-002_runtime.py`; `docs/JCR-MMR-002-LIVE-RUNTIME.md` |
 | Recording session gate | Complete, offline (2026-12-04): `(episode_id, consumer_token)`, unacked blocking, fail-closed buffer, crashed/failed recovery | `src/jcheng_learning/native/session.py`; `docs/RECORDING-SEMANTICS.md` |
 | Unit-consistent evaluation metrics | Complete (2026-12-05): explicit joint rad / gripper m, per-frame per-dimension evidence; frozen v2 untouched | `src/jcheng_learning/evaluate.py`; `tests/test_eval_units.py` |
 | LeRobot 0.7.1 pin | Complete (2026-12-04): git source `712d75a8`; PyPI has no 0.7.1 | `pyproject.toml`; `uv.lock` |
@@ -122,7 +122,7 @@
 3. **Keep the split frozen.** A change to the dataset, split or budget needs a
    new config version and a new train record; do not edit v1 in place. A v2
    training run must use a new held-out episode (`ep_0050` is now used).
-4. **K27 live runtime Phase B.** The controller, journal, writer, media
+4. **JCR-MMR-002 live runtime Phase B.** The controller, journal, writer, media
    gateway and policy adapters are in place and the dry run used a fake
    backend. Phase B needs the real endpoint, a powered-but-not-moving bridge,
    the camera sensor-id map and an operator-authorized low-speed step. None of

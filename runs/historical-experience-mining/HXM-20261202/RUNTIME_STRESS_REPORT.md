@@ -2,7 +2,7 @@
 
 > Harness: `MockStack` + `MotionArbiter` + `MockStreamingBridge` +
 > `StreamingSession` + the learning-side `RefillEnvelope`. No ROS, no DDS, no
-> hardware, no lease on a real robot. The 16-joint `k27_bench` profile is a
+> hardware, no lease on a real robot. The 16-joint `jcr-mmr-002_bench` profile is a
 > run-local test fixture mirroring the recorded bounds, not a production profile.
 > The stock 0.08 rad start-distance rule and the 20 commands/s cap were **not**
 > relaxed.

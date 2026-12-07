@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Phase 3: offline action-sequence learning on the K27 corpus.
+"""Phase 3: offline action-sequence learning on the JCR_MMR_002 corpus.
 
 Primary protocol is cross-session: train on the early dual-arm sessions,
 validate on 0818, test on 0826, and additionally test on the two later
@@ -36,11 +36,11 @@ CANONICAL = [
 ]
 GRIP = [7, 15]
 
-TRAIN = ["k27-20260812-dualarm-123", "k27-20260814-coke-17",
-         "k27-20260815-dualarm-117", "k27-20260817-coke-29"]
-VAL = ["k27-20260818-coke-sprite-102"]
-TEST = ["k27-20260819-0826-cumulative-181"]
-EXTRA = ["k27-20260827-0828-bewtr-200", "k27-20260827-0831-cumulative-226"]
+TRAIN = ["jcr-mmr-002-20260812-dualarm-123", "jcr-mmr-002-20260814-coke-17",
+         "jcr-mmr-002-20260815-dualarm-117", "jcr-mmr-002-20260817-coke-29"]
+VAL = ["jcr-mmr-002-20260818-coke-sprite-102"]
+TEST = ["jcr-mmr-002-20260819-0826-cumulative-181"]
+EXTRA = ["jcr-mmr-002-20260827-0828-bewtr-200", "jcr-mmr-002-20260827-0831-cumulative-226"]
 
 
 class EpisodeStore:

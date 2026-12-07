@@ -1,4 +1,4 @@
-"""Pure verdict helpers for the K27 QA pipeline.
+"""Pure verdict helpers for the JCR-MMR-002 QA pipeline.
 
 Kept separate from :mod:`jcheng_learning.annot.qa` so the base test suite can
 exercise the decision table without importing av/opencv/torch.

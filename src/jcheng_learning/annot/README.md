@@ -1,7 +1,7 @@
-# K27 offline bottle annotation / QA
+# JCR-MMR-002 offline bottle annotation / QA
 
-Optional `annot` extra absorbed from the 5090 `K27-Agent` tree
-(`k27_agent/offline_annot/`). It annotates the K27 shelf datasets with a
+Optional `annot` extra absorbed from the 5090 `JCR-MMR-002-Agent` tree
+(`jcr_mmr_002_agent/offline_annot/`). It annotates the JCR-MMR-002 shelf datasets with a
 two-stage bottle detector and QAs each demonstration.
 
 - `common.py` — LeRobot v3 metadata/frames, gripper-close events, task→brand.
@@ -19,13 +19,13 @@ two-stage bottle detector and QAs each demonstration.
   rejected.
 - `verdict.py` — pure verdict table for `qa.py` (no heavy imports).
 - `audit.py` — read-only audit of the annotation run (no detector/torch).
-- `config/k27_bottle_fubin.yaml` — the 1015 profile; paths from the environment.
+- `config/jcr_mmr_002_bottle_owner-teleop.yaml` — the 1015 profile; paths from the environment.
 
 ```bash
 pip install -e '.[annot]'
-export K27_DATASET_ROOT=/path/to/1015
-export K27_AGENT_ROOT=/path/to/K27-Agent
-export K27_ANNOT_OUT=/path/to/out
+export JCR_MMR_002_DATASET_ROOT=/path/to/1015
+export JCR_MMR_002_AGENT_ROOT=/path/to/JCR-MMR-002-Agent
+export JCR_MMR_002_ANNOT_OUT=/path/to/out
 
 python -m jcheng_learning.annot.annotate --camera front
 python -m jcheng_learning.annot.annotate --camera wrist_left --only-episodes 0,3
@@ -44,5 +44,5 @@ annotation outputs); it never loads a detector or torch.
 
 Licence/dataset: Ultralytics YOLO-World is **AGPL-3.0** (code and weights); the
 extra is optional/non-default, no weights or reference images are in git. The
-Fubin `1015` corpus is internal-only (consent not recorded, redistribution
+OwnerTeleop `1015` corpus is internal-only (consent not recorded, redistribution
 none). See `docs/m4/01-OFFLINE-ANNOT.md` and `LICENSE-REVIEW.md`.

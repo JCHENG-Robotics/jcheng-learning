@@ -1,6 +1,6 @@
 # Cross-embodiment report — HXM-E04
 
-> Model-based only. K27 joint signs/zeros, the AR5 identity and the cell frame
+> Model-based only. JCR-MMR-002 joint signs/zeros, the AR5 identity and the cell frame
 > are unverified. No real robot was commanded. The 180°/90° base transform is a
 > hypothesis fitted on one episode, not a calibration.
 

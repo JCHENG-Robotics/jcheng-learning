@@ -10,8 +10,8 @@
 > hashed SmolVLA checkpoint, a seed-0 reproducibility rerun with bit-identical
 > weights and a held-out teacher-forced evaluation. The formal benchmark gate
 > is `inconclusive` (no thresholds), so no policy-quality claim is made. The
-> legacy K27 dual-arm corpus (A17) now imports through a semantic-name
-> importer (`k27_dual_arm`, 16 dims) and the K27 JSON-line event-stream
+> legacy JCR-MMR-002 dual-arm corpus (A17) now imports through a semantic-name
+> importer (`jcr-mmr-002`, 16 dims) and the JCR-MMR-002 JSON-line event-stream
 > adapter (D15) sits behind the canonical event-stream consumer; the
 > observation-bound refill envelope (R8b) binds a proposal to an observation
 > generation. All three are offline and no robot is contacted. The
@@ -23,19 +23,19 @@
 > repository (system mock/local, perception relay) but are not deployed on the
 > cell, and the node's camera keys are still placeholders. It has no policy in
 > the tree, no device access and no motion authority.
-> Since 2026-12-05 the K27 sealed-episode path is absorbed as pure, testable
+> Since 2026-12-05 the JCR-MMR-002 sealed-episode path is absorbed as pure, testable
 > modules: sealed events → 16-D ecosystem order (`L7, LG, R7, RG`), episode
 > projection, conversion pre-flight, native writer with retry records and
 > optional verified media attachment, a durable event journal (fsync before
 > ACK, crash-tail repair, COMPLETE/INCOMPLETE manifests), a token media-gateway
 > fetcher, pure policy I/O adapters, and a read-only checkpoint validator. A
-> Phase A live-runtime skeleton (`K27VlaController`) is exercised only against
+> Phase A live-runtime skeleton (`JCR-MMR-002VlaController`) is exercised only against
 > a **fake** bridge; a Phase B dry run used the real C++ bridge with a fake
 > backend and no hardware. A recording session gate adds `(episode_id,
 > consumer_token)` identity, unacked-episode blocking and a fail-closed buffer.
 > The `lerobot` extras pin upstream 0.7.1 (git commit `712d75a8`). Evaluation
 > metrics are now unit-explicit (joint rad, gripper m) with per-frame
-> per-dimension evidence. The optional `annot` extra adds K27 offline bottle
+> per-dimension evidence. The optional `annot` extra adds JCR-MMR-002 offline bottle
 > annotation and dataset QA (QA v2 with timed ambiguity and a wrist
 > centre-crop fallback); the full 1015-corpus run is recorded outside git, and
 > HXE E02–E17 experimental evidence is recorded under
@@ -73,7 +73,7 @@ before anything moves.
   timestamps, commanded/measured separation and `source_class`
   (`synthetic / simulation / public-real / own-real`).
 - **Robot profiles** — ArmPi Ultra, Gate-2, Piper X and SO-101 (import only),
-  plus PushT 2D, a probe fixture, and `jcr-mmr-002` (alias `k27_dual_arm`, 16-dim K27 legacy
+  plus PushT 2D, a probe fixture, and `jcr-mmr-002` (alias `jcr-mmr-002`, 16-dim JCR-MMR-002 legacy
   import). Profiles are data, not code branches.
 - **Validator** — the `DQ-*` gate covers layout, hashes, time, joint order,
   dimensions, units, gripper conventions, limits, NaN/Inf, images and
@@ -84,7 +84,7 @@ before anything moves.
 - **Adapters** — a read-only LeRobot v3 reader (pyarrow, no torch), a public
   importer to the native store, and an exporter that calls the official
   `LeRobotDataset.create/add_frame/save_episode/finalize`.
-- **CLI** — `jcheng-dataset synth|inspect|validate|stats|report|import|import-legacy-k27|convert|hash`
+- **CLI** — `jcheng-dataset synth|inspect|validate|stats|report|import|import-legacy-jcr-mmr-002|convert|hash`
   with stable exit codes `0/1/2/3/4`.
 - **Deterministic synthetic data** — same seed, fixed `created_at` and locked
   dependencies produce the same `root_sha256`.
@@ -152,11 +152,11 @@ jcheng-learning/
 ├── src/jcheng_learning/
 │   ├── cli.py                     # jcheng-dataset
 │   ├── native/                    # native reader/writer, recording session gate
-│   ├── lerobot/                   # v3 reader/importer/exporter, K27 conversion,
+│   ├── lerobot/                   # v3 reader/importer/exporter, JCR-MMR-002 conversion,
 │   │                              #   journal, media gateway, policy I/O, runtime
-│   ├── inference/                 # fail-closed core, K27 checkpoint/loader, metrics
+│   ├── inference/                 # fail-closed core, JCR-MMR-002 checkpoint/loader, metrics
 │   ├── validate/                  # DQ-* engine and report
-│   ├── annot/                     # optional K27 offline annotation + QA (annot extra)
+│   ├── annot/                     # optional JCR-MMR-002 offline annotation + QA (annot extra)
 │   ├── profiles/                  # robot-adapter.yaml files + registry
 │   └── schemas/                   # JSON Schema files
 ├── tests/                         # unit, CLI, native, LeRobot reader/import tests
@@ -248,11 +248,11 @@ The operator-run compatibility suite is in [compat/](compat/README.md).
 | Claim | Status | Evidence |
 |---|---|---|
 | Repository gate and unit tests pass | Verified (L0/L1, 2026-12-06) | `bash scripts/check_repo_gate.sh`: 376 passed / 11 skipped in the locked test environment; gate OK |
-| K27 sealed-episode conversion (events → 16-D ecosystem order, projection, pre-flight, writer/retry, media verification) | Verified (L1, 2026-12-05) | `src/jcheng_learning/lerobot/k27_{events,projection,conversion,writer,media}.py`; `tests/test_k27_*`; `docs/K27-EVENTS.md` |
-| Durable K27 event journal (fsync-before-ACK, crash-tail repair, manifests) | Verified (L1, 2026-12-05) | `src/jcheng_learning/lerobot/k27_journal.py`; `tests/test_k27_journal.py`; `docs/K27-EVENT-STREAM.md` |
-| Token media-gateway fetcher | Verified (L1, 2026-12-04) | `src/jcheng_learning/lerobot/k27_media_gateway.py`; `tests/test_k27_media_gateway.py`; no live gateway was contacted |
-| Pure policy I/O adapters and checkpoint metadata validation | Verified (L1, 2026-12-05) | `lerobot/k27_policy.py`; `inference/k27_checkpoint.py`; `tests/test_k27_policy.py`, `test_k27_checkpoint.py` |
-| Phase A K27 live-runtime skeleton | Verified (L1, fake bridge only, 2026-12-05) | `lerobot/k27_runtime.py`; `tests/test_k27_runtime.py`; `docs/K27-LIVE-RUNTIME.md`; no real bridge or motion |
+| JCR-MMR-002 sealed-episode conversion (events → 16-D ecosystem order, projection, pre-flight, writer/retry, media verification) | Verified (L1, 2026-12-05) | `src/jcheng_learning/lerobot/jcr-mmr-002_{events,projection,conversion,writer,media}.py`; `tests/test_jcr-mmr-002_*`; `docs/JCR-MMR-002-EVENTS.md` |
+| Durable JCR-MMR-002 event journal (fsync-before-ACK, crash-tail repair, manifests) | Verified (L1, 2026-12-05) | `src/jcheng_learning/lerobot/jcr-mmr-002_journal.py`; `tests/test_jcr-mmr-002_journal.py`; `docs/JCR-MMR-002-EVENT-STREAM.md` |
+| Token media-gateway fetcher | Verified (L1, 2026-12-04) | `src/jcheng_learning/lerobot/jcr-mmr-002_media_gateway.py`; `tests/test_jcr-mmr-002_media_gateway.py`; no live gateway was contacted |
+| Pure policy I/O adapters and checkpoint metadata validation | Verified (L1, 2026-12-05) | `lerobot/jcr-mmr-002_policy.py`; `inference/jcr-mmr-002_checkpoint.py`; `tests/test_jcr-mmr-002_policy.py`, `test_jcr-mmr-002_checkpoint.py` |
+| Phase A JCR-MMR-002 live-runtime skeleton | Verified (L1, fake bridge only, 2026-12-05) | `lerobot/jcr-mmr-002_runtime.py`; `tests/test_jcr-mmr-002_runtime.py`; `docs/JCR-MMR-002-LIVE-RUNTIME.md`; no real bridge or motion |
 | Recording session gate (identity, unacked blocking, fail-closed buffer) | Verified (L1, 2026-12-04) | `src/jcheng_learning/native/session.py`; 14 tests; `docs/RECORDING-SEMANTICS.md` |
 | Unit-consistent evaluation metrics with frame-level evidence | Verified (L1, 2026-12-05) | `src/jcheng_learning/evaluate.py`; `tests/test_eval_units.py`; joint rad and gripper m |
 | LeRobot 0.7.1 pin | Verified (L0, 2026-12-04) | `pyproject.toml` git source `712d75a8`; `uv.lock`; loader smoke |
@@ -267,9 +267,9 @@ The operator-run compatibility suite is in [compat/](compat/README.md).
 | M0 scaffold and admission manifest | Verified (L0/L1, 2026-11-26) | `evidence/20261126_scaffold/`; CI run 45733617970 |
 | Native dataset schema, validator and CLI | Verified (L1, 2026-11-26) | `evidence/20261126_m1/`; 65 tests at M1 acceptance (376 passed / 11 skipped on current `main`) |
 | Own-real LeRobot v3 import (video decode, dedup, measurements) | Verified (L1, 2026-11-29) | `tests/test_own_real_import.py`; [evidence/20261129_m2-formal-entry/](evidence/20261129_m2-formal-entry/README.md) |
-| Legacy K27 dual-arm import (16-dim, two layouts, image dedup) | Verified (L1, 2026-12-02) | `jcr-mmr-002` profile (alias `k27_dual_arm`); `tests/test_legacy_k27_import.py`; real 0813 ep0 / 0826 ep74 slices pass; [docs/LEGACY-K27.md](docs/LEGACY-K27.md) |
-| Fubin K27 corpus import (2026-09..11, 468 eps) | Verified (L1, 2026-12-03) | `jcr-mmr-002` 0.2.0 envelope + provenance overrides; 5 native datasets, 468 eps / 295,831 frames, all quality `pass`; [docs/FUBIN-K27.md](docs/FUBIN-K27.md) |
-| K27 offline bottle annotation and dataset QA (`annot` extra) | Verified (L1, 2026-12-05) | `src/jcheng_learning/annot/`; QA v2 (timed other-brand ambiguity, wrist-first verdicts, centre-crop fallback); full 1015 run 41 OK / 0 flags on the same detections; [docs/m4/01-OFFLINE-ANNOT.md](docs/m4/01-OFFLINE-ANNOT.md) |
+| Legacy JCR-MMR-002 dual-arm import (16-dim, two layouts, image dedup) | Verified (L1, 2026-12-02) | `jcr-mmr-002` profile (alias `jcr-mmr-002`); `tests/test_legacy_jcr-mmr-002_import.py`; real 0813 ep0 / 0826 ep74 slices pass; [docs/LEGACY-JCR-MMR-002.md](docs/LEGACY-JCR-MMR-002.md) |
+| Owner-Teleop JCR-MMR-002 corpus import (2026-09..11, 468 eps) | Verified (L1, 2026-12-03) | `jcr-mmr-002` 0.2.0 envelope + provenance overrides; 5 native datasets, 468 eps / 295,831 frames, all quality `pass`; [docs/OWNER-TELEOP-JCR-MMR-002.md](docs/OWNER-TELEOP-JCR-MMR-002.md) |
+| JCR-MMR-002 offline bottle annotation and dataset QA (`annot` extra) | Verified (L1, 2026-12-05) | `src/jcheng_learning/annot/`; QA v2 (timed other-brand ambiguity, wrist-first verdicts, centre-crop fallback); full 1015 run 41 OK / 0 flags on the same detections; [docs/m4/01-OFFLINE-ANNOT.md](docs/m4/01-OFFLINE-ANNOT.md) |
 | HXE E02–E17 historical-experience experiments | Evidence recorded (2026-12-03/04); research only | `runs/historical-experience-utilization/`; no policy-quality or hardware claim |
 | Package version policy (`release-policy.yaml`) | Verified (L0, 2026-12-03) | `release-policy.yaml`; `pyproject.toml` is a package source, not a repository version source |
 | Formal M2 config, frozen split and dry-run | Verified (L1, 2026-11-29) | `tests/test_m2_formal.py`; `configs/m2/piper-x-own-real-v1.yaml`; [evidence/20261129_m2-formal-entry/](evidence/20261129_m2-formal-entry/README.md) |

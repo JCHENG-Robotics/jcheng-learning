@@ -1,9 +1,9 @@
 # HXE 实验全过程记录（E01 → E17）
 
 > 日期：2026-12-03 至 2026-12-04
-> 范围：JCHENG Robotics / `jcheng-learning`，K27 历史经验挖掘（HXE）
+> 范围：JCHENG Robotics / `jcheng-learning`，JCR-MMR-002 历史经验挖掘（HXE）
 > 性质：离线实验。没有机器人运动、没有 DDS 硬件链路、没有外部上传。
-> 数据边界：K27 的 `state` 是命令缓存（command cache），标签是任务字符串，
+> 数据边界：JCR-MMR-002 的 `state` 是命令缓存（command cache），标签是任务字符串，
 > 不是实测成功。原始数据、图像、crop、mask、模型权重都在仓库外。
 
 ---
@@ -108,7 +108,7 @@ active wrist；拒绝 full front frame。
   wrist+state+history 0.181；Ridge：state 0.083、history **0.033**、
   wrist+state 0.119、wrist+history 0.068。
 - shuffled vision 不比正常 vision 差 → 模型没有用图像内容。
-- K27 没有近同状态跨类样本（10 分位距离 1.037），无法回答强 counterfactual。
+- JCR-MMR-002 没有近同状态跨类样本（10 分位距离 1.037），无法回答强 counterfactual。
 
 **决定**：identity 是**方向性**的，不是对称 zero-shot；动作不要继续 scale ACT，
 下一步必须闭环或设计 state-counterfactual 数据集。
@@ -337,7 +337,7 @@ bottom/gripper 几何 crop 反而切掉标签。注意 centre50 是 **label-cent
 
 **做法**：
 
-- 先用 K27 mock gallery：5 张 centre50 参考图/类，跨会话测试。
+- 先用 JCR-MMR-002 mock gallery：5 张 centre50 参考图/类，跨会话测试。
 - 再用操作员的 6 张真实商品图（2 张/类，front+back），centre-80% crop。
 - DINOv2 ViT-S/14、ViT-B/14；SigLIP 2 base 对照；DINOv3 尝试。
 
@@ -608,7 +608,7 @@ python runs/historical-experience-utilization/HXE-E16-20261203/scripts/hxe_e16_q
 ## 10. 边界
 
 - 没有机器人运动、DDS 硬件链路或外部上传。
-- K27 `state` 是命令缓存；没有 measured task success。
+- JCR-MMR-002 `state` 是命令缓存；没有 measured task success。
 - 原始数据、图像、crop、mask、模型权重和 cache 都在仓库外。
 - DINOv2/SigLIP2 权重在本地 cache，不在仓库。
 - 任何实机采集/动作都需要单独的 per-session operator authorization。

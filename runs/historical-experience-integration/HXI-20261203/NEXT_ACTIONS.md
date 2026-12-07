@@ -14,7 +14,7 @@
 3. Measure AR5 signs/zeros/unit and the cell/tool frame before any retarget claim.
 
 ## P2
-1. Add a Benchmark suite for the K27 regression corpus after the protocol is
+1. Add a Benchmark suite for the JCR-MMR-002 regression corpus after the protocol is
    frozen; do not import the raw data.
 2. Add a collision model and joint-wrap-aware continuous IK.
 3. Define frame idempotency/ordering in jcheng-interfaces.

@@ -115,7 +115,7 @@ def close_wrist_frames(info, eps, events_by_ep):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--config", default=os.path.join(os.path.dirname(__file__), "config", "k27_bottle_fubin.yaml"))
+    ap.add_argument("--config", default=os.path.join(os.path.dirname(__file__), "config", "jcr_mmr_002_bottle_owner-teleop.yaml"))
     ap.add_argument("--only-episodes", default=None)
     args = ap.parse_args(argv)
     cfg = load_config(args.config)

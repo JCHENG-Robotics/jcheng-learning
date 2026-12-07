@@ -1,7 +1,7 @@
 # HXE-E02 — cross-session product identity with an active-wrist view
 
 > Pre-registered protocol `HXE_E02_PROTOCOL.json`. Offline only; no real robot,
-> no DDS path, no external upload. The K27 state is a command cache and the task
+> no DDS path, no external upload. The JCR-MMR-002 state is a command cache and the task
 > labels are strings, not measured success.
 
 ## 1. Why E02 exists

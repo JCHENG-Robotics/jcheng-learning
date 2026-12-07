@@ -93,7 +93,7 @@
   ],
   "scenes": [
     {
-      "scene_id": "k27.shelf_pick",
+      "scene_id": "jcr-mmr-002.shelf_pick",
       "platform_id": "JCR-MMR-002",
       "title": "货架取饮料瓶",
       "description": "从零售货架取 500ml 可乐 / 雪碧 / BE WTR / Fanta 或 250ml Vita 柠檬茶",
@@ -104,7 +104,7 @@
       ]
     },
     {
-      "scene_id": "k27.cookie_handover",
+      "scene_id": "jcr-mmr-002.cookie_handover",
       "platform_id": "JCR-MMR-002",
       "title": "桌面饼干盒双臂交接",
       "description": "左臂从桌面取饼干盒，交接给右臂，右臂放入蓝色收纳盒",
@@ -115,7 +115,7 @@
       ]
     },
     {
-      "scene_id": "k27.generic_dual_arm",
+      "scene_id": "jcr-mmr-002.generic_dual_arm",
       "platform_id": "JCR-MMR-002",
       "title": "早期双臂操作（未细分）",
       "description": "早期语料只标注 dual arm manipulation，未细分商品与子动作",
@@ -142,7 +142,7 @@
     {
       "id": "jcr-mmr-002-20260812-dualarm-123",
       "platform_id": "JCR-MMR-002",
-      "scene_id": "k27.generic_dual_arm",
+      "scene_id": "jcr-mmr-002.generic_dual_arm",
       "format": "jcheng.dataset.v1",
       "source": "A17 D45",
       "episodes": 123,
@@ -158,7 +158,7 @@
     {
       "id": "jcr-mmr-002-20260814-coke-17",
       "platform_id": "JCR-MMR-002",
-      "scene_id": "k27.shelf_pick",
+      "scene_id": "jcr-mmr-002.shelf_pick",
       "format": "jcheng.dataset.v1",
       "source": "A17 D46",
       "episodes": 17,
@@ -174,7 +174,7 @@
     {
       "id": "jcr-mmr-002-20260815-dualarm-117",
       "platform_id": "JCR-MMR-002",
-      "scene_id": "k27.generic_dual_arm",
+      "scene_id": "jcr-mmr-002.generic_dual_arm",
       "format": "jcheng.dataset.v1",
       "source": "A17 D47",
       "episodes": 117,
@@ -190,7 +190,7 @@
     {
       "id": "jcr-mmr-002-20260817-coke-29",
       "platform_id": "JCR-MMR-002",
-      "scene_id": "k27.shelf_pick",
+      "scene_id": "jcr-mmr-002.shelf_pick",
       "format": "jcheng.dataset.v1",
       "source": "A17 D48",
       "episodes": 29,
@@ -206,7 +206,7 @@
     {
       "id": "jcr-mmr-002-20260818-coke-sprite-102",
       "platform_id": "JCR-MMR-002",
-      "scene_id": "k27.shelf_pick",
+      "scene_id": "jcr-mmr-002.shelf_pick",
       "format": "jcheng.dataset.v1",
       "source": "A17 D49",
       "episodes": 102,
@@ -223,7 +223,7 @@
     {
       "id": "jcr-mmr-002-20260819-0826-cumulative-181",
       "platform_id": "JCR-MMR-002",
-      "scene_id": "k27.shelf_pick",
+      "scene_id": "jcr-mmr-002.shelf_pick",
       "format": "jcheng.dataset.v1",
       "source": "A17 D50",
       "episodes": 181,
@@ -242,7 +242,7 @@
     {
       "id": "jcr-mmr-002-20260827-0828-bewtr-200",
       "platform_id": "JCR-MMR-002",
-      "scene_id": "k27.shelf_pick",
+      "scene_id": "jcr-mmr-002.shelf_pick",
       "format": "jcheng.dataset.v1",
       "source": "A17 D51",
       "episodes": 200,
@@ -258,7 +258,7 @@
     {
       "id": "jcr-mmr-002-20260827-0831-cumulative-226",
       "platform_id": "JCR-MMR-002",
-      "scene_id": "k27.shelf_pick",
+      "scene_id": "jcr-mmr-002.shelf_pick",
       "format": "jcheng.dataset.v1",
       "source": "A17 D52",
       "episodes": 226,
@@ -276,7 +276,7 @@
     {
       "id": "jcr-mmr-002-20261003-dualarm-278",
       "platform_id": "JCR-MMR-002",
-      "scene_id": "k27.shelf_pick",
+      "scene_id": "jcr-mmr-002.shelf_pick",
       "format": "jcheng.dataset.v1",
       "source": "A18 D56",
       "episodes": 278,
@@ -295,7 +295,7 @@
     {
       "id": "jcr-mmr-002-20261012-color-63",
       "platform_id": "JCR-MMR-002",
-      "scene_id": "k27.shelf_pick",
+      "scene_id": "jcr-mmr-002.shelf_pick",
       "format": "jcheng.dataset.v1",
       "source": "A18 D57",
       "episodes": 63,
@@ -314,7 +314,7 @@
     {
       "id": "jcr-mmr-002-20261014-dualarm-64",
       "platform_id": "JCR-MMR-002",
-      "scene_id": "k27.shelf_pick",
+      "scene_id": "jcr-mmr-002.shelf_pick",
       "format": "jcheng.dataset.v1",
       "source": "A18 D59",
       "episodes": 64,
@@ -333,7 +333,7 @@
     {
       "id": "jcr-mmr-002-20261015-dualarm-41",
       "platform_id": "JCR-MMR-002",
-      "scene_id": "k27.shelf_pick",
+      "scene_id": "jcr-mmr-002.shelf_pick",
       "format": "jcheng.dataset.v1",
       "source": "A18 D60",
       "episodes": 41,
@@ -352,7 +352,7 @@
     {
       "id": "jcr-mmr-002-20261109-cookie-22",
       "platform_id": "JCR-MMR-002",
-      "scene_id": "k27.cookie_handover",
+      "scene_id": "jcr-mmr-002.cookie_handover",
       "format": "jcheng.dataset.v1",
       "source": "A18 D62",
       "episodes": 22,
@@ -369,7 +369,7 @@
     {
       "id": "jcr-mmr-002-20260811-coke-80",
       "platform_id": "JCR-MMR-002",
-      "scene_id": "k27.shelf_pick",
+      "scene_id": "jcr-mmr-002.shelf_pick",
       "format": "jcheng.dataset.v1",
       "source": "A19 D65",
       "episodes": 80,
@@ -385,7 +385,7 @@
     {
       "id": "jcr-mmr-002-20260812-morning-coke-80",
       "platform_id": "JCR-MMR-002",
-      "scene_id": "k27.shelf_pick",
+      "scene_id": "jcr-mmr-002.shelf_pick",
       "format": "jcheng.dataset.v1",
       "source": "A19 D66",
       "episodes": 80,
@@ -401,7 +401,7 @@
     {
       "id": "jcr-mmr-002-20260806-coke-20",
       "platform_id": "JCR-MMR-002",
-      "scene_id": "k27.shelf_pick",
+      "scene_id": "jcr-mmr-002.shelf_pick",
       "format": "jcheng.dataset.v1",
       "source": "A19 D70",
       "episodes": 20,
@@ -417,7 +417,7 @@
     {
       "id": "jcr-mmr-002-20260806-sprite-39",
       "platform_id": "JCR-MMR-002",
-      "scene_id": "k27.shelf_pick",
+      "scene_id": "jcr-mmr-002.shelf_pick",
       "format": "jcheng.dataset.v1",
       "source": "A19 D71",
       "episodes": 39,
@@ -433,7 +433,7 @@
     {
       "id": "jcr-mmr-002-20260810-coke-140",
       "platform_id": "JCR-MMR-002",
-      "scene_id": "k27.shelf_pick",
+      "scene_id": "jcr-mmr-002.shelf_pick",
       "format": "jcheng.dataset.v1",
       "source": "A19 D68",
       "episodes": 140,
@@ -449,7 +449,7 @@
     {
       "id": "jcr-mmr-002-20260815-coke-1",
       "platform_id": "JCR-MMR-002",
-      "scene_id": "k27.shelf_pick",
+      "scene_id": "jcr-mmr-002.shelf_pick",
       "format": "jcheng.dataset.v1",
       "source": "A19 D69",
       "episodes": 1,
@@ -679,7 +679,7 @@
   "notes": [
     "Counts are the sum of the listed datasets; A17 contains 17 overlapping episodes and PiPER merged/backup sets are listed separately, so the unique corpus is about 2,389 episodes / 1,373,180 frames.",
     "Merged/backup/empty datasets are counted in the 32 but should not be used as independent training corpora.",
-    "K27 corpora were renamed to JCR-MMR-002 in the 2026-12 naming migration; operator session ids use owner-teleop-*.",
+    "JCR-MMR-002 corpora were renamed to JCR-MMR-002 in the 2026-12 naming migration; operator session ids use owner-teleop-*.",
     "PiPER X table-tidy data carries a single coarse task label; item/sub-task granularity requires per-episode review."
   ],
   "root": {

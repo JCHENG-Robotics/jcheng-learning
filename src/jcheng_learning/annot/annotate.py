@@ -25,7 +25,7 @@ from .detector import TwoStageShelfDetector
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--config", default=os.path.join(os.path.dirname(__file__), "config", "k27_bottle_fubin.yaml"))
+    ap.add_argument("--config", default=os.path.join(os.path.dirname(__file__), "config", "jcr_mmr_002_bottle_owner-teleop.yaml"))
     ap.add_argument("--camera", required=True, choices=["front", "wrist_left", "wrist_right"])
     ap.add_argument("--only-episodes", default=None, help="逗号分隔 ep 号(冒烟用)")
     ap.add_argument("--limit-model-frames", type=int, default=0, help="最多过模型帧数(0=不限)")

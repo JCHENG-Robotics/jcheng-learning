@@ -1,14 +1,14 @@
 # Canonical episode event stream (D15)
 
-Status: ROS-free consumer landed; mock transport only. No K27 connection and no
-motion authority. Provenance: A16 D15 / `ERCS/k27-control-r366-sdk` S1/S2;
+Status: ROS-free consumer landed; mock transport only. No JCR-MMR-002 connection and no
+motion authority. Provenance: A16 D15 / `ERCS/jcr-mmr-002-control-r366-sdk` S1/S2;
 MVE `phase1-d15` (14 tests).
 
 ## Contract
 
 - Every episode starts at `sequence=1` and advances by exactly 1.
 - Duplicate publish is idempotent; a gap is a protocol error.
-- Each event keeps the K27 JSON verbatim:
+- Each event keeps the JCR-MMR-002 JSON verbatim:
   `{"sequence": N, "json": "<original event>"}`.
 - Dataset-ON writes `events.jsonl`, `stream_state.json` and `manifest.json`.
 - Dataset-OFF writes the journal and state only; no episode directory/manifest.
@@ -51,7 +51,7 @@ rec.close()     # ack_pending + disable
 ```
 
 `EventStreamClient` is the transport seam: `enable/disable/read/ack/status`.
-The K27 Native IPC adapter is intentionally outside this module.
+The JCR-MMR-002 Native IPC adapter is intentionally outside this module.
 
 ## Tests
 

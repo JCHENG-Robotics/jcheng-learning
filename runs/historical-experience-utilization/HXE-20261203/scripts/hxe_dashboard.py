@@ -27,13 +27,13 @@ def main() -> int:
     reg = load(ROOT/"artifacts/task_b/regression.json",{})
     full = load(ROOT/"artifacts/task_b/full.json",{})
     adoption = load(HXE/"ADOPTION_MATRIX.json",{}).get("items",[])
-    p=a.get("sources",{}).get("piper_x",{}); k=a.get("sources",{}).get("k27_0826",{})
+    p=a.get("sources",{}).get("piper_x",{}); k=a.get("sources",{}).get("jcr_mmr_002_0826",{})
     obj=[]; act={}
     for r in e01.get("object",[]): obj.append(r)
     for r in e01.get("action",[]): act.setdefault(r["condition"],[]).append(r["test"])
     cards=f"""<div class=grid>
 <div class=card><div class=muted>prior PRs merged</div><div class=kpi>4 / 5</div><div class=muted>research #31 open</div></div>
-<div class=card><div class=muted>cross-dataset</div><div class=kpi>2</div><div class=muted>PiPER {p.get('audit',{}).get('episodes',{}).get('count','?')} eps · K27 {k.get('audit',{}).get('episodes',{}).get('count','?')} eps</div></div>
+<div class=card><div class=muted>cross-dataset</div><div class=kpi>2</div><div class=muted>PiPER {p.get('audit',{}).get('episodes',{}).get('count','?')} eps · JCR_MMR_002 {k.get('audit',{}).get('episodes',{}).get('count','?')} eps</div></div>
 <div class=card><div class=muted>regression full</div><div class=kpi>{full.get('episodes','?')}/{full.get('episodes','?')}</div><div class=muted>nominal COMPLETED, {full.get('wall_s','?')} s</div></div>
 <div class=card><div class=muted>vision object F1</div><div class=kpi>{np.mean([r['test']['macro_f1'] for r in obj if r['condition']=='vision']) if any(r['condition']=='vision' for r in obj) else 0:.3f}</div><div class=muted>shuffled {np.mean([r['test']['macro_f1'] for r in obj if r['condition']=='shuffled']) if any(r['condition']=='shuffled' for r in obj) else 0:.3f}</div></div>
 <div class=card><div class=muted>vision action h8</div><div class=kpi>{np.mean([v['mae_h8'] for v in act.get('vision',[])]) if act.get('vision') else 0:.4f}</div><div class=muted>no-vision {np.mean([v['mae_h8'] for v in act.get('no_vision',[])]) if act.get('no_vision') else 0:.4f}</div></div>
@@ -60,11 +60,11 @@ code{{background:#0e1528;padding:1px 5px;border-radius:4px}}
 <div class=muted>HXE-20261203 · offline · no real-robot motion · no external upload</div></header><main>
 <h2>At a glance</h2>{cards}
 <h2>Cross-dataset pipeline</h2>
-<div class=two><figure><img src="figures/task_a_comparison.png"><figcaption>PiPER X vs K27 workload and segment counts</figcaption></figure>
+<div class=two><figure><img src="figures/task_a_comparison.png"><figcaption>PiPER X vs JCR_MMR_002 workload and segment counts</figcaption></figure>
 <figure><img src="figures/task_a_path.png"><figcaption>Dimensionless path amount</figcaption></figure></div>
 <table><thead><tr><th>source</th><th>eps/frames</th><th>truth</th><th>segments/ep</th><th>normalised speed p95</th></tr></thead><tbody>
 <tr><td>PiPER X</td><td>{p.get('audit',{}).get('episodes',{}).get('count')}/{p.get('audit',{}).get('episodes',{}).get('frames')}</td><td>{p.get('audit',{}).get('state',{}).get('truth')}</td><td>{p.get('segments',{}).get('per_episode',0):.1f}</td><td>{p.get('normalized_motion',{}).get('velocity_norm_p95',0):.3f}</td></tr>
-<tr><td>K27 0826</td><td>{k.get('audit',{}).get('episodes',{}).get('count')}/{k.get('audit',{}).get('episodes',{}).get('frames')}</td><td>{k.get('audit',{}).get('state',{}).get('truth')}</td><td>{k.get('segments',{}).get('per_episode',0):.1f}</td><td>{k.get('normalized_motion',{}).get('velocity_norm_p95',0):.3f}</td></tr>
+<tr><td>JCR_MMR_002 0826</td><td>{k.get('audit',{}).get('episodes',{}).get('count')}/{k.get('audit',{}).get('episodes',{}).get('frames')}</td><td>{k.get('audit',{}).get('state',{}).get('truth')}</td><td>{k.get('segments',{}).get('per_episode',0):.1f}</td><td>{k.get('normalized_motion',{}).get('velocity_norm_p95',0):.3f}</td></tr>
 </tbody></table>
 <h2>Vision ablation</h2>
 {table(['condition','MAE h1','MAE h8','gripper F1'], e01_rows)}
@@ -80,7 +80,7 @@ code{{background:#0e1528;padding:1px 5px;border-radius:4px}}
 <li><a href="VISUAL_CONTRIBUTION_REPORT.md">VISUAL_CONTRIBUTION_REPORT.md</a></li>
 <li><a href="MAINLINE_READINESS.md">MAINLINE_READINESS.md</a></li>
 <li><a href="NEXT_ACTIONS.md">NEXT_ACTIONS.md</a></li></ul>
-<p class=muted>All figures/tables from real run artifacts. K27 state is a command cache; no physical accuracy or task-success claim.</p>
+<p class=muted>All figures/tables from real run artifacts. JCR_MMR_002 state is a command cache; no physical accuracy or task-success claim.</p>
 </main></body></html>"""
     (HXE/"dashboard.html").write_text(html)
     print("dashboard written", len(html)); return 0

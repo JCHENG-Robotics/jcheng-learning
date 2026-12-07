@@ -66,6 +66,6 @@ detector/gripper-centred crop remains future work.
 
 The colour audit is a proxy; BE WTR is not colour-audited. The 0818 bridge is a
 specific earlier session, not a general solution (no BE WTR; 14/54 Coke views
-unsafe). The few-shot calibration is same-session and offline. K27 state is a
+unsafe). The few-shot calibration is same-session and offline. JCR-MMR-002 state is a
 command cache; no task-success or real-robot claim. Raw data, image caches,
 features and checkpoints stay outside the repository.

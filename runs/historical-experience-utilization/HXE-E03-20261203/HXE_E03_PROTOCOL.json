@@ -9,8 +9,8 @@
       "id": "E03-A",
       "question": "Does the active-wrist view provide an action-prediction advantage where the command state is ambiguous?",
       "data": {
-        "train": "K27 0826, BE WTR / Coca-Cola / Sprite, 97 episodes (E02 split)",
-        "test": "K27 0902, balanced 63 held-out episodes (21 per class), 504 frames",
+        "train": "JCR-MMR-002 0826, BE WTR / Coca-Cola / Sprite, 97 episodes (E02 split)",
+        "test": "JCR-MMR-002 0902, balanced 63 held-out episodes (21 per class), 504 frames",
         "sampling": "10 frames per episode, linspace(0.10, 0.90); current 16-D state, past 10 actions, next 8 actions",
         "views": "wrist_right (active) and front; 224x224"
       },
@@ -32,7 +32,7 @@
         "vision_action_advantage": "wrist_state or wrist_state_history beats state_mlp on the ambiguous subset by a non-overlapping 95% CI, and shuffled_wrist_state does not",
         "otherwise": "no action advantage at this scale; vision stays an identity/target module"
       },
-      "truth": "K27 state is a command cache; no measured task success"
+      "truth": "JCR-MMR-002 state is a command cache; no measured task success"
     },
     {
       "id": "E03-B",
@@ -72,7 +72,7 @@
     }
   ],
   "limitations": [
-    "K27 labels are task strings, not measured success.",
+    "JCR-MMR-002 labels are task strings, not measured success.",
     "The action cache uses a command-cache state; a state-ambiguous subset can show whether vision adds information, but cannot establish closed-loop control.",
     "The 50-90% identity window and the 10-90% action window are heuristics.",
     "No real robot, no DDS path, no external upload."

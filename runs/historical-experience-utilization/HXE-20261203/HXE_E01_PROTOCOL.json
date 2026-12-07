@@ -6,16 +6,16 @@
   "question": "Does visual input carry task-relevant information beyond the command state and action history?",
   "data": {
     "object_semantics": {
-      "train": "K27 0826, stratified episode split: every 4th episode of each shared class held out",
-      "in_distribution_test": "K27 0826, the held-out every-4th episodes of BE WTR/Coca-Cola/Sprite",
-      "cross_session_test": "K27 0902 episodes 0-19",
+      "train": "JCR-MMR-002 0826, stratified episode split: every 4th episode of each shared class held out",
+      "in_distribution_test": "JCR-MMR-002 0826, the held-out every-4th episodes of BE WTR/Coca-Cola/Sprite",
+      "cross_session_test": "JCR-MMR-002 0902 episodes 0-19",
       "labels": "task object (BE WTR / Coca-Cola / Sprite / lemon tea); lemon tea is absent from the test sessions and is excluded from the closed-set comparison",
       "sample_scheme": "8 evenly spaced frames per episode, front camera, 64x64"
     },
     "action_and_events": {
-      "train": "K27 0826-200 episodes 0-179",
-      "in_distribution_test": "K27 0826-200 episodes 180-199",
-      "cross_session_test": "K27 0902 episodes 0-19",
+      "train": "JCR-MMR-002 0826-200 episodes 0-179",
+      "in_distribution_test": "JCR-MMR-002 0826-200 episodes 180-199",
+      "cross_session_test": "JCR-MMR-002 0902 episodes 0-19",
       "input": "front + wrist_left images at 64x64 plus current 16-D state",
       "target": "next 8 actions (8x16)",
       "sample_scheme": "8 evenly spaced frames per episode"
@@ -58,7 +58,7 @@
     "vision_not_established": "otherwise",
     "never": "do not interpret offline MAE as real-robot task success"
   },
-  "truth": "K27 state is a command cache; object labels are task strings, not measured success",
+  "truth": "JCR-MMR-002 state is a command cache; object labels are task strings, not measured success",
   "amendments": [
     {
       "at": "2026-12-03T07:38:00+08:00",

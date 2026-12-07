@@ -11,6 +11,6 @@
   },
   "branch": "research/historical-experience-mining-20261202",
   "base_commit": "7e25477",
-  "data_truth": "K27 state is commanded command_cache; no measured-joint claim",
+  "data_truth": "JCR-MMR-002 state is commanded command_cache; no measured-joint claim",
   "license": "owner-authorized, local offline only, redistribution none"
 }

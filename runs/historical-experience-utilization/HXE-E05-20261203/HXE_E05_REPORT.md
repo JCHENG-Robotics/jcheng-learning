@@ -1,7 +1,7 @@
 # HXE-E05 — label-free crop grid
 
 > Pre-registered protocol `HXE_E05_PROTOCOL.json`. Offline only; no real robot,
-> no DDS path, no external upload. K27 state is a command cache and task labels
+> no DDS path, no external upload. JCR-MMR-002 state is a command cache and task labels
 > are strings, not measured success.
 
 ## 1. Question
