@@ -6,6 +6,8 @@ All notable changes to this project are documented here. Format based on
 
 ## [Unreleased]
 
+- The [offline batch replay](evidence/20261206_dtc/batch_replay.json) covered 51/51 authorised historical episodes (25,541 frames). The [data collection inventory](docs/data-collection-inventory.v1.json) tracks dataset provenance and availability.
+
 - OCU Closure L3 (2026-12-06, offline): read-only historical observation replay
   over the native reader, with deterministic content digest and strict mode
   separation (observation / recorded command / counterfactual-not-implemented).
