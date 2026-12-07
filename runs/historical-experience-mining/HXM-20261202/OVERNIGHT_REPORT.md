@@ -1,12 +1,12 @@
 # Overnight report — Historical Experience Mining 01
 
 **Run ID:** `HXM-20261202` · **Date:** 2026-12-02 · **Status:** offline, local-only
-**Scope:** K27 legacy dual-arm corpus → reusable experience assets for the JCHENG
+**Scope:** JCR-MMR-002 legacy dual-arm corpus → reusable experience assets for the JCHENG
 ecosystem. No real-robot motion, no DDS, no external upload.
 
 ## 1. Executive summary
 
-The 2026-08/09 K27 corpus is real, complete and much richer than the initial
+The 2026-08/09 JCR-MMR-002 corpus is real, complete and much richer than the initial
 figures suggested: **8 datasets, 978 episodes, 565,253 frames, 6.28 h of teleop,
 19.25 h of 640x480 AV1 video across 3 cameras (30 GB)**. All counts re-verify
 against the native SHA manifest; there are no NaN, duplicate-frame or envelope
@@ -28,7 +28,7 @@ The strongest technical results are:
   20 commands/s (25 Hz is 25% over);
 - a **rate-limited frame is soft**: `finish()` can report COMPLETED after a
   dropped frame — a concrete terminal-semantics defect candidate;
-- **K27 is model-consistent with dual AR5**, and a 180-degree base-frame
+- **JCR-MMR-002 is model-consistent with dual AR5**, and a 180-degree base-frame
   alignment turns a 23.7 cm PiPER IK failure into sub-millimetre position
   tracking (model-to-model, position-only);
 - **one-step action prediction is dominated by persistence** (ridge 0.0023 rad),
@@ -175,10 +175,10 @@ decision and red/green tests. Full detail: [RUNTIME_STRESS_REPORT.md](RUNTIME_ST
 
 ## 10. Cross-embodiment feasibility
 
-K27 is model-consistent with dual AR5 (7 joints/arm, observed actions inside the
+JCR-MMR-002 is model-consistent with dual AR5 (7 joints/arm, observed actions inside the
 official AR5 envelopes), but the physical identity, signs and zero offsets are
 unverified. AR5R model TCP reaches 88% inside the PiPER X model bbox. Raw joint
-mapping fails: K27 right j3 is 100% outside PiPER limits and j4 40% outside.
+mapping fails: JCR-MMR-002 right j3 is 100% outside PiPER limits and j4 40% outside.
 
 Naive relative-motion IK: 23.7 cm median error. A 180° base-yaw alignment fitted
 on one episode and evaluated on six held-out episodes: **0.027 mm median,
@@ -202,7 +202,7 @@ Full detail: [CROSS_EMBODIMENT_FEASIBILITY.md](CROSS_EMBODIMENT_FEASIBILITY.md).
 - Operator-side: `$HXM_OPERATOR_ROOT/artifacts/phase3/checkpoints/`,
   `$HXM_OPERATOR_ROOT/artifacts/phase3-residual/residual_tcn.pt`,
   `$HXM_OPERATOR_ROOT/artifacts/phase4/act-0826-40ep/checkpoints/`,
-  `$HXM_OPERATOR_ROOT/cache/k27/`
+  `$HXM_OPERATOR_ROOT/cache/jcr-mmr-002/`
 - Full inventory and hashes: `artifacts_manifest.json`
 - Structured registry: `data/experiment_registry.json`
 - Structured findings: `data/findings.json`
@@ -214,10 +214,10 @@ No checkpoint or dataset is in git.
 ```bash
 # corpus cache (read-only raw input)
 python scripts/build_cache.py \
-  --raw-root "$HXM_RAW_ROOT" --out "$HXM_OPERATOR_ROOT/cache/k27"
+  --raw-root "$HXM_RAW_ROOT" --out "$HXM_OPERATOR_ROOT/cache/jcr-mmr-002"
 
 # phase 0/1/2
-python scripts/phase0_audit.py --cache "$HXM_OPERATOR_ROOT/cache/k27" ...
+python scripts/phase0_audit.py --cache "$HXM_OPERATOR_ROOT/cache/jcr-mmr-002" ...
 python scripts/phase1_motion.py --cache ... --out ...
 python scripts/phase2_primitives.py --cache ... --out ...
 

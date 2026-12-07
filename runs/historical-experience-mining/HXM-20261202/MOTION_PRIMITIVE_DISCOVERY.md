@@ -19,20 +19,20 @@ Result: **10,527 segments / 24 clusters**,
 
 | ID | instances | freq | mean dur | arm | gripper | semantic tag (low confidence) | direction consistency | representative |
 |---|---|---|---|---|---|---|---|---|
-| MP-001 | 1240 | 11.8% | 3.79 | right | static | free-space transport-like (no gripper event, sustained travel) | 0.71 | k27-20260827-0831-cumulative-226/ep_0035@15.00-17.48 |
-| MP-002 | 1087 | 10.3% | 0.49 | left | open | release-like (gripper opens with little arm travel) | 0.95 | k27-20260819-0826-cumulative-181/ep_0088@6.92-7.32 |
-| MP-003 | 1077 | 10.2% | 0.48 | right | close | grasp-like (gripper closes with little arm travel) | 0.96 | k27-20260827-0828-bewtr-200/ep_0080@13.36-13.80 |
-| MP-004 | 914 | 8.7% | 1.47 | both | static | free-space transport-like (no gripper event, sustained travel) | 0.61 | k27-20260827-0831-cumulative-226/ep_0064@0.00-1.60 |
-| MP-005 | 767 | 7.3% | 2.21 | right | close | - | 0.70 | k27-20260827-0828-bewtr-200/ep_0154@14.68-17.00 |
-| MP-006 | 614 | 5.8% | 3.93 | right | open | - | 0.71 | k27-20260827-0831-cumulative-226/ep_0168@8.28-12.04 |
-| MP-007 | 599 | 5.7% | 1.75 | both | static | free-space transport-like (no gripper event, sustained travel) | 0.77 | k27-20260812-dualarm-123/ep_0016@2.20-4.40 |
-| MP-008 | 430 | 4.1% | 2.86 | left | static | free-space transport-like (no gripper event, sustained travel) | 0.47 | k27-20260827-0828-bewtr-200/ep_0048@18.80-21.48 |
-| MP-009 | 346 | 3.3% | 1.92 | both | static | free-space transport-like (no gripper event, sustained travel) | 0.72 | k27-20260812-dualarm-123/ep_0106@32.80-33.40 |
-| MP-010 | 324 | 3.1% | 3.86 | right | open | - | 0.63 | k27-20260827-0828-bewtr-200/ep_0151@11.00-15.32 |
-| MP-011 | 321 | 3.0% | 0.57 | right | open | release-like (gripper opens with little arm travel) | 0.88 | k27-20260815-dualarm-117/ep_0039@19.48-19.92 |
-| MP-012 | 301 | 2.9% | 2.10 | right | static | free-space transport-like (no gripper event, sustained travel) | 0.61 | k27-20260819-0826-cumulative-181/ep_0011@12.20-14.20 |
-| MP-013 | 291 | 2.8% | 4.92 | right | open | - | 0.62 | k27-20260827-0831-cumulative-226/ep_0153@4.40-9.36 |
-| MP-014 | 285 | 2.7% | 0.48 | both | close | grasp-like (gripper closes with little arm travel) | 0.95 | k27-20260812-dualarm-123/ep_0038@21.16-21.60 |
+| MP-001 | 1240 | 11.8% | 3.79 | right | static | free-space transport-like (no gripper event, sustained travel) | 0.71 | jcr-mmr-002-20260827-0831-cumulative-226/ep_0035@15.00-17.48 |
+| MP-002 | 1087 | 10.3% | 0.49 | left | open | release-like (gripper opens with little arm travel) | 0.95 | jcr-mmr-002-20260819-0826-cumulative-181/ep_0088@6.92-7.32 |
+| MP-003 | 1077 | 10.2% | 0.48 | right | close | grasp-like (gripper closes with little arm travel) | 0.96 | jcr-mmr-002-20260827-0828-bewtr-200/ep_0080@13.36-13.80 |
+| MP-004 | 914 | 8.7% | 1.47 | both | static | free-space transport-like (no gripper event, sustained travel) | 0.61 | jcr-mmr-002-20260827-0831-cumulative-226/ep_0064@0.00-1.60 |
+| MP-005 | 767 | 7.3% | 2.21 | right | close | - | 0.70 | jcr-mmr-002-20260827-0828-bewtr-200/ep_0154@14.68-17.00 |
+| MP-006 | 614 | 5.8% | 3.93 | right | open | - | 0.71 | jcr-mmr-002-20260827-0831-cumulative-226/ep_0168@8.28-12.04 |
+| MP-007 | 599 | 5.7% | 1.75 | both | static | free-space transport-like (no gripper event, sustained travel) | 0.77 | jcr-mmr-002-20260812-dualarm-123/ep_0016@2.20-4.40 |
+| MP-008 | 430 | 4.1% | 2.86 | left | static | free-space transport-like (no gripper event, sustained travel) | 0.47 | jcr-mmr-002-20260827-0828-bewtr-200/ep_0048@18.80-21.48 |
+| MP-009 | 346 | 3.3% | 1.92 | both | static | free-space transport-like (no gripper event, sustained travel) | 0.72 | jcr-mmr-002-20260812-dualarm-123/ep_0106@32.80-33.40 |
+| MP-010 | 324 | 3.1% | 3.86 | right | open | - | 0.63 | jcr-mmr-002-20260827-0828-bewtr-200/ep_0151@11.00-15.32 |
+| MP-011 | 321 | 3.0% | 0.57 | right | open | release-like (gripper opens with little arm travel) | 0.88 | jcr-mmr-002-20260815-dualarm-117/ep_0039@19.48-19.92 |
+| MP-012 | 301 | 2.9% | 2.10 | right | static | free-space transport-like (no gripper event, sustained travel) | 0.61 | jcr-mmr-002-20260819-0826-cumulative-181/ep_0011@12.20-14.20 |
+| MP-013 | 291 | 2.8% | 4.92 | right | open | - | 0.62 | jcr-mmr-002-20260827-0831-cumulative-226/ep_0153@4.40-9.36 |
+| MP-014 | 285 | 2.7% | 0.48 | both | close | grasp-like (gripper closes with little arm travel) | 0.95 | jcr-mmr-002-20260812-dualarm-123/ep_0038@21.16-21.60 |
 
 The semantic tags are deliberately narrow: a cluster is called grasp-like only if
 the gripper closes with little arm travel; release-like if it opens with little

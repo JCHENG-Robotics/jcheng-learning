@@ -1,6 +1,6 @@
 """Recording session gate: identity, unacked blocking, off mode, fail-closed buffer.
 
-Each test pins one of the four rules adopted from the ERCS K27 event stream. The
+Each test pins one of the four rules adopted from the ERCS JCR-MMR-002 event stream. The
 point of the gate is that a short or interrupted episode can never look
 complete, so the negative cases matter more than the happy path.
 """

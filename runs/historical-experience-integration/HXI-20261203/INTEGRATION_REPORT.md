@@ -88,16 +88,16 @@ transform is a fitted hypothesis, not a calibration. Full detail:
 | item | repo | decision |
 |---|---|---|
 | historical-experience pipeline | jcheng-learning | ADOPT |
-| K27 corpus/visual facts | jcheng-learning | ADOPT |
+| JCR-MMR-002 corpus/visual facts | jcheng-learning | ADOPT |
 | F5-05 terminal fix | jcheng-system | ADOPT |
 | HXM Ops review | jcheng-ops | ADOPT |
 | residual action model | jcheng-learning | INCUBATE |
 | ACT visual policy | jcheng-learning | INCUBATE |
 | candidate primitive library | jcheng-learning | INCUBATE |
 | stream resampling utility | jcheng-learning | INCUBATE |
-| K27/AR5 identity and kinematics | jcheng-devices | DEFER |
+| JCR-MMR-002/AR5 identity and kinematics | jcheng-devices | DEFER |
 | SE(3)/absolute PiPER retarget | jcheng-system | DEFER |
-| K27 benchmark regression suite | jcheng-benchmark | DEFER |
+| JCR-MMR-002 benchmark regression suite | jcheng-benchmark | DEFER |
 | frame idempotency/ordering contract | jcheng-interfaces | DEFER |
 | neural superiority over CV | jcheng-learning | REJECT |
 | raw 25 Hz direct replay | jcheng-system | REJECT |
@@ -109,7 +109,7 @@ without its stated condition.
 
 ## 8. Remaining blockers
 
-- Measured K27/AR5 signs, zeros, unit identity and cell/tool frame.
+- Measured JCR-MMR-002/AR5 signs, zeros, unit identity and cell/tool frame.
 - A verified collision model and continuous joint-wrap-aware IK.
 - A closed-loop task-success protocol for visual policies.
 - A frame-level idempotency/ordering contract decision.

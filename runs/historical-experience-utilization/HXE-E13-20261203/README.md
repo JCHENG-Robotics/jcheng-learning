@@ -26,13 +26,13 @@ Send 1-10 product images per SKU under:
 ```
 
 Then we:
-1. load the operator gallery instead of the K27 mock gallery;
+1. load the operator gallery instead of the JCR-MMR-002 mock gallery;
 2. add SAM3 `bottle` candidates (top-K masks);
 3. embed each bottle crop, match to the references, optionally Qwen-verify;
 4. report product ID + bbox + similarity, or `unknown`.
 
 ## Boundary
 
-The current result is a mock-gallery test on K27 centre50 crops, not detected
+The current result is a mock-gallery test on JCR-MMR-002 centre50 crops, not detected
 bottles. No operator images yet; no Qwen verification; no robot or production
 claim. DINOv2 weights stay in the local torch cache, not the repository.

@@ -94,7 +94,7 @@ def findings(d) -> list[dict]:
     f = []
     f.append({
         "id": "HXM-F01", "phase": 0, "status": "VERIFIED",
-        "title": "The 978-episode / 565,253-frame K27 corpus re-verifies exactly against the native manifest",
+        "title": "The 978-episode / 565,253-frame JCR_MMR_002 corpus re-verifies exactly against the native manifest",
         "evidence": ["data/dataset_inventory.json", "data/dataset_quality_report.json"],
         "detail": f"8 datasets, {inv['episodes']} episodes, {inv['frames']} frames, {inv['hours']} h; 0 NaN/Inf, 0 exact duplicate actions, 0 duplicate consecutive frames, 0 envelope violations; every frame count matches the native SHA manifest.",
         "recommendation": "Adopt as the canonical corpus inventory",
@@ -185,9 +185,9 @@ def findings(d) -> list[dict]:
     })
     f.append({
         "id": "HXM-F13", "phase": 6, "status": "VERIFIED",
-        "title": "K27 is model-consistent with dual AR5, but the physical identity is not verified",
+        "title": "JCR_MMR_002 is model-consistent with dual AR5, but the physical identity is not verified",
         "evidence": ["data/cross_embodiment.json"],
-        "detail": "7 joints per arm; all observed actions stay inside the official AR5 envelopes; the profile names K27 dual AR5. No serial, sign, zero offset or cell calibration confirms the identity.",
+        "detail": "7 joints per arm; all observed actions stay inside the official AR5 envelopes; the profile names JCR_MMR_002 dual AR5. No serial, sign, zero offset or cell calibration confirms the identity.",
         "recommendation": "Defer identity claim until a unit measurement; use 'model-consistent with AR5'",
     })
     f.append({
@@ -201,7 +201,7 @@ def findings(d) -> list[dict]:
         "id": "HXM-F15", "phase": 6, "status": "BLOCKED",
         "title": "Absolute pose, orientation, gripper and 7th-joint transfer remain blocked",
         "evidence": ["data/cross_embodiment.json"],
-        "detail": "K27 right j3 is 100% outside PiPER limits and j4 40% outside before sign/zero mapping; j7 carries 7.1% of arm path length and 0.28 rad std; K27 gripper is normalised with no metric stroke; no calibration exists for either arm pair.",
+        "detail": "JCR_MMR_002 right j3 is 100% outside PiPER limits and j4 40% outside before sign/zero mapping; j7 carries 7.1% of arm path length and 0.28 rad std; JCR_MMR_002 gripper is normalised with no metric stroke; no calibration exists for either arm pair.",
         "recommendation": "Block any real retargeting claim; require a measured sign/zero calibration and a cell frame",
     })
     if act:
@@ -223,7 +223,7 @@ def write_dataset_audit(d):
         rows.append([ds, v["episodes"], f"{v['frames']:,}", v["duration_hours"], v["tasks"][0][:38],
                      f"{v['duplicate_consecutive_state_fraction']:.4f}", v["timing"]["gaps_gt_100ms"],
                      f"{v['state_action']['median_abs_action_minus_state_rad']:.5f}"])
-    md = f"""# Dataset audit — legacy K27 dual-arm corpus
+    md = f"""# Dataset audit — legacy JCR_MMR_002 dual-arm corpus
 
 > Run `HXM-20261202`. Truth class: `state.truth=commanded`, `state.truth_source=command_cache`.
 > This document does **not** claim measured joint state, dynamics, or task success.
@@ -248,7 +248,7 @@ The counts re-derive the native manifest exactly: **8 datasets, 978 episodes, 56
 
 {table(['dataset', 'eps', 'frames', 'hours', 'task', 'dup frame frac', 'gaps >100 ms', 'median |action-state| rad'], rows)}
 
-`k27-20260815-dualarm-117` imports source episodes 17..116 (100 of 117); the other
+`jcr-mmr-002-20260815-dualarm-117` imports source episodes 17..116 (100 of 117); the other
 17 source episodes are deliberately outside the native corpus. The raw visual
 coverage table in `VISUAL_DATASET_RECOVERY.md` shows the 117 source episodes.
 
@@ -263,7 +263,7 @@ coverage table in `VISUAL_DATASET_RECOVERY.md` shows the 117 source episodes.
 | exact duplicate action sequences | {q['checks']['exact_duplicate_action_sequences']} |
 | duplicate consecutive state frames | {q['checks']['duplicate_consecutive_state_frames']} |
 | source dt median / p99.9 | {q['checks']['dt_median_ms']} ms / {q['checks']['dt_p999_ms']} ms |
-| gaps >100 ms | {q['checks']['gaps_gt_100ms']} (all in `k27-20260812-dualarm-123`) |
+| gaps >100 ms | {q['checks']['gaps_gt_100ms']} (all in `jcr-mmr-002-20260812-dualarm-123`) |
 | video headers decodable | {q['checks']['video_files']} files, {q['checks']['video_files']-q['checks']['video_header_failures']} ok |
 | camera alignment error | |err| p50 {q['alignment_error_ms']['abs_p50']} ms, p95 {q['alignment_error_ms']['abs_p95']} ms, max {q['alignment_error_ms']['abs_max']} ms |
 
@@ -328,7 +328,7 @@ def write_motion_report(d):
         dims.append([name, f"{v['action']['p1']:.3f}..{v['action']['p99']:.3f}",
                      f"{v['envelope_used_frac']*100:.1f}%", f"{v['vel_p95']:.3f}", f"{v['acc_p95']:.2f}"])
     anoms = d["anom"]["top"][:8]
-    md = f"""# Motion intelligence — K27 corpus
+    md = f"""# Motion intelligence — JCR_MMR_002 corpus
 
 > Derived from the teleop command target. Velocity/acceleration/jerk are finite
 > differences of the command, not measured dynamics.
@@ -673,7 +673,7 @@ on the critical path for visual learning.
 
 | field | value |
 |---|---|
-| name | K27 legacy dual-arm shelf-pick (raw LeRobot v3) |
+| name | JCR_MMR_002 legacy dual-arm shelf-pick (raw LeRobot v3) |
 | datasets | 8 (`0813-120-fix`, `0814-16`, `0815`, `0817`, `0818`, `0826`, `0826-200`, `0902`) |
 | episodes / frames | 978 / 565,253 |
 | observation | 3 cameras (front, wrist_left, wrist_right), 640x480 @25 fps |
@@ -732,7 +732,7 @@ def write_runtime_report(d):
 
 > Harness: `MockStack` + `MotionArbiter` + `MockStreamingBridge` +
 > `StreamingSession` + the learning-side `RefillEnvelope`. No ROS, no DDS, no
-> hardware, no lease on a real robot. The 16-joint `k27_bench` profile is a
+> hardware, no lease on a real robot. The 16-joint `jcr_mmr_002_bench` profile is a
 > run-local test fixture mirroring the recorded bounds, not a production profile.
 > The stock 0.08 rad start-distance rule and the 20 commands/s cap were **not**
 > relaxed.
@@ -810,8 +810,8 @@ def write_transfer_report(d):
     ws = c["workspace"]; jc = c["joint_compatibility"]; ik = c["ik_retargeting"]
     md = f"""# Cross-embodiment transfer feasibility
 
-> K27 is recorded as a dual 7-DoF arm platform and the learning profile names it
-> "K27 dual AR5". The official AR5L/AR5R URDFs and the PiPER X URDF are parsed
+> JCR_MMR_002 is recorded as a dual 7-DoF arm platform and the learning profile names it
+> "JCR_MMR_002 dual AR5". The official AR5L/AR5R URDFs and the PiPER X URDF are parsed
 > locally. **No joint sign, zero offset or cell calibration is verified.** Every
 > pose here is a URDF model pose; this is not a calibrated transfer and no robot
 > was commanded.
@@ -827,8 +827,8 @@ def write_transfer_report(d):
 
 | frame | min (m) | max (m) | span (m) |
 |---|---|---|---|
-| AR5L (K27 left) | {ws['left_ar5_model']['min']} | {ws['left_ar5_model']['max']} | {ws['left_ar5_model']['span']} |
-| AR5R (K27 right) | {ws['right_ar5_model']['min']} | {ws['right_ar5_model']['max']} | {ws['right_ar5_model']['span']} |
+| AR5L (JCR_MMR_002 left) | {ws['left_ar5_model']['min']} | {ws['left_ar5_model']['max']} | {ws['left_ar5_model']['span']} |
+| AR5R (JCR_MMR_002 right) | {ws['right_ar5_model']['min']} | {ws['right_ar5_model']['max']} | {ws['right_ar5_model']['span']} |
 | PiPER X uniform | {ws['piper_x_uniform_model']['min']} | {ws['piper_x_uniform_model']['max']} | {ws['piper_x_uniform_model']['span']} |
 
 **{ws['ar5_right_points_inside_piper_bbox_frac']*100:.1f}%** of the AR5R model
@@ -839,20 +839,20 @@ kinematically compatible in reach; the frames are not aligned.
 
 | joint | frames outside PiPER limits | velocity above 1.5 rad/s |
 |---|---|---|
-| j1 | {jc['raw_k27_right_j1_6_outside_piper_limits_frac'][0]*100:.1f}% | {jc['velocity_above_piper_profile_1p5_rad_s_frac'][0]*100:.1f}% |
-| j2 | {jc['raw_k27_right_j1_6_outside_piper_limits_frac'][1]*100:.1f}% | {jc['velocity_above_piper_profile_1p5_rad_s_frac'][1]*100:.1f}% |
-| j3 | **{jc['raw_k27_right_j1_6_outside_piper_limits_frac'][2]*100:.1f}%** | {jc['velocity_above_piper_profile_1p5_rad_s_frac'][2]*100:.1f}% |
-| j4 | **{jc['raw_k27_right_j1_6_outside_piper_limits_frac'][3]*100:.1f}%** | {jc['velocity_above_piper_profile_1p5_rad_s_frac'][3]*100:.1f}% |
-| j5 | {jc['raw_k27_right_j1_6_outside_piper_limits_frac'][4]*100:.1f}% | {jc['velocity_above_piper_profile_1p5_rad_s_frac'][4]*100:.1f}% |
-| j6 | {jc['raw_k27_right_j1_6_outside_piper_limits_frac'][5]*100:.1f}% | {jc['velocity_above_piper_profile_1p5_rad_s_frac'][5]*100:.1f}% |
+| j1 | {jc['raw_jcr_mmr_002_right_j1_6_outside_piper_limits_frac'][0]*100:.1f}% | {jc['velocity_above_piper_profile_1p5_rad_s_frac'][0]*100:.1f}% |
+| j2 | {jc['raw_jcr_mmr_002_right_j1_6_outside_piper_limits_frac'][1]*100:.1f}% | {jc['velocity_above_piper_profile_1p5_rad_s_frac'][1]*100:.1f}% |
+| j3 | **{jc['raw_jcr_mmr_002_right_j1_6_outside_piper_limits_frac'][2]*100:.1f}%** | {jc['velocity_above_piper_profile_1p5_rad_s_frac'][2]*100:.1f}% |
+| j4 | **{jc['raw_jcr_mmr_002_right_j1_6_outside_piper_limits_frac'][3]*100:.1f}%** | {jc['velocity_above_piper_profile_1p5_rad_s_frac'][3]*100:.1f}% |
+| j5 | {jc['raw_jcr_mmr_002_right_j1_6_outside_piper_limits_frac'][4]*100:.1f}% | {jc['velocity_above_piper_profile_1p5_rad_s_frac'][4]*100:.1f}% |
+| j6 | {jc['raw_jcr_mmr_002_right_j1_6_outside_piper_limits_frac'][5]*100:.1f}% | {jc['velocity_above_piper_profile_1p5_rad_s_frac'][5]*100:.1f}% |
 
-The j3 sign is inverted between the K27 export and the PiPER profile (100%
+The j3 sign is inverted between the JCR_MMR_002 export and the PiPER profile (100%
 outside); j4 is 40% outside. **Raw joint mapping is rejected.** A sign/zero
 calibration is mandatory. The velocity excess is small (1.4% of frames) but
 non-zero.
 
-The K27 7th joint carries **{jc['k27_j7_share_of_arm_path']*100:.1f}%** of the
-right-arm path length with std {jc['k27_j7_std_rad']:.3f} rad; a 6-DoF PiPER
+The JCR_MMR_002 7th joint carries **{jc['jcr_mmr_002_j7_share_of_arm_path']*100:.1f}%** of the
+right-arm path length with std {jc['jcr_mmr_002_j7_std_rad']:.3f} rad; a 6-DoF PiPER
 cannot reproduce it.
 
 ## 4. Relative-motion IK retargeting
@@ -870,21 +870,21 @@ frame on the same held-out episodes: {fmt(r['median_identity_m'],4)} m.
 
 This proves the failure was a **frame convention**, not reach. It does **not**
 prove a calibrated transfer: the transform was fitted on one episode, orientation
-is not constrained, and the K27 signs/zeros are unverified.
+is not constrained, and the JCR_MMR_002 signs/zeros are unverified.
 
 ## 5. Candidate skill mapping
 
-The 24 candidate primitives are native to K27/AR5. Right-arm primitives are
+The 24 candidate primitives are native to JCR_MMR_002/AR5. Right-arm primitives are
 `candidate` for PiPER X (6-DoF, position-only, j7 dropped); left-arm and
 both-arm primitives are not direct. Full table:
 `data/cross_embodiment.json` (`candidate_skill_mapping`).
 
 ## 6. Blockers
 
-1. K27 joint sign/zero offsets and the AR5 identity are unverified.
+1. JCR_MMR_002 joint sign/zero offsets and the AR5 identity are unverified.
 2. No cell calibration for either arm pair.
 3. PiPER X is 6-DoF; orientation and j7 redundancy are lost.
-4. Gripper is normalised 0..1 with no metric stroke in K27, metric in PiPER.
+4. Gripper is normalised 0..1 with no metric stroke in JCR_MMR_002, metric in PiPER.
 5. No real-robot authorization for any transfer (offline only).
 
 Figures: `figures/transfer/workspace_comparison.png`,
@@ -1016,7 +1016,7 @@ def write_manifest():
             entries.append({"path": str(p.relative_to(RUN)), "bytes": p.stat().st_size, "sha256": h})
     external = []
     for sub in ["artifacts/phase3/checkpoints", "artifacts/phase4/act-0826-40ep/checkpoints",
-                "artifacts/phase4/smoke3/checkpoints", "cache/k27"]:
+                "artifacts/phase4/smoke3/checkpoints", "cache/jcr_mmr_002"]:
         base = OP / sub
         if not base.exists():
             continue
@@ -1067,7 +1067,7 @@ def write_next_actions(d):
 
 ## P2 — research bets
 
-1. **Calibrated K27 -> PiPER retargeting.** Measure the AR5 signs/zeros and the
+1. **Calibrated JCR_MMR_002 -> PiPER retargeting.** Measure the AR5 signs/zeros and the
    cell frame, then replace the fitted 180-degree yaw with a measured transform.
    Orientation and the 7th joint remain open.
 2. **Bimanual coordination model.** The L4-R4 coupling (r=0.61) and 45%
@@ -1081,7 +1081,7 @@ def write_next_actions(d):
 
 - Any real-robot motion from this run. No per-session operator authorization was
   given and none is implied by the offline results.
-- Absolute pose or metric TCP claims from the K27 command cache.
+- Absolute pose or metric TCP claims from the JCR_MMR_002 command cache.
 - Registering any primitive as a production skill.
 - Publishing data, checkpoints or the corpus to an external service.
 """
@@ -1135,12 +1135,12 @@ def write_main_report(d):
     md = f"""# Overnight report — Historical Experience Mining 01
 
 **Run ID:** `HXM-20261202` · **Date:** 2026-12-02 · **Status:** offline, local-only
-**Scope:** K27 legacy dual-arm corpus → reusable experience assets for the JCHENG
+**Scope:** JCR_MMR_002 legacy dual-arm corpus → reusable experience assets for the JCHENG
 ecosystem. No real-robot motion, no DDS, no external upload.
 
 ## 1. Executive summary
 
-The 2026-08/09 K27 corpus is real, complete and much richer than the initial
+The 2026-08/09 JCR_MMR_002 corpus is real, complete and much richer than the initial
 figures suggested: **8 datasets, 978 episodes, 565,253 frames, 6.28 h of teleop,
 19.25 h of 640x480 AV1 video across 3 cameras (30 GB)**. All counts re-verify
 against the native SHA manifest; there are no NaN, duplicate-frame or envelope
@@ -1162,7 +1162,7 @@ The strongest technical results are:
   20 commands/s (25 Hz is 25% over);
 - a **rate-limited frame is soft**: `finish()` can report COMPLETED after a
   dropped frame — a concrete terminal-semantics defect candidate;
-- **K27 is model-consistent with dual AR5**, and a 180-degree base-frame
+- **JCR_MMR_002 is model-consistent with dual AR5**, and a 180-degree base-frame
   alignment turns a 23.7 cm PiPER IK failure into sub-millimetre position
   tracking (model-to-model, position-only);
 - **one-step action prediction is dominated by persistence** (ridge 0.0023 rad),
@@ -1297,10 +1297,10 @@ decision and red/green tests. Full detail: [RUNTIME_STRESS_REPORT.md](RUNTIME_ST
 
 ## 10. Cross-embodiment feasibility
 
-K27 is model-consistent with dual AR5 (7 joints/arm, observed actions inside the
+JCR_MMR_002 is model-consistent with dual AR5 (7 joints/arm, observed actions inside the
 official AR5 envelopes), but the physical identity, signs and zero offsets are
 unverified. AR5R model TCP reaches 88% inside the PiPER X model bbox. Raw joint
-mapping fails: K27 right j3 is 100% outside PiPER limits and j4 40% outside.
+mapping fails: JCR_MMR_002 right j3 is 100% outside PiPER limits and j4 40% outside.
 
 Naive relative-motion IK: 23.7 cm median error. A 180° base-yaw alignment fitted
 on one episode and evaluated on six held-out episodes: **0.027 mm median,
@@ -1324,7 +1324,7 @@ Full detail: [CROSS_EMBODIMENT_FEASIBILITY.md](CROSS_EMBODIMENT_FEASIBILITY.md).
 - Operator-side: `$HXM_OPERATOR_ROOT/artifacts/phase3/checkpoints/`,
   `$HXM_OPERATOR_ROOT/artifacts/phase3-residual/residual_tcn.pt`,
   `$HXM_OPERATOR_ROOT/artifacts/phase4/act-0826-40ep/checkpoints/`,
-  `$HXM_OPERATOR_ROOT/cache/k27/`
+  `$HXM_OPERATOR_ROOT/cache/jcr_mmr_002/`
 - Full inventory and hashes: `artifacts_manifest.json`
 - Structured registry: `data/experiment_registry.json`
 - Structured findings: `data/findings.json`
@@ -1336,10 +1336,10 @@ No checkpoint or dataset is in git.
 ```bash
 # corpus cache (read-only raw input)
 python scripts/build_cache.py \\
-  --raw-root "$HXM_RAW_ROOT" --out "$HXM_OPERATOR_ROOT/cache/k27"
+  --raw-root "$HXM_RAW_ROOT" --out "$HXM_OPERATOR_ROOT/cache/jcr_mmr_002"
 
 # phase 0/1/2
-python scripts/phase0_audit.py --cache "$HXM_OPERATOR_ROOT/cache/k27" ...
+python scripts/phase0_audit.py --cache "$HXM_OPERATOR_ROOT/cache/jcr_mmr_002" ...
 python scripts/phase1_motion.py --cache ... --out ...
 python scripts/phase2_primitives.py --cache ... --out ...
 

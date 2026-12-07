@@ -23,6 +23,6 @@ reusable. No real-robot motion, no DDS hardware path, no external upload.
 
 ## Boundary
 
-The K27 state is a command cache; the PiPER dataset is measured bus-read. No
+The JCR-MMR-002 state is a command cache; the PiPER dataset is measured bus-read. No
 physical equivalence, task success or production-readiness claim is made. Raw
 data, image caches and checkpoints stay outside the repository.

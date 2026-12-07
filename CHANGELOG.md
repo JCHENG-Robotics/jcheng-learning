@@ -8,12 +8,12 @@ All notable changes to this project are documented here. Format based on
 
 ### Added
 
-- `jcheng_learning.lerobot.k27_bridge` and `lerobot.k27_runtime`: Phase A of
-  the K27 live runtime — a line-delimited JSON-RPC bridge client and
-  `K27VlaController` (lease/session lifecycle, observation validation, policy
+- `jcheng_learning.lerobot.jcr-mmr-002_bridge` and `lerobot.jcr-mmr-002_runtime`: Phase A of
+  the JCR-MMR-002 live runtime — a line-delimited JSON-RPC bridge client and
+  `JCR-MMR-002VlaController` (lease/session lifecycle, observation validation, policy
   prediction, B3-order action-chunk projection, submit/ack correlation, fault
   latch, timing samples). Exercised against a test fake bridge; no real bridge,
-  robot or motion. See `docs/K27-LIVE-RUNTIME.md`.
+  robot or motion. See `docs/JCR-MMR-002-LIVE-RUNTIME.md`.
 - `native/session.py`: recording session gate for the native episode store. An
   episode is identified by `(episode_id, consumer_token)`; a sealed but
   unacknowledged episode blocks the next one; recording off keeps the same state
@@ -23,65 +23,65 @@ All notable changes to this project are documented here. Format based on
   automatic recovery would have to invent events. State is written atomically
   (`jcheng.recording-state.v1`). No dataset schema, manifest or reader behaviour
   changed. `tests/test_recording_session.py` (14 tests). The four rules are
-  adopted from the ERCS K27 event-stream audit, whose own evidence is
+  adopted from the ERCS JCR-MMR-002 event-stream audit, whose own evidence is
   software/simulation only — see `docs/RECORDING-SEMANTICS.md`, which also states
   what this layer does not do (no persistent spool, no multi-consumer arbitration,
   no hardware or replay run).
-- `jcheng_learning.lerobot.k27_media_gateway`: token media-gateway fetcher
-  (`K27MediaGateway`) with reference normalization, size/SHA-256 verification,
+- `jcheng_learning.lerobot.jcr-mmr-002_media_gateway`: token media-gateway fetcher
+  (`JCR-MMR-002MediaGateway`) with reference normalization, size/SHA-256 verification,
   rgb8/z16 decoding, 4xx fail-fast and bounded 5xx/network retries; structurally
   compatible with the `MediaFetcher` callable. See
-  `docs/K27-MEDIA-GATEWAY.md`.
-- `jcheng_learning.lerobot.k27_writer` `attach_media=True`: decode the verified
+  `docs/JCR-MMR-002-MEDIA-GATEWAY.md`.
+- `jcheng_learning.lerobot.jcr-mmr-002_writer` `attach_media=True`: decode the verified
   media references and attach the camera images to the native frames (all
   required profile cameras must be present); the native dataset is then
   image-capable for the existing native-to-LeRobot export. Without it the
   dataset remains state/action-only.
-- `jcheng_learning.lerobot.k27_media`: media-reference verification
+- `jcheng_learning.lerobot.jcr-mmr-002_media`: media-reference verification
   (`MediaFetcher`, `LocalMediaFetcher`, `MappingMediaFetcher`,
   `collect_media_refs`, `verify_media`) with size/SHA-256 checks; the writer
   accepts an optional fetcher and records the verification report. See
-  `docs/K27-EVENTS.md`.
-- `jcheng_learning.lerobot.k27_writer`: native writer + retry record for a
-  projected K27 episode (`write_sealed_episode`): atomic temp/rename,
+  `docs/JCR-MMR-002-EVENTS.md`.
+- `jcheng_learning.lerobot.jcr-mmr-002_writer`: native writer + retry record for a
+  projected JCR-MMR-002 episode (`write_sealed_episode`): atomic temp/rename,
   `started`/`converted`/`failed` record with conversion identity, idempotent
   reuse and target protection; state/action-only (no media bytes). See
-  `docs/K27-EVENTS.md`.
-- `jcheng_learning.lerobot.k27_policy`: pure policy I/O adapters
+  `docs/JCR-MMR-002-EVENTS.md`.
+- `jcheng_learning.lerobot.jcr-mmr-002_policy`: pure policy I/O adapters
   (`policy_features`, `bridge_state_vector`, `observation_from_frame`,
   `action_chunk_from_canonical`) in the ecosystem `L7, LG, R7, RG` order,
   producing `ercs.crosslayer.action_chunk.v1`; no torch/lerobot import and no
-  device or admission side effects. See `docs/K27-POLICY-IO.md`.
-- `jcheng_learning.inference.k27_loader`: `load_k27_policy_runner` validates a
-  K27 checkpoint (16-D normalizer, B3 action order) before loading, corrects
+  device or admission side effects. See `docs/JCR-MMR-002-POLICY-IO.md`.
+- `jcheng_learning.inference.jcr-mmr-002_loader`: `load_jcr-mmr-002_policy_runner` validates a
+  JCR-MMR-002 checkpoint (16-D normalizer, B3 action order) before loading, corrects
   only the in-memory feature shapes, and builds a lerobot 0.7.1
   `PolicyRunner` with B3-order features; lerobot is imported lazily. See
-  `docs/K27-POLICY-IO.md`.
-- `jcheng_learning.lerobot.k27_conversion`: conversion pre-flight
+  `docs/JCR-MMR-002-POLICY-IO.md`.
+- `jcheng_learning.lerobot.jcr-mmr-002_conversion`: conversion pre-flight
   (`validate_projection`, `projection_digest`, `conversion_plan`) with a
   deterministic `conversion_id`, source hashes, feature names and unique media
-  requirements; no dataset writes. See `docs/K27-EVENTS.md`.
-- `jcheng_learning.lerobot.k27_projection`: sealed K27 episode projection
+  requirements; no dataset writes. See `docs/JCR-MMR-002-EVENTS.md`.
+- `jcheng_learning.lerobot.jcr-mmr-002_projection`: sealed JCR-MMR-002 episode projection
   (`load_sealed_episode`, `project_episode`) with command hold, teleop-hand
   gripper lane, ecosystem-order frames and nearest media-reference metadata;
-  no dataset write or media decode. See `docs/K27-EVENTS.md`.
-- `jcheng_learning.lerobot.k27_events`: pure sealed-event 16-D projection
+  no dataset write or media decode. See `docs/JCR-MMR-002-EVENTS.md`.
+- `jcheng_learning.lerobot.jcr-mmr-002_events`: pure sealed-event 16-D projection
   (`state_vector`, `action_vector`, `event_to_frame`) from the B3 event fields
   to the ecosystem `L7, LG, R7, RG` order; no media/dataset side effects. See
-  `docs/K27-EVENTS.md`.
-- `jcheng_learning.inference.k27_checkpoint`: read-only K27 checkpoint metadata
+  `docs/JCR-MMR-002-EVENTS.md`.
+- `jcheng_learning.inference.jcr-mmr-002_checkpoint`: read-only JCR-MMR-002 checkpoint metadata
   validation (normalizer 16/16, B3 action order, in-memory feature-correction
   flag) using only JSON and the safetensors header; no torch/lerobot.
-- `jcheng_learning.k27_order`: pure 16-D B3/ecosystem order permutation and
+- `jcheng_learning.jcr-mmr-002_order`: pure 16-D B3/ecosystem order permutation and
   checkpoint-name validation (`b3_to_ecosystem`, `ecosystem_to_b3`,
   `validate_b3_action_names`); no lerobot/torch dependency. See
-  `docs/K27-ACTION-ORDER.md`.
-- `jcheng-dataset annot {annotate,assemble,qa,audit}`: the K27 annotation and QA
+  `docs/JCR-MMR-002-ACTION-ORDER.md`.
+- `jcheng-dataset annot {annotate,assemble,qa,audit}`: the JCR-MMR-002 annotation and QA
   entry points are wired into the dataset CLI with lazy imports, so a base
   install never imports torch/ultralytics. `annot audit` is the read-only audit
   port (dataset root, annotation dir, brands, fps and the 1012-calibrated image
   constants are parameterized).
-- Optional `annot` extra: K27 offline bottle annotation and dataset QA
+- Optional `annot` extra: JCR-MMR-002 offline bottle annotation and dataset QA
   (`jcheng_learning.annot`). Reads a LeRobot v3 root; no weights or datasets in
   git; Ultralytics YOLO-World is AGPL-3.0 and opt-in. See
   `docs/m4/01-OFFLINE-ANNOT.md`.
@@ -89,13 +89,13 @@ All notable changes to this project are documented here. Format based on
 ### Changed
 
 - The `lerobot` and `training` extras pin upstream `huggingface/lerobot`
-  commit `712d75a8` (version 0.7.1, the B3 `lerobot-k27` fork base) instead of
+  commit `712d75a8` (version 0.7.1, the B3 `lerobot-jcr-mmr-002` fork base) instead of
   the PyPI 0.7.0 wheel; PyPI has no 0.7.1 release. `uv.lock` records the git
   source, so installs stay reproducible without vendoring the fork.
-- Legacy K27 import accepts B3 `lerobot-k27` `.pos` feature names (the suffix
+- Legacy JCR-MMR-002 import accepts B3 `lerobot-jcr-mmr-002` `.pos` feature names (the suffix
   is stripped before semantic-name mapping); B3-exported datasets import
-  directly, while checkpoints still need the `k27_order` permutation.
-- K27 conversion media validation accepts `capture_timestamp_ns=0` (zero is a
+  directly, while checkpoints still need the `jcr-mmr-002_order` permutation.
+- JCR-MMR-002 conversion media validation accepts `capture_timestamp_ns=0` (zero is a
   valid capture timestamp and is no longer rejected as missing).
 - `annot qa` v2: other-brand ambiguity requires a timed disappearance inside
   `drop_match_tol_s` (end-window absence alone is occlusion); the task brand's
@@ -119,12 +119,12 @@ All notable changes to this project are documented here. Format based on
 
 ### Added
 
-- Fubin K27 corpus import (A18, 2026-12-03): the 2026-09..11
-  `fubin_pipeline` corpus reuses `jcr-mmr-002` and `import-legacy-k27`;
+- owner-teleop JCR-MMR-002 corpus import (A18, 2026-12-03): the 2026-09..11
+  `jcr-mmr-002-pipeline` corpus reuses `jcr-mmr-002` and `import-legacy-jcr-mmr-002`;
   `--origin-catalog`, `--source-revision` and `--calibration-source` were
   added so A18 provenance does not inherit the A17 defaults. 5 native
   datasets, 468 eps / 295,831 frames, all quality `pass`;
-  `docs/FUBIN-K27.md`, 3 new tests.
+  `docs/OWNER-TELEOP-JCR-MMR-002.md`, 3 new tests.
 
 ### Changed
 
@@ -135,14 +135,14 @@ All notable changes to this project are documented here. Format based on
   normalized joints; revolute joints keep 0.5 × range. A normalized gripper
   closing 0.5–0.6 per frame is ordinary actuation, not a discontinuity.
 
-- Legacy K27 dual-arm import (A17, 2026-12-02): the `jcr-mmr-002` (alias
-  `k27_dual_arm`) 16-dim
-  profile (14 joints + two normalized grippers), `import-legacy-k27` CLI and
-  `lerobot/legacy_k27.py`. It normalises both 2026-08/09 name/layout variants
+- Legacy JCR-MMR-002 dual-arm import (A17, 2026-12-02): the `jcr-mmr-002` (alias
+  `jcr-mmr-002`) 16-dim
+  profile (14 joints + two normalized grippers), `import-legacy-jcr-mmr-002` CLI and
+  `lerobot/legacy_jcr-mmr-002.py`. It normalises both 2026-08/09 name/layout variants
   (`arm_left_joint_01` interleaved and `left_arm_joint_1` grouped) by semantic
   name, declares `commanded`/`command_cache` truth, and optionally decodes the
   three AV1 streams with duplicate-image dedup. 7 tests; real 0813 ep0 and
-  0826 ep74 slices pass validation. `docs/LEGACY-K27.md`.
+  0826 ep74 slices pass validation. `docs/LEGACY-JCR-MMR-002.md`.
 - Observation-bound refill envelope (R8b, 2026-12-02):
   `jcheng_learning.refill` adds `RefillEnvelope` (`observation_id`,
   `event_generation`, `observation_stamp_ns`, `horizon_ms`, `steps`,
@@ -150,18 +150,18 @@ All notable changes to this project are documented here. Format based on
   for a new observation, and `reconcile()` for the accepted-subset ACK
   (stale generation, foreign observation, over-acceptance). 10 offline tests;
   no model load, DDS, lease or device. `docs/refill.md`.
-- `jcheng_learning.lerobot.k27_stream.K27JsonLineClient` (D15, 2026-12-02): a
+- `jcheng_learning.lerobot.jcr-mmr-002_stream.JCR-MMR-002JsonLineClient` (D15, 2026-12-02): a
   Unix JSON-line bridge adapter for the canonical event stream
   (`enable/disable/read/ack/status`). It implements the `EventStreamClient`
   seam and plugs into `EventStreamRecorder`; 11 fake-bridge tests including an
-  end-to-end recorder round-trip. The K27 Native IPC bridge itself is not
-  implemented and nothing connects to the robot. `docs/k27-stream-adapter.md`.
+  end-to-end recorder round-trip. The JCR-MMR-002 Native IPC bridge itself is not
+  implemented and nothing connects to the robot. `docs/jcr-mmr-002-stream-adapter.md`.
 - `jcheng_learning.lerobot.event_stream` (D15, 2026-12-02): a ROS-free
   canonical episode event-stream consumer ported from A16 / ERCS S1–S2.
   Strict `+1` sequences, idempotent duplicates, `fsync`-before-ACK, atomic
   pending/confirmed state, partial-tail repair, append-crash re-ACK, remote-ACK
   reconciliation and Dataset-OFF journal-only mode. 14 mock-transport tests;
-  no K27 connection, no ROS, no motion authority. `docs/event-stream.md`.
+  no JCR-MMR-002 connection, no ROS, no motion authority. `docs/event-stream.md`.
 - `evidence/20261130_m3-closed-loop/`: the first mock closed loop
   (2026-11-30, L2) — sim mock plant (domain 43) → system runtime (domain 42,
   sim bridge) → this node with the formal checkpoint and `ep_0050` frames →

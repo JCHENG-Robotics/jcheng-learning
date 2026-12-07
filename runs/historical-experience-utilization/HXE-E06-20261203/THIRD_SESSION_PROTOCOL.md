@@ -29,9 +29,9 @@ A third 3-class session is needed to separate "session shift" from
 | hard subset | 10 episodes/class with a distractor product in front or adjacent; 5 episodes/class with partial target occlusion |
 | placement | randomise shelf slot (left/centre/right), depth (front/back) and yaw; record the layout per episode |
 | cameras | front + wrist_right + wrist_left, 640x480, 25-30 Hz; same mount as 0826/0902 |
-| state/action | 16-D K27-compatible state/action; do not change the schema |
+| state/action | 16-D JCR-MMR-002-compatible state/action; do not change the schema |
 | labels | per-episode task string + SKU + layout + occlusion flag; no per-frame effort |
-| session id | `k27-YYYYMMDD-<slug>`; operator; date; camera serials; lighting notes |
+| session id | `jcr-mmr-002-YYYYMMDD-<slug>`; operator; date; camera serials; lighting notes |
 
 Do **not** reuse the 0826/0902 object instances if a new physical instance is
 available; note the instance IDs in the manifest either way.

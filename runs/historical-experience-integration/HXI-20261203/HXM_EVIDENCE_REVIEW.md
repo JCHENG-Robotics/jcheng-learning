@@ -67,7 +67,7 @@ passes the hash check.
 ### EV-02 — CV baseline is correct but depends on envelope clipping
 
 The reported CV h8 0.01774 reproduces only when predictions are clipped to the
-K27 profile envelope, as the benchmark does. Without the clip the value is
+JCR-MMR-002 profile envelope, as the benchmark does. Without the clip the value is
 0.01828. This is not leakage; the clip is a model-output constraint applied
 identically to all learned models. The report should state it explicitly.
 
@@ -98,7 +98,7 @@ executor and the real gateway were not exercised. F5-05 is fixed in
   claim is supported.
 - No episode closes both grippers; the corpus is single-grasp, dual-motion.
 - 1,508 source timestamp gaps remain in `0813-120-fix`.
-- The K27 unit, signs, zero offsets and cell calibration are unverified; the AR5
+- The JCR-MMR-002 unit, signs, zero offsets and cell calibration are unverified; the AR5
   identity is model-consistent only.
 
 ## 5. Artifacts

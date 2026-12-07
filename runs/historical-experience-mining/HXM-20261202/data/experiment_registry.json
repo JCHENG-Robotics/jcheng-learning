@@ -105,7 +105,7 @@
     {
       "id": "HXM-F01",
       "status": "VERIFIED",
-      "title": "The 978-episode / 565,253-frame K27 corpus re-verifies exactly against the native manifest"
+      "title": "The 978-episode / 565,253-frame JCR-MMR-002 corpus re-verifies exactly against the native manifest"
     },
     {
       "id": "HXM-F02",
@@ -170,7 +170,7 @@
     {
       "id": "HXM-F13",
       "status": "VERIFIED",
-      "title": "K27 is model-consistent with dual AR5, but the physical identity is not verified"
+      "title": "JCR-MMR-002 is model-consistent with dual AR5, but the physical identity is not verified"
     },
     {
       "id": "HXM-F14",

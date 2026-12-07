@@ -10,7 +10,7 @@
 | learning #27 pipeline + HXM evidence | **merged** | learning-gate success |
 | system #139 F5-05 terminal | **merged** | m1/m4/m5/m6 success (some m5/m3 checks still running at query time) |
 | ops #28 HXM review | **merged** | ops/engineering-gate success |
-| benchmark #8 K27 suite proposal | **merged** | benchmark-gate success |
+| benchmark #8 JCR-MMR-002 suite proposal | **merged** | benchmark-gate success |
 | research #31 report | **open** | research-gate success |
 
 New HXE PRs: system #140 (regression harness), system #141 (PiPER offset/status),
@@ -18,7 +18,7 @@ learning #28 (this run).
 
 ## 2. Task A — cross-dataset pipeline
 
-| item | PiPER X | K27 0826 |
+| item | PiPER X | JCR-MMR-002 0826 |
 |---|---|---|
 | episodes / frames | 51 / 25541 | 181 / 86791 |
 | DoF | 6 | 16 |
@@ -43,14 +43,14 @@ bug was fixed.
 
 | session | nominal | rate-limit frame | operator stop |
 |---|---|---|---|
-| k27-20260812-dualarm-123 | COMPLETED | RATE_LIMITED | SAFETY_STOP_LATCHED |
-| k27-20260814-coke-17 | COMPLETED | RATE_LIMITED | SAFETY_STOP_LATCHED |
-| k27-20260815-dualarm-117 | COMPLETED | RATE_LIMITED | SAFETY_STOP_LATCHED |
-| k27-20260817-coke-29 | COMPLETED | RATE_LIMITED | SAFETY_STOP_LATCHED |
-| k27-20260818-coke-sprite-102 | COMPLETED | RATE_LIMITED | SAFETY_STOP_LATCHED |
-| k27-20260819-0826-cumulative-181 | COMPLETED | RATE_LIMITED | SAFETY_STOP_LATCHED |
-| k27-20260827-0828-bewtr-200 | COMPLETED | RATE_LIMITED | SAFETY_STOP_LATCHED |
-| k27-20260827-0831-cumulative-226 | COMPLETED | RATE_LIMITED | SAFETY_STOP_LATCHED |
+| jcr-mmr-002-20260812-dualarm-123 | COMPLETED | RATE_LIMITED | SAFETY_STOP_LATCHED |
+| jcr-mmr-002-20260814-coke-17 | COMPLETED | RATE_LIMITED | SAFETY_STOP_LATCHED |
+| jcr-mmr-002-20260815-dualarm-117 | COMPLETED | RATE_LIMITED | SAFETY_STOP_LATCHED |
+| jcr-mmr-002-20260817-coke-29 | COMPLETED | RATE_LIMITED | SAFETY_STOP_LATCHED |
+| jcr-mmr-002-20260818-coke-sprite-102 | COMPLETED | RATE_LIMITED | SAFETY_STOP_LATCHED |
+| jcr-mmr-002-20260819-0826-cumulative-181 | COMPLETED | RATE_LIMITED | SAFETY_STOP_LATCHED |
+| jcr-mmr-002-20260827-0828-bewtr-200 | COMPLETED | RATE_LIMITED | SAFETY_STOP_LATCHED |
+| jcr-mmr-002-20260827-0831-cumulative-226 | COMPLETED | RATE_LIMITED | SAFETY_STOP_LATCHED |
 
 The harness covers rate limit, duplicate key, out-of-order, stale state, lease
 expiry/revoke, operator stop and terminal semantics. It is evidence, not a
@@ -100,7 +100,7 @@ or real-robot result.
 | item | repo | decision |
 |---|---|---|
 | experience pipeline (merged) | jcheng-learning | ADOPT |
-| K27 + PiPER cross-dataset validation | jcheng-learning | ADOPT |
+| JCR-MMR-002 + PiPER cross-dataset validation | jcheng-learning | ADOPT |
 | historical regression harness | jcheng-system | ADOPT |
 | PiPER jaw offset + mainline status | jcheng-system | ADOPT |
 | vision contribution protocol | jcheng-learning | INCUBATE |

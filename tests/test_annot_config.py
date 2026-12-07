@@ -6,13 +6,13 @@ import pytest
 from jcheng_learning.annot import common
 from jcheng_learning.annot.common import gripper_close_events, load_config, task_to_brand
 
-CFG = Path(common.__file__).with_name("config") / "k27_bottle_fubin.yaml"
+CFG = Path(common.__file__).with_name("config") / "jcr_mmr_002_bottle_owner-teleop.yaml"
 
 
 def test_load_config_expands_env(tmp_path, monkeypatch):
-    monkeypatch.setenv("K27_DATASET_ROOT", str(tmp_path / "1015"))
-    monkeypatch.setenv("K27_AGENT_ROOT", str(tmp_path / "agent"))
-    monkeypatch.setenv("K27_ANNOT_OUT", str(tmp_path / "out"))
+    monkeypatch.setenv("JCR_MMR_002_DATASET_ROOT", str(tmp_path / "1015"))
+    monkeypatch.setenv("JCR_MMR_002_AGENT_ROOT", str(tmp_path / "agent"))
+    monkeypatch.setenv("JCR_MMR_002_ANNOT_OUT", str(tmp_path / "out"))
     cfg = load_config(CFG)
     assert cfg["dataset_root"] == str(tmp_path / "1015")
     assert cfg["refs_dir"] == str(tmp_path / "agent" / "YOLO-World" / "refs")
@@ -23,14 +23,14 @@ def test_load_config_expands_env(tmp_path, monkeypatch):
 
 
 def test_load_config_requires_dataset(monkeypatch):
-    monkeypatch.delenv("K27_DATASET_ROOT", raising=False)
-    with pytest.raises(ValueError, match="K27_DATASET_ROOT"):
+    monkeypatch.delenv("JCR_MMR_002_DATASET_ROOT", raising=False)
+    with pytest.raises(ValueError, match="JCR_MMR_002_DATASET_ROOT"):
         load_config(CFG)
 
 
 def test_load_config_default_out(tmp_path, monkeypatch):
-    monkeypatch.setenv("K27_DATASET_ROOT", str(tmp_path / "1015"))
-    monkeypatch.delenv("K27_ANNOT_OUT", raising=False)
+    monkeypatch.setenv("JCR_MMR_002_DATASET_ROOT", str(tmp_path / "1015"))
+    monkeypatch.delenv("JCR_MMR_002_ANNOT_OUT", raising=False)
     cfg = load_config(CFG)
     assert cfg["out_dir"] == "annot_out"
 

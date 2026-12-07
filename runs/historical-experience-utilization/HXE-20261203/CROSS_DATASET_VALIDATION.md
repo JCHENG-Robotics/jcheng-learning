@@ -1,16 +1,16 @@
 # Cross-dataset pipeline validation — Task A
 
 > Second independent source: the authorized own-real PiPER X dataset
-> `own-real-piper_x-20261129-000004`. K27 is a commanded command cache; PiPER is
+> `own-real-piper_x-20261129-000004`. JCR-MMR-002 is a commanded command cache; PiPER is
 > a bus-read measured state. The comparison uses dimensionless,
 > range-normalised features — **never raw joint vectors** — and makes no
 > cross-device physical-equivalence claim.
 
 ## 1. Sources
 
-| property | PiPER X | K27 0826 |
+| property | PiPER X | JCR-MMR-002 0826 |
 |---|---|---|
-| dataset | `own-real-piper_x-20261129-000004` | `k27-20260819-0826-cumulative-181` |
+| dataset | `own-real-piper_x-20261129-000004` | `jcr-mmr-002-20260819-0826-cumulative-181` |
 | source class | own-real | own-real |
 | state truth | **measured / bus_read** | **commanded / command_cache** |
 | episodes / frames | 51 / 25,541 | 181 / 86,791 |
@@ -29,7 +29,7 @@ The same `jcheng_learning.experience` API ran unchanged on both sources:
 `segment_episode` → `episode_features` / `flag_anomalies` →
 `discover_candidates(k=8)` → `build_regression_corpus`.
 
-| result | PiPER X | K27 0826 |
+| result | PiPER X | JCR-MMR-002 0826 |
 |---|---|---|
 | episodes / frames audited | 51 / 25,541 | 181 / 86,791 |
 | segments | 974 | 3,246 |
@@ -44,7 +44,7 @@ The same `jcheng_learning.experience` API ran unchanged on both sources:
 | regression corpus | 5 episodes, manifest written | 5 episodes, manifest written |
 
 PiPER X moves faster in range-normalised units and has more segments per
-episode; K27 has longer normalised paths and smoother motion. These are
+episode; JCR-MMR-002 has longer normalised paths and smoother motion. These are
 dimensionless command/measurement statistics, not a claim that either arm is
 faster or more accurate physically.
 
@@ -53,11 +53,11 @@ faster or more accurate physically.
 The run needed **no code change** to the reader/validator or schemas. Differences
 are handled by the existing profile/manifest:
 
-- PiPER `state.truth=measured`, `truth_source=bus_read`; K27 `commanded`.
-- PiPER gripper is metric (`m`, closed 0.0/open 0.1); K27 is normalized 0..1.
+- PiPER `state.truth=measured`, `truth_source=bus_read`; JCR-MMR-002 `commanded`.
+- PiPER gripper is metric (`m`, closed 0.0/open 0.1); JCR-MMR-002 is normalized 0..1.
 - Camera keys differ (`top`, `left_wrist` vs `front`, `wrist_left`,
   `wrist_right`); the audit reads the manifest camera list.
-- PiPER is 30 Hz, K27 25 Hz; timestamps are source clocks.
+- PiPER is 30 Hz, JCR-MMR-002 25 Hz; timestamps are source clocks.
 
 One generic bug was found and fixed during validation: `audit_dataset` reported
 cameras from per-episode metadata only, so it returned `{}` for both sources.
@@ -66,10 +66,10 @@ This is a repository-local Learning fix, not a new global contract.
 
 ## 4. What does not transfer
 
-- The PiPER task label `商品整理` is generic; it cannot be compared with K27's
+- The PiPER task label `商品整理` is generic; it cannot be compared with JCR-MMR-002's
   four object labels at the semantic level.
 - PiPER has no second arm; no bimanual comparison is valid.
-- PiPER's measured state and K27's command cache are different evidence classes.
+- PiPER's measured state and JCR-MMR-002's command cache are different evidence classes.
   No velocity, acceleration or jerk equivalence is claimed.
 - The candidate primitive libraries are per-dataset candidates, not a shared
   production vocabulary.

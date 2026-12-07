@@ -10,8 +10,8 @@
 > hashed SmolVLA checkpoint, a seed-0 reproducibility rerun with bit-identical
 > weights and a held-out teacher-forced evaluation. The formal benchmark gate
 > is `inconclusive` (no thresholds), so no policy-quality claim is made. The
-> legacy K27 dual-arm corpus (A17) now imports through a semantic-name
-> importer (`k27_dual_arm`, 16 dims) and the K27 JSON-line event-stream
+> legacy JCR-MMR-002 dual-arm corpus (A17) now imports through a semantic-name
+> importer (`jcr-mmr-002`, 16 dims) and the JCR-MMR-002 JSON-line event-stream
 > adapter (D15) sits behind the canonical event-stream consumer; the
 > observation-bound refill envelope (R8b) binds a proposal to an observation
 > generation. All three are offline and no robot is contacted. The
@@ -23,7 +23,7 @@
 > repository (system mock/local, perception relay) but are not deployed on the
 > cell, and the node's camera keys are still placeholders. It has no policy in
 > the tree, no device access and no motion authority.
-> An optional `annot` extra (2026-12-03) adds the K27 offline bottle annotation
+> An optional `annot` extra (2026-12-03) adds the JCR-MMR-002 offline bottle annotation
 > and dataset-QA pipeline; it is non-default, reads a LeRobot v3 root, and keeps
 > no weights or datasets in git.
 > English canonical; the Chinese README is a translation.
@@ -58,7 +58,7 @@ before anything moves.
   timestamps, commanded/measured separation and `source_class`
   (`synthetic / simulation / public-real / own-real`).
 - **Robot profiles** — ArmPi Ultra, Gate-2, Piper X and SO-101 (import only),
-  plus PushT 2D, a probe fixture, and `jcr-mmr-002` (alias `k27_dual_arm`, 16-dim K27 legacy
+  plus PushT 2D, a probe fixture, and `jcr-mmr-002` (alias `jcr-mmr-002`, 16-dim JCR-MMR-002 legacy
   import). Profiles are data, not code branches.
 - **Validator** — the `DQ-*` gate covers layout, hashes, time, joint order,
   dimensions, units, gripper conventions, limits, NaN/Inf, images and
@@ -69,7 +69,7 @@ before anything moves.
 - **Adapters** — a read-only LeRobot v3 reader (pyarrow, no torch), a public
   importer to the native store, and an exporter that calls the official
   `LeRobotDataset.create/add_frame/save_episode/finalize`.
-- **CLI** — `jcheng-dataset synth|inspect|validate|stats|report|import|import-legacy-k27|convert|hash`
+- **CLI** — `jcheng-dataset synth|inspect|validate|stats|report|import|import-legacy-jcr-mmr-002|convert|hash`
   with stable exit codes `0/1/2/3/4`.
 - **Deterministic synthetic data** — same seed, fixed `created_at` and locked
   dependencies produce the same `root_sha256`.
@@ -139,7 +139,7 @@ jcheng-learning/
 │   ├── native/                    # native reader/writer
 │   ├── lerobot/                   # v3 reader, importer, exporter
 │   ├── validate/                  # DQ-* engine and report
-│   ├── annot/                     # optional K27 offline annotation + QA (annot extra)
+│   ├── annot/                     # optional JCR-MMR-002 offline annotation + QA (annot extra)
 │   ├── profiles/                  # robot-adapter.yaml files + registry
 │   └── schemas/                   # JSON Schema files
 ├── tests/                         # unit, CLI, native, LeRobot reader/import tests
@@ -242,9 +242,9 @@ The operator-run compatibility suite is in [compat/](compat/README.md).
 | M0 scaffold and admission manifest | Verified (L0/L1, 2026-11-26) | `evidence/20261126_scaffold/`; CI run 45733617970 |
 | Native dataset schema, validator and CLI | Verified (L1, 2026-11-26) | `evidence/20261126_m1/`; 65 tests at M1 acceptance (152 collected on current `main`) |
 | Own-real LeRobot v3 import (video decode, dedup, measurements) | Verified (L1, 2026-11-29) | `tests/test_own_real_import.py`; [evidence/20261129_m2-formal-entry/](evidence/20261129_m2-formal-entry/README.md) |
-| Legacy K27 dual-arm import (16-dim, two layouts, image dedup) | Verified (L1, 2026-12-02) | `jcr-mmr-002` profile (alias `k27_dual_arm`); `tests/test_legacy_k27_import.py`; real 0813 ep0 / 0826 ep74 slices pass; [docs/LEGACY-K27.md](docs/LEGACY-K27.md) |
-| Fubin K27 corpus import (2026-09..11, 468 eps) | Verified (L1, 2026-12-03) | `jcr-mmr-002` 0.2.0 envelope + provenance overrides; 5 native datasets, 468 eps / 295,831 frames, all quality `pass`; [docs/FUBIN-K27.md](docs/FUBIN-K27.md) |
-| K27 offline bottle annotation and dataset QA (`annot` extra) | Verified (L1, 2026-12-03) | `src/jcheng_learning/annot/`; 6 new tests (full suite 222 passed via the repository gate); [docs/m4/01-OFFLINE-ANNOT.md](docs/m4/01-OFFLINE-ANNOT.md) |
+| Legacy JCR-MMR-002 dual-arm import (16-dim, two layouts, image dedup) | Verified (L1, 2026-12-02) | `jcr-mmr-002` profile (alias `jcr-mmr-002`); `tests/test_legacy_jcr-mmr-002_import.py`; real 0813 ep0 / 0826 ep74 slices pass; [docs/LEGACY-JCR-MMR-002.md](docs/LEGACY-JCR-MMR-002.md) |
+| owner-teleop JCR-MMR-002 corpus import (2026-09..11, 468 eps) | Verified (L1, 2026-12-03) | `jcr-mmr-002` 0.2.0 envelope + provenance overrides; 5 native datasets, 468 eps / 295,831 frames, all quality `pass`; [docs/OWNER-TELEOP-JCR-MMR-002.md](docs/OWNER-TELEOP-JCR-MMR-002.md) |
+| JCR-MMR-002 offline bottle annotation and dataset QA (`annot` extra) | Verified (L1, 2026-12-03) | `src/jcheng_learning/annot/`; 6 new tests (full suite 222 passed via the repository gate); [docs/m4/01-OFFLINE-ANNOT.md](docs/m4/01-OFFLINE-ANNOT.md) |
 | Package version policy (`release-policy.yaml`) | Verified (L0, 2026-12-03) | `release-policy.yaml`; `pyproject.toml` is a package source, not a repository version source |
 | Formal M2 config, frozen split and dry-run | Verified (L1, 2026-11-29) | `tests/test_m2_formal.py`; `configs/m2/piper-x-own-real-v1.yaml`; [evidence/20261129_m2-formal-entry/](evidence/20261129_m2-formal-entry/README.md) |
 | Formal M2 dataset accepted (51 own-real episodes) | Verified (L1, 2026-11-30) | quality `pass`, 0 errors / 0 warnings; `evidence/20261129_m2-formal-entry/own-real-piper_x-20261129-000004.quality.json` |

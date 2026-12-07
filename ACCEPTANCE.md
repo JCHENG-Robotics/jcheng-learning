@@ -29,7 +29,7 @@
 |---|---|---|---|---|
 | Repository gate | `bash scripts/check_repo_gate.sh` | L0 | pass | `evidence/20261126_m1/gate.txt` |
 | Unit/integration tests | `bash scripts/check_repo_gate.sh` | L1 | pass (222 passed in the gate environment, 2026-12-03; the gate syncs the `test`/`annot` extras, a bare `pytest` needs them) | `tests/`; `docs/REGRESSION-20261127.md` |
-| K27 offline annotation/QA (`annot`) | `bash scripts/check_repo_gate.sh` (annot extra) | L1 | pass (6 new tests; full 222-test suite green, 2026-12-03) | `src/jcheng_learning/annot/`; `tests/`; `docs/m4/01-OFFLINE-ANNOT.md` |
+| JCR-MMR-002 offline annotation/QA (`annot`) | `bash scripts/check_repo_gate.sh` (annot extra) | L1 | pass (6 new tests; full 222-test suite green, 2026-12-03) | `src/jcheng_learning/annot/`; `tests/`; `docs/m4/01-OFFLINE-ANNOT.md` |
 | Release policy | `cat release-policy.yaml` | L0 | pass (pyproject declared a package source) | `release-policy.yaml` |
 | Isolated regression baseline | `uv sync --frozen --extra test` in a `/tmp` venv, then `python -m pytest` + gate | L0/L1 | pass (68 tests, gate OK, 2026-11-27) | `docs/REGRESSION-20261127.md`; `evidence/20261127_regression/summary.txt` |
 | Contract pin (v0.5.0) | `pytest tests/test_contract.py` | L0 | pass | `capability.yaml`; `tests/test_contract.py` |
@@ -65,7 +65,7 @@
 | The capability pin and contract hash match interfaces v0.5.0 | L0 | `tests/test_contract.py`; `capability.yaml` |
 | The locked dependency set installs with `--frozen` on Python 3.12 and the 68 offline tests pass in an isolated venv | L1 | `docs/REGRESSION-20261127.md` |
 | The M2.0 train/eval harness modules run without torch (rehearsal, not a policy) | L1 | `evidence/20261126_m2-rehearsal/`; 3 harness tests |
-| The K27 offline annotation/QA modules parse config, map task→brand, detect gripper-close and assemble JSONL→parquet without absolute 5090 paths | L1 | `src/jcheng_learning/annot/`; 6 tests; `docs/m4/01-OFFLINE-ANNOT.md` |
+| The JCR-MMR-002 offline annotation/QA modules parse config, map task→brand, detect gripper-close and assemble JSONL→parquet without absolute 5090 paths | L1 | `src/jcheng_learning/annot/`; 6 tests; `docs/m4/01-OFFLINE-ANNOT.md` |
 
 ## 3. Not verified
 
@@ -79,7 +79,7 @@
 | SO-101 gripper semantics | Public data has no gripper range | Report is `inconclusive`, not pass |
 | Video-mode export | Only image-mode export was run | `videos` mode remains unverified (U7) |
 | Hardware behavior | No session; the node has no hardware path | Nothing to validate on the robot |
-| K27 annotation quality and detector accuracy | The pipeline is offline and covered by unit tests, but no dataset or weights ship in git and no accuracy metric was measured | Detection/QA accuracy on the 1015 corpus is unmeasured here |
+| JCR-MMR-002 annotation quality and detector accuracy | The pipeline is offline and covered by unit tests, but no dataset or weights ship in git and no accuracy metric was measured | Detection/QA accuracy on the 1015 corpus is unmeasured here |
 | Ultralytics AGPL-3.0 compliance | YOLO-World is AGPL-3.0 and opt-in; legal sign-off is required before a runtime default or redistributed image | Licence obligation on any redistributed detector/weights |
 
 ## 4. Limitations
@@ -123,7 +123,7 @@ M2 harness tests were added after this M1 snapshot. The suite is 207 tests as of
 paths. It includes the own-real importer, the formal M2 config checks, the
 `--reuse-exports` path, the M2 diagnostics harness, the M3 core/mapping tests,
 the D15 event-stream consumer/JSON-line adapter, the R8b refill envelope and the
-A17 legacy K27 importer. They exercise the `jcheng-train`/`jcheng-eval` modules
+A17 legacy JCR-MMR-002 importer. They exercise the `jcheng-train`/`jcheng-eval` modules
 without torch and are not an M1 claim. The M1 counts above remain the 2026-11-26
 snapshot.
 
@@ -351,9 +351,9 @@ benchmark pass on the new holdout is still required to close M2.
 
 | Gate | Command | Level | Result | Evidence |
 |---|---|---|---|---|
-| A17 legacy K27 import | `import-legacy-k27` on the recorded slices and the full corpus | L1 | pass — 0813 ep0 943 frames, 0826 ep74 298 frames; 978 eps / 565,253 frames into 8 native datasets, all validate | `docs/LEGACY-K27.md`; `tests/test_legacy_k27.py` |
+| A17 legacy JCR-MMR-002 import | `import-legacy-jcr-mmr-002` on the recorded slices and the full corpus | L1 | pass — 0813 ep0 943 frames, 0826 ep74 298 frames; 978 eps / 565,253 frames into 8 native datasets, all validate | `docs/LEGACY-JCR-MMR-002.md`; `tests/test_legacy_jcr-mmr-002.py` |
 | D15 event stream | `pytest tests/test_event_stream.py` | L1 | pass (14 mock-transport tests: strict sequences, fsync-before-ACK, crash repair, ACK reconciliation) | `src/jcheng_learning/lerobot/event_stream.py`; `docs/event-stream.md` |
-| D15 K27 JSON-line adapter | `pytest tests/test_k27_stream.py` | L1 | pass (11 fake-bridge tests incl. recorder round-trip) | `docs/k27-stream-adapter.md` |
+| D15 JCR-MMR-002 JSON-line adapter | `pytest tests/test_jcr-mmr-002_stream.py` | L1 | pass (11 fake-bridge tests incl. recorder round-trip) | `docs/jcr-mmr-002-stream-adapter.md` |
 | R8b refill envelope | `pytest tests/test_refill.py` | L1 | pass (10 tests: generation per observation, stale/foreign ACK, over-acceptance) | `docs/refill.md` |
 | Full suite and gate | `bash scripts/check_repo_gate.sh` | L1 | pass (207 tests, 2026-12-02) | gate output |
 
@@ -361,10 +361,10 @@ benchmark pass on the new holdout is still required to close M2.
 
 | Claim | Level | Evidence |
 |---|---|---|
-| The `k27_dual_arm` 16-dim profile imports both 2026-08/09 LeRobot v3 layouts by semantic name and records `commanded`/`command_cache` truth and source digests | L1 | `src/jcheng_learning/lerobot/legacy_k27.py`; `tests/test_legacy_k27.py` |
-| Dataset member paths and hashing are bounded; a traversal or escaping member is rejected | L1 | `src/jcheng_learning/lerobot/`; `tests/test_legacy_k27.py` |
+| The `jcr-mmr-002` 16-dim profile imports both 2026-08/09 LeRobot v3 layouts by semantic name and records `commanded`/`command_cache` truth and source digests | L1 | `src/jcheng_learning/lerobot/legacy_jcr-mmr-002.py`; `tests/test_legacy_jcr-mmr-002.py` |
+| Dataset member paths and hashing are bounded; a traversal or escaping member is rejected | L1 | `src/jcheng_learning/lerobot/`; `tests/test_legacy_jcr-mmr-002.py` |
 | The canonical event-stream consumer is idempotent, fsyncs before ACK, repairs a partial tail and reconciles a remote ACK | L1 | `src/jcheng_learning/lerobot/event_stream.py`; `tests/test_event_stream.py` |
-| The K27 JSON-line adapter implements the `EventStreamClient` seam and never connects to a robot | L1 | `src/jcheng_learning/lerobot/k27_stream.py`; `tests/test_k27_stream.py` |
+| The JCR-MMR-002 JSON-line adapter implements the `EventStreamClient` seam and never connects to a robot | L1 | `src/jcheng_learning/lerobot/jcr-mmr-002_stream.py`; `tests/test_jcr-mmr-002_stream.py` |
 | A refill envelope binds one generation to one observation and rejects a stale or foreign ACK and over-acceptance | L1 | `src/jcheng_learning/refill.py`; `tests/test_refill.py` |
 | The acceptance status vocabulary is normalized to `pass (M1 pass L1)`; the original M1 conclusion is unchanged | L0 | `ACCEPTANCE.md` header; `CHANGELOG.md` |
 
@@ -372,6 +372,6 @@ benchmark pass on the new holdout is still required to close M2.
 
 | Item | Reason | Risk |
 |---|---|---|
-| K27 Native IPC bridge | Only the JSON-line adapter exists; the vendor IPC bridge is not implemented | The legacy robot transport is not exercised |
+| JCR-MMR-002 Native IPC bridge | Only the JSON-line adapter exists; the vendor IPC bridge is not implemented | The legacy robot transport is not exercised |
 | Full A17 policy use | The corpus is imported and validated; no training or evaluation on it is claimed | Data availability is not a policy result |
 | Refill at runtime | Offline producer/ACK only; no DDS runtime, model or system consumer is wired | Continuous refill is not demonstrated on the cell |

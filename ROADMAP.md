@@ -2,7 +2,7 @@
 
 > Status: **v0.3.0 release candidate** as of 2026-12-03, pin `jcheng-interfaces` v0.5.0. M1
 > offline dataset infrastructure is complete and verified at L1, and the legacy
-> K27 dual-arm corpus (A17) now imports through a semantic-name importer. The formal M2
+> JCR-MMR-002 dual-arm corpus (A17) now imports through a semantic-name importer. The formal M2
 > run, seed-0 reproducibility rerun and held-out evaluation are recorded; the
 > formal benchmark gate is `inconclusive` because the frozen suite has no
 > thresholds. The M3 ROS-free core, `SkillIntent` mapping, Jazzy intent node,
@@ -10,7 +10,7 @@
 > adapter and the R8b observation-bound refill envelope are in place; the node
 > publishes bounded intent but has no consumer in this repository, its camera
 > keys are placeholders, and the domain-42 relays exist outside it without a
-> cell deployment. An optional `annot` extra adds the K27 offline bottle
+> cell deployment. An optional `annot` extra adds the JCR-MMR-002 offline bottle
 > annotation and dataset-QA pipeline, and `release-policy.yaml` declares the
 > installed package version as a source that deliberately trails `VERSION`. No
 > policy-quality claim or hardware access.
@@ -37,10 +37,10 @@
 | M3 runtime adapter smoke | Complete, L1 (2026-11-30): formal checkpoint, one held-out frame, `(50, 7)`, MAE 0.0628 rad; one frame, not an evaluation | `scripts/smoke_skill_adapter.py`; `evidence/20261130_m3-adapter-smoke/` |
 | M3 mock closed loop (intent → system intake) | Complete, L2 (2026-11-30): sim plant + formal checkpoint; 85 bounded `JOINT_STEP`s all `COMPLETED`; integration only | `evidence/20261130_m3-closed-loop/` |
 | Contract pin `jcheng-interfaces` `>=0.5,<0.6` | Complete (2026-11-30) | `capability.yaml`; `tests/test_contract.py` |
-| Legacy K27 dual-arm corpus import (A17) | Complete, offline (2026-12-02): `k27_dual_arm` 16-dim profile, both 2026-08/09 layouts, 978 eps / 565,253 frames into 8 native datasets, all valid | `src/jcheng_learning/lerobot/legacy_k27.py`; `docs/LEGACY-K27.md` |
-| D15 canonical event stream and K27 JSON-line adapter | Complete, offline (2026-12-02): strict sequences, fsync-before-ACK, crash repair, ACK reconciliation | `src/jcheng_learning/lerobot/event_stream.py`, `k27_stream.py`; `docs/event-stream.md`, `docs/k27-stream-adapter.md` |
+| Legacy JCR-MMR-002 dual-arm corpus import (A17) | Complete, offline (2026-12-02): `jcr-mmr-002` 16-dim profile, both 2026-08/09 layouts, 978 eps / 565,253 frames into 8 native datasets, all valid | `src/jcheng_learning/lerobot/legacy_jcr-mmr-002.py`; `docs/LEGACY-JCR-MMR-002.md` |
+| D15 canonical event stream and JCR-MMR-002 JSON-line adapter | Complete, offline (2026-12-02): strict sequences, fsync-before-ACK, crash repair, ACK reconciliation | `src/jcheng_learning/lerobot/event_stream.py`, `jcr-mmr-002_stream.py`; `docs/event-stream.md`, `docs/jcr-mmr-002-stream-adapter.md` |
 | R8b observation-bound refill envelope | Complete, offline (2026-12-02): generation per observation, ACK subset reconciliation, C5 deferral | `src/jcheng_learning/refill.py`; `docs/refill.md` |
-| K27 offline bottle annotation and dataset QA (`annot` extra) | Complete, offline (2026-12-03): non-default optional extra; five modules, 1015 config, 6 tests; no weights/datasets in git; AGPL-3.0 YOLO-World is opt-in | `src/jcheng_learning/annot/`; `docs/m4/01-OFFLINE-ANNOT.md` |
+| JCR-MMR-002 offline bottle annotation and dataset QA (`annot` extra) | Complete, offline (2026-12-03): non-default optional extra; five modules, 1015 config, 6 tests; no weights/datasets in git; AGPL-3.0 YOLO-World is opt-in | `src/jcheng_learning/annot/`; `docs/m4/01-OFFLINE-ANNOT.md` |
 | Package version policy | Complete (2026-12-03): `pyproject.toml` declared a package source; `jcheng-ops` reports a note, not drift | `release-policy.yaml`; `src/jcheng_learning/version.py` |
 | System intake and domain-42 relay deployment | Not done here (2026-11-30): system intake is mock/local; the state and camera relays are implemented but not deployed on the cell | `jcheng-system` `docs/SKILL-INTAKE.md`; `jcheng-perception` `docs/RELAY.md` |
 | Camera-key binding (`top`/`left_wrist` -> cell sources) | Not started; deployment decision, not a rename | `docs/m3/01-NODE.md` |

@@ -40,7 +40,7 @@ state, lease expiry, lease revoke, operator stop, terminal semantics.
 
 ## 4. Safety and boundaries
 
-- The external K27 corpus is not committed; the manifest SHA-256 and episode ids
+- The external JCR-MMR-002 corpus is not committed; the manifest SHA-256 and episode ids
   are recorded instead.
 - The 16-joint `historical_bench` profile is a run-local test fixture, not a
   device profile. Raw trajectories never reach an incompatible device.

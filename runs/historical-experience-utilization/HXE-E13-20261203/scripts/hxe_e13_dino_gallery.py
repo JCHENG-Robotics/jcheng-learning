@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """HXE-E13: reference-image product matching with DINOv2.
 
-Mock gallery from K27: a few centre50 crops per class from one session, test on
+Mock gallery from JCR_MMR_002: a few centre50 crops per class from one session, test on
 the other session. When the operator sends product reference images, the same
 script can take a directory instead (not implemented yet).
 """

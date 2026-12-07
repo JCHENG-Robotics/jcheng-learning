@@ -10,9 +10,9 @@ def load_config(path):
     """Load a YAML config and expand the environment paths.
 
     Required environment variables:
-      K27_DATASET_ROOT  LeRobot v3 dataset root (e.g. the Fubin 1015 corpus)
-      K27_AGENT_ROOT    K27-Agent tree (refs/, refs_neg/, YOLO-World weights)
-      K27_ANNOT_OUT     output directory (defaults to ./annot_out)
+      JCR_MMR_002_DATASET_ROOT  LeRobot v3 dataset root (e.g. the OwnerTeleop 1015 corpus)
+      JCR_MMR_002_AGENT_ROOT    JCR-MMR-002-Agent tree (refs/, refs_neg/, YOLO-World weights)
+      JCR_MMR_002_ANNOT_OUT     output directory (defaults to ./annot_out)
     """
     import yaml
 
@@ -28,7 +28,7 @@ def load_config(path):
         if key in cfg:
             cfg[key] = expand(cfg[key])
     if not cfg.get('dataset_root'):
-        raise ValueError('dataset_root is empty; set K27_DATASET_ROOT')
+        raise ValueError('dataset_root is empty; set JCR_MMR_002_DATASET_ROOT')
     if not cfg.get('out_dir'):
         cfg['out_dir'] = 'annot_out'
     return cfg

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Phase 2: automatic motion-primitive discovery in the K27 corpus.
+"""Phase 2: automatic motion-primitive discovery in the JCR_MMR_002 corpus.
 
 Segments every episode with PELT change points plus gripper event boundaries,
 clusters the segments, and writes a candidate (never production) skill library.
@@ -236,7 +236,7 @@ def main() -> int:
             "sources_sample": sources[:12],
             "top_successors": succ.most_common(5),
             "stability": stability,
-            "applicable_devices": ["jcr-mmr-002 (K27 dual AR5, 7-DoF per arm)"],
+            "applicable_devices": ["jcr-mmr-002 (JCR_MMR_002 dual AR5, 7-DoF per arm)"],
             "known_limits": [
                 "derived from teleop command targets, not measured joint motion",
                 "joint-space only; no task-frame or object semantics",

@@ -18,7 +18,7 @@ target product.
 - Qwen3-VL-8B-Instruct Q4_K_M + Q8_0 mmproj (llama.cpp, `127.0.0.1:8080`);
   SAM3 3.0 at 1008 px, bf16 (`127.0.0.1:8090`, `/infer`).
 - Health: `{"ok":true,"model":true,"qwen":true}`; SAM3 load ~17 s.
-- Client: laptop SSH tunnel to the advisor; frames are K27 identity-cache wrist
+- Client: laptop SSH tunnel to the advisor; frames are JCR-MMR-002 identity-cache wrist
   images (224x224), base64 PNG.
 - Probe size: 17 first-run requests + 21 BE WTR prompt-variant requests. No
   robot, no dataset materialization.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """HXE-E01: when does vision matter? Pre-registered ablation.
 
-Runs after HXE_E01_PROTOCOL.json is frozen. Everything is offline; the K27
+Runs after HXE_E01_PROTOCOL.json is frozen. Everything is offline; the JCR_MMR_002
 state is a command cache and the labels are task strings, not measured success.
 """
 
@@ -152,7 +152,7 @@ def object_metrics(y_true, y_pred):
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--cache-dir", required=True, type=Path)
-    ap.add_argument("--k27-cache", required=True, type=Path)
+    ap.add_argument("--jcr-mmr-002-cache", required=True, type=Path)
     ap.add_argument("--out", required=True, type=Path)
     ap.add_argument("--seeds", default="0,1,2")
     ap.add_argument("--epochs", type=int, default=30)
@@ -207,7 +207,7 @@ def main() -> int:
         idx = np.where(mask)[0]; kept, hist, target = [], [], []
         for i in idx:
             ep = int(zn["episode"][i]); frame = int(zn["frame"][i])
-            native = np.load(args.k27_cache / "episodes" / dataset / f"ep_{ep:04d}.npz")["action"].astype(np.float32)
+            native = np.load(args.jcr_mmr_002_cache / "episodes" / dataset / f"ep_{ep:04d}.npz")["action"].astype(np.float32)
             j = frame - 1
             if j < 10 or j + 8 >= len(native):
                 continue
@@ -216,9 +216,9 @@ def main() -> int:
         return {"front": images(zn, "front")[kept], "wrist": images(zn, "wrist")[kept],
                 "state": torch.from_numpy(zn["state"][kept]), "history": torch.from_numpy(np.stack(hist))}, \
                torch.from_numpy(np.stack(target))
-    tr_t, tr_y8 = action_data(z200, "k27-20260827-0828-bewtr-200", 0, 179)
-    te_t, te_y8 = action_data(z200, "k27-20260827-0828-bewtr-200", 180, 199)
-    cr_t, cr_y8 = action_data(z0902, "k27-20260827-0831-cumulative-226", 0, 19)
+    tr_t, tr_y8 = action_data(z200, "jcr-mmr-002-20260827-0828-bewtr-200", 0, 179)
+    te_t, te_y8 = action_data(z200, "jcr-mmr-002-20260827-0828-bewtr-200", 180, 199)
+    cr_t, cr_y8 = action_data(z0902, "jcr-mmr-002-20260827-0831-cumulative-226", 0, 19)
     results["action_samples"] = {"train": len(tr_y8), "test": len(te_y8), "cross": len(cr_y8)}
     for seed in seeds:
         for cond in ("vision", "no_vision", "shuffled_vision", "action_history"):

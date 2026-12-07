@@ -1,7 +1,7 @@
 # HXE-E01 — when does vision actually matter?
 
 > Pre-registered protocol `HXE_E01_PROTOCOL.json`; amendment recorded before any
-> model was trained. Offline only; the K27 state is a command cache and task
+> model was trained. Offline only; the JCR-MMR-002 state is a command cache and task
 > labels are strings, not measured success.
 
 ## 1. Protocol

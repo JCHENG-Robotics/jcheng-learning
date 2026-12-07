@@ -48,9 +48,9 @@ def main() -> int:
     args = ap.parse_args(); args.out.mkdir(parents=True, exist_ok=True)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     H, C = 10, 8
-    train = load_episodes(args.cache, "k27-20260827-0828-bewtr-200", list(range(180)))
-    test = load_episodes(args.cache, "k27-20260827-0828-bewtr-200", list(range(180, 200)))
-    cross = load_episodes(args.cache, "k27-20260827-0831-cumulative-226", list(range(20)))
+    train = load_episodes(args.cache, "jcr-mmr-002-20260827-0828-bewtr-200", list(range(180)))
+    test = load_episodes(args.cache, "jcr-mmr-002-20260827-0828-bewtr-200", list(range(180, 200)))
+    cross = load_episodes(args.cache, "jcr-mmr-002-20260827-0831-cumulative-226", list(range(20)))
     A = np.concatenate([a for a, _ in train]); mean = A.mean(0); std = A.std(0) + 1e-6
     # state-only: current state -> chunk; action-history: 10 actions -> chunk
     Xs, Ys = windows(train)

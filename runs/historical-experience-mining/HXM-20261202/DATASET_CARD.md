@@ -1,4 +1,4 @@
-# Dataset card — K27 legacy dual-arm teleop corpus
+# Dataset card — JCR-MMR-002 legacy dual-arm teleop corpus
 
 > Run `HXM-20261202`. Operator-side, local offline use only.
 > `license.dataset=owner-authorized`, `consent=not-recorded`, `redistribution=none`.
@@ -7,8 +7,8 @@
 
 | field | value |
 |---|---|
-| ecosystem profile | `jcr-mmr-002` (display `JCR-MMR-002`; legacy alias `k27_dual_arm`) |
-| source | 2026-08/09 K27 teleop exports (`olddatasets/数据集备份`) |
+| ecosystem profile | `jcr-mmr-002` (display `JCR-MMR-002`; legacy alias `jcr-mmr-002`) |
+| source | 2026-08/09 JCR-MMR-002 teleop exports (`olddatasets/数据集备份`) |
 | native store | 8 canonical datasets + 4 demo slices, `jcheng.dataset.v1` |
 | raw visual store | 8 LeRobot v3 exports, videos present |
 

@@ -8,7 +8,7 @@
       "id": "E03-A",
       "question": "Does the active-wrist view improve action prediction on a state-ambiguous subset?",
       "status": "done",
-      "data": "K27 0826 train (970 samples) -> 0902 held-out (630 samples); 10 frames/episode, 16-D state, past 10 actions, next 8 actions",
+      "data": "JCR-MMR-002 0826 train (970 samples) -> 0902 held-out (630 samples); 10 frames/episode, 16-D state, past 10 actions, next 8 actions",
       "result": {
         "state_mlp_ambiguous_h8": 0.1096,
         "wrist_state_mlp_ambiguous_h8": 0.2382,

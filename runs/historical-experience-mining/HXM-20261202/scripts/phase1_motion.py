@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Phase 1: historical motion intelligence over the K27 corpus.
+"""Phase 1: historical motion intelligence over the JCR_MMR_002 corpus.
 
 Everything is derived from `action` (teleop command target) and `state`
 (robot-reported command cache). No statement here is a measured-joint or

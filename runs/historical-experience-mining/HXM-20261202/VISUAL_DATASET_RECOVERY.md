@@ -21,14 +21,14 @@ frames / 433.2 s == 10,830 / 433.2 s in `meta/episodes`).
 
 | dataset | episodes | with video mapping all cameras | frames in video meta |
 |---|---|---|---|
-| k27-20260812-dualarm-123 | 123 | 123 | 85337 |
-| k27-20260814-coke-17 | 17 | 17 | 12170 |
-| k27-20260815-dualarm-117 | 117 | 117 | 79176 |
-| k27-20260817-coke-29 | 29 | 29 | 17885 |
-| k27-20260818-coke-sprite-102 | 102 | 102 | 52076 |
-| k27-20260819-0826-cumulative-181 | 181 | 181 | 86972 |
-| k27-20260827-0828-bewtr-200 | 200 | 200 | 121531 |
-| k27-20260827-0831-cumulative-226 | 226 | 226 | 122399 |
+| jcr-mmr-002-20260812-dualarm-123 | 123 | 123 | 85337 |
+| jcr-mmr-002-20260814-coke-17 | 17 | 17 | 12170 |
+| jcr-mmr-002-20260815-dualarm-117 | 117 | 117 | 79176 |
+| jcr-mmr-002-20260817-coke-29 | 29 | 29 | 17885 |
+| jcr-mmr-002-20260818-coke-sprite-102 | 102 | 102 | 52076 |
+| jcr-mmr-002-20260819-0826-cumulative-181 | 181 | 181 | 86972 |
+| jcr-mmr-002-20260827-0828-bewtr-200 | 200 | 200 | 121531 |
+| jcr-mmr-002-20260827-0831-cumulative-226 | 226 | 226 | 122399 |
 
 Every episode in all 8 datasets has a video mapping for all three cameras. There
 is no missing-camera episode and no corrupt container in the header sample.
@@ -64,7 +64,7 @@ on the critical path for visual learning.
 
 | field | value |
 |---|---|
-| name | K27 legacy dual-arm shelf-pick (raw LeRobot v3) |
+| name | JCR-MMR-002 legacy dual-arm shelf-pick (raw LeRobot v3) |
 | datasets | 8 (`0813-120-fix`, `0814-16`, `0815`, `0817`, `0818`, `0826`, `0826-200`, `0902`) |
 | episodes / frames | 978 / 565,253 |
 | observation | 3 cameras (front, wrist_left, wrist_right), 640x480 @25 fps |

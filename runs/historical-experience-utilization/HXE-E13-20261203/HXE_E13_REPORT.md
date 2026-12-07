@@ -19,7 +19,7 @@ This replaces "train a 3-class detector on noisy pseudo-boxes" with
 ## 2. Mock-gallery test (done)
 
 Because the operator's reference images are not sent yet, the gallery was built
-from K27 itself: 5 centre50 crops per class from one session; test on the other
+from JCR-MMR-002 itself: 5 centre50 crops per class from one session; test on the other
 session. DINOv2 ViT-S/14, cosine similarity.
 
 | direction | max-similarity macro-F1 | prototype macro-F1 |
@@ -42,7 +42,7 @@ the forward Sprite class. The operator's clean product images should help.
 ## 2b. Operator reference gallery (DINOv2 ViT-S, 2 images/class)
 
 The six operator images (Coca-Cola / Sprite / BE WTR front+back) were used as
-the gallery, with a centre-80% crop; test on the K27 sessions.
+the gallery, with a centre-80% crop; test on the JCR-MMR-002 sessions.
 
 | direction | max macro-F1 | prototype macro-F1 |
 |---|---:|---:|
@@ -98,13 +98,13 @@ larger generic backbone.
 Implemented:
 
 - `scripts/hxe_e13_dino_gallery.py` — DINOv2 ViT-S/14, centre50 crops, gallery
-  from K27, max-similarity and prototype matching.
+  from JCR-MMR-002, max-similarity and prototype matching.
 
 Not yet:
 
 - SAM3 `bottle` candidate extraction and top-K crops (the current advisor
   returns the top-1 mask).
-- Loading the operator's reference directory instead of the K27 mock gallery.
+- Loading the operator's reference directory instead of the JCR-MMR-002 mock gallery.
 - Qwen verification of the matched crop.
 
 ## 4. What the operator should send
@@ -131,7 +131,7 @@ not more pseudo-box detector training.
 
 ## 6. Limits
 
-- Mock gallery uses K27 centre50 crops, not detected bottles.
+- Mock gallery uses JCR-MMR-002 centre50 crops, not detected bottles.
 - 5 references/class; no operator product images yet.
 - DINOv2 ViT-S/14 only; ViT-B/14 may improve fine-grained Sprite, at more VRAM.
 - No Qwen verification yet; no real robot or closed-loop claim.

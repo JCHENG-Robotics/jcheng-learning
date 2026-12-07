@@ -34,7 +34,7 @@ def main() -> int:
     full = load(ROOT / "artifacts/task_b/full.json", {})
     smoke = load(ROOT / "artifacts/task_b/smoke.json", {})
     p = a.get("sources", {}).get("piper_x", {})
-    k = a.get("sources", {}).get("k27_0826", {})
+    k = a.get("sources", {}).get("jcr_mmr_002_0826", {})
 
     # Task C aggregation
     obj = defaultdict(list); act = defaultdict(list)
@@ -56,9 +56,9 @@ def main() -> int:
 
     adoption = [
         {"item": "experience pipeline (merged)", "repo": "jcheng-learning", "decision": "ADOPT",
-         "evidence": "PR #27 merged; 213 tests; runs on K27 and PiPER unchanged"},
-        {"item": "K27 + PiPER cross-dataset validation", "repo": "jcheng-learning", "decision": "ADOPT",
-         "evidence": "51 PiPER eps/25,541 frames and 181 K27 eps audited by the same API; no schema change"},
+         "evidence": "PR #27 merged; 213 tests; runs on JCR_MMR_002 and PiPER unchanged"},
+        {"item": "JCR_MMR_002 + PiPER cross-dataset validation", "repo": "jcheng-learning", "decision": "ADOPT",
+         "evidence": "51 PiPER eps/25,541 frames and 181 JCR_MMR_002 eps audited by the same API; no schema change"},
         {"item": "historical regression harness", "repo": "jcheng-system", "decision": "ADOPT",
          "evidence": "PR #140; smoke/regression/full all nominal COMPLETED; not a gate"},
         {"item": "PiPER jaw offset + mainline status", "repo": "jcheng-system", "decision": "ADOPT",
@@ -100,7 +100,7 @@ def main() -> int:
 | learning #27 pipeline + HXM evidence | **merged** | learning-gate success |
 | system #139 F5-05 terminal | **merged** | m1/m4/m5/m6 success (some m5/m3 checks still running at query time) |
 | ops #28 HXM review | **merged** | ops/engineering-gate success |
-| benchmark #8 K27 suite proposal | **merged** | benchmark-gate success |
+| benchmark #8 JCR_MMR_002 suite proposal | **merged** | benchmark-gate success |
 | research #31 report | **open** | research-gate success |
 
 New HXE PRs: system #140 (regression harness), system #141 (PiPER offset/status),
@@ -108,7 +108,7 @@ learning #28 (this run).
 
 ## 2. Task A — cross-dataset pipeline
 
-| item | PiPER X | K27 0826 |
+| item | PiPER X | JCR_MMR_002 0826 |
 |---|---|---|
 | episodes / frames | {p.get('audit',{}).get('episodes',{}).get('count')} / {p.get('audit',{}).get('episodes',{}).get('frames')} | {k.get('audit',{}).get('episodes',{}).get('count')} / {k.get('audit',{}).get('episodes',{}).get('frames')} |
 | DoF | {p.get('audit',{}).get('dof')} | {k.get('audit',{}).get('dof')} |

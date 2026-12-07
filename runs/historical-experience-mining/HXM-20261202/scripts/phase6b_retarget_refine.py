@@ -73,7 +73,7 @@ def main() -> int:
     prof = yaml.safe_load(args.piper_profile.read_text())
     limits = np.array([[j["lower_rad"], j["upper_rad"]] for j in prof["joints"]])
 
-    ds = "k27-20260827-0828-bewtr-200"
+    ds = "jcr-mmr-002-20260827-0828-bewtr-200"
     idx = pd.read_parquet(args.cache / "episode_index.parquet")
     eps = idx[idx.dataset_id == ds].episode_id.tolist()
     def load(ep):

@@ -51,7 +51,7 @@ Action (MAE h8, rad; lower is better):
 
 ## Boundary
 
-K27 state is a command cache and task labels are episode-level strings, not
+JCR-MMR-002 state is a command cache and task labels are episode-level strings, not
 measured success. The action test is offline MAE, not closed-loop success. The
 identity test is one pair of sessions, with 0818 excluded as a 2-class
 diagnostic. No real robot, no DDS path, no production claim. Raw data, image

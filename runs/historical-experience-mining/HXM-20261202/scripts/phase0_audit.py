@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Phase 0 audit of the legacy K27 dual-arm corpus.
+"""Phase 0 audit of the legacy JCR_MMR_002 dual-arm corpus.
 
 Reads the canonical cache plus the raw LeRobot video files (read-only) and
 produces dataset_inventory.json, dataset_quality_report.json and the figures
@@ -193,14 +193,14 @@ def main() -> int:
     # Coverage: every episode needs a video mapping in all 3 cameras.
     coverage = {}
     for ds, (dirname, _, _) in {
-        "k27-20260812-dualarm-123": ("0813-120-fix", 0, 0),
-        "k27-20260814-coke-17": ("0814-16", 0, 0),
-        "k27-20260815-dualarm-117": ("0815", 0, 0),
-        "k27-20260817-coke-29": ("0817", 0, 0),
-        "k27-20260818-coke-sprite-102": ("0818", 0, 0),
-        "k27-20260819-0826-cumulative-181": ("0826", 0, 0),
-        "k27-20260827-0828-bewtr-200": ("0826-200", 0, 0),
-        "k27-20260827-0831-cumulative-226": ("0902", 0, 0),
+        "jcr-mmr-002-20260812-dualarm-123": ("0813-120-fix", 0, 0),
+        "jcr-mmr-002-20260814-coke-17": ("0814-16", 0, 0),
+        "jcr-mmr-002-20260815-dualarm-117": ("0815", 0, 0),
+        "jcr-mmr-002-20260817-coke-29": ("0817", 0, 0),
+        "jcr-mmr-002-20260818-coke-sprite-102": ("0818", 0, 0),
+        "jcr-mmr-002-20260819-0826-cumulative-181": ("0826", 0, 0),
+        "jcr-mmr-002-20260827-0828-bewtr-200": ("0826-200", 0, 0),
+        "jcr-mmr-002-20260827-0831-cumulative-226": ("0902", 0, 0),
     }.items():
         import pyarrow.parquet as pq
         e = pq.read_table(args.raw_root / dirname / "meta/episodes/chunk-000/file-000.parquet").to_pandas()
@@ -281,7 +281,7 @@ def main() -> int:
     for ds, g in idx.groupby("dataset_id"):
         ax.hist(g["n_frames"], bins=30, alpha=0.55, label=f"{ds} ({len(g)})")
     ax.set_xlabel("episode length (frames @25 Hz)"); ax.set_ylabel("episodes")
-    ax.set_title("K27 episode length distribution (978 episodes)")
+    ax.set_title("JCR_MMR_002 episode length distribution (978 episodes)")
     ax.legend(fontsize=6, ncol=2)
     fig.tight_layout(); fig.savefig(args.figdir / "episode_lengths.png"); plt.close(fig)
 

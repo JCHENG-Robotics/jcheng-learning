@@ -76,8 +76,8 @@ def main() -> int:
           act["cross_session"]["act_beats_zoh"], act["cross_session"]["act_beats_cv"]]])
     transfer_html = table(["quantity", "value"], [
         ["AR5R TCP points inside PiPER bbox", f"{cross.get('workspace', {}).get('ar5_right_points_inside_piper_bbox_frac', 0)*100:.1f}%"],
-        ["K27 right j3 outside PiPER limits", f"{cross.get('joint_compatibility', {}).get('raw_k27_right_j1_6_outside_piper_limits_frac', [0]*6)[2]*100:.1f}%"],
-        ["j7 share of arm path", f"{cross.get('joint_compatibility', {}).get('k27_j7_share_of_arm_path', 0)*100:.1f}%"],
+        ["JCR_MMR_002 right j3 outside PiPER limits", f"{cross.get('joint_compatibility', {}).get('raw_jcr_mmr_002_right_j1_6_outside_piper_limits_frac', [0]*6)[2]*100:.1f}%"],
+        ["j7 share of arm path", f"{cross.get('joint_compatibility', {}).get('jcr_mmr_002_j7_share_of_arm_path', 0)*100:.1f}%"],
         ["naive IK median error", f"{cross.get('ik_retargeting', {}).get('median_pos_err_m', 0)*100:.1f} cm"],
         ["aligned IK median error", f"{ref.get('median_aligned_m', 0)*1e6:.3f} µm"],
         ["aligned frames <5 mm", "100%"],
@@ -118,7 +118,7 @@ code {{ background:#0e1528; padding:1px 5px; border-radius:4px; }}
 </style></head><body>
 <header>
 <h1>Historical Experience Mining 01</h1>
-<div class="muted">Run <code>HXM-20261202</code> · offline · K27 legacy dual-arm corpus · no real-robot motion · no external upload</div>
+<div class="muted">Run <code>HXM-20261202</code> · offline · JCR_MMR_002 legacy dual-arm corpus · no real-robot motion · no external upload</div>
 </header>
 <main>
 

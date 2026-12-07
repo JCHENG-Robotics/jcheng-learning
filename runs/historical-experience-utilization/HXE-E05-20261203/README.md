@@ -37,6 +37,6 @@ Sprite 1.0).
 All crops are fixed geometric heuristics, not detectors. centre50 is
 label-centric: it likely relies on the printed label/logo being centred, and it
 can miss an off-centre or occluded target (0818 ep2 still fails the visibility
-gate). The few-shot calibration is same-session. K27 state is a command cache;
+gate). The few-shot calibration is same-session. JCR-MMR-002 state is a command cache;
 no task-success, real-robot or production claim. Raw data, image caches,
 features and checkpoints stay outside the repository.

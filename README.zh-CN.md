@@ -8,8 +8,8 @@
 > M1 离线数据基础设施已完成；正式 M2 训练产出了带哈希的 SmolVLA checkpoint、
 > 权重逐位相同的 seed-0 可复现重跑，以及留出集 teacher-forced 评估。正式
 > benchmark 门禁为 `inconclusive`（suite 无阈值），因此不作策略质量声明。
-> 旧 K27 双臂语料（A17）现可通过语义名导入器（`k27_dual_arm`，16 维）导入；
-> K27 JSON-line 事件流适配器（D15）接在 canonical event-stream 消费端之后；
+> 旧 JCR-MMR-002 双臂语料（A17）现可通过语义名导入器（`jcr-mmr-002`，16 维）导入；
+> JCR-MMR-002 JSON-line 事件流适配器（D15）接在 canonical event-stream 消费端之后；
 > 观测绑定的 refill envelope（R8b）把提案绑定到 observation generation。三者
 > 均为离线能力，不接触机器人。
 > `piper_x` profile 为 1.1.0，采用固件命令包络与 2026-11-30 顶视/腕部标定 id。
@@ -18,7 +18,7 @@
 > 中继已分别在本仓库之外的 system（mock/本机）与 perception（中继）落地，但
 > 尚未在单元上部署，节点相机 key 仍是占位名。
 > 仍然没有策略文件、没有设备访问、没有运动权限。
-> 可选的 `annot` extra（2026-12-03）加入 K27 离线瓶子标注与数据集 QA 流水线；
+> 可选的 `annot` extra（2026-12-03）加入 JCR-MMR-002 离线瓶子标注与数据集 QA 流水线；
 > 非默认、读取 LeRobot v3 根目录，权重与数据集均不入库。
 > 本文为英文主文档的中文对照；如有歧义，以英文版为准。
 

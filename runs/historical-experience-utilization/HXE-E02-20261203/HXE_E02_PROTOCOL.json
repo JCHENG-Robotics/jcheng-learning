@@ -12,10 +12,10 @@
     "not_a_fundamental_impossibility": "The active wrist view at 50-90% of the episode shows the target label (Sprite green, Coca-Cola red, BE WTR transparent) at close range. The cross-session failure is at least partly a view/protocol defect."
   },
   "data": {
-    "source": "K27 legacy LeRobot v3 exports under the operator data root; no redistribution",
+    "source": "JCR-MMR-002 legacy LeRobot v3 exports under the operator data root; no redistribution",
     "train": {
       "session": "0826",
-      "dataset": "k27-20260819-0826-cumulative-181",
+      "dataset": "jcr-mmr-002-20260819-0826-cumulative-181",
       "episodes": "all BE WTR / Coca-Cola / Sprite episodes; lemon tea excluded",
       "expected_counts": {"BE WTR": 50, "Coca-Cola": 41, "Sprite": 40}
     },
@@ -25,7 +25,7 @@
     },
     "cross_session_test": {
       "session": "0902",
-      "dataset": "k27-20260827-0831-cumulative-226",
+      "dataset": "jcr-mmr-002-20260827-0831-cumulative-226",
       "split": "balanced: all 42 Coca-Cola, all 42 Sprite, 42 BE WTR selected deterministically by evenly spaced episode index; lemon tea absent",
       "calibration_pool": "21 episodes per class from the balanced set",
       "held_out": "the other 21 episodes per class"
@@ -37,7 +37,7 @@
       "resolution": "224x224 RGB uint8",
       "reason": "near-grasp window; the target product is at close range in the active wrist view"
     },
-    "truth": "K27 state is a command cache; task labels are strings, not measured success. Object identity is an episode-level task label, not a per-frame instance annotation."
+    "truth": "JCR-MMR-002 state is a command cache; task labels are strings, not measured success. Object identity is an episode-level task label, not a per-frame instance annotation."
   },
   "conditions": [
     "scratch_cnn_wrist_64: E01-style 3-conv CNN on 64x64 wrist_right, trained from scratch",
@@ -90,7 +90,7 @@
     }
   ],
   "limitations": [
-    "K27 episode labels are task strings, not measured success; no closed-loop or task-success claim.",
+    "JCR-MMR-002 episode labels are task strings, not measured success; no closed-loop or task-success claim.",
     "The target object is only visually unambiguous near the grasp; the 50-90% window is a heuristic, not a measured grasp event.",
     "The 0826 and 0902 sessions may differ in camera, lighting, shelf layout and physical object instances; a successful transfer would be evidence of appearance-based identity, not of instance-level recognition.",
     "The analysis is offline and local-only; no real robot and no DDS path."

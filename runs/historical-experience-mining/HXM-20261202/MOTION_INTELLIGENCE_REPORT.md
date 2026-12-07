@@ -1,4 +1,4 @@
-# Motion intelligence — K27 corpus
+# Motion intelligence — JCR-MMR-002 corpus
 
 > Derived from the teleop command target. Velocity/acceleration/jerk are finite
 > differences of the command, not measured dynamics.
@@ -25,14 +25,14 @@ jerk. The global per-dimension envelope is inside the learning profile for all
 
 | dataset | eps | duration | median bimanual r | both-moving | L closes | R closes | speed p95 mean | jerk RMS median |
 |---|---|---|---|---|---|---|---|---|
-| k27-20260812-dualarm-123 | 123 | 0.947 h | 0.248 | 0.492 | 124 | 122 | 1.262 | 66.6 |
-| k27-20260814-coke-17 | 17 | 0.135 h | 0.389 | 0.323 | 16 | 18 | 1.715 | 64.4 |
-| k27-20260815-dualarm-117 | 100 | 0.753 h | 0.602 | 0.457 | 90 | 110 | 1.852 | 63.4 |
-| k27-20260817-coke-29 | 29 | 0.198 h | 0.504 | 0.389 | 32 | 31 | 1.903 | 68.0 |
-| k27-20260818-coke-sprite-102 | 102 | 0.577 h | 0.345 | 0.590 | 0 | 102 | 1.909 | 71.8 |
-| k27-20260819-0826-cumulative-181 | 181 | 0.964 h | 0.587 | 0.483 | 0 | 181 | 2.108 | 68.9 |
-| k27-20260827-0828-bewtr-200 | 200 | 1.348 h | 0.550 | 0.378 | 0 | 200 | 1.961 | 66.0 |
-| k27-20260827-0831-cumulative-226 | 226 | 1.357 h | 0.607 | 0.410 | 0 | 226 | 1.964 | 65.8 |
+| jcr-mmr-002-20260812-dualarm-123 | 123 | 0.947 h | 0.248 | 0.492 | 124 | 122 | 1.262 | 66.6 |
+| jcr-mmr-002-20260814-coke-17 | 17 | 0.135 h | 0.389 | 0.323 | 16 | 18 | 1.715 | 64.4 |
+| jcr-mmr-002-20260815-dualarm-117 | 100 | 0.753 h | 0.602 | 0.457 | 90 | 110 | 1.852 | 63.4 |
+| jcr-mmr-002-20260817-coke-29 | 29 | 0.198 h | 0.504 | 0.389 | 32 | 31 | 1.903 | 68.0 |
+| jcr-mmr-002-20260818-coke-sprite-102 | 102 | 0.577 h | 0.345 | 0.590 | 0 | 102 | 1.909 | 71.8 |
+| jcr-mmr-002-20260819-0826-cumulative-181 | 181 | 0.964 h | 0.587 | 0.483 | 0 | 181 | 2.108 | 68.9 |
+| jcr-mmr-002-20260827-0828-bewtr-200 | 200 | 1.348 h | 0.550 | 0.378 | 0 | 200 | 1.961 | 66.0 |
+| jcr-mmr-002-20260827-0831-cumulative-226 | 226 | 1.357 h | 0.607 | 0.410 | 0 | 226 | 1.964 | 65.8 |
 
 ## 3. Per-dimension range and rate
 
@@ -77,14 +77,14 @@ dominated by the 0813 source gaps and high peak speed:
 
 | episode | score | reasons | frames |
 |---|---|---|---|
-| k27-20260812-dualarm-123/ep_0051 | 0.5981 | 48 source gaps >100ms, high jerk, high peak speed | 515 |
-| k27-20260817-coke-29/ep_0026 | 0.5964 | multivariate outlier | 528 |
-| k27-20260812-dualarm-123/ep_0034 | 0.5953 | 44 source gaps >100ms, high jerk, high peak speed | 461 |
-| k27-20260817-coke-29/ep_0016 | 0.5931 | multivariate outlier | 878 |
-| k27-20260812-dualarm-123/ep_0039 | 0.5926 | 35 source gaps >100ms, high jerk, high peak speed | 415 |
-| k27-20260817-coke-29/ep_0023 | 0.5918 | multivariate outlier | 849 |
-| k27-20260812-dualarm-123/ep_0026 | 0.5863 | 47 source gaps >100ms, high jerk | 476 |
-| k27-20260812-dualarm-123/ep_0121 | 0.5837 | 59 source gaps >100ms, high jerk, high peak speed | 647 |
+| jcr-mmr-002-20260812-dualarm-123/ep_0051 | 0.5981 | 48 source gaps >100ms, high jerk, high peak speed | 515 |
+| jcr-mmr-002-20260817-coke-29/ep_0026 | 0.5964 | multivariate outlier | 528 |
+| jcr-mmr-002-20260812-dualarm-123/ep_0034 | 0.5953 | 44 source gaps >100ms, high jerk, high peak speed | 461 |
+| jcr-mmr-002-20260817-coke-29/ep_0016 | 0.5931 | multivariate outlier | 878 |
+| jcr-mmr-002-20260812-dualarm-123/ep_0039 | 0.5926 | 35 source gaps >100ms, high jerk, high peak speed | 415 |
+| jcr-mmr-002-20260817-coke-29/ep_0023 | 0.5918 | multivariate outlier | 849 |
+| jcr-mmr-002-20260812-dualarm-123/ep_0026 | 0.5863 | 47 source gaps >100ms, high jerk | 476 |
+| jcr-mmr-002-20260812-dualarm-123/ep_0121 | 0.5837 | 59 source gaps >100ms, high jerk, high peak speed | 647 |
 
 The full list is in `data/anomalies.json`; no episode was deleted.
 
