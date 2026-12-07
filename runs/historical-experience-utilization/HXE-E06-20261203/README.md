@@ -27,7 +27,7 @@ calibration recipe.
 | calibration | 5 episodes per class, disjoint from the test set |
 | hard subset | 10/class distractor, 5/class partial occlusion |
 | cameras | front + wrist_right + wrist_left, 640x480, 25-30 Hz |
-| state/action | 16-D K27-compatible |
+| state/action | 16-D JCR-MMR-002-compatible |
 | acceptance | zero-shot >=0.80, 5-shot >=0.95, flagged <=10% |
 
 ## Checker evidence

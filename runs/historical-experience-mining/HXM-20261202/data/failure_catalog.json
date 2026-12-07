@@ -11,7 +11,7 @@
         "median_fraction_frames_above_0.08": 0.0030369387303693872,
         "details": [
           {
-            "dataset": "k27-20260812-dualarm-123",
+            "dataset": "jcr-mmr-002-20260812-dualarm-123",
             "episode": "ep_0000",
             "probe_frame": 250,
             "step_rad": 0.11331295967102051,
@@ -19,7 +19,7 @@
             "message": "start distance 0.113 rad"
           },
           {
-            "dataset": "k27-20260814-coke-17",
+            "dataset": "jcr-mmr-002-20260814-coke-17",
             "episode": "ep_0000",
             "probe_frame": 629,
             "step_rad": 0.08321601152420044,
@@ -27,7 +27,7 @@
             "message": "start distance 0.083 rad"
           },
           {
-            "dataset": "k27-20260815-dualarm-117",
+            "dataset": "jcr-mmr-002-20260815-dualarm-117",
             "episode": "ep_0017",
             "probe_frame": 450,
             "step_rad": 0.10573774576187134,
@@ -35,7 +35,7 @@
             "message": "start distance 0.106 rad"
           },
           {
-            "dataset": "k27-20260817-coke-29",
+            "dataset": "jcr-mmr-002-20260817-coke-29",
             "episode": "ep_0000",
             "probe_frame": 62,
             "step_rad": 0.09021627902984619,
@@ -43,7 +43,7 @@
             "message": "start distance 0.090 rad"
           },
           {
-            "dataset": "k27-20260818-coke-sprite-102",
+            "dataset": "jcr-mmr-002-20260818-coke-sprite-102",
             "episode": "ep_0000",
             "probe_frame": 12,
             "step_rad": 0.10644316673278809,
@@ -51,7 +51,7 @@
             "message": "start distance 0.106 rad"
           },
           {
-            "dataset": "k27-20260819-0826-cumulative-181",
+            "dataset": "jcr-mmr-002-20260819-0826-cumulative-181",
             "episode": "ep_0000",
             "probe_frame": 58,
             "step_rad": 0.11764699593186378,
@@ -59,7 +59,7 @@
             "message": "start distance 0.118 rad"
           },
           {
-            "dataset": "k27-20260827-0828-bewtr-200",
+            "dataset": "jcr-mmr-002-20260827-0828-bewtr-200",
             "episode": "ep_0000",
             "probe_frame": 332,
             "step_rad": 0.07364799454808235,
@@ -67,7 +67,7 @@
             "message": null
           },
           {
-            "dataset": "k27-20260827-0831-cumulative-226",
+            "dataset": "jcr-mmr-002-20260827-0831-cumulative-226",
             "episode": "ep_0000",
             "probe_frame": 389,
             "step_rad": 0.10207499563694,

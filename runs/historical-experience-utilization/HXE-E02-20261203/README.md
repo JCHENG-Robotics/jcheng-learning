@@ -25,14 +25,14 @@ baseline (0.167). Five calibration episodes per class reach **0.965**.
 | item | E01 | E02 |
 |---|---|---|
 | identity input | full front frame, 64x64 | active wrist_right, near-grasp, 224x224 |
-| active camera | wrist_left | wrist_right (every K27 episode actuates the right gripper) |
+| active camera | wrist_left | wrist_right (every JCR-MMR-002 episode actuates the right gripper) |
 | cross-session classes | 0902 episodes 0-19 (50% Coke) | 0902 balanced 42/42/42, 21/21 held out |
 | representation | small CNN from scratch | frozen ImageNet ResNet18 + linear/prototype; scratch CNN baseline |
 | cross-session identity | 0.133 = training majority | 0.847 linear / 0.889 prototype |
 
 ## Boundary
 
-K27 state is a command cache and task labels are episode-level strings, not
+JCR-MMR-002 state is a command cache and task labels are episode-level strings, not
 measured success. E02 is an identity result only; it makes no action-control,
 task-success, cross-device or production claim. Raw data, image caches,
 features and checkpoints stay outside the repository.

@@ -1,4 +1,4 @@
-"""D15 canonical event stream tests (mock transport, no K27)."""
+"""D15 canonical event stream tests (mock transport, no JCR-MMR-002)."""
 
 from __future__ import annotations
 
@@ -22,7 +22,7 @@ from jcheng_learning.lerobot.event_stream import (
 
 
 class FakeClient:
-    """Minimal K27 bridge mock: per-episode strict sequence, ACK cursor."""
+    """Minimal JCR-MMR-002 bridge mock: per-episode strict sequence, ACK cursor."""
 
     def __init__(self) -> None:
         self.episodes: dict[str, list[tuple[int, str]]] = {}
@@ -71,7 +71,7 @@ class FakeClient:
     def status(self, token: str, episode_id: str) -> dict[str, Any]:
         events = self.episodes.get(episode_id, [])
         return {
-            "schema": "ercs.k27.event_stream.v1",
+            "schema": "ercs.jcr-mmr-002.event_stream.v1",
             "episode_id": episode_id,
             "state": "COMPLETED" if episode_id in self.complete else "RECORDING",
             "active": episode_id not in self.complete,

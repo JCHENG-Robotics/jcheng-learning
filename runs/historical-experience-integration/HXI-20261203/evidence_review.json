@@ -18,56 +18,56 @@
   "corpus_recount": {
     "datasets": [
       {
-        "dataset_id": "k27-20260812-dualarm-123",
+        "dataset_id": "jcr-mmr-002-20260812-dualarm-123",
         "raw_dir": "0813-120-fix",
         "episodes": 123,
         "frames": 85214,
         "rows_before_drop": 85337
       },
       {
-        "dataset_id": "k27-20260814-coke-17",
+        "dataset_id": "jcr-mmr-002-20260814-coke-17",
         "raw_dir": "0814-16",
         "episodes": 17,
         "frames": 12153,
         "rows_before_drop": 12170
       },
       {
-        "dataset_id": "k27-20260815-dualarm-117",
+        "dataset_id": "jcr-mmr-002-20260815-dualarm-117",
         "raw_dir": "0815",
         "episodes": 100,
         "frames": 67761,
         "rows_before_drop": 79176
       },
       {
-        "dataset_id": "k27-20260817-coke-29",
+        "dataset_id": "jcr-mmr-002-20260817-coke-29",
         "raw_dir": "0817",
         "episodes": 29,
         "frames": 17856,
         "rows_before_drop": 17885
       },
       {
-        "dataset_id": "k27-20260818-coke-sprite-102",
+        "dataset_id": "jcr-mmr-002-20260818-coke-sprite-102",
         "raw_dir": "0818",
         "episodes": 102,
         "frames": 51974,
         "rows_before_drop": 52076
       },
       {
-        "dataset_id": "k27-20260819-0826-cumulative-181",
+        "dataset_id": "jcr-mmr-002-20260819-0826-cumulative-181",
         "raw_dir": "0826",
         "episodes": 181,
         "frames": 86791,
         "rows_before_drop": 86972
       },
       {
-        "dataset_id": "k27-20260827-0828-bewtr-200",
+        "dataset_id": "jcr-mmr-002-20260827-0828-bewtr-200",
         "raw_dir": "0826-200",
         "episodes": 200,
         "frames": 121331,
         "rows_before_drop": 121531
       },
       {
-        "dataset_id": "k27-20260827-0831-cumulative-226",
+        "dataset_id": "jcr-mmr-002-20260827-0831-cumulative-226",
         "raw_dir": "0902",
         "episodes": 226,
         "frames": 122173,
@@ -81,49 +81,49 @@
     "files": 155,
     "bad": 0,
     "by_dataset": {
-      "k27-20260812-dualarm-123": {
+      "jcr-mmr-002-20260812-dualarm-123": {
         "files": 22,
         "frames": 256011,
         "bad": 0,
         "hours": 2.845
       },
-      "k27-20260814-coke-17": {
+      "jcr-mmr-002-20260814-coke-17": {
         "files": 4,
         "frames": 36510,
         "bad": 0,
         "hours": 0.406
       },
-      "k27-20260815-dualarm-117": {
+      "jcr-mmr-002-20260815-dualarm-117": {
         "files": 21,
         "frames": 237528,
         "bad": 0,
         "hours": 2.639
       },
-      "k27-20260817-coke-29": {
+      "jcr-mmr-002-20260817-coke-29": {
         "files": 6,
         "frames": 53655,
         "bad": 0,
         "hours": 0.596
       },
-      "k27-20260818-coke-sprite-102": {
+      "jcr-mmr-002-20260818-coke-sprite-102": {
         "files": 15,
         "frames": 156228,
         "bad": 0,
         "hours": 1.736
       },
-      "k27-20260819-0826-cumulative-181": {
+      "jcr-mmr-002-20260819-0826-cumulative-181": {
         "files": 23,
         "frames": 260916,
         "bad": 0,
         "hours": 2.899
       },
-      "k27-20260827-0828-bewtr-200": {
+      "jcr-mmr-002-20260827-0828-bewtr-200": {
         "files": 32,
         "frames": 364593,
         "bad": 0,
         "hours": 4.051
       },
-      "k27-20260827-0831-cumulative-226": {
+      "jcr-mmr-002-20260827-0831-cumulative-226": {
         "files": 32,
         "frames": 367197,
         "bad": 0,

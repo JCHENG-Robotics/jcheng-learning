@@ -72,7 +72,7 @@ def main() -> int:
         {"item": "historical-experience pipeline", "repo": "jcheng-learning", "decision": "ADOPT",
          "evidence": "src/jcheng_learning/experience + 213 tests; gate pass",
          "condition": "PR review; scikit-learn stays an optional extra"},
-        {"item": "K27 corpus/visual facts", "repo": "jcheng-learning", "decision": "ADOPT",
+        {"item": "JCR_MMR_002 corpus/visual facts", "repo": "jcheng-learning", "decision": "ADOPT",
          "evidence": "HXM_EVIDENCE_REVIEW.md; 978 eps / 565,253 frames / 155 videos",
          "condition": "keep raw data local; no redistribution"},
         {"item": "F5-05 terminal fix", "repo": "jcheng-system", "decision": "ADOPT",
@@ -93,13 +93,13 @@ def main() -> int:
         {"item": "stream resampling utility", "repo": "jcheng-learning", "decision": "INCUBATE",
          "evidence": "resample_for_stream, step bound preserved",
          "condition": "producer contract decision"},
-        {"item": "K27/AR5 identity and kinematics", "repo": "jcheng-devices", "decision": "DEFER",
+        {"item": "JCR_MMR_002/AR5 identity and kinematics", "repo": "jcheng-devices", "decision": "DEFER",
          "evidence": "model-consistent only; signs/zeros/unit unverified",
          "condition": "measured unit"},
         {"item": "SE(3)/absolute PiPER retarget", "repo": "jcheng-system", "decision": "DEFER",
          "evidence": f"E04 pose success {pose.get('mean_success_5mm_2deg', 0)*100:.1f}%, orientation {fmt(pose.get('median_rot_err_deg'),1)} deg",
          "condition": "calibrated cell/tool frame + continuous IK"},
-        {"item": "K27 benchmark regression suite", "repo": "jcheng-benchmark", "decision": "DEFER",
+        {"item": "JCR_MMR_002 benchmark regression suite", "repo": "jcheng-benchmark", "decision": "DEFER",
          "evidence": "corpus manifest + protocol proposed; no suite shipped",
          "condition": "pre-registered suite and provenance"},
         {"item": "frame idempotency/ordering contract", "repo": "jcheng-interfaces", "decision": "DEFER",
@@ -237,7 +237,7 @@ without its stated condition.
 
 ## 8. Remaining blockers
 
-- Measured K27/AR5 signs, zeros, unit identity and cell/tool frame.
+- Measured JCR_MMR_002/AR5 signs, zeros, unit identity and cell/tool frame.
 - A verified collision model and continuous joint-wrap-aware IK.
 - A closed-loop task-success protocol for visual policies.
 - A frame-level idempotency/ordering contract decision.
@@ -262,7 +262,7 @@ without its stated condition.
         h = hashlib.sha256(path.read_bytes()).hexdigest()
         entries.append({"path": str(path.relative_to(HXI)), "bytes": path.stat().st_size, "sha256": h})
     external = []
-    for sub in ["artifacts/e02", "artifacts/e03", "artifacts/e04", "artifacts/phase4/act-0826-full", "cache/k27"]:
+    for sub in ["artifacts/e02", "artifacts/e03", "artifacts/e04", "artifacts/phase4/act-0826-full", "cache/jcr_mmr_002"]:
         base = Path(os.environ.get("HXM_OPERATOR_ROOT", ".")) / sub
         if base.exists():
             external.append({"path": f"$HXM_OPERATOR_ROOT/{sub}",
@@ -288,7 +288,7 @@ without its stated condition.
 3. Measure AR5 signs/zeros/unit and the cell/tool frame before any retarget claim.
 
 ## P2
-1. Add a Benchmark suite for the K27 regression corpus after the protocol is
+1. Add a Benchmark suite for the JCR_MMR_002 regression corpus after the protocol is
    frozen; do not import the raw data.
 2. Add a collision model and joint-wrap-aware continuous IK.
 3. Define frame idempotency/ordering in jcheng-interfaces.

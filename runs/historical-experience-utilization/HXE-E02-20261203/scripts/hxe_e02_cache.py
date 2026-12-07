@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the HXE-E02 active-wrist image cache from K27 LeRobot v3 exports.
+"""Build the HXE-E02 active-wrist image cache from JCR_MMR_002 LeRobot v3 exports.
 
 One sample = 8 frames in the near-grasp window, active wrist (right) and front.
 The cache is written outside the repository; this script only reads the raw data.

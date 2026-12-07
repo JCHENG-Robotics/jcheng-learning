@@ -8,8 +8,8 @@
 > M1 离线数据基础设施已完成；正式 M2 训练产出了带哈希的 SmolVLA checkpoint、
 > 权重逐位相同的 seed-0 可复现重跑，以及留出集 teacher-forced 评估。正式
 > benchmark 门禁为 `inconclusive`（suite 无阈值），因此不作策略质量声明。
-> 旧 K27 双臂语料（A17）现可通过语义名导入器（`k27_dual_arm`，16 维）导入；
-> K27 JSON-line 事件流适配器（D15）接在 canonical event-stream 消费端之后；
+> 旧 JCR-MMR-002 双臂语料（A17）现可通过语义名导入器（`jcr-mmr-002`，16 维）导入；
+> JCR-MMR-002 JSON-line 事件流适配器（D15）接在 canonical event-stream 消费端之后；
 > 观测绑定的 refill envelope（R8b）把提案绑定到 observation generation。三者
 > 均为离线能力，不接触机器人。
 > `piper_x` profile 为 1.1.0，采用固件命令包络与 2026-11-30 顶视/腕部标定 id。
@@ -18,16 +18,16 @@
 > 中继已分别在本仓库之外的 system（mock/本机）与 perception（中继）落地，但
 > 尚未在单元上部署，节点相机 key 仍是占位名。
 > 仍然没有策略文件、没有设备访问、没有运动权限。
-> 自 2026-12-05 起，K27 封存事件路径被吸收为纯模块：事件 → 16 维生态顺序
+> 自 2026-12-05 起，JCR-MMR-002 封存事件路径被吸收为纯模块：事件 → 16 维生态顺序
 > （`L7, LG, R7, RG`）、episode 投影、转换预检、带重试记录的原生写入器与可选
 > 媒体校验附加、持久事件日志（先 fsync 后 ACK、崩溃尾修复、COMPLETE/
 > INCOMPLETE 清单）、token 媒体网关抓取器、纯策略 I/O 适配器与只读
-> checkpoint 校验。Phase A 实时运行时骨架（`K27VlaController`）仅对**假**
+> checkpoint 校验。Phase A 实时运行时骨架（`JCR-MMR-002VlaController`）仅对**假**
 > bridge 验证；Phase B dry-run 使用真实 C++ bridge 的 fake backend，无硬件。
 > 录制会话门禁加入 `(episode_id, consumer_token)` 身份、未 ACK episode 阻塞与
 > 缓冲满 fail-closed。`lerobot` extra 固定上游 0.7.1（git `712d75a8`）。评估
 > 指标改为显式单位（关节 rad、夹爪 m）并带逐帧逐维证据。可选 `annot` extra
-> 加入 K27 离线瓶子标注与数据集 QA（QA v2：带时间窗的歧义判定与腕部中心裁剪
+> 加入 JCR-MMR-002 离线瓶子标注与数据集 QA（QA v2：带时间窗的歧义判定与腕部中心裁剪
 > 兜底）；1015 全量运行记录在仓库外，HXE E02–E17 实验证据记录在
 > `runs/historical-experience-utilization/`。
 > 这些离线路径不构成策略质量、硬件或运动声明。
@@ -126,10 +126,10 @@ jcheng-learning/
 ├── src/jcheng_learning/
 │   ├── cli.py                     # jcheng-dataset
 │   ├── native/                    # 原生读写、录制会话门禁
-│   ├── lerobot/                   # v3 读取/导入/导出、K27 转换/日志/媒体/策略 I/O/运行时
-│   ├── inference/                 # fail-closed 核心、K27 checkpoint/loader、metrics
+│   ├── lerobot/                   # v3 读取/导入/导出、JCR-MMR-002 转换/日志/媒体/策略 I/O/运行时
+│   ├── inference/                 # fail-closed 核心、JCR-MMR-002 checkpoint/loader、metrics
 │   ├── validate/                  # DQ-* 引擎与报告
-│   ├── annot/                     # 可选 K27 离线标注 + QA（annot extra）
+│   ├── annot/                     # 可选 JCR-MMR-002 离线标注 + QA（annot extra）
 │   ├── profiles/                  # robot-adapter.yaml + registry
 │   └── schemas/                   # JSON Schema
 ├── tests/                         # 单元、CLI、原生、LeRobot 读取/导入测试
@@ -218,11 +218,11 @@ uv run jcheng-train formal \
 | 声明 | 状态 | 证据 |
 |---|---|---|
 | 仓库门禁与单元测试通过 | Verified（L0/L1，2026-12-06） | `bash scripts/check_repo_gate.sh`：376 passed / 11 skipped；门禁通过 |
-| K27 封存事件转换（16 维生态顺序、投影、预检、写入/重试、媒体校验） | Verified（L1，2026-12-05） | `lerobot/k27_{events,projection,conversion,writer,media}.py`；`docs/K27-EVENTS.md` |
-| K27 持久事件日志 | Verified（L1，2026-12-05） | `lerobot/k27_journal.py`；先 fsync 后 ACK、尾修复、清单；`docs/K27-EVENT-STREAM.md` |
-| token 媒体网关抓取器 | Verified（L1，2026-12-04） | `lerobot/k27_media_gateway.py`；未连接真实网关 |
-| 纯策略 I/O 适配器与 checkpoint 元数据校验 | Verified（L1，2026-12-05） | `lerobot/k27_policy.py`；`inference/k27_checkpoint.py` |
-| Phase A K27 实时运行时 | Verified（L1，仅假 bridge，2026-12-05） | `lerobot/k27_runtime.py`；`docs/K27-LIVE-RUNTIME.md`；无真实 bridge 或运动 |
+| JCR-MMR-002 封存事件转换（16 维生态顺序、投影、预检、写入/重试、媒体校验） | Verified（L1，2026-12-05） | `lerobot/jcr-mmr-002_{events,projection,conversion,writer,media}.py`；`docs/JCR-MMR-002-EVENTS.md` |
+| JCR-MMR-002 持久事件日志 | Verified（L1，2026-12-05） | `lerobot/jcr-mmr-002_journal.py`；先 fsync 后 ACK、尾修复、清单；`docs/JCR-MMR-002-EVENT-STREAM.md` |
+| token 媒体网关抓取器 | Verified（L1，2026-12-04） | `lerobot/jcr-mmr-002_media_gateway.py`；未连接真实网关 |
+| 纯策略 I/O 适配器与 checkpoint 元数据校验 | Verified（L1，2026-12-05） | `lerobot/jcr-mmr-002_policy.py`；`inference/jcr-mmr-002_checkpoint.py` |
+| Phase A JCR-MMR-002 实时运行时 | Verified（L1，仅假 bridge，2026-12-05） | `lerobot/jcr-mmr-002_runtime.py`；`docs/JCR-MMR-002-LIVE-RUNTIME.md`；无真实 bridge 或运动 |
 | 录制会话门禁 | Verified（L1，2026-12-04） | `native/session.py`；14 项测试；`docs/RECORDING-SEMANTICS.md` |
 | 单位一致的评估指标 | Verified（L1，2026-12-05） | `evaluate.py`；关节 rad、夹爪 m、逐帧逐维证据 |
 | LeRobot 0.7.1 固定 | Verified（L0，2026-12-04） | `pyproject.toml` git `712d75a8`；`uv.lock` |
@@ -249,7 +249,7 @@ uv run jcheng-train formal \
 | shadow rollout 与训练/留出过拟合诊断 | Verified（L1，2026-11-30） | feedback MAE 0.462 rad；chunked 0.065→0.253 rad；train/holdout 0.76；仅诊断，不是验收；[evidence/20261130_m2-diagnostics/](evidence/20261130_m2-diagnostics/README.md) |
 | 策略推理意图（运行时） | Partially verified（L2，2026-11-30） | 节点、契约与 mock 闭环已验证；生产域 42 中继与部署 Unverified；[evidence/20261130_m3-closed-loop/](evidence/20261130_m3-closed-loop/README.md) |
 | 硬件行为 | Unverified | 无 L5 会话；M1/M2 不接触机器人 |
-| K27 离线标注与数据集 QA（`annot` extra） | Verified（L1，2026-12-05） | QA v2 时间窗歧义、腕部优先判定、中心裁剪兜底；1015 全量 41 OK / 0 flags（固定检测结果） |
+| JCR-MMR-002 离线标注与数据集 QA（`annot` extra） | Verified（L1，2026-12-05） | QA v2 时间窗歧义、腕部优先判定、中心裁剪兜底；1015 全量 41 OK / 0 flags（固定检测结果） |
 | HXE E02–E17 历史经验实验 | 已记录（2026-12-03/04）；仅研究 | `runs/historical-experience-utilization/`；无策略质量或硬件声明 |
 | M2.0 排练 harness（不是策略） | Verified（L1，2026-11-26） | `evidence/20261126_m2-rehearsal/`；`evidence/20261126_m2-mve0/` |
 | M2 多 seed 稳定性 + suite 提案 | Verified（L1，2026-11-26） | `evidence/20261126_m2-sweep/`；`docs/m2/BENCHMARK-PROPOSAL.md` |

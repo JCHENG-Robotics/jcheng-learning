@@ -11,7 +11,7 @@
       "condition": "PR review; scikit-learn stays an optional extra"
     },
     {
-      "item": "K27 corpus/visual facts",
+      "item": "JCR-MMR-002 corpus/visual facts",
       "repo": "jcheng-learning",
       "decision": "ADOPT",
       "evidence": "HXM_EVIDENCE_REVIEW.md; 978 eps / 565,253 frames / 155 videos",
@@ -60,7 +60,7 @@
       "condition": "producer contract decision"
     },
     {
-      "item": "K27/AR5 identity and kinematics",
+      "item": "JCR-MMR-002/AR5 identity and kinematics",
       "repo": "jcheng-devices",
       "decision": "DEFER",
       "evidence": "model-consistent only; signs/zeros/unit unverified",
@@ -74,7 +74,7 @@
       "condition": "calibrated cell/tool frame + continuous IK"
     },
     {
-      "item": "K27 benchmark regression suite",
+      "item": "JCR-MMR-002 benchmark regression suite",
       "repo": "jcheng-benchmark",
       "decision": "DEFER",
       "evidence": "corpus manifest + protocol proposed; no suite shipped",

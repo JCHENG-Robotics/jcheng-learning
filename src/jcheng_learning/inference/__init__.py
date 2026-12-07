@@ -2,7 +2,7 @@
 
 from .artifact import ModelArtifact
 from .core import InferenceCore
-from .k27_checkpoint import K27CheckpointReport, validate_k27_checkpoint
+from .jcr_mmr_002_checkpoint import JcrMmr002CheckpointReport, validate_jcr_mmr_002_checkpoint
 from .models import InferenceSettings, IntentProposal, Observation, PolicyLike
 from .skill_intent import build_skill_intent
 
@@ -10,10 +10,10 @@ __all__ = [
     "InferenceCore",
     "InferenceSettings",
     "IntentProposal",
-    "K27CheckpointReport",
+    "JcrMmr002CheckpointReport",
     "ModelArtifact",
     "Observation",
     "PolicyLike",
     "build_skill_intent",
-    "validate_k27_checkpoint",
+    "validate_jcr_mmr_002_checkpoint",
 ]

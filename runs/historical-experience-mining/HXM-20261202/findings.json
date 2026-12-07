@@ -3,7 +3,7 @@
     "id": "HXM-F01",
     "phase": 0,
     "status": "VERIFIED",
-    "title": "The 978-episode / 565,253-frame K27 corpus re-verifies exactly against the native manifest",
+    "title": "The 978-episode / 565,253-frame JCR-MMR-002 corpus re-verifies exactly against the native manifest",
     "evidence": [
       "data/dataset_inventory.json",
       "data/dataset_quality_report.json"
@@ -152,11 +152,11 @@
     "id": "HXM-F13",
     "phase": 6,
     "status": "VERIFIED",
-    "title": "K27 is model-consistent with dual AR5, but the physical identity is not verified",
+    "title": "JCR-MMR-002 is model-consistent with dual AR5, but the physical identity is not verified",
     "evidence": [
       "data/cross_embodiment.json"
     ],
-    "detail": "7 joints per arm; all observed actions stay inside the official AR5 envelopes; the profile names K27 dual AR5. No serial, sign, zero offset or cell calibration confirms the identity.",
+    "detail": "7 joints per arm; all observed actions stay inside the official AR5 envelopes; the profile names JCR-MMR-002 dual AR5. No serial, sign, zero offset or cell calibration confirms the identity.",
     "recommendation": "Defer identity claim until a unit measurement; use 'model-consistent with AR5'"
   },
   {
@@ -179,7 +179,7 @@
     "evidence": [
       "data/cross_embodiment.json"
     ],
-    "detail": "K27 right j3 is 100% outside PiPER limits and j4 40% outside before sign/zero mapping; j7 carries 7.1% of arm path length and 0.28 rad std; K27 gripper is normalised with no metric stroke; no calibration exists for either arm pair.",
+    "detail": "JCR-MMR-002 right j3 is 100% outside PiPER limits and j4 40% outside before sign/zero mapping; j7 carries 7.1% of arm path length and 0.28 rad std; JCR-MMR-002 gripper is normalised with no metric stroke; no calibration exists for either arm pair.",
     "recommendation": "Block any real retargeting claim; require a measured sign/zero calibration and a cell frame"
   },
   {

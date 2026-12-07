@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-r"""K27 离线标注审计（只读）。
+r"""JCR-MMR-002 离线标注审计（只读）。
 
 只读取已有产物，不修改现有文件、不跑检测模型、不依赖 GPU/torch：
   - <dataset-root>/meta/{info.json, episodes/chunk-000/file-000.parquet}
@@ -15,7 +15,7 @@ r"""K27 离线标注审计（只读）。
   2) --json PATH 额外落一份机器可读摘要(便于决策文档引用具体数字)。
 
 依赖：numpy + pyarrow（必需）；av（仅 --verify-videos）。
-路径/品牌/帧率默认从 `--config`（K27_ANNOT_OUT 等环境变量）读取，也可显式传
+路径/品牌/帧率默认从 `--config`（JCR_MMR_002_ANNOT_OUT 等环境变量）读取，也可显式传
 `--dataset-root` / `--annot-dir` / `--brands` / `--fps`。
 """
 import argparse
@@ -1514,12 +1514,12 @@ def section_selfcheck(info, meta, acts, ep_rows, cams, videos):
 
 # ---------------------------------------------------------------- main
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="K27 离线标注审计")
-    ap.add_argument("--config", default=os.path.join(os.path.dirname(__file__), "config", "k27_bottle_fubin.yaml"))
+    ap = argparse.ArgumentParser(description="JCR-MMR-002 离线标注审计")
+    ap.add_argument("--config", default=os.path.join(os.path.dirname(__file__), "config", "jcr_mmr_002_bottle_owner-teleop.yaml"))
     ap.add_argument("--dataset-root", default=None,
-                    help="LeRobot v3 root; default from config/K27_DATASET_ROOT")
+                    help="LeRobot v3 root; default from config/JCR_MMR_002_DATASET_ROOT")
     ap.add_argument("--annot-dir", default=None,
-                    help="annotation output dir; default from config/K27_ANNOT_OUT")
+                    help="annotation output dir; default from config/JCR_MMR_002_ANNOT_OUT")
     ap.add_argument("--brands", default=None,
                     help="comma list; default from annot_<cam>.brands.json or config")
     ap.add_argument("--fps", type=float, default=None,
@@ -1559,7 +1559,7 @@ def main(argv=None):
     args.dataset_root = args.dataset_root or (cfg or {}).get("dataset_root")
     args.annot_dir = args.annot_dir or (cfg or {}).get("out_dir")
     if not args.dataset_root or not args.annot_dir:
-        ap.error("--dataset-root and --annot-dir are required (or set K27_DATASET_ROOT/K27_ANNOT_OUT)")
+        ap.error("--dataset-root and --annot-dir are required (or set JCR_MMR_002_DATASET_ROOT/JCR_MMR_002_ANNOT_OUT)")
     if args.brands:
         BRANDS = [b.strip() for b in args.brands.split(",") if b.strip()]
     else:
@@ -1634,7 +1634,7 @@ def main(argv=None):
                              verify_videos=args.verify_videos)
 
     dataset_name = os.path.basename(os.path.abspath(args.dataset_root))
-    md_text = f"# K27 离线标注审计（{dataset_name}，自动生成）\n" + "\n".join(md)
+    md_text = f"# JCR-MMR-002 离线标注审计（{dataset_name}，自动生成）\n" + "\n".join(md)
     md_text = md_text.replace("@@FENCE@@", args._fence)
     if not args.no_report:
         print(md_text)

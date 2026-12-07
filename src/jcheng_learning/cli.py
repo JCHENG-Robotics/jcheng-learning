@@ -13,7 +13,7 @@ from pathlib import Path
 
 from .errors import DatasetError, InconclusiveError, JchengError, UsageError
 from .lerobot import import_lerobot_v3
-from .lerobot.legacy_k27 import import_legacy_k27_v3
+from .lerobot.legacy_dualarm import import_legacy_dualarm_v3
 from .lerobot.own_real import import_own_real_v3
 from .lerobot.export import export_native_dataset
 from .native.reader import NativeDatasetReader
@@ -208,8 +208,8 @@ def _cmd_import(args: argparse.Namespace) -> int:
     return 0
 
 
-def _cmd_import_legacy_k27(args: argparse.Namespace) -> int:
-    root, digest = import_legacy_k27_v3(
+def _cmd_import_legacy_dualarm(args: argparse.Namespace) -> int:
+    root, digest = import_legacy_dualarm_v3(
         source=Path(args.source),
         out=Path(args.out),
         profile_id=args.profile,
@@ -395,12 +395,12 @@ def _build_parser() -> argparse.ArgumentParser:
     import_cmd.set_defaults(func=_cmd_import)
 
     legacy = subparsers.add_parser(
-        "import-legacy-k27",
-        help="import a 2026-08/09 K27 dual-arm LeRobot v3 export into the native store",
+        "import-legacy-dualarm",
+        help="import a 2026-08/09 JCR-MMR-002 dual-arm LeRobot v3 export into the native store",
     )
     legacy.add_argument("source")
     legacy.add_argument("--out", required=True)
-    legacy.add_argument("--profile", default="k27_dual_arm")
+    legacy.add_argument("--profile", default="jcr-mmr-002")
     legacy.add_argument("--dataset-id", default=None)
     legacy.add_argument("--images", action="store_true", help="decode the three video streams to PNG")
     legacy.add_argument(
@@ -417,13 +417,13 @@ def _build_parser() -> argparse.ArgumentParser:
     legacy.add_argument("--episodes", default=None, help="comma list/ranges, e.g. 0,2,5-7")
     legacy.add_argument("--max-episodes", type=int, default=None)
     legacy.add_argument("--task", default=None)
-    legacy.add_argument("--operator-session-id", default="legacy-k27-2026-08")
+    legacy.add_argument("--operator-session-id", default="legacy-dualarm-2026-08")
     legacy.add_argument("--authorization-ref", default="A17-olddatasets-2026-12-02")
     legacy.add_argument("--catalog-dataset-id", default=None)
     legacy.add_argument(
         "--origin-catalog",
         default="phase0-audit/A17-olddatasets-2026-12-02/catalog.yaml",
-        help="audit catalog path recorded in provenance (A17 legacy or A18 Fubin)",
+        help="audit catalog path recorded in provenance (A17 legacy or A18 OwnerTeleop)",
     )
     legacy.add_argument(
         "--source-revision",
@@ -440,7 +440,7 @@ def _build_parser() -> argparse.ArgumentParser:
     legacy.add_argument("--license", default="owner-authorized")
     legacy.add_argument("--consent", default="not-recorded")
     legacy.add_argument("--created-at", default=None)
-    legacy.set_defaults(func=_cmd_import_legacy_k27)
+    legacy.set_defaults(func=_cmd_import_legacy_dualarm)
 
     convert = subparsers.add_parser("convert", help="export a native dataset to LeRobot v3")
     convert.add_argument("dataset")
@@ -458,7 +458,7 @@ def _build_parser() -> argparse.ArgumentParser:
     convert.set_defaults(func=_cmd_convert)
 
     annot = subparsers.add_parser(
-        "annot", help="K27 bottle annotation / QA / audit (optional annot extra)"
+        "annot", help="JCR-MMR-002 bottle annotation / QA / audit (optional annot extra)"
     )
     annot_sub = annot.add_subparsers(dest="annot_command", required=True)
 

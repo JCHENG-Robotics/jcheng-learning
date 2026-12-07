@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """HXM-E04: SE(3) retargeting, continuous IK, workspace and bimanual geometry.
 
-All results are model-based: the K27 joint signs/zeros and the AR5 identity are
+All results are model-based: the JCR_MMR_002 joint signs/zeros and the AR5 identity are
 unverified, and the 180-degree base-yaw alignment is a hypothesis fitted on one
 episode, not a calibration. No real robot is used.
 """
@@ -71,7 +71,7 @@ def main() -> int:
     piper = parse_chain(args.piper, "base_link", "link6")
     prof = yaml.safe_load(args.piper_profile.read_text())
     limits = np.array([[j["lower_rad"], j["upper_rad"]] for j in prof["joints"]])
-    ds = "k27-20260827-0828-bewtr-200"
+    ds = "jcr-mmr-002-20260827-0828-bewtr-200"
     idx = pd.read_parquet(args.cache / "episode_index.parquet")
     eps = idx[idx.dataset_id == ds].episode_id.tolist()
 
@@ -151,7 +151,7 @@ def main() -> int:
                           "transfer_status": "model-only" if arm == "right" else "blocked"})
     result = {
         "schema": "jcheng.hxm.cross-embodiment-se3.v1",
-        "truth": "URDF model poses; K27 signs/zeros and AR5 identity unverified; no real robot",
+        "truth": "URDF model poses; JCR_MMR_002 signs/zeros and AR5 identity unverified; no real robot",
         "base_frame": {"hypothesis": f"yaw {deg} deg", "source": "fitted on one calibration episode",
                        "calibrated": False},
         "pose_ik": pose_summary,

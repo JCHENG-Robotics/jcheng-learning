@@ -2,8 +2,8 @@
 
 状态：**已实现并本地测试**（`src/jcheng_learning/native/session.py`，
 `tests/test_recording_session.py` 14 项）。不写数据集、不改 schema、不触硬件。
-来源：ERCS K27 事件流审计（报告
-`jcheng-research/reports/20261203-ercs-k27-event-stream.md`，第 10 节倒数第二条）。
+来源：ERCS JCR-MMR-002 事件流审计（报告
+`jcheng-research/reports/20261203-ercs-jcr-mmr-002-event-stream.md`，第 10 节倒数第二条）。
 
 ## 1. 为什么需要这一层
 
@@ -11,7 +11,7 @@
 缓冲满了怎么办"。缺这一层时，两个消费者可以同时开两个集、写出一份"两个集都自称
 完整且内容重叠"的数据；一次崩溃留下的半截集在目录里和完整集长得一样。
 
-ERCS 在 K27 侧把这件事拆成四条语义。它们本身只到"软件/仿真通过"（报告 §8），
+ERCS 在 JCR-MMR-002 侧把这件事拆成四条语义。它们本身只到"软件/仿真通过"（报告 §8），
 所以这里吸收的是**语义**，不是证据。
 
 ## 2. 四条规则与实现

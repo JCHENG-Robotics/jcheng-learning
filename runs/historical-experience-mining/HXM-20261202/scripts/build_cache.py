@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a canonical, analysis-ready cache of the legacy K27 dual-arm corpus.
+"""Build a canonical, analysis-ready cache of the legacy JCR_MMR_002 dual-arm corpus.
 
 Reads the raw LeRobot v3 exports (read-only) and re-applies exactly the same
 semantics as the native importer in this branch:
@@ -33,26 +33,26 @@ CANONICAL = [
 
 # dataset_id -> (raw directory name, first_episode, last_episode or None)
 SPECS = {
-    "k27-20260812-dualarm-123": ("0813-120-fix", None, None),
-    "k27-20260814-coke-17": ("0814-16", None, None),
-    "k27-20260815-dualarm-117": ("0815", 17, 116),
-    "k27-20260817-coke-29": ("0817", None, None),
-    "k27-20260818-coke-sprite-102": ("0818", None, None),
-    "k27-20260819-0826-cumulative-181": ("0826", None, None),
-    "k27-20260827-0828-bewtr-200": ("0826-200", None, None),
-    "k27-20260827-0831-cumulative-226": ("0902", None, None),
+    "jcr-mmr-002-20260812-dualarm-123": ("0813-120-fix", None, None),
+    "jcr-mmr-002-20260814-coke-17": ("0814-16", None, None),
+    "jcr-mmr-002-20260815-dualarm-117": ("0815", 17, 116),
+    "jcr-mmr-002-20260817-coke-29": ("0817", None, None),
+    "jcr-mmr-002-20260818-coke-sprite-102": ("0818", None, None),
+    "jcr-mmr-002-20260819-0826-cumulative-181": ("0826", None, None),
+    "jcr-mmr-002-20260827-0828-bewtr-200": ("0826-200", None, None),
+    "jcr-mmr-002-20260827-0831-cumulative-226": ("0902", None, None),
 }
 
 # Native manifest, used as the independent reference for the frame count.
 NATIVE_FRAMES = {
-    "k27-20260812-dualarm-123": (123, 85214),
-    "k27-20260814-coke-17": (17, 12153),
-    "k27-20260815-dualarm-117": (100, 67761),
-    "k27-20260817-coke-29": (29, 17856),
-    "k27-20260818-coke-sprite-102": (102, 51974),
-    "k27-20260819-0826-cumulative-181": (181, 86791),
-    "k27-20260827-0828-bewtr-200": (200, 121331),
-    "k27-20260827-0831-cumulative-226": (226, 122173),
+    "jcr-mmr-002-20260812-dualarm-123": (123, 85214),
+    "jcr-mmr-002-20260814-coke-17": (17, 12153),
+    "jcr-mmr-002-20260815-dualarm-117": (100, 67761),
+    "jcr-mmr-002-20260817-coke-29": (29, 17856),
+    "jcr-mmr-002-20260818-coke-sprite-102": (102, 51974),
+    "jcr-mmr-002-20260819-0826-cumulative-181": (181, 86791),
+    "jcr-mmr-002-20260827-0828-bewtr-200": (200, 121331),
+    "jcr-mmr-002-20260827-0831-cumulative-226": (226, 122173),
 }
 
 
@@ -161,12 +161,12 @@ def main() -> int:
     import pandas as pd
     pd.DataFrame(index_rows).to_parquet(out / "episode_index.parquet", index=False)
     (out / "cache_manifest.json").write_text(json.dumps({
-        "schema": "jcheng.hxm.k27-cache.v1",
+        "schema": "jcheng.hxm.jcr-mmr-002-cache.v1",
         "raw_root": str(args.raw_root),
         "canonical_order": CANONICAL,
         "drop_startup_frames": 1,
         "totals": totals,
-        "verified_against": "phase1-legacy-k27/manifests/native-sha256.tsv",
+        "verified_against": "phase1-legacy-jcr_mmr_002/manifests/native-sha256.tsv",
     }, indent=2) + "\n")
     print(f"TOTAL datasets={totals['datasets']} episodes={totals['episodes']} frames={totals['frames']}")
     return 0 if (totals["episodes"], totals["frames"]) == (978, 565253) else 1

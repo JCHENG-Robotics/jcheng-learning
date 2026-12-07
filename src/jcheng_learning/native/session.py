@@ -5,9 +5,9 @@ may open an episode, what blocks the next one, and what happens when the buffer
 fills. It writes no dataset and changes no schema — a caller that owns a
 ``NativeWriter`` seals the episode after :meth:`RecordingSession.finish` returns.
 
-The four rules, taken from the ERCS K27 event stream (see the audit in
+The four rules, taken from the ERCS JCR-MMR-002 event stream (see the audit in
 ``3P1_renew/phase1-piperx-absorb`` and the research report
-``20261203-ercs-k27-event-stream.md``):
+``20261203-ercs-jcr-mmr-002-event-stream.md``):
 
 1. an episode is identified by ``(episode_id, consumer_token)``;
 2. a sealed but unacknowledged episode blocks the next one;

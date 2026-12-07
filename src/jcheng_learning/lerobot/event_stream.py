@@ -5,9 +5,9 @@ consumer: strict +1 sequences, idempotent duplicate publish, fsync before ACK,
 atomic pending/confirmed state, partial-tail repair, crash recovery and a
 remote-ACK reconciliation rule. Dataset-OFF records the journal only.
 
-The transport seam is ``EventStreamClient``; K27 Native IPC is not implemented
+The transport seam is ``EventStreamClient``; JCR-MMR-002 Native IPC is not implemented
 here and this module carries no motion authority. Provenance: A16 D15 /
-``ERCS/k27-control-r366-sdk`` S1/S2; MVE ``phase1-d15`` (14 tests).
+``ERCS/jcr-mmr-002-control-r366-sdk`` S1/S2; MVE ``phase1-d15`` (14 tests).
 """
 
 from __future__ import annotations
@@ -45,7 +45,7 @@ class EventEnvelope:
 
 
 class EventStreamClient(Protocol):
-    """Transport seam implemented by the K27 bridge (or a mock)."""
+    """Transport seam implemented by the JCR-MMR-002 bridge (or a mock)."""
 
     def enable(self, token: str, max_events: int = 1024) -> None: ...
 

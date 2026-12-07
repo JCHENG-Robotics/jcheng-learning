@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Phase 6: cross-embodiment transfer feasibility (offline, model-based).
 
-K27 is recorded as a dual 7-DoF arm platform; the learning profile names it
-"K27 dual AR5". The official AR5L/AR5R URDFs and the PiPER X URDF are parsed
+JCR_MMR_002 is recorded as a dual 7-DoF arm platform; the learning profile names it
+"JCR_MMR_002 dual AR5". The official AR5L/AR5R URDFs and the PiPER X URDF are parsed
 locally. No joint sign, zero offset or cell calibration is verified, so every
 pose here is a *model* pose, not a measured TCP and not a calibrated transfer.
 """
@@ -108,7 +108,7 @@ def main() -> int:
     ap.add_argument("--ar5l", required=True, type=Path)
     ap.add_argument("--ar5r", required=True, type=Path)
     ap.add_argument("--piper", required=True, type=Path)
-    ap.add_argument("--k27-profile", required=True, type=Path)
+    ap.add_argument("--jcr-mmr-002-profile", required=True, type=Path)
     ap.add_argument("--piper-profile", required=True, type=Path)
     ap.add_argument("--library", required=True, type=Path)
     args = ap.parse_args()
@@ -118,7 +118,7 @@ def main() -> int:
     ar5l = parse_chain(args.ar5l, "AR5-5_07L-W4C4A2_base", "AR5-5_07L-W4C4A2_tcp")
     ar5r = parse_chain(args.ar5r, "AR5-5_07R-W4C4A2_base", "AR5-5_07R-W4C4A2_tcp")
     piper = parse_chain(args.piper, "base_link", "link6")
-    k27 = yaml.safe_load(args.k27_profile.read_text())
+    jcr_mmr_002 = yaml.safe_load(args.jcr_mmr_002_profile.read_text())
     piper_prof = yaml.safe_load(args.piper_profile.read_text())
     piper_limits = np.array([[j["lower_rad"], j["upper_rad"]] for j in piper_prof["joints"]])
     piper_vel = np.array([j["max_velocity_rad_s"] for j in piper_prof["joints"]])
@@ -189,12 +189,12 @@ def main() -> int:
     p1 = np.percentile(A[:, 8:14], 1, axis=0); p99 = np.percentile(A[:, 8:14], 99, axis=0)
     scale = (piper_limits[:, 1] - piper_limits[:, 0]) / (p99 - p1 + 1e-9)
     joint_compat = {
-        "raw_k27_right_j1_6_outside_piper_limits_frac": raw_out.round(4).tolist(),
+        "raw_jcr_mmr_002_right_j1_6_outside_piper_limits_frac": raw_out.round(4).tolist(),
         "raw_any_joint_outside_frac": float(((q6 < piper_limits[:, 0]) | (q6 > piper_limits[:, 1])).any(axis=1).mean()),
         "velocity_above_piper_profile_1p5_rad_s_frac": vel_out.round(4).tolist(),
         "velocity_above_frac_any": float((vel[:, :6] > piper_vel).any(axis=1).mean()),
-        "k27_j7_share_of_arm_path": float(j7_path / (all_path + 1e-9)),
-        "k27_j7_std_rad": float(j7.std()),
+        "jcr_mmr_002_j7_share_of_arm_path": float(j7_path / (all_path + 1e-9)),
+        "jcr_mmr_002_j7_std_rad": float(j7.std()),
         "range_normalisation_scale": scale.round(4).tolist(),
         "piper_profile_limits": piper_limits.tolist(),
     }
@@ -220,7 +220,7 @@ def main() -> int:
     ik_results = []
     processed = 0
     for r in idx.itertuples():
-        if r.dataset_id != "k27-20260827-0828-bewtr-200":
+        if r.dataset_id != "jcr-mmr-002-20260827-0828-bewtr-200":
             continue
         if processed >= 12:
             break
@@ -251,7 +251,7 @@ def main() -> int:
         "median_pos_err_m": float(np.median([r["pos_err_m_p50"] for r in ik_results])) if ik_results else None,
         "mean_converged_lt_5mm": float(np.mean([r["converged_lt_5mm_frac"] for r in ik_results])) if ik_results else None,
         "orientation_retargeted": False,
-        "caveat": "model-to-model only; K27 joint signs/zero offsets and the cell calibration are unverified",
+        "caveat": "model-to-model only; JCR_MMR_002 joint signs/zero offsets and the cell calibration are unverified",
     }
 
     # ---- candidate skill mapping ----------------------------------------
@@ -262,16 +262,16 @@ def main() -> int:
         mapping.append({
             "skill_id": p["skill_id"], "dominant_arm": arm, "gripper_event": p["gripper_event"],
             "semantic_tag": p["semantic_tag"],
-            "k27_dual_ar5": "native",
+            "jcr_mmr_002_dual_ar5": "native",
             "ar5_single": "native" if arm in ("left", "right") else "needs both arms",
             "piper_x": "candidate (6-DoF, position-only, j7 dropped)" if arm == "right" else "not direct (wrong arm / 6-DoF)",
             "transfer_confidence": "low" if arm == "right" else "none",
-            "blockers": ["unverified K27 joint sign/zero", "no cell calibration", "PiPER has 6 DoF vs 7", "gripper normalised vs metric"],
+            "blockers": ["unverified JCR_MMR_002 joint sign/zero", "no cell calibration", "PiPER has 6 DoF vs 7", "gripper normalised vs metric"],
         })
 
     # ---- documentation matrix -------------------------------------------
     matrix = {
-        "k27_dual_ar5": {"dof_per_arm": 7, "arms": 2, "gripper": "normalized 0..1, no metric stroke",
+        "jcr_mmr_002_dual_ar5": {"dof_per_arm": 7, "arms": 2, "gripper": "normalized 0..1, no metric stroke",
                           "kinematics_source": "learning profile + inferred AR5 identity (unverified)",
                           "runtime_profile": "none; learning adapter only"},
         "rokae.ar5l": {"dof": 7, "gripper": "none in the device profile", "joint_limits": "official URDF/manual",
@@ -287,8 +287,8 @@ def main() -> int:
     (args.out / "cross_embodiment_feasibility.json").write_text(json.dumps({
         "schema": "jcheng.hxm.cross-embodiment.v1",
         "identity": {
-            "k27": "7 joints per arm from the 2026-08/09 teleop export",
-            "inference": "the profile names K27 'dual AR5'; joint counts and the observed envelopes are consistent with the official AR5L/AR5R URDFs, but the physical identity is NOT verified",
+            "jcr_mmr_002": "7 joints per arm from the 2026-08/09 teleop export",
+            "inference": "the profile names JCR_MMR_002 'dual AR5'; joint counts and the observed envelopes are consistent with the official AR5L/AR5R URDFs, but the physical identity is NOT verified",
         },
         "truth": "all TCP poses are URDF model poses; no sign, zero-offset or cell calibration is verified",
         "workspace": workspace,
@@ -297,10 +297,10 @@ def main() -> int:
         "device_matrix": matrix,
         "candidate_skill_mapping": mapping,
         "blockers": [
-            "K27 joint sign/zero offsets and the AR5 identity are unverified",
+            "JCR_MMR_002 joint sign/zero offsets and the AR5 identity are unverified",
             "no cell calibration for either arm pair",
             "PiPER X is 6-DoF and cannot reproduce a 7-DoF redundancy or orientation",
-            "gripper is normalized 0..1 with no metric stroke in K27, metric in PiPER",
+            "gripper is normalized 0..1 with no metric stroke in JCR_MMR_002, metric in PiPER",
             "no real-robot authorization for any transfer (offline only)",
         ],
     }, indent=2) + "\n")
@@ -314,12 +314,12 @@ def main() -> int:
     samp = fkdf.sample(min(20000, len(fkdf)), random_state=0)
     fig = plt.figure(figsize=(11, 5))
     ax = fig.add_subplot(121, projection="3d")
-    ax.scatter(samp["lx"], samp["ly"], samp["lz"], s=1, alpha=0.3, label="AR5L model (K27 left)")
-    ax.scatter(samp["rx"], samp["ry"], samp["rz"], s=1, alpha=0.3, label="AR5R model (K27 right)")
+    ax.scatter(samp["lx"], samp["ly"], samp["lz"], s=1, alpha=0.3, label="AR5L model (JCR_MMR_002 left)")
+    ax.scatter(samp["rx"], samp["ry"], samp["rz"], s=1, alpha=0.3, label="AR5R model (JCR_MMR_002 right)")
     ax.set_xlabel("x (m)"); ax.set_ylabel("y (m)"); ax.set_zlabel("z (m)")
     ax.set_title("Model TCP workspace"); ax.legend(fontsize=6)
     ax2 = fig.add_subplot(122)
-    ax2.scatter(R[:, 0], R[:, 2], s=1, alpha=0.2, label="AR5R (K27 right)")
+    ax2.scatter(R[:, 0], R[:, 2], s=1, alpha=0.2, label="AR5R (JCR_MMR_002 right)")
     ax2.scatter(P[:, 0], P[:, 2], s=1, alpha=0.2, label="PiPER X uniform")
     ax2.set_xlabel("x (m)"); ax2.set_ylabel("z (m)"); ax2.set_title("x-z projection")
     ax2.legend(fontsize=7)
@@ -329,7 +329,7 @@ def main() -> int:
     ax.bar(range(6), raw_out * 100, color="#d95f5f")
     ax.set_xticks(range(6), [f"j{i+1}" for i in range(6)])
     ax.set_ylabel("frames outside PiPER limits (%)")
-    ax.set_title("Raw K27 right-arm joints vs PiPER X limits")
+    ax.set_title("Raw JCR_MMR_002 right-arm joints vs PiPER X limits")
     fig.tight_layout(); fig.savefig(args.figdir / "joint_limit_mismatch.png"); plt.close(fig)
 
     if ik_results:
@@ -343,7 +343,7 @@ def main() -> int:
     fig, axes = plt.subplots(1, 2, figsize=(10, 3.6))
     axes[0].hist(fkdf["lr_dist"], bins=80, color="#5f8fd9")
     axes[0].set_xlabel("left-right TCP distance (m)"); axes[0].set_title("Bimanual model TCP separation")
-    axes[1].bar(["j7 path share", "j7 std (rad)"], [joint_compat["k27_j7_share_of_arm_path"], joint_compat["k27_j7_std_rad"]],
+    axes[1].bar(["j7 path share", "j7 std (rad)"], [joint_compat["jcr_mmr_002_j7_share_of_arm_path"], joint_compat["jcr_mmr_002_j7_std_rad"]],
                 color=["#5f8fd9", "#d98f5f"])
     axes[1].set_title("7th-joint contribution (lost on 6-DoF PiPER)")
     fig.tight_layout(); fig.savefig(args.figdir / "bimanual_and_j7.png"); plt.close(fig)

@@ -56,6 +56,6 @@
     "The colour audit is a proxy: a frame can contain both products, and BE WTR is not colour-audited.",
     "0818 has no BE WTR, so it cannot contribute a 3-class bridge; its Coca-Cola episodes with flagged views are excluded.",
     "The 0826 calibration episodes are used as few-shot labels; this is an offline simulation of a deployment calibration, not a measured deployment.",
-    "K27 state is a command cache; no task-success or real-robot claim."
+    "JCR-MMR-002 state is a command cache; no task-success or real-robot claim."
   ]
 }

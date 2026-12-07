@@ -1,6 +1,6 @@
 # HXE program summary — 2026-12-03 (E02–E17)
 
-> Offline only. K27 state is a command cache; labels are task strings, not
+> Offline only. JCR-MMR-002 state is a command cache; labels are task strings, not
 > measured success. No real-robot motion, no DDS hardware path in any run.
 
 ## 1. Program question
@@ -41,7 +41,7 @@ and shuffled-wrist controls on a high-state-error subset.
   wrist+state 0.119.
 - Shuffled vision is not worse than normal vision; the model does not use image
   content for action.
-- K27 has no near-identical cross-class state pairs (10th-percentile distance
+- JCR-MMR-002 has no near-identical cross-class state pairs (10th-percentile distance
   1.037), so it cannot answer the strong state-counterfactual question.
 
 **Decision:** do not scale ACT or offline action-MAE. The next action test must
@@ -134,7 +134,7 @@ runs/historical-experience-utilization/HXE-E17-20261203/
 ## 9. Boundaries
 
 - No real-robot motion, DDS hardware path or external upload in E02–E17.
-- No task-success claim; K27 state is a command cache.
+- No task-success claim; JCR-MMR-002 state is a command cache.
 - Raw data, images, crops, masks, model weights and caches stay outside the
   repository.
 - DINOv2/SigLIP2 weights are in local caches, not the repository.

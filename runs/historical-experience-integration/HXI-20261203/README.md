@@ -1,6 +1,6 @@
 # HXI-20261203 — Historical Experience Integration 01
 
-Offline, local-only integration of the K27 historical-experience work. No real
+Offline, local-only integration of the JCR-MMR-002 historical-experience work. No real
 robot, no DDS, no external upload.
 
 ## Start here
@@ -22,7 +22,7 @@ robot, no DDS, no external upload.
 - `jcheng-system` #139 — F5-05 rate-limited stream terminal (confirmed defect).
 - `jcheng-ops` #28 — HXM review + debt candidates.
 - `jcheng-research` #31 — research report.
-- `jcheng-benchmark` #8 — K27 action-error suite proposal.
+- `jcheng-benchmark` #8 — JCR-MMR-002 action-error suite proposal.
 - `jcheng-learning` #27 — experience pipeline + this run.
 
 ## Truth boundary

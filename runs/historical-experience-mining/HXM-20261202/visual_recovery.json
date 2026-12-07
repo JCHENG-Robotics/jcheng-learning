@@ -32,42 +32,42 @@
     ]
   },
   "coverage": {
-    "k27-20260812-dualarm-123": {
+    "jcr-mmr-002-20260812-dualarm-123": {
       "episodes_with_video_mapping_all_cameras": 123,
       "episodes": 123,
       "frames_from_video_meta": 85337
     },
-    "k27-20260814-coke-17": {
+    "jcr-mmr-002-20260814-coke-17": {
       "episodes_with_video_mapping_all_cameras": 17,
       "episodes": 17,
       "frames_from_video_meta": 12170
     },
-    "k27-20260815-dualarm-117": {
+    "jcr-mmr-002-20260815-dualarm-117": {
       "episodes_with_video_mapping_all_cameras": 117,
       "episodes": 117,
       "frames_from_video_meta": 79176
     },
-    "k27-20260817-coke-29": {
+    "jcr-mmr-002-20260817-coke-29": {
       "episodes_with_video_mapping_all_cameras": 29,
       "episodes": 29,
       "frames_from_video_meta": 17885
     },
-    "k27-20260818-coke-sprite-102": {
+    "jcr-mmr-002-20260818-coke-sprite-102": {
       "episodes_with_video_mapping_all_cameras": 102,
       "episodes": 102,
       "frames_from_video_meta": 52076
     },
-    "k27-20260819-0826-cumulative-181": {
+    "jcr-mmr-002-20260819-0826-cumulative-181": {
       "episodes_with_video_mapping_all_cameras": 181,
       "episodes": 181,
       "frames_from_video_meta": 86972
     },
-    "k27-20260827-0828-bewtr-200": {
+    "jcr-mmr-002-20260827-0828-bewtr-200": {
       "episodes_with_video_mapping_all_cameras": 200,
       "episodes": 200,
       "frames_from_video_meta": 121531
     },
-    "k27-20260827-0831-cumulative-226": {
+    "jcr-mmr-002-20260827-0831-cumulative-226": {
       "episodes_with_video_mapping_all_cameras": 226,
       "episodes": 226,
       "frames_from_video_meta": 122399

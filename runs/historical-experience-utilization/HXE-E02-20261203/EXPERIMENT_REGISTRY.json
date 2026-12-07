@@ -8,7 +8,7 @@
       "id": "E02-A",
       "question": "Does the active-wrist near-grasp view carry product identity across sessions?",
       "status": "done",
-      "data": "K27 0826 (train) -> 0902 (balanced holdout), 3 shared SKUs",
+      "data": "JCR-MMR-002 0826 (train) -> 0902 (balanced holdout), 3 shared SKUs",
       "result": {
         "wrist_linear_macro_f1": 0.8466,
         "wrist_prototype_macro_f1": 0.8886,

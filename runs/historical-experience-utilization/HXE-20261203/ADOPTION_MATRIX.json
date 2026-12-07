@@ -6,13 +6,13 @@
       "item": "experience pipeline (merged)",
       "repo": "jcheng-learning",
       "decision": "ADOPT",
-      "evidence": "PR #27 merged; 213 tests; runs on K27 and PiPER unchanged"
+      "evidence": "PR #27 merged; 213 tests; runs on JCR-MMR-002 and PiPER unchanged"
     },
     {
-      "item": "K27 + PiPER cross-dataset validation",
+      "item": "JCR-MMR-002 + PiPER cross-dataset validation",
       "repo": "jcheng-learning",
       "decision": "ADOPT",
-      "evidence": "51 PiPER eps/25,541 frames and 181 K27 eps audited by the same API; no schema change"
+      "evidence": "51 PiPER eps/25,541 frames and 181 JCR-MMR-002 eps audited by the same API; no schema change"
     },
     {
       "item": "historical regression harness",

@@ -28,14 +28,14 @@ from sklearn.cluster import KMeans
 from sklearn.metrics import adjusted_rand_score
 
 RAW_NAMES = {
-    "k27-20260812-dualarm-123": ("0813-120-fix", None, None),
-    "k27-20260814-coke-17": ("0814-16", None, None),
-    "k27-20260815-dualarm-117": ("0815", 17, 116),
-    "k27-20260817-coke-29": ("0817", None, None),
-    "k27-20260818-coke-sprite-102": ("0818", None, None),
-    "k27-20260819-0826-cumulative-181": ("0826", None, None),
-    "k27-20260827-0828-bewtr-200": ("0826-200", None, None),
-    "k27-20260827-0831-cumulative-226": ("0902", None, None),
+    "jcr-mmr-002-20260812-dualarm-123": ("0813-120-fix", None, None),
+    "jcr-mmr-002-20260814-coke-17": ("0814-16", None, None),
+    "jcr-mmr-002-20260815-dualarm-117": ("0815", 17, 116),
+    "jcr-mmr-002-20260817-coke-29": ("0817", None, None),
+    "jcr-mmr-002-20260818-coke-sprite-102": ("0818", None, None),
+    "jcr-mmr-002-20260819-0826-cumulative-181": ("0826", None, None),
+    "jcr-mmr-002-20260827-0828-bewtr-200": ("0826-200", None, None),
+    "jcr-mmr-002-20260827-0831-cumulative-226": ("0902", None, None),
 }
 CANON = ["left_joint1", "left_joint2", "left_joint3", "left_joint4", "left_joint5",
          "left_joint6", "left_joint7", "left_gripper", "right_joint1", "right_joint2",
@@ -110,7 +110,7 @@ def video_probe(raw: Path) -> dict:
 
 def cv_baseline(cache: Path, lower: np.ndarray, upper: np.ndarray) -> dict:
     idx = pd.read_parquet(cache / "episode_index.parquet")
-    test = idx[idx.dataset_id == "k27-20260819-0826-cumulative-181"]
+    test = idx[idx.dataset_id == "jcr-mmr-002-20260819-0826-cumulative-181"]
     H, C = 10, 8
     errs_cv, errs_zoh, n = [], [], 0
     for r in test.itertuples():
@@ -178,7 +178,7 @@ def runtime_repro(system_core: Path, learning_src: Path, cache: Path) -> dict:
     from jcheng_system_core.errors import ErrorCode
 
     root = Path("/tmp/hxm_review_bench")
-    (root / "configs/robots/k27_bench").mkdir(parents=True, exist_ok=True)
+    (root / "configs/robots/jcr_mmr_002_bench").mkdir(parents=True, exist_ok=True)
     (root / "configs").mkdir(exist_ok=True)
     import shutil
     shutil.copy2(system_core.parents[2] / "configs/contract.yaml", root / "configs/contract.yaml")
@@ -186,10 +186,10 @@ def runtime_repro(system_core: Path, learning_src: Path, cache: Path) -> dict:
     joints = [{"name": j["name"], "servo_id": j["index"] + 1, "lower_rad": j["lower"],
                "upper_rad": j["upper"], "max_velocity_rad_s": 6.0, "max_acceleration_rad_s2": 50.0}
               for j in prof["joints"]]
-    (root / "configs/robots/k27_bench/profile.yaml").write_text(yaml.safe_dump({
-        "schema_version": 1, "robot": "k27_bench", "profile_version": "review",
+    (root / "configs/robots/jcr_mmr_002_bench/profile.yaml").write_text(yaml.safe_dump({
+        "schema_version": 1, "robot": "jcr_mmr_002_bench", "profile_version": "review",
         "joints": joints, "profiles": {"pose": {"max_velocity_rad_s": 6.0}}, "source_hashes": {}}))
-    (root / "configs/robots/k27_bench/safety_overlay.yaml").write_text(yaml.safe_dump({
+    (root / "configs/robots/jcr_mmr_002_bench/safety_overlay.yaml").write_text(yaml.safe_dump({
         "schema_version": 1, "state_timeout_s": 0.5, "start_state_max_distance_rad": 0.08,
         "trajectory_max_duration_s": 30.0, "trajectory_max_points": 5000,
         "arm_confirm_phrase": "I_HAVE_A_CLEAR_WORKSPACE_AND_SUPPORT",
@@ -199,9 +199,9 @@ def runtime_repro(system_core: Path, learning_src: Path, cache: Path) -> dict:
         clock = ManualClock()
         b = MockStreamingBridge(None, clock) if False else None
         from jcheng_system_core.config import RobotProfile
-        p = RobotProfile.from_file(root / "configs/robots/k27_bench/profile.yaml")
+        p = RobotProfile.from_file(root / "configs/robots/jcr_mmr_002_bench/profile.yaml")
         b = MockStreamingBridge(p, clock)
-        st = MockStack.build(root, clock=clock, hardware=b, robot="k27_bench", allow_deadman_opt_out=True)
+        st = MockStack.build(root, clock=clock, hardware=b, robot="jcr_mmr_002_bench", allow_deadman_opt_out=True)
         st.arm()
         l = st.lease(holder="review", scope="arm", priority=40, ttl_ms=300_000, deadman_required=False)
         return st, b, clock, l
@@ -216,7 +216,7 @@ def runtime_repro(system_core: Path, learning_src: Path, cache: Path) -> dict:
                              duration_s=float(duration), verify_bus=True,
                              expected_profile_hash=st.profile.profile_hash, require_measured_state=True)
 
-    a = np.load(cache / "episodes/k27-20260819-0826-cumulative-181/ep_0000.npz")["action"].astype(float)
+    a = np.load(cache / "episodes/jcr-mmr-002-20260819-0826-cumulative-181/ep_0000.npz")["action"].astype(float)
     out = {}
     # F5-01 raw max-step frame
     d = np.abs(np.diff(a, axis=0)).max(axis=1)

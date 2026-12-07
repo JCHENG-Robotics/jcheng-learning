@@ -1,6 +1,6 @@
 # HXM-20261202 — Historical Experience Mining 01
 
-Offline, local-only research run over the legacy K27 dual-arm teleop corpus.
+Offline, local-only research run over the legacy JCR-MMR-002 dual-arm teleop corpus.
 No real-robot motion, no DDS, no external upload.
 
 ## Start here
@@ -54,8 +54,8 @@ The scripts take explicit paths. Example:
 ```bash
 export HXM_OPERATOR_ROOT=/path/to/operator/run
 export HXM_RAW_ROOT=/path/to/olddatasets/数据集备份
-python scripts/build_cache.py --raw-root "$HXM_RAW_ROOT" --out "$HXM_OPERATOR_ROOT/cache/k27"
-python scripts/phase0_audit.py --cache "$HXM_OPERATOR_ROOT/cache/k27" ...
+python scripts/build_cache.py --raw-root "$HXM_RAW_ROOT" --out "$HXM_OPERATOR_ROOT/cache/jcr-mmr-002"
+python scripts/phase0_audit.py --cache "$HXM_OPERATOR_ROOT/cache/jcr-mmr-002" ...
 ```
 
 See `OVERNIGHT_REPORT.md` §13 for the full command set.

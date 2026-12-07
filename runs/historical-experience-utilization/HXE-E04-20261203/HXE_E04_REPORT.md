@@ -1,7 +1,7 @@
 # HXE-E04 — target visibility and reverse calibration
 
 > Pre-registered protocol `HXE_E04_PROTOCOL.json`. Offline only; no real robot,
-> no DDS path, no external upload. K27 state is a command cache and task labels
+> no DDS path, no external upload. JCR-MMR-002 state is a command cache and task labels
 > are strings, not measured success.
 
 ## 1. Why E04

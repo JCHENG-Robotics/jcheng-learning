@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Probe the Orin SAM3 + Qwen advisor on K27 wrist frames.
+"""Probe the Orin SAM3 + Qwen advisor on JCR_MMR_002 wrist frames.
 
 Sends a small set of BE WTR / Coca-Cola / Sprite frames through the existing
 advisory HTTP service (via a laptop SSH tunnel) and saves scores, boxes, masks

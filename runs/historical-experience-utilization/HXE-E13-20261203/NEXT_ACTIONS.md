@@ -6,7 +6,7 @@
    `references/BE_WTR`, `references/Coca-Cola`, `references/Sprite`. This is the
    missing input for the real test.
 2. **Add `--ref-dir` to the matcher.** Load the operator gallery, use full
-   images (not centre50), and keep the K27 centre50 path as the mock test.
+   images (not centre50), and keep the JCR-MMR-002 centre50 path as the mock test.
 
 ## P1
 
@@ -14,7 +14,7 @@
    masks/boxes; crop each, DINO-match, select the best reference match.
 2. **Qwen verification.** Ask Qwen to confirm a low-margin or ambiguous match
    ("is this the BE WTR bottle?") and emit `unknown` below a threshold.
-3. **Evaluate on K27 0826/0902** with the operator gallery; compare with the
+3. **Evaluate on JCR-MMR-002 0826/0902** with the operator gallery; compare with the
    centre50 reference (0.890 / 0.984).
 
 ## P2

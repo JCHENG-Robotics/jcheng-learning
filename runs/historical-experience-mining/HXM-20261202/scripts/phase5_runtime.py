@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Phase 5: drive the ROS-free system runtime with historical K27 motion.
+"""Phase 5: drive the ROS-free system runtime with historical JCR_MMR_002 motion.
 
 Uses the real `jcheng_system_core` MockStack / MotionArbiter / StreamingSession
 and the learning-side observation-bound refill envelope. No ROS node, no DDS,
 no hardware, no motion authority.
 
-The 16-joint K27 profile is a run-local *test fixture*: it mirrors the recorded
+The 16-joint JCR_MMR_002 profile is a run-local *test fixture*: it mirrors the recorded
 joint bounds so historical commands can be admitted, and is not a production
 robot profile. The stock 0.08 rad start-distance rule is left untouched; the
 compatibility of raw 25 Hz teleop motion against it is measured, not relaxed.
@@ -32,7 +32,7 @@ CANONICAL = [
 
 DEFAULT_PROFILE = {
     "schema_version": 1,
-    "robot": "k27_bench",
+    "robot": "jcr_mmr_002_bench",
     "profile_version": "hxm-test-only",
     "joints": [],  # filled from the learning profile
     "profiles": {
@@ -45,7 +45,7 @@ DEFAULT_PROFILE = {
 
 def prepare_root(out: Path, learning_profile: Path) -> Path:
     root = out / "bench_root"
-    (root / "configs" / "robots" / "k27_bench").mkdir(parents=True, exist_ok=True)
+    (root / "configs" / "robots" / "jcr_mmr_002_bench").mkdir(parents=True, exist_ok=True)
     src_contract = Path(__file__).resolve().parents[6] / "jcheng-system" / "configs" / "contract.yaml"
     if not src_contract.is_file():
         src_contract = Path(__file__).resolve().parents[6] / "jcheng-system" / "configs" / "contract.yaml"
@@ -63,9 +63,9 @@ def prepare_root(out: Path, learning_profile: Path) -> Path:
         })
     test_profile = dict(DEFAULT_PROFILE)
     test_profile["joints"] = joints
-    (root / "configs" / "robots" / "k27_bench" / "profile.yaml").write_text(
+    (root / "configs" / "robots" / "jcr_mmr_002_bench" / "profile.yaml").write_text(
         yaml.safe_dump(test_profile, sort_keys=False))
-    (root / "configs" / "robots" / "k27_bench" / "safety_overlay.yaml").write_text(
+    (root / "configs" / "robots" / "jcr_mmr_002_bench" / "safety_overlay.yaml").write_text(
         yaml.safe_dump({
             "schema_version": 1,
             "state_timeout_s": 0.5,
@@ -85,9 +85,9 @@ def make_stack(root: Path):
 
     clock = ManualClock()
     from jcheng_system_core.config import RobotProfile
-    profile = RobotProfile.from_file(root / "configs" / "robots" / "k27_bench" / "profile.yaml")
+    profile = RobotProfile.from_file(root / "configs" / "robots" / "jcr_mmr_002_bench" / "profile.yaml")
     bridge = MockStreamingBridge(profile, clock)
-    stack = MockStack.build(root, clock=clock, hardware=bridge, robot="k27_bench",
+    stack = MockStack.build(root, clock=clock, hardware=bridge, robot="jcr_mmr_002_bench",
                             allow_deadman_opt_out=True)
     stack.arm()
     return stack, bridge, clock
@@ -517,7 +517,7 @@ def main() -> int:
         "purpose": "historical motion corpus for runtime stress testing",
         "episodes": catalog,
         "interpolation": "linear resample 25 Hz -> 19 Hz for pacing inside the default 20 commands/s cap; raw 25 Hz first-step admission is probed separately",
-        "test_profile": "k27_bench, run-local 16-joint fixture mirroring the K27 data bounds; not a production profile",
+        "test_profile": "jcr_mmr_002_bench, run-local 16-joint fixture mirroring the JCR_MMR_002 data bounds; not a production profile",
     }, indent=2) + "\n")
     (args.out / "failure_catalog.json").write_text(json.dumps({
         "findings": findings,

@@ -4,32 +4,32 @@
   "pairs_checked": 400,
   "near_duplicate_pairs": [
     {
-      "a": "k27-20260819-0826-cumulative-181/ep_0054",
-      "b": "k27-20260819-0826-cumulative-181/ep_0055",
+      "a": "jcr-mmr-002-20260819-0826-cumulative-181/ep_0054",
+      "b": "jcr-mmr-002-20260819-0826-cumulative-181/ep_0055",
       "feature_distance": 9.6726,
       "dtw_distance": 0.18589,
       "same_task": true,
       "near_duplicate": true
     },
     {
-      "a": "k27-20260827-0828-bewtr-200/ep_0048",
-      "b": "k27-20260827-0828-bewtr-200/ep_0049",
+      "a": "jcr-mmr-002-20260827-0828-bewtr-200/ep_0048",
+      "b": "jcr-mmr-002-20260827-0828-bewtr-200/ep_0049",
       "feature_distance": 12.1076,
       "dtw_distance": 0.21262,
       "same_task": true,
       "near_duplicate": true
     },
     {
-      "a": "k27-20260827-0831-cumulative-226/ep_0192",
-      "b": "k27-20260827-0831-cumulative-226/ep_0193",
+      "a": "jcr-mmr-002-20260827-0831-cumulative-226/ep_0192",
+      "b": "jcr-mmr-002-20260827-0831-cumulative-226/ep_0193",
       "feature_distance": 12.6323,
       "dtw_distance": 0.21451,
       "same_task": true,
       "near_duplicate": true
     },
     {
-      "a": "k27-20260827-0828-bewtr-200/ep_0041",
-      "b": "k27-20260827-0828-bewtr-200/ep_0049",
+      "a": "jcr-mmr-002-20260827-0828-bewtr-200/ep_0041",
+      "b": "jcr-mmr-002-20260827-0828-bewtr-200/ep_0049",
       "feature_distance": 12.9081,
       "dtw_distance": 0.21663,
       "same_task": true,
@@ -38,320 +38,320 @@
   ],
   "top_similar_pairs": [
     {
-      "a": "k27-20260819-0826-cumulative-181/ep_0054",
-      "b": "k27-20260819-0826-cumulative-181/ep_0055",
+      "a": "jcr-mmr-002-20260819-0826-cumulative-181/ep_0054",
+      "b": "jcr-mmr-002-20260819-0826-cumulative-181/ep_0055",
       "feature_distance": 9.6726,
       "dtw_distance": 0.18589,
       "same_task": true,
       "near_duplicate": true
     },
     {
-      "a": "k27-20260827-0828-bewtr-200/ep_0048",
-      "b": "k27-20260827-0828-bewtr-200/ep_0049",
+      "a": "jcr-mmr-002-20260827-0828-bewtr-200/ep_0048",
+      "b": "jcr-mmr-002-20260827-0828-bewtr-200/ep_0049",
       "feature_distance": 12.1076,
       "dtw_distance": 0.21262,
       "same_task": true,
       "near_duplicate": true
     },
     {
-      "a": "k27-20260827-0831-cumulative-226/ep_0192",
-      "b": "k27-20260827-0831-cumulative-226/ep_0193",
+      "a": "jcr-mmr-002-20260827-0831-cumulative-226/ep_0192",
+      "b": "jcr-mmr-002-20260827-0831-cumulative-226/ep_0193",
       "feature_distance": 12.6323,
       "dtw_distance": 0.21451,
       "same_task": true,
       "near_duplicate": true
     },
     {
-      "a": "k27-20260827-0828-bewtr-200/ep_0041",
-      "b": "k27-20260827-0828-bewtr-200/ep_0049",
+      "a": "jcr-mmr-002-20260827-0828-bewtr-200/ep_0041",
+      "b": "jcr-mmr-002-20260827-0828-bewtr-200/ep_0049",
       "feature_distance": 12.9081,
       "dtw_distance": 0.21663,
       "same_task": true,
       "near_duplicate": true
     },
     {
-      "a": "k27-20260827-0831-cumulative-226/ep_0142",
-      "b": "k27-20260827-0831-cumulative-226/ep_0153",
+      "a": "jcr-mmr-002-20260827-0831-cumulative-226/ep_0142",
+      "b": "jcr-mmr-002-20260827-0831-cumulative-226/ep_0153",
       "feature_distance": 11.676,
       "dtw_distance": 0.21688,
       "same_task": true,
       "near_duplicate": false
     },
     {
-      "a": "k27-20260827-0831-cumulative-226/ep_0197",
-      "b": "k27-20260827-0831-cumulative-226/ep_0198",
+      "a": "jcr-mmr-002-20260827-0831-cumulative-226/ep_0197",
+      "b": "jcr-mmr-002-20260827-0831-cumulative-226/ep_0198",
       "feature_distance": 10.1029,
       "dtw_distance": 0.22251,
       "same_task": true,
       "near_duplicate": false
     },
     {
-      "a": "k27-20260827-0831-cumulative-226/ep_0191",
-      "b": "k27-20260827-0831-cumulative-226/ep_0202",
+      "a": "jcr-mmr-002-20260827-0831-cumulative-226/ep_0191",
+      "b": "jcr-mmr-002-20260827-0831-cumulative-226/ep_0202",
       "feature_distance": 11.7763,
       "dtw_distance": 0.22531,
       "same_task": true,
       "near_duplicate": false
     },
     {
-      "a": "k27-20260827-0831-cumulative-226/ep_0045",
-      "b": "k27-20260827-0831-cumulative-226/ep_0046",
+      "a": "jcr-mmr-002-20260827-0831-cumulative-226/ep_0045",
+      "b": "jcr-mmr-002-20260827-0831-cumulative-226/ep_0046",
       "feature_distance": 12.7328,
       "dtw_distance": 0.22759,
       "same_task": true,
       "near_duplicate": false
     },
     {
-      "a": "k27-20260827-0831-cumulative-226/ep_0148",
-      "b": "k27-20260827-0831-cumulative-226/ep_0150",
+      "a": "jcr-mmr-002-20260827-0831-cumulative-226/ep_0148",
+      "b": "jcr-mmr-002-20260827-0831-cumulative-226/ep_0150",
       "feature_distance": 11.5059,
       "dtw_distance": 0.2285,
       "same_task": true,
       "near_duplicate": false
     },
     {
-      "a": "k27-20260827-0831-cumulative-226/ep_0117",
-      "b": "k27-20260827-0831-cumulative-226/ep_0123",
+      "a": "jcr-mmr-002-20260827-0831-cumulative-226/ep_0117",
+      "b": "jcr-mmr-002-20260827-0831-cumulative-226/ep_0123",
       "feature_distance": 12.7206,
       "dtw_distance": 0.2307,
       "same_task": false,
       "near_duplicate": false
     },
     {
-      "a": "k27-20260827-0828-bewtr-200/ep_0011",
-      "b": "k27-20260827-0828-bewtr-200/ep_0027",
+      "a": "jcr-mmr-002-20260827-0828-bewtr-200/ep_0011",
+      "b": "jcr-mmr-002-20260827-0828-bewtr-200/ep_0027",
       "feature_distance": 13.4382,
       "dtw_distance": 0.23076,
       "same_task": true,
       "near_duplicate": false
     },
     {
-      "a": "k27-20260827-0831-cumulative-226/ep_0033",
-      "b": "k27-20260827-0831-cumulative-226/ep_0034",
+      "a": "jcr-mmr-002-20260827-0831-cumulative-226/ep_0033",
+      "b": "jcr-mmr-002-20260827-0831-cumulative-226/ep_0034",
       "feature_distance": 11.5757,
       "dtw_distance": 0.23348,
       "same_task": true,
       "near_duplicate": false
     },
     {
-      "a": "k27-20260827-0831-cumulative-226/ep_0142",
-      "b": "k27-20260827-0831-cumulative-226/ep_0143",
+      "a": "jcr-mmr-002-20260827-0831-cumulative-226/ep_0142",
+      "b": "jcr-mmr-002-20260827-0831-cumulative-226/ep_0143",
       "feature_distance": 14.0212,
       "dtw_distance": 0.2353,
       "same_task": true,
       "near_duplicate": false
     },
     {
-      "a": "k27-20260827-0831-cumulative-226/ep_0167",
-      "b": "k27-20260827-0831-cumulative-226/ep_0168",
+      "a": "jcr-mmr-002-20260827-0831-cumulative-226/ep_0167",
+      "b": "jcr-mmr-002-20260827-0831-cumulative-226/ep_0168",
       "feature_distance": 13.7764,
       "dtw_distance": 0.23588,
       "same_task": true,
       "near_duplicate": false
     },
     {
-      "a": "k27-20260827-0831-cumulative-226/ep_0172",
-      "b": "k27-20260827-0831-cumulative-226/ep_0173",
+      "a": "jcr-mmr-002-20260827-0831-cumulative-226/ep_0172",
+      "b": "jcr-mmr-002-20260827-0831-cumulative-226/ep_0173",
       "feature_distance": 14.693,
       "dtw_distance": 0.23662,
       "same_task": true,
       "near_duplicate": false
     },
     {
-      "a": "k27-20260827-0831-cumulative-226/ep_0036",
-      "b": "k27-20260827-0831-cumulative-226/ep_0039",
+      "a": "jcr-mmr-002-20260827-0831-cumulative-226/ep_0036",
+      "b": "jcr-mmr-002-20260827-0831-cumulative-226/ep_0039",
       "feature_distance": 12.8243,
       "dtw_distance": 0.23947,
       "same_task": true,
       "near_duplicate": false
     },
     {
-      "a": "k27-20260819-0826-cumulative-181/ep_0019",
-      "b": "k27-20260819-0826-cumulative-181/ep_0054",
+      "a": "jcr-mmr-002-20260819-0826-cumulative-181/ep_0019",
+      "b": "jcr-mmr-002-20260819-0826-cumulative-181/ep_0054",
       "feature_distance": 12.6896,
       "dtw_distance": 0.23984,
       "same_task": false,
       "near_duplicate": false
     },
     {
-      "a": "k27-20260827-0828-bewtr-200/ep_0057",
-      "b": "k27-20260827-0831-cumulative-226/ep_0034",
+      "a": "jcr-mmr-002-20260827-0828-bewtr-200/ep_0057",
+      "b": "jcr-mmr-002-20260827-0831-cumulative-226/ep_0034",
       "feature_distance": 14.087,
       "dtw_distance": 0.24009,
       "same_task": false,
       "near_duplicate": false
     },
     {
-      "a": "k27-20260827-0831-cumulative-226/ep_0168",
-      "b": "k27-20260827-0831-cumulative-226/ep_0169",
+      "a": "jcr-mmr-002-20260827-0831-cumulative-226/ep_0168",
+      "b": "jcr-mmr-002-20260827-0831-cumulative-226/ep_0169",
       "feature_distance": 10.7592,
       "dtw_distance": 0.24055,
       "same_task": true,
       "near_duplicate": false
     },
     {
-      "a": "k27-20260827-0831-cumulative-226/ep_0186",
-      "b": "k27-20260827-0831-cumulative-226/ep_0187",
+      "a": "jcr-mmr-002-20260827-0831-cumulative-226/ep_0186",
+      "b": "jcr-mmr-002-20260827-0831-cumulative-226/ep_0187",
       "feature_distance": 11.4831,
       "dtw_distance": 0.24067,
       "same_task": true,
       "near_duplicate": false
     },
     {
-      "a": "k27-20260827-0831-cumulative-226/ep_0136",
-      "b": "k27-20260827-0831-cumulative-226/ep_0150",
+      "a": "jcr-mmr-002-20260827-0831-cumulative-226/ep_0136",
+      "b": "jcr-mmr-002-20260827-0831-cumulative-226/ep_0150",
       "feature_distance": 13.6293,
       "dtw_distance": 0.24103,
       "same_task": true,
       "near_duplicate": false
     },
     {
-      "a": "k27-20260827-0828-bewtr-200/ep_0019",
-      "b": "k27-20260827-0831-cumulative-226/ep_0053",
+      "a": "jcr-mmr-002-20260827-0828-bewtr-200/ep_0019",
+      "b": "jcr-mmr-002-20260827-0831-cumulative-226/ep_0053",
       "feature_distance": 13.7476,
       "dtw_distance": 0.24366,
       "same_task": false,
       "near_duplicate": false
     },
     {
-      "a": "k27-20260827-0831-cumulative-226/ep_0045",
-      "b": "k27-20260827-0831-cumulative-226/ep_0048",
+      "a": "jcr-mmr-002-20260827-0831-cumulative-226/ep_0045",
+      "b": "jcr-mmr-002-20260827-0831-cumulative-226/ep_0048",
       "feature_distance": 12.9388,
       "dtw_distance": 0.24542,
       "same_task": true,
       "near_duplicate": false
     },
     {
-      "a": "k27-20260827-0828-bewtr-200/ep_0065",
-      "b": "k27-20260827-0831-cumulative-226/ep_0033",
+      "a": "jcr-mmr-002-20260827-0828-bewtr-200/ep_0065",
+      "b": "jcr-mmr-002-20260827-0831-cumulative-226/ep_0033",
       "feature_distance": 13.3554,
       "dtw_distance": 0.24643,
       "same_task": false,
       "near_duplicate": false
     },
     {
-      "a": "k27-20260818-coke-sprite-102/ep_0066",
-      "b": "k27-20260818-coke-sprite-102/ep_0067",
+      "a": "jcr-mmr-002-20260818-coke-sprite-102/ep_0066",
+      "b": "jcr-mmr-002-20260818-coke-sprite-102/ep_0067",
       "feature_distance": 13.957,
       "dtw_distance": 0.24655,
       "same_task": true,
       "near_duplicate": false
     },
     {
-      "a": "k27-20260818-coke-sprite-102/ep_0063",
-      "b": "k27-20260818-coke-sprite-102/ep_0064",
+      "a": "jcr-mmr-002-20260818-coke-sprite-102/ep_0063",
+      "b": "jcr-mmr-002-20260818-coke-sprite-102/ep_0064",
       "feature_distance": 14.1325,
       "dtw_distance": 0.24657,
       "same_task": true,
       "near_duplicate": false
     },
     {
-      "a": "k27-20260827-0831-cumulative-226/ep_0010",
-      "b": "k27-20260827-0831-cumulative-226/ep_0014",
+      "a": "jcr-mmr-002-20260827-0831-cumulative-226/ep_0010",
+      "b": "jcr-mmr-002-20260827-0831-cumulative-226/ep_0014",
       "feature_distance": 13.8809,
       "dtw_distance": 0.24675,
       "same_task": true,
       "near_duplicate": false
     },
     {
-      "a": "k27-20260827-0831-cumulative-226/ep_0160",
-      "b": "k27-20260827-0831-cumulative-226/ep_0176",
+      "a": "jcr-mmr-002-20260827-0831-cumulative-226/ep_0160",
+      "b": "jcr-mmr-002-20260827-0831-cumulative-226/ep_0176",
       "feature_distance": 13.2039,
       "dtw_distance": 0.24677,
       "same_task": true,
       "near_duplicate": false
     },
     {
-      "a": "k27-20260827-0831-cumulative-226/ep_0188",
-      "b": "k27-20260827-0831-cumulative-226/ep_0198",
+      "a": "jcr-mmr-002-20260827-0831-cumulative-226/ep_0188",
+      "b": "jcr-mmr-002-20260827-0831-cumulative-226/ep_0198",
       "feature_distance": 11.6382,
       "dtw_distance": 0.24721,
       "same_task": true,
       "near_duplicate": false
     },
     {
-      "a": "k27-20260827-0831-cumulative-226/ep_0132",
-      "b": "k27-20260827-0831-cumulative-226/ep_0133",
+      "a": "jcr-mmr-002-20260827-0831-cumulative-226/ep_0132",
+      "b": "jcr-mmr-002-20260827-0831-cumulative-226/ep_0133",
       "feature_distance": 13.1532,
       "dtw_distance": 0.2478,
       "same_task": true,
       "near_duplicate": false
     },
     {
-      "a": "k27-20260818-coke-sprite-102/ep_0041",
-      "b": "k27-20260818-coke-sprite-102/ep_0042",
+      "a": "jcr-mmr-002-20260818-coke-sprite-102/ep_0041",
+      "b": "jcr-mmr-002-20260818-coke-sprite-102/ep_0042",
       "feature_distance": 10.0069,
       "dtw_distance": 0.24837,
       "same_task": true,
       "near_duplicate": false
     },
     {
-      "a": "k27-20260827-0831-cumulative-226/ep_0133",
-      "b": "k27-20260827-0831-cumulative-226/ep_0134",
+      "a": "jcr-mmr-002-20260827-0831-cumulative-226/ep_0133",
+      "b": "jcr-mmr-002-20260827-0831-cumulative-226/ep_0134",
       "feature_distance": 12.8105,
       "dtw_distance": 0.24932,
       "same_task": true,
       "near_duplicate": false
     },
     {
-      "a": "k27-20260827-0831-cumulative-226/ep_0011",
-      "b": "k27-20260827-0831-cumulative-226/ep_0012",
+      "a": "jcr-mmr-002-20260827-0831-cumulative-226/ep_0011",
+      "b": "jcr-mmr-002-20260827-0831-cumulative-226/ep_0012",
       "feature_distance": 12.6887,
       "dtw_distance": 0.25116,
       "same_task": true,
       "near_duplicate": false
     },
     {
-      "a": "k27-20260827-0831-cumulative-226/ep_0158",
-      "b": "k27-20260827-0831-cumulative-226/ep_0166",
+      "a": "jcr-mmr-002-20260827-0831-cumulative-226/ep_0158",
+      "b": "jcr-mmr-002-20260827-0831-cumulative-226/ep_0166",
       "feature_distance": 12.4629,
       "dtw_distance": 0.25123,
       "same_task": true,
       "near_duplicate": false
     },
     {
-      "a": "k27-20260827-0831-cumulative-226/ep_0047",
-      "b": "k27-20260827-0831-cumulative-226/ep_0077",
+      "a": "jcr-mmr-002-20260827-0831-cumulative-226/ep_0047",
+      "b": "jcr-mmr-002-20260827-0831-cumulative-226/ep_0077",
       "feature_distance": 15.1171,
       "dtw_distance": 0.25225,
       "same_task": false,
       "near_duplicate": false
     },
     {
-      "a": "k27-20260819-0826-cumulative-181/ep_0154",
-      "b": "k27-20260819-0826-cumulative-181/ep_0157",
+      "a": "jcr-mmr-002-20260819-0826-cumulative-181/ep_0154",
+      "b": "jcr-mmr-002-20260819-0826-cumulative-181/ep_0157",
       "feature_distance": 14.9299,
       "dtw_distance": 0.25365,
       "same_task": true,
       "near_duplicate": false
     },
     {
-      "a": "k27-20260818-coke-sprite-102/ep_0005",
-      "b": "k27-20260818-coke-sprite-102/ep_0007",
+      "a": "jcr-mmr-002-20260818-coke-sprite-102/ep_0005",
+      "b": "jcr-mmr-002-20260818-coke-sprite-102/ep_0007",
       "feature_distance": 12.0471,
       "dtw_distance": 0.25468,
       "same_task": true,
       "near_duplicate": false
     },
     {
-      "a": "k27-20260827-0828-bewtr-200/ep_0011",
-      "b": "k27-20260827-0828-bewtr-200/ep_0018",
+      "a": "jcr-mmr-002-20260827-0828-bewtr-200/ep_0011",
+      "b": "jcr-mmr-002-20260827-0828-bewtr-200/ep_0018",
       "feature_distance": 15.2754,
       "dtw_distance": 0.25572,
       "same_task": true,
       "near_duplicate": false
     },
     {
-      "a": "k27-20260819-0826-cumulative-181/ep_0153",
-      "b": "k27-20260819-0826-cumulative-181/ep_0157",
+      "a": "jcr-mmr-002-20260819-0826-cumulative-181/ep_0153",
+      "b": "jcr-mmr-002-20260819-0826-cumulative-181/ep_0157",
       "feature_distance": 12.3068,
       "dtw_distance": 0.2564,
       "same_task": true,
       "near_duplicate": false
     },
     {
-      "a": "k27-20260827-0831-cumulative-226/ep_0162",
-      "b": "k27-20260827-0831-cumulative-226/ep_0176",
+      "a": "jcr-mmr-002-20260827-0831-cumulative-226/ep_0162",
+      "b": "jcr-mmr-002-20260827-0831-cumulative-226/ep_0176",
       "feature_distance": 12.4175,
       "dtw_distance": 0.25652,
       "same_task": true,

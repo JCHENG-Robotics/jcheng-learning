@@ -866,19 +866,19 @@
         "\u5546\u54c1\u6574\u7406": 51
       }
     },
-    "k27_0826": {
-      "source": "k27_0826",
-      "root": "$HXE_K27_ROOT",
+    "jcr-mmr-002_0826": {
+      "source": "jcr-mmr-002_0826",
+      "root": "$HXE_JCR-MMR-002_ROOT",
       "audit": {
         "schema": "jcheng.learning.experience-audit.v1",
-        "dataset_id": "k27-20260819-0826-cumulative-181",
-        "root": "$HXE_K27_ROOT",
+        "dataset_id": "jcr-mmr-002-20260819-0826-cumulative-181",
+        "root": "$HXE_JCR-MMR-002_ROOT",
         "root_sha256": "1d1e65108b289f2972c3f24cda9647abc5a683bf0a7e8682a4fc3e156fdf36b0",
         "source_class": "own-real",
         "profile_id": "jcr-mmr-002",
         "dof": 16,
         "state": {
-          "space_id": "k27_dual_arm.observed_joint_state.v1",
+          "space_id": "jcr-mmr-002.observed_joint_state.v1",
           "names": [
             "left_joint1",
             "left_joint2",
@@ -901,7 +901,7 @@
           "truth_source": "command_cache"
         },
         "action": {
-          "space_id": "k27_dual_arm.teleop_joint_position.v1",
+          "space_id": "jcr-mmr-002.teleop_joint_position.v1",
           "kind": "joint_position_absolute",
           "names": [
             "left_joint1",
@@ -1851,7 +1851,7 @@
           "authorization_ref": "A17-olddatasets-2026-12-02",
           "ended_at": "2026-12-02T00:00:00+08:00",
           "method": "legacy-teleop-export",
-          "operator_session_id": "legacy-k27-2026-08",
+          "operator_session_id": "legacy-jcr-mmr-002-2026-08",
           "started_at": "2026-12-02T00:00:00+08:00"
         },
         "limitations": [
@@ -2514,12 +2514,12 @@
       },
       "regression_corpus": {
         "schema": "jcheng.learning.regression-corpus.v1",
-        "dataset_id": "k27-20260819-0826-cumulative-181",
+        "dataset_id": "jcr-mmr-002-20260819-0826-cumulative-181",
         "root_sha256": "1d1e65108b289f2972c3f24cda9647abc5a683bf0a7e8682a4fc3e156fdf36b0",
         "source_class": "own-real",
         "truth": "commanded",
         "truth_source": "command_cache",
-        "purpose": "HXE cross-dataset regression sample (k27_0826)",
+        "purpose": "HXE cross-dataset regression sample (jcr-mmr-002_0826)",
         "episodes": [
           {
             "episode_id": "ep_0000",
@@ -2585,22 +2585,22 @@
   },
   "comparison": {
     "piper_episodes": 51,
-    "k27_episodes": 181,
+    "jcr-mmr-002_episodes": 181,
     "piper_frames": 25541,
-    "k27_frames": 86791,
+    "jcr-mmr-002_frames": 86791,
     "piper_dof": 6,
-    "k27_dof": 16,
+    "jcr-mmr-002_dof": 16,
     "piper_truth": "measured",
-    "k27_truth": "commanded",
+    "jcr-mmr-002_truth": "commanded",
     "piper_fps": 0.033333332999999854,
-    "k27_fps": 0.039999962,
+    "jcr-mmr-002_fps": 0.039999962,
     "piper_velocity_norm_p95": 0.6466775970959027,
-    "k27_velocity_norm_p95": 0.4171469444482414,
+    "jcr-mmr-002_velocity_norm_p95": 0.4171469444482414,
     "piper_segments_per_episode": 19.098039215686274,
-    "k27_segments_per_episode": 17.933701657458563,
+    "jcr-mmr-002_segments_per_episode": 17.933701657458563,
     "piper_candidates": 8,
-    "k27_candidates": 8
+    "jcr-mmr-002_candidates": 8
   },
-  "truth": "K27 state is a command cache; PiPER state is bus-read measured. No raw joint comparison and no physical equivalence claim.",
+  "truth": "JCR-MMR-002 state is a command cache; PiPER state is bus-read measured. No raw joint comparison and no physical equivalence claim.",
   "pipeline": "same jcheng_learning.experience API; no global schema change, no new contract"
 }
