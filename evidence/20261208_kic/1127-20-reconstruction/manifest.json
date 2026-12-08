@@ -110,8 +110,8 @@
           "urdf_violations": 0
         },
         "joint5": {
-          "firmware_lower": -1.1344640137963142,
-          "firmware_upper": 1.1344640137963142,
+          "firmware_lower": -1.2217304763960306,
+          "firmware_upper": 1.2217304763960306,
           "firmware_violations": 0,
           "max": 0.07185122858924296,
           "max_urdf_excess": 0.0,
@@ -121,8 +121,8 @@
           "urdf_violations": 0
         },
         "joint6": {
-          "firmware_lower": -1.7453292519943295,
-          "firmware_upper": 2.2689280275926285,
+          "firmware_lower": -2.0943951023931953,
+          "firmware_upper": 2.0943951023931953,
           "firmware_violations": 0,
           "max": 0.8958011392373264,
           "max_urdf_excess": 0.0,
@@ -200,8 +200,8 @@
           "urdf_violations": 0
         },
         "joint5": {
-          "firmware_lower": -1.1344640137963142,
-          "firmware_upper": 1.1344640137963142,
+          "firmware_lower": -1.2217304763960306,
+          "firmware_upper": 1.2217304763960306,
           "firmware_violations": 0,
           "max": 0.06855221698296128,
           "max_urdf_excess": 0.0,
@@ -211,8 +211,8 @@
           "urdf_violations": 0
         },
         "joint6": {
-          "firmware_lower": -1.7453292519943295,
-          "firmware_upper": 2.2689280275926285,
+          "firmware_lower": -2.0943951023931953,
+          "firmware_upper": 2.0943951023931953,
           "firmware_violations": 0,
           "max": 0.8834238434064037,
           "max_urdf_excess": 0.0,
@@ -286,8 +286,8 @@
           "urdf_violations": 0
         },
         "joint5": {
-          "firmware_lower": -1.1344640137963142,
-          "firmware_upper": 1.1344640137963142,
+          "firmware_lower": -1.2217304763960306,
+          "firmware_upper": 1.2217304763960306,
           "firmware_violations": 0,
           "max": 0.15204178077965722,
           "max_urdf_excess": 0.0,
@@ -297,8 +297,8 @@
           "urdf_violations": 0
         },
         "joint6": {
-          "firmware_lower": -1.7453292519943295,
-          "firmware_upper": 2.2689280275926285,
+          "firmware_lower": -2.0943951023931953,
+          "firmware_upper": 2.0943951023931953,
           "firmware_violations": 0,
           "max": 0.7639618887630745,
           "max_urdf_excess": 0.0,
@@ -376,8 +376,8 @@
           "urdf_violations": 0
         },
         "joint5": {
-          "firmware_lower": -1.1344640137963142,
-          "firmware_upper": 1.1344640137963142,
+          "firmware_lower": -1.2217304763960306,
+          "firmware_upper": 1.2217304763960306,
           "firmware_violations": 0,
           "max": 0.14046959350025492,
           "max_urdf_excess": 0.0,
@@ -387,8 +387,8 @@
           "urdf_violations": 0
         },
         "joint6": {
-          "firmware_lower": -1.7453292519943295,
-          "firmware_upper": 2.2689280275926285,
+          "firmware_lower": -2.0943951023931953,
+          "firmware_upper": 2.0943951023931953,
           "firmware_violations": 0,
           "max": 0.7564227909740129,
           "max_urdf_excess": 0.0,
@@ -462,8 +462,8 @@
           "urdf_violations": 0
         },
         "joint5": {
-          "firmware_lower": -1.1344640137963142,
-          "firmware_upper": 1.1344640137963142,
+          "firmware_lower": -1.2217304763960306,
+          "firmware_upper": 1.2217304763960306,
           "firmware_violations": 0,
           "max": 0.20295257579820172,
           "max_urdf_excess": 0.0,
@@ -473,8 +473,8 @@
           "urdf_violations": 0
         },
         "joint6": {
-          "firmware_lower": -1.7453292519943295,
-          "firmware_upper": 2.2689280275926285,
+          "firmware_lower": -2.0943951023931953,
+          "firmware_upper": 2.0943951023931953,
           "firmware_violations": 0,
           "max": 0.9893141510357918,
           "max_urdf_excess": 0.0,
@@ -552,8 +552,8 @@
           "urdf_violations": 0
         },
         "joint5": {
-          "firmware_lower": -1.1344640137963142,
-          "firmware_upper": 1.1344640137963142,
+          "firmware_lower": -1.2217304763960306,
+          "firmware_upper": 1.2217304763960306,
           "firmware_violations": 0,
           "max": 0.19503858315801376,
           "max_urdf_excess": 0.0,
@@ -563,8 +563,8 @@
           "urdf_violations": 0
         },
         "joint6": {
-          "firmware_lower": -1.7453292519943295,
-          "firmware_upper": 2.2689280275926285,
+          "firmware_lower": -2.0943951023931953,
+          "firmware_upper": 2.0943951023931953,
           "firmware_violations": 0,
           "max": 0.9814553524091952,
           "max_urdf_excess": 0.0,
@@ -638,8 +638,8 @@
           "urdf_violations": 0
         },
         "joint5": {
-          "firmware_lower": -1.1344640137963142,
-          "firmware_upper": 1.1344640137963142,
+          "firmware_lower": -1.2217304763960306,
+          "firmware_upper": 1.2217304763960306,
           "firmware_violations": 0,
           "max": 0.20384662227880096,
           "max_urdf_excess": 0.0,
@@ -649,8 +649,8 @@
           "urdf_violations": 0
         },
         "joint6": {
-          "firmware_lower": -1.7453292519943295,
-          "firmware_upper": 2.2689280275926285,
+          "firmware_lower": -2.0943951023931953,
+          "firmware_upper": 2.0943951023931953,
           "firmware_violations": 0,
           "max": 0.8941995341314607,
           "max_urdf_excess": 0.0,
@@ -728,8 +728,8 @@
           "urdf_violations": 0
         },
         "joint5": {
-          "firmware_lower": -1.1344640137963142,
-          "firmware_upper": 1.1344640137963142,
+          "firmware_lower": -1.2217304763960306,
+          "firmware_upper": 1.2217304763960306,
           "firmware_violations": 0,
           "max": 0.19602009117776245,
           "max_urdf_excess": 0.0,
@@ -739,8 +739,8 @@
           "urdf_violations": 0
         },
         "joint6": {
-          "firmware_lower": -1.7453292519943295,
-          "firmware_upper": 2.2689280275926285,
+          "firmware_lower": -2.0943951023931953,
+          "firmware_upper": 2.0943951023931953,
           "firmware_violations": 0,
           "max": 0.8659451160335745,
           "max_urdf_excess": 0.0,
@@ -814,8 +814,8 @@
           "urdf_violations": 0
         },
         "joint5": {
-          "firmware_lower": -1.1344640137963142,
-          "firmware_upper": 1.1344640137963142,
+          "firmware_lower": -1.2217304763960306,
+          "firmware_upper": 1.2217304763960306,
           "firmware_violations": 0,
           "max": 0.229369639112626,
           "max_urdf_excess": 0.0,
@@ -825,8 +825,8 @@
           "urdf_violations": 0
         },
         "joint6": {
-          "firmware_lower": -1.7453292519943295,
-          "firmware_upper": 2.2689280275926285,
+          "firmware_lower": -2.0943951023931953,
+          "firmware_upper": 2.0943951023931953,
           "firmware_violations": 0,
           "max": 0.9339531905330652,
           "max_urdf_excess": 0.0,
@@ -904,8 +904,8 @@
           "urdf_violations": 0
         },
         "joint5": {
-          "firmware_lower": -1.1344640137963142,
-          "firmware_upper": 1.1344640137963142,
+          "firmware_lower": -1.2217304763960306,
+          "firmware_upper": 1.2217304763960306,
           "firmware_violations": 0,
           "max": 0.21389108886335487,
           "max_urdf_excess": 0.0,
@@ -915,8 +915,8 @@
           "urdf_violations": 0
         },
         "joint6": {
-          "firmware_lower": -1.7453292519943295,
-          "firmware_upper": 2.2689280275926285,
+          "firmware_lower": -2.0943951023931953,
+          "firmware_upper": 2.0943951023931953,
           "firmware_violations": 0,
           "max": 0.9092823619454057,
           "max_urdf_excess": 0.0,
@@ -990,8 +990,8 @@
           "urdf_violations": 0
         },
         "joint5": {
-          "firmware_lower": -1.1344640137963142,
-          "firmware_upper": 1.1344640137963142,
+          "firmware_lower": -1.2217304763960306,
+          "firmware_upper": 1.2217304763960306,
           "firmware_violations": 0,
           "max": 0.08643475863964155,
           "max_urdf_excess": 0.0,
@@ -1001,8 +1001,8 @@
           "urdf_violations": 0
         },
         "joint6": {
-          "firmware_lower": -1.7453292519943295,
-          "firmware_upper": 2.2689280275926285,
+          "firmware_lower": -2.0943951023931953,
+          "firmware_upper": 2.0943951023931953,
           "firmware_violations": 0,
           "max": 0.9106415594709497,
           "max_urdf_excess": 0.0,
@@ -1080,8 +1080,8 @@
           "urdf_violations": 0
         },
         "joint5": {
-          "firmware_lower": -1.1344640137963142,
-          "firmware_upper": 1.1344640137963142,
+          "firmware_lower": -1.2217304763960306,
+          "firmware_upper": 1.2217304763960306,
           "firmware_violations": 0,
           "max": 0.07468342342654222,
           "max_urdf_excess": 0.0,
@@ -1091,8 +1091,8 @@
           "urdf_violations": 0
         },
         "joint6": {
-          "firmware_lower": -1.7453292519943295,
-          "firmware_upper": 2.2689280275926285,
+          "firmware_lower": -2.0943951023931953,
+          "firmware_upper": 2.0943951023931953,
           "firmware_violations": 0,
           "max": 0.9069574389585239,
           "max_urdf_excess": 0.0,
@@ -1166,8 +1166,8 @@
           "urdf_violations": 0
         },
         "joint5": {
-          "firmware_lower": -1.1344640137963142,
-          "firmware_upper": 1.1344640137963142,
+          "firmware_lower": -1.2217304763960306,
+          "firmware_upper": 1.2217304763960306,
           "firmware_violations": 0,
           "max": 0.09374404518421903,
           "max_urdf_excess": 0.0,
@@ -1177,8 +1177,8 @@
           "urdf_violations": 0
         },
         "joint6": {
-          "firmware_lower": -1.7453292519943295,
-          "firmware_upper": 2.2689280275926285,
+          "firmware_lower": -2.0943951023931953,
+          "firmware_upper": 2.0943951023931953,
           "firmware_violations": 0,
           "max": 0.9063683410674954,
           "max_urdf_excess": 0.0,
@@ -1256,8 +1256,8 @@
           "urdf_violations": 0
         },
         "joint5": {
-          "firmware_lower": -1.1344640137963142,
-          "firmware_upper": 1.1344640137963142,
+          "firmware_lower": -1.2217304763960306,
+          "firmware_upper": 1.2217304763960306,
           "firmware_violations": 0,
           "max": 0.09048944054075761,
           "max_urdf_excess": 0.0,
@@ -1267,8 +1267,8 @@
           "urdf_violations": 0
         },
         "joint6": {
-          "firmware_lower": -1.7453292519943295,
-          "firmware_upper": 2.2689280275926285,
+          "firmware_lower": -2.0943951023931953,
+          "firmware_upper": 2.0943951023931953,
           "firmware_violations": 0,
           "max": 0.8881406079604595,
           "max_urdf_excess": 0.0,
@@ -1342,8 +1342,8 @@
           "urdf_violations": 0
         },
         "joint5": {
-          "firmware_lower": -1.1344640137963142,
-          "firmware_upper": 1.1344640137963142,
+          "firmware_lower": -1.2217304763960306,
+          "firmware_upper": 1.2217304763960306,
           "firmware_violations": 0,
           "max": 0.13168690351185613,
           "max_urdf_excess": 0.0,
@@ -1353,8 +1353,8 @@
           "urdf_violations": 0
         },
         "joint6": {
-          "firmware_lower": -1.7453292519943295,
-          "firmware_upper": 2.2689280275926285,
+          "firmware_lower": -2.0943951023931953,
+          "firmware_upper": 2.0943951023931953,
           "firmware_violations": 0,
           "max": 0.866747947582363,
           "max_urdf_excess": 0.0,
@@ -1432,8 +1432,8 @@
           "urdf_violations": 0
         },
         "joint5": {
-          "firmware_lower": -1.1344640137963142,
-          "firmware_upper": 1.1344640137963142,
+          "firmware_lower": -1.2217304763960306,
+          "firmware_upper": 1.2217304763960306,
           "firmware_violations": 0,
           "max": 0.12259859581466251,
           "max_urdf_excess": 0.0,
@@ -1443,8 +1443,8 @@
           "urdf_violations": 0
         },
         "joint6": {
-          "firmware_lower": -1.7453292519943295,
-          "firmware_upper": 2.2689280275926285,
+          "firmware_lower": -2.0943951023931953,
+          "firmware_upper": 2.0943951023931953,
           "firmware_violations": 0,
           "max": 0.8567959526087595,
           "max_urdf_excess": 0.0,
@@ -1518,8 +1518,8 @@
           "urdf_violations": 32
         },
         "joint5": {
-          "firmware_lower": -1.1344640137963142,
-          "firmware_upper": 1.1344640137963142,
+          "firmware_lower": -1.2217304763960306,
+          "firmware_upper": 1.2217304763960306,
           "firmware_violations": 0,
           "max": 0.1695521889503665,
           "max_urdf_excess": 0.0,
@@ -1529,8 +1529,8 @@
           "urdf_violations": 0
         },
         "joint6": {
-          "firmware_lower": -1.7453292519943295,
-          "firmware_upper": 2.2689280275926285,
+          "firmware_lower": -2.0943951023931953,
+          "firmware_upper": 2.0943951023931953,
           "firmware_violations": 0,
           "max": 0.8194968069482054,
           "max_urdf_excess": 0.0,
@@ -1608,8 +1608,8 @@
           "urdf_violations": 34
         },
         "joint5": {
-          "firmware_lower": -1.1344640137963142,
-          "firmware_upper": 1.1344640137963142,
+          "firmware_lower": -1.2217304763960306,
+          "firmware_upper": 1.2217304763960306,
           "firmware_violations": 0,
           "max": 0.13966654640186593,
           "max_urdf_excess": 0.0,
@@ -1619,8 +1619,8 @@
           "urdf_violations": 0
         },
         "joint6": {
-          "firmware_lower": -1.7453292519943295,
-          "firmware_upper": 2.2689280275926285,
+          "firmware_lower": -2.0943951023931953,
+          "firmware_upper": 2.0943951023931953,
           "firmware_violations": 0,
           "max": 0.807002441884714,
           "max_urdf_excess": 0.0,
@@ -1694,8 +1694,8 @@
           "urdf_violations": 0
         },
         "joint5": {
-          "firmware_lower": -1.1344640137963142,
-          "firmware_upper": 1.1344640137963142,
+          "firmware_lower": -1.2217304763960306,
+          "firmware_upper": 1.2217304763960306,
           "firmware_violations": 0,
           "max": 0.08797817783687795,
           "max_urdf_excess": 0.0,
@@ -1705,8 +1705,8 @@
           "urdf_violations": 0
         },
         "joint6": {
-          "firmware_lower": -1.7453292519943295,
-          "firmware_upper": 2.2689280275926285,
+          "firmware_lower": -2.0943951023931953,
+          "firmware_upper": 2.0943951023931953,
           "firmware_violations": 0,
           "max": 0.8456554637420588,
           "max_urdf_excess": 0.0,
@@ -1784,8 +1784,8 @@
           "urdf_violations": 0
         },
         "joint5": {
-          "firmware_lower": -1.1344640137963142,
-          "firmware_upper": 1.1344640137963142,
+          "firmware_lower": -1.2217304763960306,
+          "firmware_upper": 1.2217304763960306,
           "firmware_violations": 0,
           "max": 0.08471514512080437,
           "max_urdf_excess": 0.0,
@@ -1795,8 +1795,8 @@
           "urdf_violations": 0
         },
         "joint6": {
-          "firmware_lower": -1.7453292519943295,
-          "firmware_upper": 2.2689280275926285,
+          "firmware_lower": -2.0943951023931953,
+          "firmware_upper": 2.0943951023931953,
           "firmware_violations": 0,
           "max": 0.8329111110759936,
           "max_urdf_excess": 0.0,
@@ -1870,8 +1870,8 @@
           "urdf_violations": 0
         },
         "joint5": {
-          "firmware_lower": -1.1344640137963142,
-          "firmware_upper": 1.1344640137963142,
+          "firmware_lower": -1.2217304763960306,
+          "firmware_upper": 1.2217304763960306,
           "firmware_violations": 0,
           "max": 0.08838540845706469,
           "max_urdf_excess": 0.0,
@@ -1881,8 +1881,8 @@
           "urdf_violations": 0
         },
         "joint6": {
-          "firmware_lower": -1.7453292519943295,
-          "firmware_upper": 2.2689280275926285,
+          "firmware_lower": -2.0943951023931953,
+          "firmware_upper": 2.0943951023931953,
           "firmware_violations": 0,
           "max": 0.8965538201338368,
           "max_urdf_excess": 0.0,
@@ -1960,8 +1960,8 @@
           "urdf_violations": 0
         },
         "joint5": {
-          "firmware_lower": -1.1344640137963142,
-          "firmware_upper": 1.1344640137963142,
+          "firmware_lower": -1.2217304763960306,
+          "firmware_upper": 1.2217304763960306,
           "firmware_violations": 0,
           "max": 0.08036848838581535,
           "max_urdf_excess": 0.0,
@@ -1971,8 +1971,8 @@
           "urdf_violations": 0
         },
         "joint6": {
-          "firmware_lower": -1.7453292519943295,
-          "firmware_upper": 2.2689280275926285,
+          "firmware_lower": -2.0943951023931953,
+          "firmware_upper": 2.0943951023931953,
           "firmware_violations": 0,
           "max": 0.88377508938705,
           "max_urdf_excess": 0.0,
@@ -2046,8 +2046,8 @@
           "urdf_violations": 0
         },
         "joint5": {
-          "firmware_lower": -1.1344640137963142,
-          "firmware_upper": 1.1344640137963142,
+          "firmware_lower": -1.2217304763960306,
+          "firmware_upper": 1.2217304763960306,
           "firmware_violations": 0,
           "max": 0.14849915568042274,
           "max_urdf_excess": 0.0,
@@ -2057,8 +2057,8 @@
           "urdf_violations": 0
         },
         "joint6": {
-          "firmware_lower": -1.7453292519943295,
-          "firmware_upper": 2.2689280275926285,
+          "firmware_lower": -2.0943951023931953,
+          "firmware_upper": 2.0943951023931953,
           "firmware_violations": 0,
           "max": 0.8946800233198087,
           "max_urdf_excess": 0.0,
@@ -2136,8 +2136,8 @@
           "urdf_violations": 0
         },
         "joint5": {
-          "firmware_lower": -1.1344640137963142,
-          "firmware_upper": 1.1344640137963142,
+          "firmware_lower": -1.2217304763960306,
+          "firmware_upper": 1.2217304763960306,
           "firmware_violations": 0,
           "max": 0.14020190752776132,
           "max_urdf_excess": 0.0,
@@ -2147,8 +2147,8 @@
           "urdf_violations": 0
         },
         "joint6": {
-          "firmware_lower": -1.7453292519943295,
-          "firmware_upper": 2.2689280275926285,
+          "firmware_lower": -2.0943951023931953,
+          "firmware_upper": 2.0943951023931953,
           "firmware_violations": 0,
           "max": 0.8831060567159033,
           "max_urdf_excess": 0.0,
@@ -2222,8 +2222,8 @@
           "urdf_violations": 14
         },
         "joint5": {
-          "firmware_lower": -1.1344640137963142,
-          "firmware_upper": 1.1344640137963142,
+          "firmware_lower": -1.2217304763960306,
+          "firmware_upper": 1.2217304763960306,
           "firmware_violations": 0,
           "max": 0.17285318045047113,
           "max_urdf_excess": 0.0,
@@ -2233,8 +2233,8 @@
           "urdf_violations": 0
         },
         "joint6": {
-          "firmware_lower": -1.7453292519943295,
-          "firmware_upper": 2.2689280275926285,
+          "firmware_lower": -2.0943951023931953,
+          "firmware_upper": 2.0943951023931953,
           "firmware_violations": 0,
           "max": 0.8406384078013887,
           "max_urdf_excess": 0.0,
@@ -2312,8 +2312,8 @@
           "urdf_violations": 15
         },
         "joint5": {
-          "firmware_lower": -1.1344640137963142,
-          "firmware_upper": 1.1344640137963142,
+          "firmware_lower": -1.2217304763960306,
+          "firmware_upper": 1.2217304763960306,
           "firmware_violations": 0,
           "max": 0.16160375914057024,
           "max_urdf_excess": 0.0,
@@ -2323,8 +2323,8 @@
           "urdf_violations": 0
         },
         "joint6": {
-          "firmware_lower": -1.7453292519943295,
-          "firmware_upper": 2.2689280275926285,
+          "firmware_lower": -2.0943951023931953,
+          "firmware_upper": 2.0943951023931953,
           "firmware_violations": 0,
           "max": 0.8329780296562846,
           "max_urdf_excess": 0.0,
@@ -2398,8 +2398,8 @@
           "urdf_violations": 0
         },
         "joint5": {
-          "firmware_lower": -1.1344640137963142,
-          "firmware_upper": 1.1344640137963142,
+          "firmware_lower": -1.2217304763960306,
+          "firmware_upper": 1.2217304763960306,
           "firmware_violations": 0,
           "max": 0.07368174861943874,
           "max_urdf_excess": 0.0,
@@ -2409,8 +2409,8 @@
           "urdf_violations": 0
         },
         "joint6": {
-          "firmware_lower": -1.7453292519943295,
-          "firmware_upper": 2.2689280275926285,
+          "firmware_lower": -2.0943951023931953,
+          "firmware_upper": 2.0943951023931953,
           "firmware_violations": 0,
           "max": 0.9295710954463455,
           "max_urdf_excess": 0.0,
@@ -2488,8 +2488,8 @@
           "urdf_violations": 0
         },
         "joint5": {
-          "firmware_lower": -1.1344640137963142,
-          "firmware_upper": 1.1344640137963142,
+          "firmware_lower": -1.2217304763960306,
+          "firmware_upper": 1.2217304763960306,
           "firmware_violations": 0,
           "max": 0.06695887308602112,
           "max_urdf_excess": 0.0,
@@ -2499,8 +2499,8 @@
           "urdf_violations": 0
         },
         "joint6": {
-          "firmware_lower": -1.7453292519943295,
-          "firmware_upper": 2.2689280275926285,
+          "firmware_lower": -2.0943951023931953,
+          "firmware_upper": 2.0943951023931953,
           "firmware_violations": 0,
           "max": 0.9082118943583943,
           "max_urdf_excess": 0.0,
@@ -2574,8 +2574,8 @@
           "urdf_violations": 0
         },
         "joint5": {
-          "firmware_lower": -1.1344640137963142,
-          "firmware_upper": 1.1344640137963142,
+          "firmware_lower": -1.2217304763960306,
+          "firmware_upper": 1.2217304763960306,
           "firmware_violations": 0,
           "max": 0.08706803254748913,
           "max_urdf_excess": 0.0,
@@ -2585,8 +2585,8 @@
           "urdf_violations": 0
         },
         "joint6": {
-          "firmware_lower": -1.7453292519943295,
-          "firmware_upper": 2.2689280275926285,
+          "firmware_lower": -2.0943951023931953,
+          "firmware_upper": 2.0943951023931953,
           "firmware_violations": 0,
           "max": 1.062392456480543,
           "max_urdf_excess": 0.0,
@@ -2664,8 +2664,8 @@
           "urdf_violations": 0
         },
         "joint5": {
-          "firmware_lower": -1.1344640137963142,
-          "firmware_upper": 1.1344640137963142,
+          "firmware_lower": -1.2217304763960306,
+          "firmware_upper": 1.2217304763960306,
           "firmware_violations": 0,
           "max": 0.0712417891409138,
           "max_urdf_excess": 0.0,
@@ -2675,8 +2675,8 @@
           "urdf_violations": 0
         },
         "joint6": {
-          "firmware_lower": -1.7453292519943295,
-          "firmware_upper": 2.2689280275926285,
+          "firmware_lower": -2.0943951023931953,
+          "firmware_upper": 2.0943951023931953,
           "firmware_violations": 0,
           "max": 1.0574251683627436,
           "max_urdf_excess": 0.0,
@@ -2750,8 +2750,8 @@
           "urdf_violations": 0
         },
         "joint5": {
-          "firmware_lower": -1.1344640137963142,
-          "firmware_upper": 1.1344640137963142,
+          "firmware_lower": -1.2217304763960306,
+          "firmware_upper": 1.2217304763960306,
           "firmware_violations": 0,
           "max": 0.08927589545641956,
           "max_urdf_excess": 0.0,
@@ -2761,8 +2761,8 @@
           "urdf_violations": 0
         },
         "joint6": {
-          "firmware_lower": -1.7453292519943295,
-          "firmware_upper": 2.2689280275926285,
+          "firmware_lower": -2.0943951023931953,
+          "firmware_upper": 2.0943951023931953,
           "firmware_violations": 0,
           "max": 1.1018830707968041,
           "max_urdf_excess": 0.0,
@@ -2840,8 +2840,8 @@
           "urdf_violations": 0
         },
         "joint5": {
-          "firmware_lower": -1.1344640137963142,
-          "firmware_upper": 1.1344640137963142,
+          "firmware_lower": -1.2217304763960306,
+          "firmware_upper": 1.2217304763960306,
           "firmware_violations": 0,
           "max": 0.08034299860523182,
           "max_urdf_excess": 0.0,
@@ -2851,8 +2851,8 @@
           "urdf_violations": 0
         },
         "joint6": {
-          "firmware_lower": -1.7453292519943295,
-          "firmware_upper": 2.2689280275926285,
+          "firmware_lower": -2.0943951023931953,
+          "firmware_upper": 2.0943951023931953,
           "firmware_violations": 0,
           "max": 1.0837352724698874,
           "max_urdf_excess": 0.0,
@@ -2926,8 +2926,8 @@
           "urdf_violations": 0
         },
         "joint5": {
-          "firmware_lower": -1.1344640137963142,
-          "firmware_upper": 1.1344640137963142,
+          "firmware_lower": -1.2217304763960306,
+          "firmware_upper": 1.2217304763960306,
           "firmware_violations": 0,
           "max": 0.17026041752709467,
           "max_urdf_excess": 0.0,
@@ -2937,8 +2937,8 @@
           "urdf_violations": 0
         },
         "joint6": {
-          "firmware_lower": -1.7453292519943295,
-          "firmware_upper": 2.2689280275926285,
+          "firmware_lower": -2.0943951023931953,
+          "firmware_upper": 2.0943951023931953,
           "firmware_violations": 0,
           "max": 0.711271814182064,
           "max_urdf_excess": 0.0,
@@ -3016,8 +3016,8 @@
           "urdf_violations": 0
         },
         "joint5": {
-          "firmware_lower": -1.1344640137963142,
-          "firmware_upper": 1.1344640137963142,
+          "firmware_lower": -1.2217304763960306,
+          "firmware_upper": 1.2217304763960306,
           "firmware_violations": 0,
           "max": 0.1567472310602691,
           "max_urdf_excess": 0.0,
@@ -3027,8 +3027,8 @@
           "urdf_violations": 0
         },
         "joint6": {
-          "firmware_lower": -1.7453292519943295,
-          "firmware_upper": 2.2689280275926285,
+          "firmware_lower": -2.0943951023931953,
+          "firmware_upper": 2.0943951023931953,
           "firmware_violations": 0,
           "max": 0.6990690885605965,
           "max_urdf_excess": 0.0,
@@ -3102,8 +3102,8 @@
           "urdf_violations": 13
         },
         "joint5": {
-          "firmware_lower": -1.1344640137963142,
-          "firmware_upper": 1.1344640137963142,
+          "firmware_lower": -1.2217304763960306,
+          "firmware_upper": 1.2217304763960306,
           "firmware_violations": 0,
           "max": 0.07145489279462836,
           "max_urdf_excess": 0.0,
@@ -3113,8 +3113,8 @@
           "urdf_violations": 0
         },
         "joint6": {
-          "firmware_lower": -1.7453292519943295,
-          "firmware_upper": 2.2689280275926285,
+          "firmware_lower": -2.0943951023931953,
+          "firmware_upper": 2.0943951023931953,
           "firmware_violations": 0,
           "max": 0.7812294857181092,
           "max_urdf_excess": 0.0,
@@ -3192,8 +3192,8 @@
           "urdf_violations": 14
         },
         "joint5": {
-          "firmware_lower": -1.1344640137963142,
-          "firmware_upper": 1.1344640137963142,
+          "firmware_lower": -1.2217304763960306,
+          "firmware_upper": 1.2217304763960306,
           "firmware_violations": 0,
           "max": 0.06318582296689454,
           "max_urdf_excess": 0.0,
@@ -3203,8 +3203,8 @@
           "urdf_violations": 0
         },
         "joint6": {
-          "firmware_lower": -1.7453292519943295,
-          "firmware_upper": 2.2689280275926285,
+          "firmware_lower": -2.0943951023931953,
+          "firmware_upper": 2.0943951023931953,
           "firmware_violations": 0,
           "max": 0.7573427300383099,
           "max_urdf_excess": 0.0,
@@ -3278,8 +3278,8 @@
           "urdf_violations": 0
         },
         "joint5": {
-          "firmware_lower": -1.1344640137963142,
-          "firmware_upper": 1.1344640137963142,
+          "firmware_lower": -1.2217304763960306,
+          "firmware_upper": 1.2217304763960306,
           "firmware_violations": 0,
           "max": 0.12241629411566818,
           "max_urdf_excess": 0.0,
@@ -3289,8 +3289,8 @@
           "urdf_violations": 0
         },
         "joint6": {
-          "firmware_lower": -1.7453292519943295,
-          "firmware_upper": 2.2689280275926285,
+          "firmware_lower": -2.0943951023931953,
+          "firmware_upper": 2.0943951023931953,
           "firmware_violations": 0,
           "max": 0.6751810695437549,
           "max_urdf_excess": 0.0,
@@ -3368,8 +3368,8 @@
           "urdf_violations": 0
         },
         "joint5": {
-          "firmware_lower": -1.1344640137963142,
-          "firmware_upper": 1.1344640137963142,
+          "firmware_lower": -1.2217304763960306,
+          "firmware_upper": 1.2217304763960306,
           "firmware_violations": 0,
           "max": 0.1124521484695912,
           "max_urdf_excess": 0.0,
@@ -3379,8 +3379,8 @@
           "urdf_violations": 0
         },
         "joint6": {
-          "firmware_lower": -1.7453292519943295,
-          "firmware_upper": 2.2689280275926285,
+          "firmware_lower": -2.0943951023931953,
+          "firmware_upper": 2.0943951023931953,
           "firmware_violations": 0,
           "max": 0.6574546132618507,
           "max_urdf_excess": 0.0,
@@ -3454,8 +3454,8 @@
           "urdf_violations": 0
         },
         "joint5": {
-          "firmware_lower": -1.1344640137963142,
-          "firmware_upper": 1.1344640137963142,
+          "firmware_lower": -1.2217304763960306,
+          "firmware_upper": 1.2217304763960306,
           "firmware_violations": 0,
           "max": 0.07214341980495448,
           "max_urdf_excess": 0.0,
@@ -3465,8 +3465,8 @@
           "urdf_violations": 0
         },
         "joint6": {
-          "firmware_lower": -1.7453292519943295,
-          "firmware_upper": 2.2689280275926285,
+          "firmware_lower": -2.0943951023931953,
+          "firmware_upper": 2.0943951023931953,
           "firmware_violations": 0,
           "max": 0.9376163319940045,
           "max_urdf_excess": 0.0,
@@ -3544,8 +3544,8 @@
           "urdf_violations": 0
         },
         "joint5": {
-          "firmware_lower": -1.1344640137963142,
-          "firmware_upper": 1.1344640137963142,
+          "firmware_lower": -1.2217304763960306,
+          "firmware_upper": 1.2217304763960306,
           "firmware_violations": 0,
           "max": 0.06337702336900002,
           "max_urdf_excess": 0.0,
@@ -3555,8 +3555,8 @@
           "urdf_violations": 0
         },
         "joint6": {
-          "firmware_lower": -1.7453292519943295,
-          "firmware_upper": 2.2689280275926285,
+          "firmware_lower": -2.0943951023931953,
+          "firmware_upper": 2.0943951023931953,
           "firmware_violations": 0,
           "max": 0.9311099165295121,
           "max_urdf_excess": 0.0,

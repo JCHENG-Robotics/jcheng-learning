@@ -313,8 +313,8 @@
           "urdf_violations": 59
         },
         "joint5": {
-          "firmware_lower": -1.1344640137963142,
-          "firmware_upper": 1.1344640137963142,
+          "firmware_lower": -1.2217304763960306,
+          "firmware_upper": 1.2217304763960306,
           "firmware_violations": 0,
           "max": 0.229369639112626,
           "max_urdf_excess": 0.0,
@@ -324,8 +324,8 @@
           "urdf_violations": 0
         },
         "joint6": {
-          "firmware_lower": -1.7453292519943295,
-          "firmware_upper": 2.2689280275926285,
+          "firmware_lower": -2.0943951023931953,
+          "firmware_upper": 2.0943951023931953,
           "firmware_violations": 0,
           "max": 1.1018830707968041,
           "max_urdf_excess": 0.0,
@@ -492,8 +492,8 @@
           "urdf_violations": 63
         },
         "joint5": {
-          "firmware_lower": -1.1344640137963142,
-          "firmware_upper": 1.1344640137963142,
+          "firmware_lower": -1.2217304763960306,
+          "firmware_upper": 1.2217304763960306,
           "firmware_violations": 0,
           "max": 0.21389108886335487,
           "max_urdf_excess": 0.0,
@@ -503,8 +503,8 @@
           "urdf_violations": 0
         },
         "joint6": {
-          "firmware_lower": -1.7453292519943295,
-          "firmware_upper": 2.2689280275926285,
+          "firmware_lower": -2.0943951023931953,
+          "firmware_upper": 2.0943951023931953,
           "firmware_violations": 0,
           "max": 1.0837352724698874,
           "max_urdf_excess": 0.0,
@@ -574,8 +574,8 @@
           "urdf_violations": 59
         },
         "joint5": {
-          "firmware_lower": -1.1344640137963142,
-          "firmware_upper": 1.1344640137963142,
+          "firmware_lower": -1.2217304763960306,
+          "firmware_upper": 1.2217304763960306,
           "firmware_violations": 0,
           "max": 0.229369639112626,
           "max_urdf_excess": 0.0,
@@ -585,8 +585,8 @@
           "urdf_violations": 0
         },
         "joint6": {
-          "firmware_lower": -1.7453292519943295,
-          "firmware_upper": 2.2689280275926285,
+          "firmware_lower": -2.0943951023931953,
+          "firmware_upper": 2.0943951023931953,
           "firmware_violations": 0,
           "max": 1.1018830707968041,
           "max_urdf_excess": 0.0,
@@ -753,8 +753,8 @@
           "urdf_violations": 63
         },
         "joint5": {
-          "firmware_lower": -1.1344640137963142,
-          "firmware_upper": 1.1344640137963142,
+          "firmware_lower": -1.2217304763960306,
+          "firmware_upper": 1.2217304763960306,
           "firmware_violations": 0,
           "max": 0.21389108886335487,
           "max_urdf_excess": 0.0,
@@ -764,8 +764,8 @@
           "urdf_violations": 0
         },
         "joint6": {
-          "firmware_lower": -1.7453292519943295,
-          "firmware_upper": 2.2689280275926285,
+          "firmware_lower": -2.0943951023931953,
+          "firmware_upper": 2.0943951023931953,
           "firmware_violations": 0,
           "max": 1.0837352724698874,
           "max_urdf_excess": 0.0,
@@ -835,8 +835,8 @@
           "urdf_violations": 59
         },
         "joint5": {
-          "firmware_lower": -1.1344640137963142,
-          "firmware_upper": 1.1344640137963142,
+          "firmware_lower": -1.2217304763960306,
+          "firmware_upper": 1.2217304763960306,
           "firmware_violations": 0,
           "max": 0.3528763678655785,
           "max_urdf_excess": 0.0,
@@ -846,8 +846,8 @@
           "urdf_violations": 0
         },
         "joint6": {
-          "firmware_lower": -1.7453292519943295,
-          "firmware_upper": 2.2689280275926285,
+          "firmware_lower": -2.0943951023931953,
+          "firmware_upper": 2.0943951023931953,
           "firmware_violations": 0,
           "max": 0.7305075504327434,
           "max_urdf_excess": 0.0,
@@ -989,8 +989,8 @@
           "urdf_violations": 63
         },
         "joint5": {
-          "firmware_lower": -1.1344640137963142,
-          "firmware_upper": 1.1344640137963142,
+          "firmware_lower": -1.2217304763960306,
+          "firmware_upper": 1.2217304763960306,
           "firmware_violations": 0,
           "max": 0.32906321363593066,
           "max_urdf_excess": 0.0,
@@ -1000,8 +1000,8 @@
           "urdf_violations": 0
         },
         "joint6": {
-          "firmware_lower": -1.7453292519943295,
-          "firmware_upper": 2.2689280275926285,
+          "firmware_lower": -2.0943951023931953,
+          "firmware_upper": 2.0943951023931953,
           "firmware_violations": 0,
           "max": 0.7147268562354243,
           "max_urdf_excess": 0.0,
@@ -1071,9 +1071,9 @@
           "urdf_violations": 9405
         },
         "joint5": {
-          "firmware_lower": -1.1344640137963142,
-          "firmware_upper": 1.1344640137963142,
-          "firmware_violations": 6940,
+          "firmware_lower": -1.2217304763960306,
+          "firmware_upper": 1.2217304763960306,
+          "firmware_violations": 6863,
           "max": 20.218326568603516,
           "max_urdf_excess": 18.664983568603517,
           "min": -10.5604248046875,
@@ -1082,9 +1082,9 @@
           "urdf_violations": 6488
         },
         "joint6": {
-          "firmware_lower": -1.7453292519943295,
-          "firmware_upper": 2.2689280275926285,
-          "firmware_violations": 5841,
+          "firmware_lower": -2.0943951023931953,
+          "firmware_upper": 2.0943951023931953,
+          "firmware_violations": 5809,
           "max": 41.85499954223633,
           "max_urdf_excess": 38.88793984223633,
           "min": -11.01063060760498,
@@ -1225,9 +1225,9 @@
           "urdf_violations": 9484
         },
         "joint5": {
-          "firmware_lower": -1.1344640137963142,
-          "firmware_upper": 1.1344640137963142,
-          "firmware_violations": 7018,
+          "firmware_lower": -1.2217304763960306,
+          "firmware_upper": 1.2217304763960306,
+          "firmware_violations": 6710,
           "max": 18.853933334350586,
           "max_urdf_excess": 17.300590334350588,
           "min": -9.940449714660645,
@@ -1236,9 +1236,9 @@
           "urdf_violations": 6466
         },
         "joint6": {
-          "firmware_lower": -1.7453292519943295,
-          "firmware_upper": 2.2689280275926285,
-          "firmware_violations": 5720,
+          "firmware_lower": -2.0943951023931953,
+          "firmware_upper": 2.0943951023931953,
+          "firmware_violations": 5788,
           "max": 40.95083236694336,
           "max_urdf_excess": 37.98377266694336,
           "min": -10.429166793823242,
@@ -1295,10 +1295,6 @@
     }
   },
   "read_only": true,
-  "recorder_evidence": [
-    "identical LeRobot v3 schema, feature names, robot_type and 30 fps to piper_20261129_085556_train",
-    "no recorder manifest or provenance file found next to the external dataset",
-    "gripper starts/ends at ~0.2 and plateaus at 93-99 during grasp, opposite to own-real; inverted gripper profile applies"
-  ],
+  "recorder_evidence": [],
   "schema": "jcheng.kic.piper_dataset_audit.v1"
 }

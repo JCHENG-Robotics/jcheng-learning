@@ -1,0 +1,46 @@
+{
+  "schema": "jcheng.kinematic.state.v1",
+  "sequence": 0,
+  "timestamp_ns": 1000000000,
+  "clock_domain": "monotonic",
+  "frame_id": "base_link",
+  "joint_names": ["joint1", "joint2", "joint3", "joint4", "joint5", "joint6", "gripper"],
+  "positions": [0.0, 1.5707963, -1.48352985, 0.0, 0.0, 0.0, 0.05],
+  "velocities": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+  "units": ["rad", "rad", "rad", "rad", "rad", "rad", "m"],
+  "joint_types": ["revolute", "revolute", "revolute", "revolute", "revolute", "revolute", "prismatic"],
+  "signs": [1, 1, 1, 1, 1, 1, 1],
+  "zero_offsets": [0.0, 1.5707963267948966, -1.4835298641951802, 0.0, 0.0, 0.2617993877991494, 0.0],
+  "raw_scales": [0.02617993877991494, 0.015707963267948967, 0.014835298641951802, 0.017453292519943295, 0.011344640137963142, 0.02007128639793479, 0.000995],
+  "limits": [
+    {
+      "name": "urdf_680fa925",
+      "lower": [-2.6179938, 0.0, -2.9670597, -1.553343, -1.553343, -2.9670597, 0.0],
+      "upper": [2.6179938, 3.1415926, 0.0, 1.553343, 1.553343, 2.9670597, 0.1],
+      "units": ["rad", "rad", "rad", "rad", "rad", "rad", "m"],
+      "source": "agilexrobotics/agx_arm_urdf@680fa925",
+      "revision": "680fa925",
+      "status": "DOCUMENTED"
+    },
+    {
+      "name": "recorder_firmware_envelope",
+      "lower": [-2.6179938, 0.0, -2.9670597, -1.7453293, -1.1344640, -1.7453293, 0.0],
+      "upper": [2.6179938, 3.1415926, 0.0, 1.7453293, 1.1344640, 2.2689280, 0.0995],
+      "units": ["rad", "rad", "rad", "rad", "rad", "rad", "m"],
+      "source": "piper_plugin MotorCalibration",
+      "revision": "2026-11-30",
+      "status": "MEASURED"
+    }
+  ],
+  "calibration_id": "piper_plugin_m100_100",
+  "calibration_revision": "2026-11-30",
+  "model_id": "agx_arm_urdf",
+  "model_revision": "680fa925",
+  "source": "reference-raw-to-canonical",
+  "provenance": {
+    "dataset": "piper_20261129_085556_train",
+    "mapping": "piper_m100_100_calibrated_v1",
+    "physical_calibration": "NO"
+  },
+  "valid": true
+}
