@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jcheng-robotics.local/schemas/kinematic-state.v1.schema.json",
+  "title": "JCHENG canonical kinematic state v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "sequence",
+    "timestamp_ns",
+    "clock_domain",
+    "frame_id",
+    "joint_names",
+    "positions",
+    "velocities",
+    "units",
+    "joint_types",
+    "signs",
+    "zero_offsets",
+    "limits",
+    "calibration_id",
+    "calibration_revision",
+    "model_id",
+    "model_revision",
+    "source",
+    "provenance",
+    "valid"
+  ],
+  "properties": {
+    "schema": {"const": "jcheng.kinematic.state.v1"},
+    "sequence": {"type": "integer", "minimum": 0},
+    "timestamp_ns": {"type": "integer", "minimum": 0},
+    "clock_domain": {"type": "string", "minLength": 1},
+    "frame_id": {"type": "string", "minLength": 1},
+    "joint_names": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "positions": {"type": "array", "items": {"type": "number"}},
+    "velocities": {"type": "array", "items": {"type": "number"}},
+    "units": {
+      "type": "array",
+      "items": {"enum": ["rad", "m"]}
+    },
+    "joint_types": {
+      "type": "array",
+      "items": {"enum": ["revolute", "continuous", "prismatic"]}
+    },
+    "signs": {
+      "type": "array",
+      "items": {"enum": [-1, 1]}
+    },
+    "zero_offsets": {"type": "array", "items": {"type": "number"}},
+    "limits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "lower", "upper", "units", "source", "revision", "status"],
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "lower": {"type": "array", "items": {"type": "number"}},
+          "upper": {"type": "array", "items": {"type": "number"}},
+          "units": {"type": "array", "items": {"enum": ["rad", "m"]}},
+          "source": {"type": "string", "minLength": 1},
+          "revision": {"type": "string", "minLength": 1},
+          "status": {"enum": ["DOCUMENTED", "MEASURED", "INFERRED", "AMBIGUOUS", "UNKNOWN"]}
+        }
+      }
+    },
+    "calibration_id": {"type": "string", "minLength": 1},
+    "calibration_revision": {"type": "string", "minLength": 1},
+    "model_id": {"type": "string", "minLength": 1},
+    "model_revision": {"type": "string", "minLength": 1},
+    "source": {"type": "string", "minLength": 1},
+    "provenance": {"type": "object", "minProperties": 1},
+    "valid": {"type": "boolean"}
+  }
+}

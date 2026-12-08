@@ -1,0 +1,78 @@
+{
+  "calibration": {
+    "joint1": [
+      -150.0,
+      150.0
+    ],
+    "joint2": [
+      0.0,
+      180.0
+    ],
+    "joint3": [
+      -170.0,
+      0.0
+    ],
+    "joint4": [
+      -100.0,
+      100.0
+    ],
+    "joint5": [
+      -65.0,
+      65.0
+    ],
+    "joint6": [
+      -100.0,
+      130.0
+    ]
+  },
+  "canonical_degree_cluster": {
+    "episodes": 20,
+    "median": [
+      2.0137500000000017,
+      85.85505,
+      -83.478925,
+      84.41550000000001,
+      0.0,
+      15.948749999999983
+    ],
+    "rms_max": 7.242909101932331,
+    "rms_min": 1.15363931795753
+  },
+  "canonical_radian_cluster": {
+    "episodes": 20,
+    "median": [
+      0.035146567812035845,
+      1.4984533019643576,
+      -1.4569820972754073,
+      1.4733284147172734,
+      0.0,
+      0.2783581990774453
+    ],
+    "rms_max": 0.1264126112513847,
+    "rms_min": 0.020134804478820687
+  },
+  "classification": "AFFECTED_UNITS; CLUSTER_REVALIDATED",
+  "finding": "The DTC field name says degrees, but the values are raw RANGE_M100_100 recorder values. The station-cluster conclusion survives; the numeric values and units do not.",
+  "limitations": [
+    "The release frame is still a kinematic candidate, not a visual slot label.",
+    "The 1127-20 mapping remains INFERRED."
+  ],
+  "not_a_physical_pose_ground_truth": true,
+  "raw_cluster": {
+    "episodes": 20,
+    "median": [
+      1.3425,
+      -4.6055,
+      1.7895,
+      84.41550000000001,
+      0.0,
+      0.825
+    ],
+    "rms_max": 8.339719060016353,
+    "rms_min": 1.1830254998660592
+  },
+  "schema": "jcheng.kic.dtc_impact.v1",
+  "source": "/home/jerichocheng/01_Projects/jcheng-robotics/.worktrees/dtc-crm-sim/evidence/20261207_dtc/ums1127_20_events.json",
+  "source_field": "release_state_deg",
+  "task": "KIC-20261208-G1.1"
+}

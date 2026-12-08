@@ -1,0 +1,835 @@
+{
+  "dataset_count": 10,
+  "datasets": [
+    {
+      "codebase_version": "v3.0",
+      "dataset_id": "piper_20261129_085556_train",
+      "episodes": 51,
+      "feature_names": [
+        "joint1.pos",
+        "joint2.pos",
+        "joint3.pos",
+        "joint4.pos",
+        "joint5.pos",
+        "joint6.pos",
+        "gripper.pos"
+      ],
+      "fingerprint": "sha256:3ddf453677fd905994551ee1ef9f56ba20ffdf84279cd7ddf02d4bfea534d595",
+      "format": "LeRobot v3",
+      "fps": 30,
+      "frames": 26127,
+      "known_limitations": [
+        "reference recorder mapping verified by exact ordered subsequence against the canonical native dataset"
+      ],
+      "manifest_present": true,
+      "manifest_sha256": "c873959aab14871c16371757a4fd913432b741a4604e19ccebbe04e25e38ddc0",
+      "missing_metadata": [],
+      "path": "/home/jerichocheng/datasets/jcheng/piper_20261129_085556_train",
+      "representation": "single_arm_7d",
+      "robot_type": "piper_follower_fb",
+      "semantic_status": "RAW_NORMALIZED_7D_VERIFIED",
+      "state_action_ranges": {
+        "action": {
+          "dimensions": 7,
+          "max": [
+            48.57666778564453,
+            63.34555435180664,
+            100.0,
+            90.87100219726562,
+            63.136924743652344,
+            71.54521942138672,
+            100.0
+          ],
+          "min": [
+            -39.152000427246094,
+            -100.0,
+            -68.1129379272461,
+            -34.50299835205078,
+            -78.58000183105469,
+            -100.0,
+            0.0
+          ]
+        },
+        "observation.state": {
+          "dimensions": 7,
+          "max": [
+            48.5880012512207,
+            63.304443359375,
+            100.0,
+            89.23699951171875,
+            63.250770568847656,
+            71.59130096435547,
+            99.69849395751953
+          ],
+          "min": [
+            -39.16600036621094,
+            -100.0,
+            -68.15293884277344,
+            -34.5369987487793,
+            -78.52922821044922,
+            -100.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "action_units": [
+        "rad",
+        "rad",
+        "rad",
+        "rad",
+        "rad",
+        "rad",
+        "m"
+      ],
+      "dataset_id": "own-real-piper_x-20261129-000004",
+      "episodes": 51,
+      "fingerprint": "sha256:262318c97331a89ed7161b5d3d438cb4cf4bf4e9c0c6398421739834baf36859",
+      "format": "jcheng.dataset.v1",
+      "fps": 30,
+      "frames": 25541,
+      "known_limitations": [
+        "state truth_source is a bus-read claim; measurements.jsonl is a copy of state (G1 finding)"
+      ],
+      "manifest_present": true,
+      "manifest_sha256": "f7f851ddb1accb6e43c6ca7abe3ef28a5d06ddfad2177e4402294d2549281bda",
+      "missing_metadata": [],
+      "path": "/home/jerichocheng/datasets/jcheng-native/own-real-piper_x-20261129-000004",
+      "representation": "canonical_si_7d",
+      "robot_type": "piper_x",
+      "semantic_status": "CANONICAL_SI_VERIFIED",
+      "state_units": [
+        "rad",
+        "rad",
+        "rad",
+        "rad",
+        "rad",
+        "rad",
+        "m"
+      ],
+      "truth": "measured",
+      "truth_source": "bus_read"
+    },
+    {
+      "codebase_version": "v3.0",
+      "dataset_id": "1119",
+      "episodes": 100,
+      "feature_names": [
+        "left_joint1.pos",
+        "left_joint2.pos",
+        "left_joint3.pos",
+        "left_joint4.pos",
+        "left_joint5.pos",
+        "left_joint6.pos",
+        "left_gripper.pos",
+        "right_joint1.pos",
+        "right_joint2.pos",
+        "right_joint3.pos",
+        "right_joint4.pos",
+        "right_joint5.pos",
+        "right_joint6.pos",
+        "right_gripper.pos"
+      ],
+      "fingerprint": "sha256:44a508fc7edc1ec5c7e8faee9b2504f386fe7b15b3a806acfa48d86416b061b2",
+      "format": "LeRobot v3",
+      "fps": 30,
+      "frames": 90268,
+      "manifest_present": false,
+      "manifest_sha256": null,
+      "missing_metadata": [
+        "recorder_version",
+        "hardware_identity",
+        "calibration_source",
+        "command_state_semantics"
+      ],
+      "path": "/media/jerichocheng/E344EDF7C74259F9/ckwdata/02-Areas-\u9886\u57df/PiPER-ums-piper-real-machine/datasets/1119",
+      "representation": "bimanual_14d",
+      "robot_type": "bi_piper_follower",
+      "semantic_status": "RAW_BIMANUAL_14D_INFERRED",
+      "state_action_ranges": {
+        "action": {
+          "dimensions": 14,
+          "max": [
+            33.432762145996094,
+            54.72888946533203,
+            100.0,
+            100.0,
+            32.339683532714844,
+            77.77665710449219,
+            100.0,
+            29.277332305908203,
+            30.851110458374023,
+            100.0,
+            100.0,
+            20.584383010864258,
+            14.60057258605957,
+            100.0
+          ],
+          "min": [
+            -25.340961456298828,
+            -100.0,
+            -56.86235427856445,
+            -77.07976531982422,
+            -49.12322235107422,
+            -100.0,
+            0.0,
+            -12.301299095153809,
+            -100.0,
+            -49.81764602661133,
+            -52.38539505004883,
+            -87.69450378417969,
+            -59.65735626220703,
+            0.0
+          ]
+        },
+        "observation.state": {
+          "dimensions": 14,
+          "max": [
+            33.43199920654297,
+            54.70222091674805,
+            100.0,
+            100.0,
+            32.364044189453125,
+            77.81416320800781,
+            99.39698791503906,
+            29.25666618347168,
+            30.837778091430664,
+            100.0,
+            100.0,
+            20.557302474975586,
+            14.609167098999023,
+            99.79899597167969
+          ],
+          "min": [
+            -25.30666732788086,
+            -100.0,
+            -56.86000061035156,
+            -77.13595581054688,
+            -49.19662857055664,
+            -99.99333190917969,
+            0.2010050266981125,
+            -12.307332992553711,
+            -100.0,
+            -49.843528747558594,
+            -52.48539352416992,
+            -87.73258209228516,
+            -59.71916580200195,
+            0.2010050266981125
+          ]
+        }
+      }
+    },
+    {
+      "codebase_version": "v3.0",
+      "dataset_id": "1123-50",
+      "episodes": 50,
+      "feature_names": [
+        "left_joint1.pos",
+        "left_joint2.pos",
+        "left_joint3.pos",
+        "left_joint4.pos",
+        "left_joint5.pos",
+        "left_joint6.pos",
+        "left_gripper.pos",
+        "right_joint1.pos",
+        "right_joint2.pos",
+        "right_joint3.pos",
+        "right_joint4.pos",
+        "right_joint5.pos",
+        "right_joint6.pos",
+        "right_gripper.pos"
+      ],
+      "fingerprint": "sha256:f7a5cf4644c6cfa00f0873117cd2d3244e69266476e359b995110b106fa8e531",
+      "format": "LeRobot v3",
+      "fps": 30,
+      "frames": 45363,
+      "manifest_present": false,
+      "manifest_sha256": null,
+      "missing_metadata": [
+        "recorder_version",
+        "hardware_identity",
+        "calibration_source",
+        "command_state_semantics"
+      ],
+      "path": "/media/jerichocheng/E344EDF7C74259F9/ckwdata/02-Areas-\u9886\u57df/PiPER-ums-piper-real-machine/datasets/1123-50",
+      "representation": "bimanual_14d",
+      "robot_type": "bi_piper_follower",
+      "semantic_status": "RAW_BIMANUAL_14D_INFERRED",
+      "state_action_ranges": {
+        "action": {
+          "dimensions": 14,
+          "max": [
+            34.32866287231445,
+            32.02777862548828,
+            100.0,
+            100.0,
+            16.065698623657227,
+            35.09488296508789,
+            100.0,
+            -3.0973334312438965,
+            -99.5633316040039,
+            100.0,
+            1.0280898809432983,
+            -4.5292134284973145,
+            8.619999885559082,
+            0.0
+          ],
+          "min": [
+            -26.6646671295166,
+            -100.0,
+            -15.810587882995605,
+            -2.5838327407836914,
+            -44.685035705566406,
+            -92.36795806884766,
+            0.0,
+            -3.0973334312438965,
+            -99.5633316040039,
+            100.0,
+            1.0280898809432983,
+            -4.5292134284973145,
+            8.619999885559082,
+            0.0
+          ]
+        },
+        "observation.state": {
+          "dimensions": 14,
+          "max": [
+            34.33133316040039,
+            31.989999771118164,
+            100.0,
+            100.0,
+            16.08539390563965,
+            35.10749816894531,
+            99.69849395751953,
+            -3.1046667098999023,
+            -99.54222106933594,
+            100.0,
+            1.16853928565979,
+            -4.543820381164551,
+            8.65999984741211,
+            0.2010050266981125
+          ],
+          "min": [
+            -26.681333541870117,
+            -100.0,
+            -15.789411544799805,
+            -2.6573033332824707,
+            -44.716854095458984,
+            -92.40333557128906,
+            0.10050251334905624,
+            -3.1046667098999023,
+            -99.54222106933594,
+            99.95059204101562,
+            0.8955056071281433,
+            -4.556180000305176,
+            8.65999984741211,
+            0.2010050266981125
+          ]
+        }
+      }
+    },
+    {
+      "codebase_version": "v3.0",
+      "dataset_id": "1124-100",
+      "episodes": 101,
+      "feature_names": [
+        "left_joint1.pos",
+        "left_joint2.pos",
+        "left_joint3.pos",
+        "left_joint4.pos",
+        "left_joint5.pos",
+        "left_joint6.pos",
+        "left_gripper.pos",
+        "right_joint1.pos",
+        "right_joint2.pos",
+        "right_joint3.pos",
+        "right_joint4.pos",
+        "right_joint5.pos",
+        "right_joint6.pos",
+        "right_gripper.pos"
+      ],
+      "fingerprint": "sha256:33168b49110254e3a651b524e8476621394890ab0eecb9957ab1b0e5ede79415",
+      "format": "LeRobot v3",
+      "fps": 30,
+      "frames": 63241,
+      "manifest_present": false,
+      "manifest_sha256": null,
+      "missing_metadata": [
+        "recorder_version",
+        "hardware_identity",
+        "calibration_source",
+        "command_state_semantics"
+      ],
+      "path": "/media/jerichocheng/E344EDF7C74259F9/ckwdata/02-Areas-\u9886\u57df/PiPER-ums-piper-real-machine/datasets/1124-100",
+      "representation": "bimanual_14d",
+      "robot_type": "bi_piper_follower",
+      "semantic_status": "RAW_BIMANUAL_14D_INFERRED",
+      "state_action_ranges": {
+        "action": {
+          "dimensions": 14,
+          "max": [
+            58.00452423095703,
+            49.90999984741211,
+            100.0,
+            100.0,
+            54.91215133666992,
+            48.650779724121094,
+            100.0,
+            3.5806667804718018,
+            -99.29777526855469,
+            100.0,
+            38.2471923828125,
+            -6.519101142883301,
+            18.195833206176758,
+            0.0
+          ],
+          "min": [
+            -26.594459533691406,
+            -100.0,
+            -63.23221969604492,
+            -28.888683319091797,
+            -39.723506927490234,
+            -74.92820739746094,
+            0.0,
+            -1.6080000400543213,
+            -100.0,
+            100.0,
+            -7.040449619293213,
+            -16.557302474975586,
+            -5.044166564941406,
+            0.0
+          ]
+        },
+        "observation.state": {
+          "dimensions": 14,
+          "max": [
+            57.88066482543945,
+            54.91444396972656,
+            100.0,
+            100.0,
+            52.41910171508789,
+            48.037498474121094,
+            99.39698791503906,
+            3.5446667671203613,
+            -100.0,
+            100.0,
+            38.48539352416992,
+            -6.879775047302246,
+            48.692501068115234,
+            0.10050251334905624
+          ],
+          "min": [
+            -26.275999069213867,
+            -100.0,
+            -60.60117721557617,
+            -26.991010665893555,
+            -35.643821716308594,
+            -73.23583221435547,
+            0.2010050266981125,
+            -1.74399995803833,
+            -100.0,
+            100.0,
+            -5.685393333435059,
+            -16.66179847717285,
+            -5.12666654586792,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "codebase_version": "v3.0",
+      "dataset_id": "1127",
+      "episodes": 86,
+      "feature_names": [
+        "joint1.pos",
+        "joint2.pos",
+        "joint3.pos",
+        "joint4.pos",
+        "joint5.pos",
+        "joint6.pos",
+        "gripper.pos"
+      ],
+      "fingerprint": "sha256:354bb48cd7407810b444018020f8f4bf84eaed2a93eb0df0132eff3e9d553442",
+      "format": "LeRobot v3",
+      "fps": 30,
+      "frames": 44879,
+      "manifest_present": false,
+      "manifest_sha256": null,
+      "missing_metadata": [
+        "recorder_version",
+        "hardware_identity",
+        "calibration_source",
+        "command_state_semantics"
+      ],
+      "path": "/media/jerichocheng/E344EDF7C74259F9/ckwdata/02-Areas-\u9886\u57df/PiPER-ums-piper-real-machine/datasets/1127",
+      "representation": "single_arm_7d",
+      "robot_type": "piper_follower_fb",
+      "semantic_status": "RAW_NORMALIZED_7D_INFERRED",
+      "state_action_ranges": {
+        "action": {
+          "dimensions": 7,
+          "max": [
+            52.54767990112305,
+            33.17777633666992,
+            100.0,
+            99.99998474121094,
+            36.95510482788086,
+            67.3936767578125,
+            100.0
+          ],
+          "min": [
+            -10.135586738586426,
+            -100.0,
+            -29.41261863708496,
+            -57.67471694946289,
+            -17.911270141601562,
+            -16.621665954589844,
+            0.0
+          ]
+        },
+        "observation.state": {
+          "dimensions": 7,
+          "max": [
+            52.44133377075195,
+            37.488887786865234,
+            100.0,
+            100.0,
+            36.400001525878906,
+            65.11750030517578,
+            99.39698791503906
+          ],
+          "min": [
+            -10.057999610900879,
+            -100.0,
+            -26.949411392211914,
+            -54.808990478515625,
+            -16.32809066772461,
+            -16.650833129882812,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "codebase_version": "v3.0",
+      "dataset_id": "1127-20",
+      "episodes": 20,
+      "feature_names": [
+        "joint1.pos",
+        "joint2.pos",
+        "joint3.pos",
+        "joint4.pos",
+        "joint5.pos",
+        "joint6.pos",
+        "gripper.pos"
+      ],
+      "fingerprint": "sha256:48d1c0131408ded78019c1326c0c28bff5038973b5877a884b977b1ca660b4b2",
+      "format": "LeRobot v3",
+      "fps": 30,
+      "frames": 9600,
+      "known_limitations": [
+        "no recorder manifest; mapping inferred from sibling raw dataset",
+        "gripper direction inverted relative to own-real",
+        "K1 reconstruction only; K2/K3 blocked"
+      ],
+      "manifest_present": false,
+      "manifest_sha256": null,
+      "missing_metadata": [
+        "recorder_version",
+        "hardware_identity",
+        "calibration_source",
+        "command_state_semantics"
+      ],
+      "path": "/media/jerichocheng/E344EDF7C74259F9/ckwdata/02-Areas-\u9886\u57df/PiPER-ums-piper-real-machine/datasets/1127-20",
+      "representation": "single_arm_7d",
+      "robot_type": "piper_follower_fb",
+      "semantic_status": "RAW_NORMALIZED_7D_INFERRED",
+      "state_action_ranges": {
+        "action": {
+          "dimensions": 7,
+          "max": [
+            32.183319091796875,
+            26.808887481689453,
+            100.0,
+            92.43914031982422,
+            20.218326568603516,
+            41.85499954223633,
+            100.0
+          ],
+          "min": [
+            -3.5373332500457764,
+            -100.0,
+            -19.676536560058594,
+            -17.896629333496094,
+            -10.5604248046875,
+            -11.01063060760498,
+            0.0
+          ]
+        },
+        "observation.state": {
+          "dimensions": 7,
+          "max": [
+            32.05866622924805,
+            30.788888931274414,
+            100.0,
+            92.58090209960938,
+            18.853933334350586,
+            40.95083236694336,
+            99.2964859008789
+          ],
+          "min": [
+            -3.6040000915527344,
+            -100.0,
+            -16.929410934448242,
+            -15.9314603805542,
+            -9.940449714660645,
+            -10.429166793823242,
+            0.2010050266981125
+          ]
+        }
+      }
+    },
+    {
+      "codebase_version": "v3.0",
+      "dataset_id": "1127-merged-local",
+      "episodes": 106,
+      "feature_names": [
+        "joint1.pos",
+        "joint2.pos",
+        "joint3.pos",
+        "joint4.pos",
+        "joint5.pos",
+        "joint6.pos",
+        "gripper.pos"
+      ],
+      "fingerprint": "sha256:aeea51ed5a049badab364cfba0d0d62cf5893f0f3798a105149af1d4d3384f34",
+      "format": "LeRobot v3",
+      "fps": 30,
+      "frames": 54479,
+      "manifest_present": false,
+      "manifest_sha256": null,
+      "missing_metadata": [
+        "recorder_version",
+        "hardware_identity",
+        "calibration_source",
+        "command_state_semantics"
+      ],
+      "path": "/media/jerichocheng/E344EDF7C74259F9/ckwdata/02-Areas-\u9886\u57df/PiPER-ums-piper-real-machine/datasets/1127-merged-local",
+      "representation": "single_arm_7d",
+      "robot_type": "piper_follower_fb",
+      "semantic_status": "RAW_NORMALIZED_7D_INFERRED",
+      "state_action_ranges": {
+        "action": {
+          "dimensions": 7,
+          "max": [
+            52.54767990112305,
+            33.17777633666992,
+            100.0,
+            99.99998474121094,
+            36.95510482788086,
+            67.3936767578125,
+            100.0
+          ],
+          "min": [
+            -10.135586738586426,
+            -100.0,
+            -29.41261863708496,
+            -57.67471694946289,
+            -17.911270141601562,
+            -16.621665954589844,
+            0.0
+          ]
+        },
+        "observation.state": {
+          "dimensions": 7,
+          "max": [
+            52.44133377075195,
+            37.488887786865234,
+            100.0,
+            100.0,
+            36.400001525878906,
+            65.11750030517578,
+            99.39698791503906
+          ],
+          "min": [
+            -10.057999610900879,
+            -100.0,
+            -26.949411392211914,
+            -54.808990478515625,
+            -16.32809066772461,
+            -16.650833129882812,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "codebase_version": "v3.0",
+      "dataset_id": "piper_20261127_194139",
+      "episodes": 9,
+      "feature_names": [
+        "joint1.pos",
+        "joint2.pos",
+        "joint3.pos",
+        "joint4.pos",
+        "joint5.pos",
+        "joint6.pos",
+        "gripper.pos"
+      ],
+      "fingerprint": "sha256:f5e04a26a328d7782a44bcfc632411bd3897ba04b002d68d472c51574e3515b3",
+      "format": "LeRobot v3",
+      "fps": 30,
+      "frames": 6088,
+      "manifest_present": false,
+      "manifest_sha256": null,
+      "missing_metadata": [
+        "recorder_version",
+        "hardware_identity",
+        "calibration_source",
+        "command_state_semantics"
+      ],
+      "path": "/media/jerichocheng/E344EDF7C74259F9/ckwdata/02-Areas-\u9886\u57df/PiPER-ums-piper-real-machine/datasets/piper_20261127_194139",
+      "representation": "single_arm_7d",
+      "robot_type": "piper_follower_fb",
+      "semantic_status": "RAW_NORMALIZED_7D_INFERRED",
+      "state_action_ranges": {
+        "action": {
+          "dimensions": 7,
+          "max": [
+            30.3853816986084,
+            11.387777328491211,
+            100.0,
+            92.53619384765625,
+            20.289705276489258,
+            35.378334045410156,
+            100.0
+          ],
+          "min": [
+            -1.1075551509857178,
+            -100.0,
+            -12.875853538513184,
+            -13.553592681884766,
+            -7.7348313331604,
+            -7.78053617477417,
+            0.0
+          ]
+        },
+        "observation.state": {
+          "dimensions": 7,
+          "max": [
+            30.229999542236328,
+            14.726666450500488,
+            100.0,
+            92.82921600341797,
+            18.649438858032227,
+            34.663333892822266,
+            99.39698791503906
+          ],
+          "min": [
+            -0.987333357334137,
+            -100.0,
+            -10.484705924987793,
+            -11.512359619140625,
+            -6.679775238037109,
+            -6.785833358764648,
+            0.2010050266981125
+          ]
+        }
+      }
+    },
+    {
+      "codebase_version": "v3.0",
+      "dataset_id": "piper_20261127_215127.bak-before-delete-8-17",
+      "episodes": 22,
+      "feature_names": [
+        "joint1.pos",
+        "joint2.pos",
+        "joint3.pos",
+        "joint4.pos",
+        "joint5.pos",
+        "joint6.pos",
+        "gripper.pos"
+      ],
+      "fingerprint": "sha256:408c0310c562689104aa18306caef68e238e4d4b38758863488f2b32edd9df51",
+      "format": "LeRobot v3",
+      "fps": 30,
+      "frames": 9662,
+      "manifest_present": false,
+      "manifest_sha256": null,
+      "missing_metadata": [
+        "recorder_version",
+        "hardware_identity",
+        "calibration_source",
+        "command_state_semantics"
+      ],
+      "path": "/media/jerichocheng/E344EDF7C74259F9/ckwdata/02-Areas-\u9886\u57df/PiPER-ums-piper-real-machine/datasets/piper_20261127_215127.bak-before-delete-8-17",
+      "representation": "single_arm_7d",
+      "robot_type": "piper_follower_fb",
+      "semantic_status": "RAW_NORMALIZED_7D_INFERRED",
+      "state_action_ranges": {
+        "action": {
+          "dimensions": 7,
+          "max": [
+            32.183319091796875,
+            26.808887481689453,
+            100.0,
+            92.43914031982422,
+            20.218326568603516,
+            41.85499954223633,
+            100.0
+          ],
+          "min": [
+            -3.939333438873291,
+            -100.0,
+            -19.676536560058594,
+            -17.896629333496094,
+            -10.5604248046875,
+            -11.01063060760498,
+            0.0
+          ]
+        },
+        "observation.state": {
+          "dimensions": 7,
+          "max": [
+            32.05866622924805,
+            30.788888931274414,
+            100.0,
+            92.58090209960938,
+            18.853933334350586,
+            40.95083236694336,
+            99.2964859008789
+          ],
+          "min": [
+            -4.018666744232178,
+            -100.0,
+            -16.929410934448242,
+            -15.9314603805542,
+            -9.940449714660645,
+            -10.429166793823242,
+            0.2010050266981125
+          ]
+        }
+      }
+    }
+  ],
+  "notes": [
+    "Ranges are state/action column statistics, not physical measurements.",
+    "A shared schema does not prove a shared recorder or calibration.",
+    "No dataset was modified."
+  ],
+  "roots": [
+    "/home/jerichocheng/datasets/jcheng",
+    "/home/jerichocheng/datasets/jcheng-native",
+    "/media/jerichocheng/E344EDF7C74259F9/ckwdata/02-Areas-\u9886\u57df/PiPER-ums-piper-real-machine/datasets"
+  ],
+  "schema": "jcheng.kic.historical_dataset_inventory.v1",
+  "summary": {
+    "canonical_si": 1,
+    "raw_inferred": 8,
+    "raw_verified": 1,
+    "unknown": 0
+  },
+  "task": "KIC-20261208-G1.1"
+}

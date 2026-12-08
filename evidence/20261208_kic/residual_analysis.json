@@ -1,0 +1,4281 @@
+{
+  "attribution": {
+    "classification": "DEDUP_SKIPPED_UNIQUE_STATE",
+    "evidence": [
+      "All native states are an ordered subsequence of the mapped raw states.",
+      "The number of skipped raw frames equals the documented 586-frame image dedup.",
+      "No native state is unmatched; the maximum matched residual is at float noise level.",
+      "The 94 unique skipped states are raw frames whose images were deduplicated but whose state values were not repeated elsewhere."
+    ],
+    "not_an_error": true,
+    "physical_claim": "NO"
+  },
+  "compatibility_tolerance": 1e-06,
+  "episode_summary": [
+    {
+      "episode": 0,
+      "matched": 511,
+      "max_matched_residual": 0.0,
+      "native_frames": 511,
+      "raw_frames": 530,
+      "skipped": 19,
+      "skipped_unique": 1,
+      "unmatched_native": 0
+    },
+    {
+      "episode": 1,
+      "matched": 423,
+      "max_matched_residual": 0.0,
+      "native_frames": 423,
+      "raw_frames": 449,
+      "skipped": 26,
+      "skipped_unique": 3,
+      "unmatched_native": 0
+    },
+    {
+      "episode": 2,
+      "matched": 476,
+      "max_matched_residual": 0.0,
+      "native_frames": 476,
+      "raw_frames": 489,
+      "skipped": 13,
+      "skipped_unique": 4,
+      "unmatched_native": 0
+    },
+    {
+      "episode": 3,
+      "matched": 388,
+      "max_matched_residual": 0.0,
+      "native_frames": 388,
+      "raw_frames": 413,
+      "skipped": 25,
+      "skipped_unique": 3,
+      "unmatched_native": 0
+    },
+    {
+      "episode": 4,
+      "matched": 534,
+      "max_matched_residual": 0.0,
+      "native_frames": 534,
+      "raw_frames": 539,
+      "skipped": 5,
+      "skipped_unique": 1,
+      "unmatched_native": 0
+    },
+    {
+      "episode": 5,
+      "matched": 535,
+      "max_matched_residual": 0.0,
+      "native_frames": 535,
+      "raw_frames": 550,
+      "skipped": 15,
+      "skipped_unique": 5,
+      "unmatched_native": 0
+    },
+    {
+      "episode": 6,
+      "matched": 536,
+      "max_matched_residual": 0.0,
+      "native_frames": 536,
+      "raw_frames": 542,
+      "skipped": 6,
+      "skipped_unique": 2,
+      "unmatched_native": 0
+    },
+    {
+      "episode": 7,
+      "matched": 513,
+      "max_matched_residual": 0.0,
+      "native_frames": 513,
+      "raw_frames": 514,
+      "skipped": 1,
+      "skipped_unique": 0,
+      "unmatched_native": 0
+    },
+    {
+      "episode": 8,
+      "matched": 474,
+      "max_matched_residual": 0.0,
+      "native_frames": 474,
+      "raw_frames": 482,
+      "skipped": 8,
+      "skipped_unique": 0,
+      "unmatched_native": 0
+    },
+    {
+      "episode": 9,
+      "matched": 467,
+      "max_matched_residual": 0.0,
+      "native_frames": 467,
+      "raw_frames": 474,
+      "skipped": 7,
+      "skipped_unique": 3,
+      "unmatched_native": 0
+    },
+    {
+      "episode": 10,
+      "matched": 461,
+      "max_matched_residual": 0.0,
+      "native_frames": 461,
+      "raw_frames": 473,
+      "skipped": 12,
+      "skipped_unique": 3,
+      "unmatched_native": 0
+    },
+    {
+      "episode": 11,
+      "matched": 626,
+      "max_matched_residual": 0.0,
+      "native_frames": 626,
+      "raw_frames": 646,
+      "skipped": 20,
+      "skipped_unique": 4,
+      "unmatched_native": 0
+    },
+    {
+      "episode": 12,
+      "matched": 464,
+      "max_matched_residual": 0.0,
+      "native_frames": 464,
+      "raw_frames": 479,
+      "skipped": 15,
+      "skipped_unique": 0,
+      "unmatched_native": 0
+    },
+    {
+      "episode": 13,
+      "matched": 458,
+      "max_matched_residual": 0.0,
+      "native_frames": 458,
+      "raw_frames": 462,
+      "skipped": 4,
+      "skipped_unique": 1,
+      "unmatched_native": 0
+    },
+    {
+      "episode": 14,
+      "matched": 501,
+      "max_matched_residual": 0.0,
+      "native_frames": 501,
+      "raw_frames": 525,
+      "skipped": 24,
+      "skipped_unique": 6,
+      "unmatched_native": 0
+    },
+    {
+      "episode": 15,
+      "matched": 496,
+      "max_matched_residual": 0.0,
+      "native_frames": 496,
+      "raw_frames": 511,
+      "skipped": 15,
+      "skipped_unique": 2,
+      "unmatched_native": 0
+    },
+    {
+      "episode": 16,
+      "matched": 520,
+      "max_matched_residual": 0.0,
+      "native_frames": 520,
+      "raw_frames": 526,
+      "skipped": 6,
+      "skipped_unique": 0,
+      "unmatched_native": 0
+    },
+    {
+      "episode": 17,
+      "matched": 530,
+      "max_matched_residual": 0.0,
+      "native_frames": 530,
+      "raw_frames": 541,
+      "skipped": 11,
+      "skipped_unique": 0,
+      "unmatched_native": 0
+    },
+    {
+      "episode": 18,
+      "matched": 533,
+      "max_matched_residual": 0.0,
+      "native_frames": 533,
+      "raw_frames": 544,
+      "skipped": 11,
+      "skipped_unique": 0,
+      "unmatched_native": 0
+    },
+    {
+      "episode": 19,
+      "matched": 612,
+      "max_matched_residual": 0.0,
+      "native_frames": 612,
+      "raw_frames": 631,
+      "skipped": 19,
+      "skipped_unique": 6,
+      "unmatched_native": 0
+    },
+    {
+      "episode": 20,
+      "matched": 541,
+      "max_matched_residual": 0.0,
+      "native_frames": 541,
+      "raw_frames": 556,
+      "skipped": 15,
+      "skipped_unique": 7,
+      "unmatched_native": 0
+    },
+    {
+      "episode": 21,
+      "matched": 566,
+      "max_matched_residual": 0.0,
+      "native_frames": 566,
+      "raw_frames": 571,
+      "skipped": 5,
+      "skipped_unique": 3,
+      "unmatched_native": 0
+    },
+    {
+      "episode": 22,
+      "matched": 496,
+      "max_matched_residual": 0.0,
+      "native_frames": 496,
+      "raw_frames": 503,
+      "skipped": 7,
+      "skipped_unique": 0,
+      "unmatched_native": 0
+    },
+    {
+      "episode": 23,
+      "matched": 532,
+      "max_matched_residual": 0.0,
+      "native_frames": 532,
+      "raw_frames": 541,
+      "skipped": 9,
+      "skipped_unique": 0,
+      "unmatched_native": 0
+    },
+    {
+      "episode": 24,
+      "matched": 554,
+      "max_matched_residual": 0.0,
+      "native_frames": 554,
+      "raw_frames": 559,
+      "skipped": 5,
+      "skipped_unique": 0,
+      "unmatched_native": 0
+    },
+    {
+      "episode": 25,
+      "matched": 571,
+      "max_matched_residual": 0.0,
+      "native_frames": 571,
+      "raw_frames": 586,
+      "skipped": 15,
+      "skipped_unique": 3,
+      "unmatched_native": 0
+    },
+    {
+      "episode": 26,
+      "matched": 569,
+      "max_matched_residual": 0.0,
+      "native_frames": 569,
+      "raw_frames": 577,
+      "skipped": 8,
+      "skipped_unique": 0,
+      "unmatched_native": 0
+    },
+    {
+      "episode": 27,
+      "matched": 377,
+      "max_matched_residual": 0.0,
+      "native_frames": 377,
+      "raw_frames": 382,
+      "skipped": 5,
+      "skipped_unique": 2,
+      "unmatched_native": 0
+    },
+    {
+      "episode": 28,
+      "matched": 502,
+      "max_matched_residual": 0.0,
+      "native_frames": 502,
+      "raw_frames": 509,
+      "skipped": 7,
+      "skipped_unique": 1,
+      "unmatched_native": 0
+    },
+    {
+      "episode": 29,
+      "matched": 484,
+      "max_matched_residual": 0.0,
+      "native_frames": 484,
+      "raw_frames": 504,
+      "skipped": 20,
+      "skipped_unique": 0,
+      "unmatched_native": 0
+    },
+    {
+      "episode": 30,
+      "matched": 418,
+      "max_matched_residual": 0.0,
+      "native_frames": 418,
+      "raw_frames": 434,
+      "skipped": 16,
+      "skipped_unique": 4,
+      "unmatched_native": 0
+    },
+    {
+      "episode": 31,
+      "matched": 476,
+      "max_matched_residual": 0.0,
+      "native_frames": 476,
+      "raw_frames": 480,
+      "skipped": 4,
+      "skipped_unique": 0,
+      "unmatched_native": 0
+    },
+    {
+      "episode": 32,
+      "matched": 467,
+      "max_matched_residual": 0.0,
+      "native_frames": 467,
+      "raw_frames": 481,
+      "skipped": 14,
+      "skipped_unique": 0,
+      "unmatched_native": 0
+    },
+    {
+      "episode": 33,
+      "matched": 497,
+      "max_matched_residual": 0.0,
+      "native_frames": 497,
+      "raw_frames": 511,
+      "skipped": 14,
+      "skipped_unique": 2,
+      "unmatched_native": 0
+    },
+    {
+      "episode": 34,
+      "matched": 388,
+      "max_matched_residual": 0.0,
+      "native_frames": 388,
+      "raw_frames": 394,
+      "skipped": 6,
+      "skipped_unique": 1,
+      "unmatched_native": 0
+    },
+    {
+      "episode": 35,
+      "matched": 475,
+      "max_matched_residual": 0.0,
+      "native_frames": 475,
+      "raw_frames": 484,
+      "skipped": 9,
+      "skipped_unique": 0,
+      "unmatched_native": 0
+    },
+    {
+      "episode": 36,
+      "matched": 656,
+      "max_matched_residual": 0.0,
+      "native_frames": 656,
+      "raw_frames": 682,
+      "skipped": 26,
+      "skipped_unique": 3,
+      "unmatched_native": 0
+    },
+    {
+      "episode": 37,
+      "matched": 458,
+      "max_matched_residual": 0.0,
+      "native_frames": 458,
+      "raw_frames": 470,
+      "skipped": 12,
+      "skipped_unique": 0,
+      "unmatched_native": 0
+    },
+    {
+      "episode": 38,
+      "matched": 549,
+      "max_matched_residual": 0.0,
+      "native_frames": 549,
+      "raw_frames": 560,
+      "skipped": 11,
+      "skipped_unique": 0,
+      "unmatched_native": 0
+    },
+    {
+      "episode": 39,
+      "matched": 730,
+      "max_matched_residual": 0.0,
+      "native_frames": 730,
+      "raw_frames": 732,
+      "skipped": 2,
+      "skipped_unique": 1,
+      "unmatched_native": 0
+    },
+    {
+      "episode": 40,
+      "matched": 591,
+      "max_matched_residual": 0.0,
+      "native_frames": 591,
+      "raw_frames": 611,
+      "skipped": 20,
+      "skipped_unique": 7,
+      "unmatched_native": 0
+    },
+    {
+      "episode": 41,
+      "matched": 565,
+      "max_matched_residual": 0.0,
+      "native_frames": 565,
+      "raw_frames": 577,
+      "skipped": 12,
+      "skipped_unique": 2,
+      "unmatched_native": 0
+    },
+    {
+      "episode": 42,
+      "matched": 424,
+      "max_matched_residual": 0.0,
+      "native_frames": 424,
+      "raw_frames": 436,
+      "skipped": 12,
+      "skipped_unique": 0,
+      "unmatched_native": 0
+    },
+    {
+      "episode": 43,
+      "matched": 521,
+      "max_matched_residual": 0.0,
+      "native_frames": 521,
+      "raw_frames": 549,
+      "skipped": 28,
+      "skipped_unique": 8,
+      "unmatched_native": 0
+    },
+    {
+      "episode": 44,
+      "matched": 475,
+      "max_matched_residual": 0.0,
+      "native_frames": 475,
+      "raw_frames": 485,
+      "skipped": 10,
+      "skipped_unique": 0,
+      "unmatched_native": 0
+    },
+    {
+      "episode": 45,
+      "matched": 418,
+      "max_matched_residual": 0.0,
+      "native_frames": 418,
+      "raw_frames": 421,
+      "skipped": 3,
+      "skipped_unique": 0,
+      "unmatched_native": 0
+    },
+    {
+      "episode": 46,
+      "matched": 429,
+      "max_matched_residual": 0.0,
+      "native_frames": 429,
+      "raw_frames": 431,
+      "skipped": 2,
+      "skipped_unique": 1,
+      "unmatched_native": 0
+    },
+    {
+      "episode": 47,
+      "matched": 401,
+      "max_matched_residual": 0.0,
+      "native_frames": 401,
+      "raw_frames": 402,
+      "skipped": 1,
+      "skipped_unique": 0,
+      "unmatched_native": 0
+    },
+    {
+      "episode": 48,
+      "matched": 466,
+      "max_matched_residual": 0.0,
+      "native_frames": 466,
+      "raw_frames": 470,
+      "skipped": 4,
+      "skipped_unique": 0,
+      "unmatched_native": 0
+    },
+    {
+      "episode": 49,
+      "matched": 499,
+      "max_matched_residual": 0.0,
+      "native_frames": 499,
+      "raw_frames": 516,
+      "skipped": 17,
+      "skipped_unique": 4,
+      "unmatched_native": 0
+    },
+    {
+      "episode": 50,
+      "matched": 388,
+      "max_matched_residual": 0.0,
+      "native_frames": 388,
+      "raw_frames": 393,
+      "skipped": 5,
+      "skipped_unique": 1,
+      "unmatched_native": 0
+    }
+  ],
+  "episodes": 51,
+  "max_matched_abs_residual": 0.0,
+  "native_dataset": "/home/jerichocheng/datasets/jcheng-native/own-real-piper_x-20261129-000004",
+  "native_frames": 25541,
+  "native_states_matched_in_order": 25541,
+  "native_states_unmatched": 0,
+  "notes": [
+    "A 5-decimal set comparison counts unique dropped states as 'non-exact'; it is not a mapping discrepancy.",
+    "The alignment uses state values only; image hashes were not re-read in this analysis.",
+    "A future image-level check can name the exact duplicate pair for each dropped frame."
+  ],
+  "per_joint": {
+    "gripper": {
+      "matched_abs_residual": {
+        "max": 0.0,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "rmse": 0.0
+      },
+      "unique_skipped_abs_to_nearest": {
+        "max": 0.003000000305175783,
+        "mean": 0.00030638299373870174,
+        "median": 0.0,
+        "min": 0.0,
+        "p95": 0.0018999994974136323,
+        "p99": 0.0026280021499633724,
+        "rmse": 0.0006885075339699035
+      },
+      "unique_skipped_signed_to_nearest": {
+        "max": 0.003000000305175783,
+        "mean": 0.0001595743228019554,
+        "median": 0.0,
+        "min": -0.001899998168945309,
+        "p95": 0.0015749986419677708,
+        "p99": 0.0026280021499633724,
+        "rmse": 0.0006885075339699035
+      }
+    },
+    "joint1": {
+      "matched_abs_residual": {
+        "max": 0.0,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "rmse": 0.0
+      },
+      "unique_skipped_abs_to_nearest": {
+        "max": 0.005323242900148073,
+        "mean": 6.405713632194853e-05,
+        "median": 0.0,
+        "min": 0.0,
+        "p95": 1.2216419262898121e-05,
+        "p99": 0.0007784098622495017,
+        "rmse": 0.0005511535965203345
+      },
+      "unique_skipped_signed_to_nearest": {
+        "max": 0.00010472464867816722,
+        "mean": -6.182895230751944e-05,
+        "median": 0.0,
+        "min": -0.005323242900148073,
+        "p95": 0.0,
+        "p99": 7.330725407470991e-06,
+        "rmse": 0.0005511535965203345
+      }
+    },
+    "joint2": {
+      "matched_abs_residual": {
+        "max": 0.0,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "rmse": 0.0
+      },
+      "unique_skipped_abs_to_nearest": {
+        "max": 0.003926990816987219,
+        "mean": 4.938887133834672e-05,
+        "median": 0.0,
+        "min": 0.0,
+        "p95": 2.3550499967339613e-05,
+        "p99": 0.0005995179665238504,
+        "rmse": 0.0004073318638872307
+      },
+      "unique_skipped_signed_to_nearest": {
+        "max": 0.0003490630207900747,
+        "mean": -3.824896057592218e-05,
+        "median": 0.0,
+        "min": -0.003926990816987219,
+        "p95": 0.0,
+        "p99": 0.0001380540764307432,
+        "rmse": 0.0004073318638872307
+      }
+    },
+    "joint3": {
+      "matched_abs_residual": {
+        "max": 0.0,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "rmse": 0.0
+      },
+      "unique_skipped_abs_to_nearest": {
+        "max": 0.006370467748745945,
+        "mean": 0.00011493208120810429,
+        "median": 0.0,
+        "min": 0.0,
+        "p95": 1.8321716061925046e-05,
+        "p99": 0.0037084585091272187,
+        "rmse": 0.0007542117740181188
+      },
+      "unique_skipped_signed_to_nearest": {
+        "max": 0.0007505254005033546,
+        "mean": -9.896345566547972e-05,
+        "median": 0.0,
+        "min": -0.006370467748745945,
+        "p95": 0.0,
+        "p99": 5.25367780352297e-05,
+        "rmse": 0.0007542117740181188
+      }
+    },
+    "joint4": {
+      "matched_abs_residual": {
+        "max": 0.0,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "rmse": 0.0
+      },
+      "unique_skipped_abs_to_nearest": {
+        "max": 0.007504921109897755,
+        "mean": 0.0006660091333647099,
+        "median": 0.0,
+        "min": 0.0,
+        "p95": 0.0035883898580917764,
+        "p99": 0.006319986864493116,
+        "rmse": 0.0015675807726820748
+      },
+      "unique_skipped_signed_to_nearest": {
+        "max": 0.007504921109897755,
+        "mean": 9.228065663381365e-05,
+        "median": 0.0,
+        "min": -0.006230798265376647,
+        "p95": 0.0021363079316288665,
+        "p99": 0.0055733117291356,
+        "rmse": 0.0015675807726820748
+      }
+    },
+    "joint5": {
+      "matched_abs_residual": {
+        "max": 0.0,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "rmse": 0.0
+      },
+      "unique_skipped_abs_to_nearest": {
+        "max": 0.014852752333945958,
+        "mean": 0.0007822414235140551,
+        "median": 0.0,
+        "min": 0.0,
+        "p95": 0.004873831054022157,
+        "p99": 0.007905643438755768,
+        "rmse": 0.0022484001158437784
+      },
+      "unique_skipped_signed_to_nearest": {
+        "max": 0.006754424005480944,
+        "mean": -0.00030320472039164435,
+        "median": 0.0,
+        "min": -0.014852752333945958,
+        "p95": 0.0015603225407495387,
+        "p99": 0.003913899873878936,
+        "rmse": 0.0022484001158437784
+      }
+    },
+    "joint6": {
+      "matched_abs_residual": {
+        "max": 0.0,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "rmse": 0.0
+      },
+      "unique_skipped_abs_to_nearest": {
+        "max": 0.010018186178022024,
+        "mean": 0.0007933816696063505,
+        "median": 0.0,
+        "min": 0.0,
+        "p95": 0.005050121873600393,
+        "p99": 0.007680840376892259,
+        "rmse": 0.0020048723195312586
+      },
+      "unique_skipped_signed_to_nearest": {
+        "max": 0.010018186178022024,
+        "mean": 0.00010119128110936362,
+        "median": 0.0,
+        "min": -0.0075049111230438,
+        "p95": 0.0031625326731222723,
+        "p99": 0.006349852784669298,
+        "rmse": 0.0020048723195312586
+      }
+    }
+  },
+  "raw_dataset": "/home/jerichocheng/datasets/jcheng/piper_20261129_085556_train",
+  "raw_frames": 26127,
+  "schema": "jcheng.kic.residual_analysis.v1",
+  "skipped_consecutive_run_lengths_all_frames": {
+    "1": 207,
+    "2": 96,
+    "3": 66,
+    "4": 49,
+    "5": 41,
+    "6": 34,
+    "7": 24,
+    "8": 21,
+    "9": 15,
+    "10": 9,
+    "11": 8,
+    "12": 6,
+    "13": 5,
+    "14": 3,
+    "15": 2
+  },
+  "skipped_duplicate_state_frames": 492,
+  "skipped_raw_frames": 586,
+  "skipped_unique_state_frames": 94,
+  "task": "KIC-20261208-G1.1",
+  "unique_skipped_consecutive_run_lengths": {
+    "1": 94
+  },
+  "unique_skipped_episode_counts": {
+    "0": 1,
+    "1": 3,
+    "2": 4,
+    "3": 3,
+    "4": 1,
+    "5": 5,
+    "6": 2,
+    "9": 3,
+    "10": 3,
+    "11": 4,
+    "13": 1,
+    "14": 6,
+    "15": 2,
+    "19": 6,
+    "20": 7,
+    "21": 3,
+    "25": 3,
+    "27": 2,
+    "28": 1,
+    "30": 4,
+    "33": 2,
+    "34": 1,
+    "36": 3,
+    "39": 1,
+    "40": 7,
+    "41": 2,
+    "43": 8,
+    "46": 1,
+    "49": 4,
+    "50": 1
+  },
+  "unique_skipped_frames": [
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 0,
+      "mapped_values": [
+        0.12817697786961857,
+        1.568876464615102,
+        -0.8118224205757669,
+        0.9250245035569946,
+        0.07789404305176847,
+        0.14046409573707963,
+        0.036500001182556155
+      ],
+      "nearest_distance": 0.002253687251988545,
+      "nearest_native_global_index": 350,
+      "raw_frame_index": 355,
+      "raw_offset": 355,
+      "raw_values": [
+        4.895999908447266,
+        -0.12222222238779068,
+        45.27764892578125,
+        53.0,
+        6.866153717041016,
+        -6.045217514038086,
+        36.68341827392578
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0022514675944720064,
+        9.999950408935698e-05
+      ],
+      "timestamp_s": 11.833333015441895,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 2,
+      "episode": 1,
+      "mapped_values": [
+        0.09929178132904973,
+        1.5219271069068177,
+        -0.7872482314461642,
+        0.9598787574814612,
+        0.03253293639996953,
+        0.11547098221339089,
+        0.03539999904632569
+      ],
+      "nearest_distance": 0.0011651796293605033,
+      "nearest_native_global_index": 805,
+      "raw_frame_index": 291,
+      "raw_offset": 291,
+      "raw_values": [
+        3.7926666736602783,
+        -3.1111111640930176,
+        46.93411636352539,
+        54.99700164794922,
+        2.867692232131958,
+        -7.290434837341309,
+        35.57788848876953
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        -0.0003315635557148422,
+        0.0011170090318338571,
+        0.0,
+        0.0
+      ],
+      "timestamp_s": 9.699999809265137,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 4,
+      "episode": 1,
+      "mapped_values": [
+        0.09929178132904973,
+        1.5219271069068177,
+        -0.7872482314461642,
+        0.9602103210371761,
+        0.03282964188178804,
+        0.11547098221339089,
+        0.03539999904632569
+      ],
+      "nearest_distance": 0.0014137145136523671,
+      "nearest_native_global_index": 805,
+      "raw_frame_index": 301,
+      "raw_offset": 301,
+      "raw_values": [
+        3.7926666736602783,
+        -3.1111111640930176,
+        46.93411636352539,
+        55.01599884033203,
+        2.893846035003662,
+        -7.290434837341309,
+        35.57788848876953
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0014137145136523671,
+        0.0,
+        0.0
+      ],
+      "timestamp_s": 10.033333778381348,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 2,
+      "episode": 1,
+      "mapped_values": [
+        0.09929178132904973,
+        1.5219271069068177,
+        -0.7872482314461642,
+        0.9573829094868662,
+        0.03141592736813567,
+        0.11547098221339089,
+        0.03800000133514404
+      ],
+      "nearest_distance": 0.0029367713118343664,
+      "nearest_native_global_index": 796,
+      "raw_frame_index": 305,
+      "raw_offset": 305,
+      "raw_values": [
+        3.7926666736602783,
+        -3.1111111640930176,
+        46.93411636352539,
+        54.854000091552734,
+        2.769230842590332,
+        -7.290434837341309,
+        38.190956115722656
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        0.0007854327844916131,
+        -0.0011170090318338571,
+        0.0,
+        0.002600002288818355
+      ],
+      "timestamp_s": 10.166666984558105,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 2,
+      "mapped_values": [
+        0.36534978217366904,
+        1.886788189865841,
+        -1.3248619780015025,
+        1.072818958516896,
+        -0.03455751848208556,
+        0.40331067967262146,
+        0.041499999160766604
+      ],
+      "nearest_distance": 0.000741876715827786,
+      "nearest_native_global_index": 1107,
+      "raw_frame_index": 173,
+      "raw_offset": 173,
+      "raw_values": [
+        13.955333709716797,
+        20.116666793823242,
+        10.695294380187988,
+        61.46799850463867,
+        -3.0461537837982178,
+        7.050434589385986,
+        41.70854187011719
+      ],
+      "signed_difference_to_nearest": [
+        -0.0004363256550958816,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0006000008201599155
+      ],
+      "timestamp_s": 5.766666889190674,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 2,
+      "mapped_values": [
+        0.11653563911579891,
+        1.5874816747602127,
+        -0.8251567816010584,
+        0.9943489835767383,
+        0.049410273520804404,
+        0.09815731173926004,
+        0.036500001182556155
+      ],
+      "nearest_distance": 9.999950408935004e-05,
+      "nearest_native_global_index": 1238,
+      "raw_frame_index": 309,
+      "raw_offset": 309,
+      "raw_values": [
+        4.451333522796631,
+        1.0622222423553467,
+        44.378822326660156,
+        56.97200012207031,
+        4.355384826660156,
+        -8.153043746948242,
+        36.68341827392578
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -9.999950408935004e-05
+      ],
+      "timestamp_s": 10.300000190734863,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 2,
+      "mapped_values": [
+        0.11653563911579891,
+        1.5874816747602127,
+        -0.8251567816010584,
+        0.9945234872071658,
+        0.049410273520804404,
+        0.09815731173926004,
+        0.036500001182556155
+      ],
+      "nearest_distance": 9.999950408935004e-05,
+      "nearest_native_global_index": 1239,
+      "raw_frame_index": 311,
+      "raw_offset": 311,
+      "raw_values": [
+        4.451333522796631,
+        1.0622222423553467,
+        44.378822326660156,
+        56.981998443603516,
+        4.355384826660156,
+        -8.153043746948242,
+        36.68341827392578
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -9.999950408935004e-05
+      ],
+      "timestamp_s": 10.366666793823242,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 2,
+      "episode": 2,
+      "mapped_values": [
+        0.11653563911579891,
+        1.5874816747602127,
+        -0.8251567816010584,
+        0.9945234872071658,
+        0.049410273520804404,
+        0.09815731173926004,
+        0.036999998703002926
+      ],
+      "nearest_distance": 0.000399998016357421,
+      "nearest_native_global_index": 1239,
+      "raw_frame_index": 315,
+      "raw_offset": 315,
+      "raw_values": [
+        4.451333522796631,
+        1.0622222423553467,
+        44.378822326660156,
+        56.981998443603516,
+        4.355384826660156,
+        -8.153043746948242,
+        37.18592834472656
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.000399998016357421
+      ],
+      "timestamp_s": 10.5,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 3,
+      "mapped_values": [
+        -0.1509709861231744,
+        2.019695011739419,
+        -1.5430979509332459,
+        1.1735767954618719,
+        0.06703809588666716,
+        -0.059306280525916466,
+        0.03900000017166138
+      ],
+      "nearest_distance": 0.005428842851328812,
+      "nearest_native_global_index": 1575,
+      "raw_frame_index": 173,
+      "raw_offset": 173,
+      "raw_values": [
+        -5.766666889190674,
+        28.577777862548828,
+        -4.015294075012207,
+        67.24099731445312,
+        5.909230709075928,
+        -15.998260498046875,
+        39.195980072021484
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        0.005427921775744915,
+        0.0,
+        0.0,
+        9.999950408935698e-05
+      ],
+      "timestamp_s": 5.766666889190674,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 3,
+      "mapped_values": [
+        0.05976007402105002,
+        1.6598430276950713,
+        -0.9855525258777416,
+        1.1581307274555215,
+        0.007243116302149661,
+        0.021938790661649877,
+        0.03800000133514404
+      ],
+      "nearest_distance": 0.00181514271959913,
+      "nearest_native_global_index": 1650,
+      "raw_frame_index": 249,
+      "raw_offset": 249,
+      "raw_values": [
+        2.2826666831970215,
+        5.668889045715332,
+        33.56705856323242,
+        66.35600280761719,
+        0.6384615302085876,
+        -11.950434684753418,
+        38.190956115722656
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.00181514271959913,
+        0.0,
+        0.0
+      ],
+      "timestamp_s": 8.300000190734863,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 3,
+      "mapped_values": [
+        0.05976007402105002,
+        1.6598430276950713,
+        -0.9855525258777416,
+        1.1581307274555215,
+        -0.014852752333945958,
+        0.021938790661649877,
+        0.03800000133514404
+      ],
+      "nearest_distance": 0.014852752333945958,
+      "nearest_native_global_index": 1651,
+      "raw_frame_index": 251,
+      "raw_offset": 251,
+      "raw_values": [
+        2.2826666831970215,
+        5.668889045715332,
+        33.56705856323242,
+        66.35600280761719,
+        -1.3092308044433594,
+        -11.950434684753418,
+        38.190956115722656
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.014852752333945958,
+        0.0,
+        0.0
+      ],
+      "timestamp_s": 8.366666793823242,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 4,
+      "mapped_values": [
+        -0.010192722941918399,
+        1.531020272376287,
+        -0.8128696587401701,
+        0.9792344125470753,
+        -0.07902850598365548,
+        0.005934128777844387,
+        0.03539999904632569
+      ],
+      "nearest_distance": 0.00029669279019163986,
+      "nearest_native_global_index": 2114,
+      "raw_frame_index": 317,
+      "raw_offset": 317,
+      "raw_values": [
+        -0.3893333375453949,
+        -2.532222270965576,
+        45.20705795288086,
+        56.10599899291992,
+        -6.966153621673584,
+        -12.747825622558594,
+        35.57788848876953
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.00029669279019163986,
+        0.0
+      ],
+      "timestamp_s": 10.566666603088379,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 5,
+      "mapped_values": [
+        0.2663721435817353,
+        1.7213484218134987,
+        -1.1363489642618831,
+        0.9023177928917339,
+        -0.12548917588155342,
+        0.37311648411246223,
+        0.07610000217437744
+      ],
+      "nearest_distance": 0.002130268429379862,
+      "nearest_native_global_index": 2515,
+      "raw_frame_index": 185,
+      "raw_offset": 185,
+      "raw_values": [
+        10.174666404724121,
+        9.584444046020508,
+        23.402353286743164,
+        51.69900131225586,
+        -11.061538696289062,
+        5.54608678817749,
+        76.48241424560547
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        0.002111886744432856,
+        0.0,
+        0.00027924533998141543,
+        0.0
+      ],
+      "timestamp_s": 6.166666507720947,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 5,
+      "mapped_values": [
+        0.2663721435817353,
+        1.743810814080356,
+        -1.1363489642618831,
+        0.8925962562275358,
+        -0.07243116437388367,
+        0.3861890077166851,
+        0.03909999967575073
+      ],
+      "nearest_distance": 0.0035953710852180687,
+      "nearest_native_global_index": 2547,
+      "raw_frame_index": 217,
+      "raw_offset": 217,
+      "raw_values": [
+        10.174666404724121,
+        11.014444351196289,
+        23.402353286743164,
+        51.141998291015625,
+        -6.384615421295166,
+        6.197391510009766,
+        39.29648208618164
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.0035953710852180687,
+        0.0
+      ],
+      "timestamp_s": 7.233333110809326,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 2,
+      "episode": 5,
+      "mapped_values": [
+        0.1192234386071506,
+        1.2923115822919335,
+        -0.6549696858922012,
+        0.8012283258120155,
+        0.058695423776544076,
+        0.14924310140855798,
+        0.03880000116348267
+      ],
+      "nearest_distance": 0.0032515431718217504,
+      "nearest_native_global_index": 2671,
+      "raw_frame_index": 337,
+      "raw_offset": 337,
+      "raw_values": [
+        4.553999900817871,
+        -17.72888946533203,
+        55.850589752197266,
+        45.90700149536133,
+        5.173846244812012,
+        -5.607826232910156,
+        38.99497604370117
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        -0.002827411550309855,
+        0.0,
+        0.0016057013805172715,
+        0.0
+      ],
+      "timestamp_s": 11.233333587646484,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 4,
+      "episode": 5,
+      "mapped_values": [
+        0.1192234386071506,
+        1.2923115822919335,
+        -0.6549696858922012,
+        0.8040557373623254,
+        0.058695423776544076,
+        0.1418952651910828,
+        0.03880000116348267
+      ],
+      "nearest_distance": 0.002687806981492291,
+      "nearest_native_global_index": 2666,
+      "raw_frame_index": 349,
+      "raw_offset": 349,
+      "raw_values": [
+        4.553999900817871,
+        -17.72888946533203,
+        55.850589752197266,
+        46.069000244140625,
+        5.173846244812012,
+        -5.973913192749023,
+        38.99497604370117
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.002687806981492291,
+        0.0
+      ],
+      "timestamp_s": 11.633333206176758,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 2,
+      "episode": 5,
+      "mapped_values": [
+        0.1192234386071506,
+        1.2923115822919335,
+        -0.6549696858922012,
+        0.816552287882386,
+        0.049689525102569396,
+        0.1625076043895051,
+        0.04120000064849853
+      ],
+      "nearest_distance": 0.002307429952039222,
+      "nearest_native_global_index": 2691,
+      "raw_frame_index": 375,
+      "raw_offset": 375,
+      "raw_values": [
+        4.553999900817871,
+        -17.72888946533203,
+        55.850589752197266,
+        46.78499984741211,
+        4.380000114440918,
+        -4.946956634521484,
+        41.40703582763672
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        0.002216548975272903,
+        0.0,
+        0.00040142534512918604,
+        0.0005000013160705516
+      ],
+      "timestamp_s": 12.5,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 6,
+      "mapped_values": [
+        0.5133886154530986,
+        1.8298032004408704,
+        -1.2290084895231512,
+        1.0689792794362467,
+        0.033929199718341005,
+        0.5020090487896769,
+        0.03890000066757202
+      ],
+      "nearest_distance": 0.000733039459293025,
+      "nearest_native_global_index": 3121,
+      "raw_frame_index": 257,
+      "raw_offset": 257,
+      "raw_values": [
+        19.610000610351562,
+        16.488889694213867,
+        17.156471252441406,
+        61.24800109863281,
+        2.990769147872925,
+        11.967825889587402,
+        39.09547805786133
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.000733039459293025,
+        0.0,
+        0.0
+      ],
+      "timestamp_s": 8.566666603088379,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 6,
+      "mapped_values": [
+        0.5133886154530986,
+        1.8258762096238832,
+        -1.2290084895231512,
+        1.0734298210919326,
+        0.033353242654757254,
+        0.5020090487896769,
+        0.03900000017166138
+      ],
+      "nearest_distance": 0.00594999676521442,
+      "nearest_native_global_index": 3120,
+      "raw_frame_index": 259,
+      "raw_offset": 259,
+      "raw_values": [
+        19.610000610351562,
+        16.238889694213867,
+        17.156471252441406,
+        61.50299835205078,
+        2.940000057220459,
+        11.967825889587402,
+        39.195980072021484
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        -0.003926990816987219,
+        0.0,
+        0.0044505416556859245,
+        0.0004014261773672284,
+        5.235192136610056e-05,
+        9.999950408935698e-05
+      ],
+      "timestamp_s": 8.633333206176758,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 9,
+      "mapped_values": [
+        0.0899193621972205,
+        1.49286737635914,
+        -0.7488335208944892,
+        0.9031555567916455,
+        0.0,
+        0.10622074225447187,
+        0.03539999904632569
+      ],
+      "nearest_distance": 0.0035082663555307987,
+      "nearest_native_global_index": 4673,
+      "raw_frame_index": 285,
+      "raw_offset": 285,
+      "raw_values": [
+        3.434666633605957,
+        -4.961111068725586,
+        49.523529052734375,
+        51.74700164794922,
+        0.0,
+        -7.7513041496276855,
+        35.57788848876953
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        -0.0035080922222742172,
+        3.4953989307306976e-05,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "timestamp_s": 9.5,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 9,
+      "mapped_values": [
+        0.0899193621972205,
+        1.4931815353248934,
+        -0.7448890464249456,
+        0.8975529982274185,
+        -0.012374383726688335,
+        0.10622074225447187,
+        0.03539999904632569
+      ],
+      "nearest_distance": 0.0007505254005033546,
+      "nearest_native_global_index": 4692,
+      "raw_frame_index": 311,
+      "raw_offset": 311,
+      "raw_values": [
+        3.434666633605957,
+        -4.941111087799072,
+        49.78941345214844,
+        51.42599868774414,
+        -1.0907691717147827,
+        -7.7513041496276855,
+        35.57788848876953
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0007505254005033546,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "timestamp_s": 10.366666793823242,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 9,
+      "mapped_values": [
+        0.0899193621972205,
+        1.4931815353248934,
+        -0.7448890464249456,
+        0.8975529982274185,
+        -0.019058994836728096,
+        0.10622074225447187,
+        0.03730000101089478
+      ],
+      "nearest_distance": 0.0027511472541205287,
+      "nearest_native_global_index": 4699,
+      "raw_frame_index": 313,
+      "raw_offset": 313,
+      "raw_values": [
+        3.434666633605957,
+        -4.941111087799072,
+        49.78941345214844,
+        51.42599868774414,
+        -1.6799999475479126,
+        -7.7513041496276855,
+        37.4874382019043
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.0019896742820091247,
+        0.0,
+        0.0019000019645690897
+      ],
+      "timestamp_s": 10.433333396911621,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 10,
+      "mapped_values": [
+        -0.0017104227522588217,
+        0.0,
+        0.0,
+        0.2554987481341855,
+        0.11220721504742295,
+        0.1219810632694518,
+        0.00020000000156462195
+      ],
+      "nearest_distance": 0.0075049111230438,
+      "nearest_native_global_index": 4857,
+      "raw_frame_index": 13,
+      "raw_offset": 13,
+      "raw_values": [
+        -0.06533333659172058,
+        -100.0,
+        100.0,
+        14.638999938964844,
+        9.890769004821777,
+        -6.9660868644714355,
+        0.2010050266981125
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.0075049111230438,
+        0.0
+      ],
+      "timestamp_s": 0.4333333373069763,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 10,
+      "mapped_values": [
+        0.4123689398386972,
+        1.925726494532582,
+        -1.3776058338723702,
+        1.0685080330813572,
+        0.0,
+        0.4372224263231468,
+        0.039700000495910645
+      ],
+      "nearest_distance": 0.000399998016357421,
+      "nearest_native_global_index": 5056,
+      "raw_frame_index": 201,
+      "raw_offset": 201,
+      "raw_values": [
+        15.751333236694336,
+        22.595556259155273,
+        7.139999866485596,
+        61.22100067138672,
+        0.0,
+        8.739999771118164,
+        39.899497985839844
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.000399998016357421
+      ],
+      "timestamp_s": 6.699999809265137,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 2,
+      "episode": 10,
+      "mapped_values": [
+        0.06675884264042635,
+        1.5014369435523538,
+        -0.812695128478132,
+        0.9310284670765238,
+        -0.01125737334246829,
+        0.05094615763663176,
+        0.03859999835968018
+      ],
+      "nearest_distance": 0.00275011179554698,
+      "nearest_native_global_index": 5143,
+      "raw_frame_index": 297,
+      "raw_offset": 297,
+      "raw_values": [
+        2.549999952316284,
+        -4.415555477142334,
+        45.21882247924805,
+        53.34400177001953,
+        -0.9923076629638672,
+        -10.505217552185059,
+        38.793968200683594
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        -0.0005235774703096219,
+        0.0001570796909361391,
+        -0.0026878069814920413,
+        -0.00020000280380249452
+      ],
+      "timestamp_s": 9.899999618530273,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 11,
+      "mapped_values": [
+        0.5386784259281682,
+        1.9084651659929628,
+        -1.3678319906437684,
+        0.9758484695371485,
+        -0.01837831707759575,
+        0.5772851012924047,
+        0.09409999641418457
+      ],
+      "nearest_distance": 0.005323242900148073,
+      "nearest_native_global_index": 5493,
+      "raw_frame_index": 185,
+      "raw_offset": 185,
+      "raw_values": [
+        20.576000213623047,
+        21.496665954589844,
+        7.798823356628418,
+        55.9119987487793,
+        -1.6200000047683716,
+        15.718260765075684,
+        94.57286071777344
+      ],
+      "signed_difference_to_nearest": [
+        -0.005323242900148073,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "timestamp_s": 6.166666507720947,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 11,
+      "mapped_values": [
+        0.5268451023880782,
+        1.9084651659929628,
+        -1.3678319906437684,
+        0.9853081508871645,
+        -0.036494833768706894,
+        0.5772851012924047,
+        0.047900001583099365
+      ],
+      "nearest_distance": 0.000399998016357421,
+      "nearest_native_global_index": 5525,
+      "raw_frame_index": 217,
+      "raw_offset": 217,
+      "raw_values": [
+        20.124000549316406,
+        21.496665954589844,
+        7.798823356628418,
+        56.45399856567383,
+        -3.2169229984283447,
+        15.718260765075684,
+        48.14070510864258
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.000399998016357421
+      ],
+      "timestamp_s": 7.233333110809326,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 11,
+      "mapped_values": [
+        0.5268451023880782,
+        1.9084651659929628,
+        -1.3710259397128086,
+        0.9853081508871645,
+        -0.036494833768706894,
+        0.5772851012924047,
+        0.04270000080108643
+      ],
+      "nearest_distance": 0.00019999900817870703,
+      "nearest_native_global_index": 5532,
+      "raw_frame_index": 225,
+      "raw_offset": 225,
+      "raw_values": [
+        20.124000549316406,
+        21.496665954589844,
+        7.583529472351074,
+        56.45399856567383,
+        -3.2169229984283447,
+        15.718260765075684,
+        42.914573669433594
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.00019999900817870703
+      ],
+      "timestamp_s": 7.5,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 3,
+      "episode": 11,
+      "mapped_values": [
+        0.5268451023880782,
+        1.9084651659929628,
+        -1.3710259397128086,
+        0.9993580566920411,
+        -0.04213224874235436,
+        0.5772851012924047,
+        0.04260000129699707
+      ],
+      "nearest_distance": 0.003124154274771862,
+      "nearest_native_global_index": 5542,
+      "raw_frame_index": 237,
+      "raw_offset": 237,
+      "raw_values": [
+        20.124000549316406,
+        21.496665954589844,
+        7.583529472351074,
+        57.25899887084961,
+        -3.713846206665039,
+        15.718260765075684,
+        42.81407165527344
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        -0.003124154274771862,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "timestamp_s": 7.900000095367432,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 13,
+      "mapped_values": [
+        0.10632545400346341,
+        1.4869158005472043,
+        -0.8127998239984857,
+        0.9413956871470115,
+        0.04303981908786415,
+        0.13330824846706396,
+        0.038399999351501464
+      ],
+      "nearest_distance": 0.0036477379868653376,
+      "nearest_native_global_index": 6683,
+      "raw_frame_index": 277,
+      "raw_offset": 277,
+      "raw_values": [
+        4.061333179473877,
+        -5.340000152587891,
+        45.21176528930664,
+        53.9379997253418,
+        3.7938461303710938,
+        -6.401739120483398,
+        38.59296417236328
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.0036477379868653376,
+        0.0,
+        0.0
+      ],
+      "timestamp_s": 9.233333587646484,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 14,
+      "mapped_values": [
+        0.025516713360390287,
+        1.4672633944347493,
+        -0.7181331724276901,
+        0.8654040499172817,
+        0.00863937962052139,
+        0.07634070607618465,
+        0.03539999904632569
+      ],
+      "nearest_distance": 0.0005934188698969445,
+      "nearest_native_global_index": 7168,
+      "raw_frame_index": 311,
+      "raw_offset": 311,
+      "raw_values": [
+        0.9746666550636292,
+        -6.591111183166504,
+        51.59294128417969,
+        49.58399963378906,
+        0.7615384459495544,
+        -9.239999771118164,
+        35.57788848876953
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        -0.0005934188698969445,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "timestamp_s": 10.366666793823242,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 14,
+      "mapped_values": [
+        0.025516713360390287,
+        1.4675950054280213,
+        -0.7181331724276901,
+        0.8598364453423621,
+        0.008237954119347506,
+        0.05180137938972664,
+        0.03539999904632569
+      ],
+      "nearest_distance": 0.0018695794796342526,
+      "nearest_native_global_index": 7181,
+      "raw_frame_index": 327,
+      "raw_offset": 327,
+      "raw_values": [
+        0.9746666550636292,
+        -6.570000171661377,
+        51.59294128417969,
+        49.26499938964844,
+        0.7261538505554199,
+        -10.462608337402344,
+        35.57788848876953
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        -0.0018675417144180528,
+        -8.726611930160756e-05,
+        0.0,
+        0.0
+      ],
+      "timestamp_s": 10.899999618530273,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 14,
+      "mapped_values": [
+        0.02787290716398691,
+        1.4675950054280213,
+        -0.7181331724276901,
+        0.8595572129020673,
+        0.0,
+        0.05180137938972664,
+        0.03539999904632569
+      ],
+      "nearest_distance": 0.00012217355530418778,
+      "nearest_native_global_index": 7186,
+      "raw_frame_index": 331,
+      "raw_offset": 331,
+      "raw_values": [
+        1.0646666288375854,
+        -6.570000171661377,
+        51.59294128417969,
+        49.249000549316406,
+        0.0,
+        -10.462608337402344,
+        35.57788848876953
+      ],
+      "signed_difference_to_nearest": [
+        -0.00012217355530418778,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "timestamp_s": 11.033333778381348,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 14,
+      "mapped_values": [
+        0.027995080719291097,
+        1.469357787539772,
+        -0.7181331724276901,
+        0.8595572129020673,
+        0.0,
+        0.05180137938972664,
+        0.03539999904632569
+      ],
+      "nearest_distance": 3.490405503714378e-05,
+      "nearest_native_global_index": 7187,
+      "raw_frame_index": 333,
+      "raw_offset": 333,
+      "raw_values": [
+        1.0693333148956299,
+        -6.457777976989746,
+        51.59294128417969,
+        49.249000549316406,
+        0.0,
+        -10.462608337402344,
+        35.57788848876953
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        3.490405503714378e-05,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "timestamp_s": 11.100000381469727,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 3,
+      "episode": 14,
+      "mapped_values": [
+        0.027995080719291097,
+        1.469322883484735,
+        -0.7181331724276901,
+        0.8641124833676206,
+        0.0,
+        0.05180137938972664,
+        0.03539999904632569
+      ],
+      "nearest_distance": 0.00019194733556748833,
+      "nearest_native_global_index": 7191,
+      "raw_frame_index": 341,
+      "raw_offset": 341,
+      "raw_values": [
+        1.0693333148956299,
+        -6.460000038146973,
+        51.59294128417969,
+        49.5099983215332,
+        0.0,
+        -10.462608337402344,
+        35.57788848876953
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        0.00019194733556748833,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "timestamp_s": 11.366666793823242,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 14,
+      "mapped_values": [
+        0.027995080719291097,
+        1.469322883484735,
+        -0.7181331724276901,
+        0.8639205360320531,
+        0.0,
+        0.05180137938972664,
+        0.036600000686645505
+      ],
+      "nearest_distance": 0.0011000021362304671,
+      "nearest_native_global_index": 7192,
+      "raw_frame_index": 345,
+      "raw_offset": 345,
+      "raw_values": [
+        1.0693333148956299,
+        -6.460000038146973,
+        51.59294128417969,
+        49.499000549316406,
+        0.0,
+        -10.462608337402344,
+        36.78392028808594
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0011000021362304671
+      ],
+      "timestamp_s": 11.5,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 2,
+      "episode": 15,
+      "mapped_values": [
+        0.25436427479932483,
+        2.269329472495347,
+        -1.9405792335507224,
+        1.2315217213017615,
+        -0.0627794957408838,
+        0.3083298664312996,
+        0.03890000066757202
+      ],
+      "nearest_distance": 0.00022756906773209711,
+      "nearest_native_global_index": 7558,
+      "raw_frame_index": 193,
+      "raw_offset": 193,
+      "raw_values": [
+        9.715999603271484,
+        44.470001220703125,
+        -30.80823516845703,
+        70.56099700927734,
+        -5.533846378326416,
+        2.318260908126831,
+        39.09547805786133
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        -0.00019198728298341905,
+        -0.00012218250186135649,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "timestamp_s": 6.433333396911621,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 15,
+      "mapped_values": [
+        0.06995279462229899,
+        1.4883993352383786,
+        -0.8237081351524014,
+        0.9797056589019648,
+        0.0,
+        0.0583638027964184,
+        0.05340000087738037
+      ],
+      "nearest_distance": 0.00026542629919583795,
+      "nearest_native_global_index": 7666,
+      "raw_frame_index": 303,
+      "raw_offset": 303,
+      "raw_values": [
+        2.671999931335449,
+        -5.245555400848389,
+        44.476470947265625,
+        56.132999420166016,
+        0.0,
+        -10.135652542114258,
+        53.66834259033203
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        0.0001745036304273695,
+        0.0,
+        0.0,
+        0.00019999900817870703
+      ],
+      "timestamp_s": 10.100000381469727,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 19,
+      "mapped_values": [
+        0.03844960357956027,
+        1.3691933511554601,
+        -0.6376036984506932,
+        0.8212646848522539,
+        -0.03862413654637152,
+        0.07412412381139807,
+        0.03539999904632569
+      ],
+      "nearest_distance": 0.0021118201654056756,
+      "nearest_native_global_index": 9868,
+      "raw_frame_index": 429,
+      "raw_offset": 429,
+      "raw_values": [
+        1.468666672706604,
+        -12.834444046020508,
+        57.021175384521484,
+        47.05500030517578,
+        -3.4046154022216797,
+        -9.350435256958008,
+        35.57788848876953
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        -0.0021118201654056756,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "timestamp_s": 14.300000190734863,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 19,
+      "mapped_values": [
+        0.03844960357956027,
+        1.3691933511554601,
+        -0.6376036984506932,
+        0.8042127972876129,
+        -0.036233036086995414,
+        0.07162830577736554,
+        0.03539999904632569
+      ],
+      "nearest_distance": 0.002396255400921127,
+      "nearest_native_global_index": 9876,
+      "raw_frame_index": 439,
+      "raw_offset": 439,
+      "raw_values": [
+        1.468666672706604,
+        -12.834444046020508,
+        57.021175384521484,
+        46.077999114990234,
+        -3.1938462257385254,
+        -9.474782943725586,
+        35.57788848876953
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0023911004593761068,
+        -0.00015709404703884156,
+        0.0
+      ],
+      "timestamp_s": 14.633333206176758,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 19,
+      "mapped_values": [
+        0.03844960357956027,
+        1.3691933511554601,
+        -0.6376036984506932,
+        0.8042127972876129,
+        -0.03354522744102742,
+        0.06764896636796373,
+        0.03539999904632569
+      ],
+      "nearest_distance": 0.0011667616028851737,
+      "nearest_native_global_index": 9878,
+      "raw_frame_index": 441,
+      "raw_offset": 441,
+      "raw_values": [
+        1.468666672706604,
+        -12.834444046020508,
+        57.021175384521484,
+        46.077999114990234,
+        -2.956923007965088,
+        -9.673043251037598,
+        35.57788848876953
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0010821039364994484,
+        0.0004363298162853163,
+        0.0
+      ],
+      "timestamp_s": 14.699999809265137,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 19,
+      "mapped_values": [
+        0.03844960357956027,
+        1.3691933511554601,
+        -0.6376036984506932,
+        0.8042127972876129,
+        -0.026127579576467764,
+        0.06756170040470656,
+        0.03539999904632569
+      ],
+      "nearest_distance": 0.0002967054818187598,
+      "nearest_native_global_index": 9880,
+      "raw_frame_index": 443,
+      "raw_offset": 443,
+      "raw_values": [
+        1.468666672706604,
+        -12.834444046020508,
+        57.021175384521484,
+        46.077999114990234,
+        -2.303076982498169,
+        -9.677391052246094,
+        35.57788848876953
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0002967054818187598,
+        0.0,
+        0.0
+      ],
+      "timestamp_s": 14.766666412353516,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 3,
+      "episode": 19,
+      "mapped_values": [
+        0.03844960357956027,
+        1.3691933511554601,
+        -0.639471183572938,
+        0.8067435326924879,
+        -0.026424285058286524,
+        0.06756170040470656,
+        0.03539999904632569
+      ],
+      "nearest_distance": 0.0014534037527902512,
+      "nearest_native_global_index": 9885,
+      "raw_frame_index": 451,
+      "raw_offset": 451,
+      "raw_values": [
+        1.468666672706604,
+        -12.834444046020508,
+        56.895294189453125,
+        46.222999572753906,
+        -2.329230785369873,
+        -9.677391052246094,
+        35.57788848876953
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        -5.234776017692955e-05,
+        -0.0013962953595285654,
+        0.0,
+        0.0,
+        -0.0004000018119811946
+      ],
+      "timestamp_s": 15.033333778381348,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 19,
+      "mapped_values": [
+        0.03844960357956027,
+        1.3691933511554601,
+        -0.639418835812761,
+        0.8103214896170093,
+        -0.026424285058286524,
+        0.06756170040470656,
+        0.03800000133514404
+      ],
+      "nearest_distance": 0.003098330079615622,
+      "nearest_native_global_index": 9885,
+      "raw_frame_index": 453,
+      "raw_offset": 453,
+      "raw_values": [
+        1.468666672706604,
+        -12.834444046020508,
+        56.89882278442383,
+        46.428001403808594,
+        -2.329230785369873,
+        -9.677391052246094,
+        38.190956115722656
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        0.002181661564992887,
+        0.0,
+        0.0,
+        0.0022000004768371606
+      ],
+      "timestamp_s": 15.100000381469727,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 20,
+      "mapped_values": [
+        0.27454029167160315,
+        2.1165258711832133,
+        -1.6637002012473687,
+        1.1599109174861848,
+        -0.06965608893242073,
+        0.2958507619050332,
+        0.03890000066757202
+      ],
+      "nearest_distance": 0.002234020144261273,
+      "nearest_native_global_index": 10257,
+      "raw_frame_index": 203,
+      "raw_offset": 203,
+      "raw_values": [
+        10.486666679382324,
+        34.74222183227539,
+        -12.144705772399902,
+        66.45800018310547,
+        -6.139999866485596,
+        1.6965217590332031,
+        39.09547805786133
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.002234020144261273,
+        0.0
+      ],
+      "timestamp_s": 6.766666889190674,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 20,
+      "mapped_values": [
+        0.27454029167160315,
+        2.1165258711832133,
+        -1.6637002012473687,
+        1.1579736009512067,
+        -0.06965608893242073,
+        0.2981022366775564,
+        0.03880000116348267
+      ],
+      "nearest_distance": 0.00020000280380249452,
+      "nearest_native_global_index": 10260,
+      "raw_frame_index": 207,
+      "raw_offset": 207,
+      "raw_values": [
+        10.486666679382324,
+        34.74222183227539,
+        -12.144705772399902,
+        66.34700012207031,
+        -6.139999866485596,
+        1.808695673942566,
+        38.99497604370117
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.00020000280380249452
+      ],
+      "timestamp_s": 6.900000095367432,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 20,
+      "mapped_values": [
+        0.27454029167160315,
+        2.1165258711832133,
+        -1.6637002012473687,
+        1.1579736009512067,
+        -0.06965608893242073,
+        0.2981022366775564,
+        0.038399999351501464
+      ],
+      "nearest_distance": 0.00019999900817870703,
+      "nearest_native_global_index": 10261,
+      "raw_frame_index": 209,
+      "raw_offset": 209,
+      "raw_values": [
+        10.486666679382324,
+        34.74222183227539,
+        -12.144705772399902,
+        66.34700012207031,
+        -6.139999866485596,
+        1.808695673942566,
+        38.59296417236328
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.00019999900817870703
+      ],
+      "timestamp_s": 6.9666666984558105,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 20,
+      "mapped_values": [
+        0.27454029167160315,
+        2.1165258711832133,
+        -1.6637002012473687,
+        1.1579736009512067,
+        -0.06965608893242073,
+        0.2981022366775564,
+        0.03800000133514404
+      ],
+      "nearest_distance": 0.00019999900817871397,
+      "nearest_native_global_index": 10261,
+      "raw_frame_index": 211,
+      "raw_offset": 211,
+      "raw_values": [
+        10.486666679382324,
+        34.74222183227539,
+        -12.144705772399902,
+        66.34700012207031,
+        -6.139999866485596,
+        1.808695673942566,
+        38.190956115722656
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.00019999900817871397
+      ],
+      "timestamp_s": 7.0333333015441895,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 20,
+      "mapped_values": [
+        0.02340486510695758,
+        1.5406195840944936,
+        -0.8793492202543881,
+        0.962374538897029,
+        -0.04590216132482169,
+        0.0072256612057541485,
+        0.03900000017166138
+      ],
+      "nearest_distance": 0.002999727026740284,
+      "nearest_native_global_index": 10382,
+      "raw_frame_index": 333,
+      "raw_offset": 333,
+      "raw_values": [
+        0.8939999938011169,
+        -1.9211111068725586,
+        40.72588348388672,
+        55.13999938964844,
+        -4.046154022216797,
+        -12.683478355407715,
+        39.195980072021484
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.002321286107518971,
+        -0.001899998168945309
+      ],
+      "timestamp_s": 11.100000381469727,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 20,
+      "mapped_values": [
+        0.02340486510695758,
+        1.5406195840944936,
+        -0.8793492202543881,
+        0.9779603562815814,
+        -0.04590216132482169,
+        0.02640683095017325,
+        0.0558999998664856
+      ],
+      "nearest_distance": 0.0016610303979880958,
+      "nearest_native_global_index": 10394,
+      "raw_frame_index": 345,
+      "raw_offset": 345,
+      "raw_values": [
+        0.8939999938011169,
+        -1.9211111068725586,
+        40.72588348388672,
+        56.03300094604492,
+        -4.046154022216797,
+        -11.727826118469238,
+        56.180904388427734
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        -0.001658017515656085,
+        0.0,
+        0.0,
+        -9.999950408935004e-05
+      ],
+      "timestamp_s": 11.5,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 2,
+      "episode": 20,
+      "mapped_values": [
+        0.02340486510695758,
+        1.5406195840944936,
+        -0.8793492202543881,
+        0.9796183737972375,
+        -0.04590216132482169,
+        0.02925171283723419,
+        0.05609999887466431
+      ],
+      "nearest_distance": 0.0028448818870609426,
+      "nearest_native_global_index": 10396,
+      "raw_frame_index": 351,
+      "raw_offset": 351,
+      "raw_values": [
+        0.8939999938011169,
+        -1.9211111068725586,
+        40.72588348388672,
+        56.12799835205078,
+        -4.046154022216797,
+        -11.586087226867676,
+        56.38190841674805
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0028448818870609426,
+        0.0
+      ],
+      "timestamp_s": 11.699999809265137,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 21,
+      "mapped_values": [
+        0.3404962723865601,
+        1.9782434353466505,
+        -1.4323568089787437,
+        0.9865473863214057,
+        -0.06476917002289292,
+        0.36714746542762394,
+        0.03880000116348267
+      ],
+      "nearest_distance": 9.999950408935004e-05,
+      "nearest_native_global_index": 10855,
+      "raw_frame_index": 257,
+      "raw_offset": 257,
+      "raw_values": [
+        13.005999565124512,
+        25.938888549804688,
+        3.4494118690490723,
+        56.525001525878906,
+        -5.709230899810791,
+        5.2486958503723145,
+        38.99497604370117
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -9.999950408935004e-05
+      ],
+      "timestamp_s": 8.566666603088379,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 21,
+      "mapped_values": [
+        0.3404962723865601,
+        1.9782434353466505,
+        -1.4323568089787437,
+        0.9865473863214057,
+        -0.06476917002289292,
+        0.36714746542762394,
+        0.03880000116348267
+      ],
+      "nearest_distance": 9.999950408935004e-05,
+      "nearest_native_global_index": 10855,
+      "raw_frame_index": 259,
+      "raw_offset": 259,
+      "raw_values": [
+        13.005999565124512,
+        25.938888549804688,
+        3.4494118690490723,
+        56.525001525878906,
+        -5.709230899810791,
+        5.2486958503723145,
+        38.99497604370117
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -9.999950408935004e-05
+      ],
+      "timestamp_s": 8.633333206176758,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 21,
+      "mapped_values": [
+        0.3404962723865601,
+        1.976026863068718,
+        -1.4323568089787437,
+        0.9865473863214057,
+        -0.07415903826940806,
+        0.36714746542762394,
+        0.03880000116348267
+      ],
+      "nearest_distance": 0.0068940718479977596,
+      "nearest_native_global_index": 10857,
+      "raw_frame_index": 261,
+      "raw_offset": 261,
+      "raw_values": [
+        13.005999565124512,
+        25.79777717590332,
+        3.4494118690490723,
+        56.525001525878906,
+        -6.536922931671143,
+        5.2486958503723145,
+        38.99497604370117
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        1.7437047237445213e-05,
+        0.0,
+        0.0,
+        -0.006894049796363447,
+        0.0,
+        0.0
+      ],
+      "timestamp_s": 8.699999809265137,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 25,
+      "mapped_values": [
+        0.03818780444143247,
+        1.5127117697545784,
+        -0.7763050029214059,
+        0.9192474413623403,
+        -0.05241223613909866,
+        0.051225412547348165,
+        0.03500000102996827
+      ],
+      "nearest_distance": 0.001153107611935666,
+      "nearest_native_global_index": 13093,
+      "raw_frame_index": 353,
+      "raw_offset": 353,
+      "raw_values": [
+        1.4586666822433472,
+        -3.69777774810791,
+        47.6717643737793,
+        52.66899871826172,
+        -4.619999885559082,
+        -10.491304397583008,
+        35.175880432128906
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        5.2331115420023444e-05,
+        0.001151919536713772,
+        0.0,
+        0.0
+      ],
+      "timestamp_s": 11.766666412353516,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 2,
+      "episode": 25,
+      "mapped_values": [
+        0.03818780444143247,
+        1.5127117697545784,
+        -0.7763050029214059,
+        0.9192474413623403,
+        -0.04911356533421276,
+        0.051225412547348165,
+        0.03570000135421753
+      ],
+      "nearest_distance": 0.0007000003242492656,
+      "nearest_native_global_index": 13096,
+      "raw_frame_index": 361,
+      "raw_offset": 361,
+      "raw_values": [
+        1.4586666822433472,
+        -3.69777774810791,
+        47.6717643737793,
+        52.66899871826172,
+        -4.329230785369873,
+        -10.491304397583008,
+        35.879398345947266
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0007000003242492656
+      ],
+      "timestamp_s": 12.033333778381348,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 25,
+      "mapped_values": [
+        0.03818780444143247,
+        1.5127117697545784,
+        -0.7763050029214059,
+        0.9192474413623403,
+        -0.043493604260618934,
+        0.051225412547348165,
+        0.04069999933242798
+      ],
+      "nearest_distance": 0.004763477669637232,
+      "nearest_native_global_index": 13100,
+      "raw_frame_index": 363,
+      "raw_offset": 363,
+      "raw_values": [
+        1.4586666822433472,
+        -3.69777774810791,
+        47.6717643737793,
+        52.66899871826172,
+        -3.833846092224121,
+        -10.491304397583008,
+        40.90452194213867
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.003700096982253001,
+        0.0,
+        0.003000000305175783
+      ],
+      "timestamp_s": 12.100000381469727,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 27,
+      "mapped_values": [
+        0.07038912651917865,
+        1.4601773619327103,
+        -0.7913846665670806,
+        0.940313578217085,
+        0.0,
+        0.08873253028309172,
+        0.0393999981880188
+      ],
+      "nearest_distance": 0.0017139643902029254,
+      "nearest_native_global_index": 14126,
+      "raw_frame_index": 241,
+      "raw_offset": 241,
+      "raw_values": [
+        2.688666582107544,
+        -7.042222023010254,
+        46.65529251098633,
+        53.875999450683594,
+        0.0,
+        -8.62260913848877,
+        39.59798812866211
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        0.0011169963402064553,
+        0.0,
+        0.0,
+        0.0012999973487854005
+      ],
+      "timestamp_s": 8.033333778381348,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 27,
+      "mapped_values": [
+        0.07038912651917865,
+        1.4601773619327103,
+        -0.8040033629705378,
+        0.9761277685564707,
+        0.0,
+        0.08705701996026298,
+        0.06390000194549561
+      ],
+      "nearest_distance": 0.011309947049955832,
+      "nearest_native_global_index": 14137,
+      "raw_frame_index": 253,
+      "raw_offset": 253,
+      "raw_values": [
+        2.688666582107544,
+        -7.042222023010254,
+        45.80470657348633,
+        55.928001403808594,
+        0.0,
+        -8.706087112426758,
+        64.22110748291016
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        -0.006370467748745945,
+        0.007504921109897755,
+        0.0,
+        0.005567602910444072,
+        9.999950408935698e-05
+      ],
+      "timestamp_s": 8.433333396911621,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 28,
+      "mapped_values": [
+        0.31981412174911267,
+        0.11793184376140282,
+        0.0,
+        0.302221213009022,
+        0.13905037747835708,
+        0.2608743633097667,
+        0.0002999999949336052
+      ],
+      "nearest_distance": 8.72667954949502e-05,
+      "nearest_native_global_index": 14762,
+      "raw_frame_index": 503,
+      "raw_offset": 503,
+      "raw_values": [
+        12.215999603271484,
+        -92.49222564697266,
+        100.0,
+        17.31599998474121,
+        12.256922721862793,
+        -0.046086955815553665,
+        0.30150753259658813
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        8.72667954949502e-05,
+        0.0,
+        0.0
+      ],
+      "timestamp_s": 16.766666412353516,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 30,
+      "mapped_values": [
+        0.02839650544024201,
+        1.4424971697523679,
+        -0.811263969010983,
+        0.9499128757872485,
+        -0.019617500705031217,
+        0.006073746662467621,
+        0.0376999990272522
+      ],
+      "nearest_distance": 0.006122102995559906,
+      "nearest_native_global_index": 15487,
+      "raw_frame_index": 241,
+      "raw_offset": 241,
+      "raw_values": [
+        1.0846666097640991,
+        -8.167778015136719,
+        45.31529235839844,
+        54.42599868774414,
+        -1.7292307615280151,
+        -12.740869522094727,
+        37.88944625854492
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        -0.0007679890793514943,
+        0.0,
+        0.006073741669040627,
+        0.0
+      ],
+      "timestamp_s": 8.033333778381348,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 30,
+      "mapped_values": [
+        0.02839650544024201,
+        1.4424971697523679,
+        -0.811263969010983,
+        0.9460382427172921,
+        -0.04089306511491877,
+        0.06948155159636088,
+        0.0376999990272522
+      ],
+      "nearest_distance": 3.490780010702993e-05,
+      "nearest_native_global_index": 15507,
+      "raw_frame_index": 261,
+      "raw_offset": 261,
+      "raw_values": [
+        1.0846666097640991,
+        -8.167778015136719,
+        45.31529235839844,
+        54.20399856567383,
+        -3.6046154499053955,
+        -9.58173942565918,
+        37.88944625854492
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -3.490780010702993e-05,
+        0.0,
+        0.0
+      ],
+      "timestamp_s": 8.699999809265137,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 30,
+      "mapped_values": [
+        0.02839650544024201,
+        1.4424971697523679,
+        -0.811263969010983,
+        0.9480279569467176,
+        -0.04085815731481174,
+        0.06948155159636088,
+        0.0376999990272522
+      ],
+      "nearest_distance": 0.00198971422942551,
+      "nearest_native_global_index": 15507,
+      "raw_frame_index": 263,
+      "raw_offset": 263,
+      "raw_values": [
+        1.0846666097640991,
+        -8.167778015136719,
+        45.31529235839844,
+        54.31800079345703,
+        -3.6015384197235107,
+        -9.58173942565918,
+        37.88944625854492
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        0.00198971422942551,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "timestamp_s": 8.766666412353516,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 30,
+      "mapped_values": [
+        0.02839650544024201,
+        1.4424971697523679,
+        -0.811263969010983,
+        0.9499652734816957,
+        -0.04085815731481174,
+        0.06948155159636088,
+        0.039299998683929444
+      ],
+      "nearest_distance": 0.0014471787377060134,
+      "nearest_native_global_index": 15508,
+      "raw_frame_index": 265,
+      "raw_offset": 265,
+      "raw_values": [
+        1.0846666097640991,
+        -8.167778015136719,
+        45.31529235839844,
+        54.42900085449219,
+        -3.6015384197235107,
+        -9.58173942565918,
+        39.49748611450195
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        -0.0003665175450222602,
+        0.0,
+        0.0,
+        0.0013999968528747575
+      ],
+      "timestamp_s": 8.833333015441895,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 33,
+      "mapped_values": [
+        0.08726646051912187,
+        1.394011931920397,
+        -0.6842214445025163,
+        0.8417722902473819,
+        0.028204520653971717,
+        0.04487241596759113,
+        0.03500000102996827
+      ],
+      "nearest_distance": 0.005140268929025518,
+      "nearest_native_global_index": 16909,
+      "raw_frame_index": 307,
+      "raw_offset": 307,
+      "raw_values": [
+        3.3333332538604736,
+        -11.254444122314453,
+        53.878822326660156,
+        48.22999954223633,
+        2.4861538410186768,
+        -10.807826042175293,
+        35.175880432128906
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        0.0018849188405308803,
+        -0.00478220091875246,
+        0.0,
+        0.0
+      ],
+      "timestamp_s": 10.233333587646484,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 33,
+      "mapped_values": [
+        0.08309512633659555,
+        1.394011931920397,
+        -0.6842214445025163,
+        0.8363094144823295,
+        0.03331833485465022,
+        0.050300381851941536,
+        0.03500000102996827
+      ],
+      "nearest_distance": 0.003244541161503205,
+      "nearest_native_global_index": 16921,
+      "raw_frame_index": 313,
+      "raw_offset": 313,
+      "raw_values": [
+        3.1740000247955322,
+        -11.254444122314453,
+        53.878822326660156,
+        47.91699981689453,
+        2.936923027038574,
+        -10.537391662597656,
+        35.175880432128906
+      ],
+      "signed_difference_to_nearest": [
+        -3.4904055036852344e-05,
+        0.0,
+        0.0,
+        0.00013961622014735386,
+        -0.0015533430093076228,
+        -0.0028449010285311258,
+        0.0
+      ],
+      "timestamp_s": 10.433333396911621,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 34,
+      "mapped_values": [
+        0.04598942562360351,
+        1.3868386243004844,
+        -0.6720215867726473,
+        0.8139342673727836,
+        -0.056461400303331105,
+        0.09625491756855115,
+        0.038399999351501464
+      ],
+      "nearest_distance": 0.0025999984931945816,
+      "nearest_native_global_index": 17369,
+      "raw_frame_index": 267,
+      "raw_offset": 267,
+      "raw_values": [
+        1.756666660308838,
+        -11.711111068725586,
+        54.701175689697266,
+        46.6349983215332,
+        -4.976922988891602,
+        -8.247825622558594,
+        38.59296417236328
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0025999984931945816
+      ],
+      "timestamp_s": 8.899999618530273,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 36,
+      "mapped_values": [
+        0.10768681201844148,
+        0.0,
+        0.0,
+        0.43694317557361934,
+        0.1891064317772787,
+        -0.1777268626171434,
+        0.00020000000156462195
+      ],
+      "nearest_distance": 0.00481760988644997,
+      "nearest_native_global_index": 17972,
+      "raw_frame_index": 3,
+      "raw_offset": 3,
+      "raw_values": [
+        4.113333225250244,
+        -100.0,
+        100.0,
+        25.03499984741211,
+        16.669231414794922,
+        -21.89826011657715,
+        0.2010050266981125
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -6.980478112228461e-05,
+        -0.004817104141551537,
+        0.0
+      ],
+      "timestamp_s": 0.10000000149011612,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 36,
+      "mapped_values": [
+        -0.011117747499570852,
+        0.0,
+        0.0,
+        0.44169045995376754,
+        0.07819075123835988,
+        -0.22334979150167028,
+        0.07010000156402589
+      ],
+      "nearest_distance": 0.004921846267224306,
+      "nearest_native_global_index": 18528,
+      "raw_frame_index": 561,
+      "raw_offset": 561,
+      "raw_values": [
+        -0.4246666729450226,
+        -100.0,
+        100.0,
+        25.30699920654297,
+        6.892307758331299,
+        -24.17130470275879,
+        70.45226287841797
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.004921846267224306,
+        0.0
+      ],
+      "timestamp_s": 18.700000762939453,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 36,
+      "mapped_values": [
+        -0.011117747499570852,
+        0.0,
+        0.0,
+        0.4398753159337968,
+        0.07819075123835988,
+        -0.2076592602875314,
+        0.06949999694824219
+      ],
+      "nearest_distance": 0.0005195989149185274,
+      "nearest_native_global_index": 18541,
+      "raw_frame_index": 581,
+      "raw_offset": 581,
+      "raw_values": [
+        -0.4246666729450226,
+        -100.0,
+        100.0,
+        25.202999114990234,
+        6.892307758331299,
+        -23.389564514160156,
+        69.8492431640625
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        -0.00033163013474213354,
+        0.0,
+        0.0,
+        -0.00040000560760497517
+      ],
+      "timestamp_s": 19.366666793823242,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 39,
+      "mapped_values": [
+        -0.021380283232900806,
+        1.3932788868434987,
+        -0.7157595269086651,
+        0.8438317792973674,
+        -0.06251769535439919,
+        0.052761304985553675,
+        0.034300000705718994
+      ],
+      "nearest_distance": 0.001047221519646424,
+      "nearest_native_global_index": 20183,
+      "raw_frame_index": 549,
+      "raw_offset": 549,
+      "raw_values": [
+        -0.8166666626930237,
+        -11.301111221313477,
+        51.7529411315918,
+        48.347999572753906,
+        -5.510769367218018,
+        -10.414782524108887,
+        34.47236251831055
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        0.001047221519646424,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "timestamp_s": 18.299999237060547,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 40,
+      "mapped_values": [
+        -0.5307371791631743,
+        1.5866962754732943,
+        -0.8105134436104796,
+        0.6968052468377905,
+        0.5046968765771151,
+        -1.7451895958267656,
+        0.07389999790191651
+      ],
+      "nearest_distance": 0.00039999801635742793,
+      "nearest_native_global_index": 20595,
+      "raw_frame_index": 231,
+      "raw_offset": 231,
+      "raw_values": [
+        -20.272666931152344,
+        1.012222170829773,
+        45.365882873535156,
+        39.92399978637695,
+        44.487693786621094,
+        -99.9930419921875,
+        74.27135467529297
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.00039999801635742793
+      ],
+      "timestamp_s": 7.699999809265137,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 2,
+      "episode": 40,
+      "mapped_values": [
+        -0.5307371791631743,
+        1.5866962754732943,
+        -0.8105134436104796,
+        0.6993708696529457,
+        0.49986230043433705,
+        -1.7451895958267656,
+        0.07140000270843506
+      ],
+      "nearest_distance": 0.0021316307349582525,
+      "nearest_native_global_index": 20605,
+      "raw_frame_index": 245,
+      "raw_offset": 245,
+      "raw_values": [
+        -20.272666931152344,
+        1.012222170829773,
+        45.365882873535156,
+        40.07099914550781,
+        44.06153869628906,
+        -99.9930419921875,
+        71.75879669189453
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.002129283844253871,
+        0.0,
+        9.999950408935698e-05
+      ],
+      "timestamp_s": 8.166666984558105,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 2,
+      "episode": 40,
+      "mapped_values": [
+        -0.5368981693184774,
+        1.5885114192852055,
+        -0.8105134436104796,
+        0.7111169413778219,
+        0.4758465562116153,
+        -1.7451895958267656,
+        0.07130000320434571
+      ],
+      "nearest_distance": 5.236440493394667e-05,
+      "nearest_native_global_index": 20622,
+      "raw_frame_index": 265,
+      "raw_offset": 265,
+      "raw_values": [
+        -20.507999420166016,
+        1.1277778148651123,
+        45.365882873535156,
+        40.74399948120117,
+        41.94461441040039,
+        -99.9930419921875,
+        71.65829467773438
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -5.236440493394667e-05,
+        0.0,
+        0.0
+      ],
+      "timestamp_s": 8.833333015441895,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 2,
+      "episode": 40,
+      "mapped_values": [
+        -0.5368981693184774,
+        1.5885114192852055,
+        -0.8105134436104796,
+        0.7111169413778219,
+        0.47589892061654926,
+        -1.7451895958267656,
+        0.07099999710083008
+      ],
+      "nearest_distance": 0.00030000610351563206,
+      "nearest_native_global_index": 20622,
+      "raw_frame_index": 277,
+      "raw_offset": 277,
+      "raw_values": [
+        -20.507999420166016,
+        1.1277778148651123,
+        45.365882873535156,
+        40.74399948120117,
+        41.9492301940918,
+        -99.9930419921875,
+        71.35678100585938
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.00030000610351563206
+      ],
+      "timestamp_s": 9.233333587646484,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 40,
+      "mapped_values": [
+        -0.15105824626076653,
+        1.6641190815328486,
+        -0.9853081608740185,
+        1.074686500231314,
+        -0.28202776075398256,
+        -0.18051941172430844,
+        0.03890000066757202
+      ],
+      "nearest_distance": 0.0001221716827692898,
+      "nearest_native_global_index": 20783,
+      "raw_frame_index": 437,
+      "raw_offset": 437,
+      "raw_values": [
+        -5.769999980926514,
+        5.941111087799072,
+        33.58353042602539,
+        61.57500076293945,
+        -24.860000610351562,
+        -22.037391662597656,
+        39.09547805786133
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0001221716827692898,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "timestamp_s": 14.566666603088379,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 40,
+      "mapped_values": [
+        -0.1491907419970513,
+        1.661727981489591,
+        -0.9853081608740185,
+        1.074686500231314,
+        -0.28202776075398256,
+        -0.18051941172430844,
+        0.03890000066757202
+      ],
+      "nearest_distance": 0.00010472464867816722,
+      "nearest_native_global_index": 20786,
+      "raw_frame_index": 439,
+      "raw_offset": 439,
+      "raw_values": [
+        -5.698666572570801,
+        5.788888931274414,
+        33.58353042602539,
+        61.57500076293945,
+        -24.860000610351562,
+        -22.037391662597656,
+        39.09547805786133
+      ],
+      "signed_difference_to_nearest": [
+        0.00010472464867816722,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "timestamp_s": 14.633333206176758,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 40,
+      "mapped_values": [
+        -0.1491907419970513,
+        1.6618676051998795,
+        -0.9853081608740185,
+        1.0764666902619773,
+        -0.28202776075398256,
+        -0.18051941172430844,
+        0.03890000066757202
+      ],
+      "nearest_distance": 0.0003490630207900747,
+      "nearest_native_global_index": 20788,
+      "raw_frame_index": 441,
+      "raw_offset": 441,
+      "raw_values": [
+        -5.698666572570801,
+        5.7977776527404785,
+        33.58353042602539,
+        61.676998138427734,
+        -24.860000610351562,
+        -22.037391662597656,
+        39.09547805786133
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0003490630207900747,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "timestamp_s": 14.699999809265137,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 41,
+      "mapped_values": [
+        0.04735078363858158,
+        1.4552555306457673,
+        -0.7571587388964992,
+        0.8881806019821299,
+        0.0,
+        0.10101965064726615,
+        0.03500000102996827
+      ],
+      "nearest_distance": 0.0037537877726390918,
+      "nearest_native_global_index": 21267,
+      "raw_frame_index": 315,
+      "raw_offset": 315,
+      "raw_values": [
+        1.808666706085205,
+        -7.355555534362793,
+        48.96235275268555,
+        50.888999938964844,
+        0.0,
+        -8.010435104370117,
+        35.175880432128906
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0037524555615219,
+        -9.999950408935004e-05
+      ],
+      "timestamp_s": 10.5,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 41,
+      "mapped_values": [
+        0.04735078363858158,
+        1.4552555306457673,
+        -0.7571587388964992,
+        0.8926137665117031,
+        -0.013526301911015415,
+        0.10641272163119615,
+        0.03549999855041504
+      ],
+      "nearest_distance": 0.0075591020974987416,
+      "nearest_native_global_index": 21268,
+      "raw_frame_index": 317,
+      "raw_offset": 317,
+      "raw_values": [
+        1.808666706085205,
+        -7.355555534362793,
+        48.96235275268555,
+        51.143001556396484,
+        -1.192307710647583,
+        -7.741739273071289,
+        35.67839050292969
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        0.0015010241693959037,
+        -0.007382742769225379,
+        0.0004712342874406833,
+        0.000399998016357421
+      ],
+      "timestamp_s": 10.566666603088379,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 10,
+      "episode": 43,
+      "mapped_values": [
+        0.05982988837290703,
+        0.11967722627661895,
+        -0.0059167117043154175,
+        0.4527907816933266,
+        0.10094984170495441,
+        0.1850398091356844,
+        0.00020000000156462195
+      ],
+      "nearest_distance": 0.006230798265376647,
+      "nearest_native_global_index": 21898,
+      "raw_frame_index": 23,
+      "raw_offset": 23,
+      "raw_values": [
+        2.2853333950042725,
+        -92.38111114501953,
+        99.6011734008789,
+        25.94300079345703,
+        8.89846134185791,
+        -3.824347734451294,
+        0.2010050266981125
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        -0.006230798265376647,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "timestamp_s": 0.7666666507720947,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 43,
+      "mapped_values": [
+        1.271646903655713,
+        1.4448359212032107,
+        -0.7420441578799822,
+        1.0243512243111894,
+        -0.061732294194945615,
+        -0.08609710351905214,
+        0.07699999771118166
+      ],
+      "nearest_distance": 0.0006981476797642827,
+      "nearest_native_global_index": 22120,
+      "raw_frame_index": 187,
+      "raw_offset": 187,
+      "raw_values": [
+        48.573333740234375,
+        -8.018888473510742,
+        49.981178283691406,
+        58.691001892089844,
+        -5.441538333892822,
+        -17.333044052124023,
+        77.38693237304688
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        0.0006981476797642827,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "timestamp_s": 6.233333110809326,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 43,
+      "mapped_values": [
+        1.271646903655713,
+        1.4448359212032107,
+        -0.7420441578799822,
+        1.0236530766314251,
+        -0.061732294194945615,
+        -0.08609710351905214,
+        0.07689999820709228
+      ],
+      "nearest_distance": 9.999950408937086e-05,
+      "nearest_native_global_index": 22120,
+      "raw_frame_index": 191,
+      "raw_offset": 191,
+      "raw_values": [
+        48.573333740234375,
+        -8.018888473510742,
+        49.981178283691406,
+        58.6510009765625,
+        -5.441538333892822,
+        -17.333044052124023,
+        77.28643035888672
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -9.999950408937086e-05
+      ],
+      "timestamp_s": 6.366666793823242,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 43,
+      "mapped_values": [
+        1.271646903655713,
+        1.4448359212032107,
+        -0.7420441578799822,
+        1.0236530766314251,
+        -0.061732294194945615,
+        -0.08609710351905214,
+        0.0753999980545044
+      ],
+      "nearest_distance": 0.001000002632141117,
+      "nearest_native_global_index": 22122,
+      "raw_frame_index": 193,
+      "raw_offset": 193,
+      "raw_values": [
+        48.573333740234375,
+        -8.018888473510742,
+        49.981178283691406,
+        58.6510009765625,
+        -5.441538333892822,
+        -17.333044052124023,
+        75.77889251708984
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.001000002632141117
+      ],
+      "timestamp_s": 6.433333396911621,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 43,
+      "mapped_values": [
+        1.271646903655713,
+        1.4448359212032107,
+        -0.7420441578799822,
+        1.0236530766314251,
+        -0.03899065492363159,
+        0.010018191171449019,
+        0.03859999835968018
+      ],
+      "nearest_distance": 0.01005007731427243,
+      "nearest_native_global_index": 22133,
+      "raw_frame_index": 205,
+      "raw_offset": 205,
+      "raw_values": [
+        48.573333740234375,
+        -8.018888473510742,
+        49.981178283691406,
+        58.6510009765625,
+        -3.436923027038574,
+        -12.544347763061523,
+        38.793968200683594
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.010018186178022024,
+        -0.0007999998283386225
+      ],
+      "timestamp_s": 6.833333492279053,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 43,
+      "mapped_values": [
+        0.058381263978553526,
+        1.5196407265188114,
+        -0.8813563748600024,
+        1.0063045129213493,
+        0.0,
+        0.09724973806479882,
+        0.037799998531341555
+      ],
+      "nearest_distance": 0.0048345029058480815,
+      "nearest_native_global_index": 22248,
+      "raw_frame_index": 321,
+      "raw_offset": 321,
+      "raw_values": [
+        2.2300000190734863,
+        -3.256666660308838,
+        40.5905876159668,
+        57.65700149536133,
+        0.0,
+        -8.198261260986328,
+        37.98994827270508
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        -0.0048345029058480815,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "timestamp_s": 10.699999809265137,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 43,
+      "mapped_values": [
+        0.058381263978553526,
+        1.5613366425320483,
+        -0.8813563748600024,
+        1.0016095596566212,
+        -0.03223623091815052,
+        0.09775589596486581,
+        0.0376999990272522
+      ],
+      "nearest_distance": 0.00035341687330849714,
+      "nearest_native_global_index": 22271,
+      "raw_frame_index": 345,
+      "raw_offset": 345,
+      "raw_values": [
+        2.2300000190734863,
+        -0.602222204208374,
+        40.5905876159668,
+        57.38800048828125,
+        -2.841538429260254,
+        -8.173043251037598,
+        37.88944625854492
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        0.00019201391459455763,
+        -0.0002967054818186349,
+        0.0,
+        0.0
+      ],
+      "timestamp_s": 11.5,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 43,
+      "mapped_values": [
+        0.058381263978553526,
+        1.5613366425320483,
+        -0.8813563748600024,
+        1.0016095596566212,
+        -0.030403636327077654,
+        0.09344493058191085,
+        0.03829999984741211
+      ],
+      "nearest_distance": 0.0022461769819980067,
+      "nearest_native_global_index": 22272,
+      "raw_frame_index": 347,
+      "raw_offset": 347,
+      "raw_values": [
+        2.2300000190734863,
+        -0.602222204208374,
+        40.5905876159668,
+        57.38800048828125,
+        -2.680000066757202,
+        -8.387825965881348,
+        38.492462158203125
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0018325945910728642,
+        -0.0011519145432867806,
+        0.0006000008201599086
+      ],
+      "timestamp_s": 11.566666603088379,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 46,
+      "mapped_values": [
+        0.045797440837332726,
+        1.3931392556430702,
+        -0.7362671722512092,
+        0.8729788124267669,
+        -0.021170843714339083,
+        0.05333725268646197,
+        0.03529999954223633
+      ],
+      "nearest_distance": 0.0019626220880591167,
+      "nearest_native_global_index": 23649,
+      "raw_frame_index": 297,
+      "raw_offset": 297,
+      "raw_values": [
+        1.749333381652832,
+        -11.3100004196167,
+        50.37058639526367,
+        50.018001556396484,
+        -1.8661538362503052,
+        -10.386087417602539,
+        35.477386474609375
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        0.0019373165349781951,
+        0.0,
+        0.0003141498111373098,
+        0.0
+      ],
+      "timestamp_s": 9.899999618530273,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 49,
+      "mapped_values": [
+        0.0,
+        1.3878683688254774,
+        -0.7361973375095244,
+        0.8794365120170182,
+        -0.06307619851792956,
+        0.04654792629041988,
+        0.03500000102996827
+      ],
+      "nearest_distance": 0.005288347999727418,
+      "nearest_native_global_index": 24967,
+      "raw_frame_index": 321,
+      "raw_offset": 321,
+      "raw_values": [
+        0.0,
+        -11.64555549621582,
+        50.37529373168945,
+        50.38800048828125,
+        -5.559999942779541,
+        -10.724348068237305,
+        35.175880432128906
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.005288347999727418,
+        0.0
+      ],
+      "timestamp_s": 10.699999809265137,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 49,
+      "mapped_values": [
+        0.0,
+        1.3878683688254774,
+        -0.7361973375095244,
+        0.8794365120170182,
+        -0.06307619851792956,
+        0.05335470970740739,
+        0.03590000036239624
+      ],
+      "nearest_distance": 0.0005000013160705516,
+      "nearest_native_global_index": 24970,
+      "raw_frame_index": 325,
+      "raw_offset": 325,
+      "raw_values": [
+        0.0,
+        -11.64555549621582,
+        50.37529373168945,
+        50.38800048828125,
+        -5.559999942779541,
+        -10.385217666625977,
+        36.08040237426758
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0005000013160705516
+      ],
+      "timestamp_s": 10.833333015441895,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 49,
+      "mapped_values": [
+        0.0,
+        1.3878683688254774,
+        -0.7361973375095244,
+        0.8794365120170182,
+        -0.04975933529323795,
+        0.05335470970740739,
+        0.03679999969482422
+      ],
+      "nearest_distance": 0.006757384349664425,
+      "nearest_native_global_index": 24971,
+      "raw_frame_index": 327,
+      "raw_offset": 327,
+      "raw_values": [
+        0.0,
+        -11.64555549621582,
+        50.37529373168945,
+        50.38800048828125,
+        -4.386153697967529,
+        -10.385217666625977,
+        36.98492431640625
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.006754424005480944,
+        0.0,
+        0.00019999900817871397
+      ],
+      "timestamp_s": 10.899999618530273,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 49,
+      "mapped_values": [
+        -0.0008552113761294109,
+        1.3878683688254774,
+        -0.7361973375095244,
+        0.8794365120170182,
+        -0.047542768424851375,
+        0.05335470970740739,
+        0.04519999979019165
+      ],
+      "nearest_distance": 0.000774511386674482,
+      "nearest_native_global_index": 24994,
+      "raw_frame_index": 351,
+      "raw_offset": 351,
+      "raw_values": [
+        -0.03266666829586029,
+        -11.64555549621582,
+        50.37529373168945,
+        50.38800048828125,
+        -4.190769195556641,
+        -10.385217666625977,
+        45.4271354675293
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.0006632265638517182,
+        0.0,
+        0.000399998016357421
+      ],
+      "timestamp_s": 11.699999809265137,
+      "unique_state_in_native": true
+    },
+    {
+      "consecutive_skipped_run_all_frames": 1,
+      "episode": 50,
+      "mapped_values": [
+        0.06988298027044149,
+        1.3606935845821795,
+        -0.7859566848702112,
+        0.9355837375420771,
+        0.07567747618338165,
+        0.10477211577952328,
+        0.0381000008392334
+      ],
+      "nearest_distance": 0.005044001305237314,
+      "nearest_native_global_index": 25402,
+      "raw_frame_index": 253,
+      "raw_offset": 253,
+      "raw_values": [
+        2.6693332195281982,
+        -13.375555992126465,
+        47.021175384521484,
+        53.60499954223633,
+        6.670769214630127,
+        -7.8234782218933105,
+        38.29145812988281
+      ],
+      "signed_difference_to_nearest": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.005044001305237314,
+        0.0,
+        0.0
+      ],
+      "timestamp_s": 8.433333396911621,
+      "unique_state_in_native": true
+    }
+  ]
+}
