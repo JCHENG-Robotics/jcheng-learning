@@ -49,6 +49,10 @@ evaluate policies offline, and — only from M3 — publish skill **intent** for
 system layer to validate and execute. It never drives a device, never rebuilds
 motion itself and never bypasses `jcheng-system`.
 
+## Historical observation replay (2026-12-07)
+
+The [offline batch replay](evidence/20261206_dtc/batch_replay.json) covered 51/51 authorised historical episodes (25,541 frames). The [data collection inventory](docs/data-collection-inventory.v1.json) tracks dataset provenance and availability.
+
 ## Scope and boundary
 
 | Item | This repository |

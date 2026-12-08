@@ -21,6 +21,10 @@
 > optional `annot` extra now has QA v2 and a full 1015-corpus run. HXE E02–E17
 > experimental evidence is recorded. No policy-quality claim or hardware access.
 
+## Historical observation replay (2026-12-07)
+
+The [offline batch replay](evidence/20261206_dtc/batch_replay.json) covered 51/51 authorised historical episodes (25,541 frames). The [data collection inventory](docs/data-collection-inventory.v1.json) tracks dataset provenance and availability. Policy performance and task success require separate acceptance evidence.
+
 ## Current state
 
 | Item | State | Evidence |
