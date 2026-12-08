@@ -1,0 +1,15 @@
+{
+  "first_1000_exact_matches": 996,
+  "interpretation": "The documented mapping reproduces the canonical native states at rounding precision for the overwhelming majority of raw frames. The residual is consistent with the documented 586-frame image dedup and floating-point rounding; this is not a physical validation.",
+  "mapping": "piper_m100_100_calibrated_v1",
+  "match_fraction": 0.9964021893060818,
+  "matched_frames": 26033,
+  "native_dataset": "/home/jerichocheng/datasets/jcheng-native/own-real-piper_x-20261129-000004",
+  "native_frames": 25541,
+  "raw_dataset": "/home/jerichocheng/datasets/jcheng/piper_20261129_085556_train",
+  "raw_frames": 26127,
+  "read_only": true,
+  "rounding_decimals": 5,
+  "schema": "jcheng.kic.reference_frame_match.v1",
+  "task": "KIC-20261208-G1"
+}

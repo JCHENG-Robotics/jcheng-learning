@@ -7,6 +7,7 @@ raw parquet are copied.
 | File | Dataset | Mapping applicability |
 |---|---|---|
 | `piper_20261129_085556_train.audit.json` | reference raw capture, 51 episodes / 26,127 frames | VERIFIED |
+| `reference_frame_match.json` | documented reference mapping vs canonical native states | 26,033 / 26,127 matched at 5-decimal rounding (99.64%) |
 | `1127-20.audit.json` | target historical capture, 20 episodes / 9,600 frames | INFERRED |
 | `1127-20-reconstruction/manifest.json` | canonical 1127-20 mapping, per-episode validity and limits | INFERRED |
 | `1127-20-reconstruction/canonical_trajectories.npz` | per-frame canonical state/action/timestamp/valid arrays | derived |
@@ -15,7 +16,9 @@ raw parquet are copied.
 ## Key results
 
 - The reference raw mapping `RANGE_M100_100` → `MotorCalibration` degrees →
-  radians reproduces the canonical own-real first frame exactly.
+  radians reproduces 26,033 / 26,127 canonical native states at 5-decimal
+  rounding (99.64%); the first frame is exact. The residual is consistent with
+  the 586-frame image dedup and floating-point rounding, not a physical claim.
 - `1127-20` under that arm mapping: 9,600 / 9,600 frames valid, 0 firmware
   violations, 0 frames below the base plane, 63 frames beyond the narrower
   URDF J4 limit. The raw-as-degrees hypothesis has 3,287 firmware violations
