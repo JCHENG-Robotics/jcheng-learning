@@ -60,12 +60,18 @@ URDF_LIMITS_RAD = {
     "joint6": (-2.9670597, 2.9670597),
 }
 
-#: Firmware command envelope used by the runtime profile.  It is included so a
-#: reader can see that a canonical value can be valid for the device and
-#: invalid for the model, or vice versa.
+#: Firmware command envelope used by the runtime profile (R38, piper_sdk
+#: 0.6.2): j1 +/-150, j2 0..180, j3 -170..0, j4 +/-100, j5 +/-70,
+#: j6 +/-120 degrees.  Deliberately independent of ``CALIBRATION_DEG``: the
+#: recorder calibration is narrower on J4/J5 and wider on J6, so deriving one
+#: from the other would misreport firmware violations in both directions.
 FIRMWARE_LIMITS_RAD = {
-    name: (math.radians(lower), math.radians(upper))
-    for name, (lower, upper) in CALIBRATION_DEG.items()
+    "joint1": (math.radians(-150.0), math.radians(150.0)),
+    "joint2": (0.0, math.radians(180.0)),
+    "joint3": (math.radians(-170.0), 0.0),
+    "joint4": (math.radians(-100.0), math.radians(100.0)),
+    "joint5": (math.radians(-70.0), math.radians(70.0)),
+    "joint6": (math.radians(-120.0), math.radians(120.0)),
 }
 
 
