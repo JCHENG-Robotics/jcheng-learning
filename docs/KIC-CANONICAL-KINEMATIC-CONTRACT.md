@@ -26,7 +26,7 @@ Required fields:
 | `positions` | rad for revolute/continuous, m for prismatic |
 | `velocities` | rad/s or m/s according to joint type |
 | `units`, `joint_types` | explicit, checked against the type |
-| `signs`, `zero_offsets` | raw-to-canonical map; ±1 and finite |
+| `signs`, `zero_offsets`, optional `raw_scales` | ±1, finite SI offsets, and positive per-joint scales |
 | `limits` | one or more named limit layers |
 | `calibration_id`, `calibration_revision` | required provenance |
 | `model_id`, `model_revision` | required model provenance |
@@ -35,9 +35,12 @@ Required fields:
 
 Raw-to-canonical equation:
 
-`q_canonical = sign * q_raw + zero_offset`
+`q_canonical = sign * raw_scale * q_raw + zero_offset`
 
-`raw_from_canonical` is the inverse. No clipping is performed by the contract.
+Omitting `raw_scales` means the input is already in the declared SI units.
+`raw_from_canonical` inverts the equation within the declared recorder domain.
+The map preserves invertibility without applying recorder clipping.
+Each limit layer must use the corresponding state units.
 
 ## 2. Joint limit layers
 

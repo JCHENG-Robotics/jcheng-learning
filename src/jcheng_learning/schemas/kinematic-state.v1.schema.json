@@ -53,6 +53,7 @@
       "items": {"enum": [-1, 1]}
     },
     "zero_offsets": {"type": "array", "items": {"type": "number"}},
+    "raw_scales": {"type": "array", "items": {"type": "number", "exclusiveMinimum": 0}},
     "limits": {
       "type": "array",
       "items": {

@@ -33,10 +33,10 @@
 
 ## Attribution
 
-The native states are an exact ordered subsequence of the mapped raw states.
-The 586 skipped raw frames equal the documented duplicate-image import drop.
-The 94 'residual' states are dropped frames whose state is not repeated elsewhere,
-not a conversion or mapping error. No native state is unmatched.
+**DEDUP_SKIPPED_UNIQUE_STATE**
+All native states match an ordered subsequence of mapped raw states within tolerance.
+The skipped count agrees with the documented 586-frame image-dedup count.
+Of the skipped states, 94 do not occur in the native state sequence.
 
 This is a data-lineage result, not a physical validation. The image hashes were
 not re-read here; a future image-level check can name the duplicate pair.

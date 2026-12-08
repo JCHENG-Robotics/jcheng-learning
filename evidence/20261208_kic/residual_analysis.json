@@ -2,10 +2,9 @@
   "attribution": {
     "classification": "DEDUP_SKIPPED_UNIQUE_STATE",
     "evidence": [
-      "All native states are an ordered subsequence of the mapped raw states.",
-      "The number of skipped raw frames equals the documented 586-frame image dedup.",
-      "No native state is unmatched; the maximum matched residual is at float noise level.",
-      "The 94 unique skipped states are raw frames whose images were deduplicated but whose state values were not repeated elsewhere."
+      "All native states match an ordered subsequence of mapped raw states within tolerance.",
+      "The skipped count agrees with the documented 586-frame image-dedup count.",
+      "Of the skipped states, 94 do not occur in the native state sequence."
     ],
     "not_an_error": true,
     "physical_claim": "NO"
@@ -525,12 +524,11 @@
   ],
   "episodes": 51,
   "max_matched_abs_residual": 0.0,
-  "native_dataset": "/home/jerichocheng/datasets/jcheng-native/own-real-piper_x-20261129-000004",
+  "native_dataset": "own-real-piper_x-20261129-000004",
   "native_frames": 25541,
   "native_states_matched_in_order": 25541,
   "native_states_unmatched": 0,
   "notes": [
-    "A 5-decimal set comparison counts unique dropped states as 'non-exact'; it is not a mapping discrepancy.",
     "The alignment uses state values only; image hashes were not re-read in this analysis.",
     "A future image-level check can name the exact duplicate pair for each dropped frame."
   ],
@@ -739,7 +737,7 @@
       }
     }
   },
-  "raw_dataset": "/home/jerichocheng/datasets/jcheng/piper_20261129_085556_train",
+  "raw_dataset": "piper_20261129_085556_train",
   "raw_frames": 26127,
   "schema": "jcheng.kic.residual_analysis.v1",
   "skipped_consecutive_run_lengths_all_frames": {
