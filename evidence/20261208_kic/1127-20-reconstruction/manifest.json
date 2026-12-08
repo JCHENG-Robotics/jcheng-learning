@@ -138,7 +138,6 @@
       "frames": 481,
       "max_dt_s": 0.033333778381347656,
       "median_dt_s": 0.03333330154418945,
-      "nonpositive_intervals": 0,
       "source_episode_index": 0,
       "state_firmware_violations": 0,
       "state_gripper_max_m": 0.09929999999843539,
@@ -227,7 +226,6 @@
       "state_urdf_violations": 0,
       "timestamp_monotonic": true,
       "valid_frames": 481,
-      "velocity_derivative_valid": 480,
       "warnings": []
     },
     {
@@ -316,7 +314,6 @@
       "frames": 451,
       "max_dt_s": 0.033333778381347656,
       "median_dt_s": 0.03333330154418945,
-      "nonpositive_intervals": 0,
       "source_episode_index": 1,
       "state_firmware_violations": 0,
       "state_gripper_max_m": 0.09929999999843539,
@@ -405,7 +402,6 @@
       "state_urdf_violations": 0,
       "timestamp_monotonic": true,
       "valid_frames": 451,
-      "velocity_derivative_valid": 450,
       "warnings": []
     },
     {
@@ -494,7 +490,6 @@
       "frames": 470,
       "max_dt_s": 0.033333778381347656,
       "median_dt_s": 0.03333330154418945,
-      "nonpositive_intervals": 0,
       "source_episode_index": 2,
       "state_firmware_violations": 0,
       "state_gripper_max_m": 0.09929999999843539,
@@ -583,7 +578,6 @@
       "state_urdf_violations": 0,
       "timestamp_monotonic": true,
       "valid_frames": 470,
-      "velocity_derivative_valid": 469,
       "warnings": []
     },
     {
@@ -672,7 +666,6 @@
       "frames": 550,
       "max_dt_s": 0.03333473205566406,
       "median_dt_s": 0.03333330154418945,
-      "nonpositive_intervals": 0,
       "source_episode_index": 3,
       "state_firmware_violations": 0,
       "state_gripper_max_m": 0.09929999999843539,
@@ -761,7 +754,6 @@
       "state_urdf_violations": 0,
       "timestamp_monotonic": true,
       "valid_frames": 550,
-      "velocity_derivative_valid": 549,
       "warnings": []
     },
     {
@@ -850,7 +842,6 @@
       "frames": 489,
       "max_dt_s": 0.03333473205566406,
       "median_dt_s": 0.03333330154418945,
-      "nonpositive_intervals": 0,
       "source_episode_index": 4,
       "state_firmware_violations": 0,
       "state_gripper_max_m": 0.09929999999843539,
@@ -939,7 +930,6 @@
       "state_urdf_violations": 0,
       "timestamp_monotonic": true,
       "valid_frames": 489,
-      "velocity_derivative_valid": 488,
       "warnings": []
     },
     {
@@ -1028,7 +1018,6 @@
       "frames": 515,
       "max_dt_s": 0.03333473205566406,
       "median_dt_s": 0.03333330154418945,
-      "nonpositive_intervals": 0,
       "source_episode_index": 5,
       "state_firmware_violations": 0,
       "state_gripper_max_m": 0.09929999999843539,
@@ -1117,7 +1106,6 @@
       "state_urdf_violations": 0,
       "timestamp_monotonic": true,
       "valid_frames": 515,
-      "velocity_derivative_valid": 514,
       "warnings": []
     },
     {
@@ -1206,7 +1194,6 @@
       "frames": 468,
       "max_dt_s": 0.033333778381347656,
       "median_dt_s": 0.03333330154418945,
-      "nonpositive_intervals": 0,
       "source_episode_index": 6,
       "state_firmware_violations": 0,
       "state_gripper_max_m": 0.09929999999843539,
@@ -1295,7 +1282,6 @@
       "state_urdf_violations": 0,
       "timestamp_monotonic": true,
       "valid_frames": 468,
-      "velocity_derivative_valid": 467,
       "warnings": []
     },
     {
@@ -1384,7 +1370,6 @@
       "frames": 559,
       "max_dt_s": 0.03333473205566406,
       "median_dt_s": 0.03333330154418945,
-      "nonpositive_intervals": 0,
       "source_episode_index": 7,
       "state_firmware_violations": 0,
       "state_gripper_max_m": 0.09929999999843539,
@@ -1473,7 +1458,6 @@
       "state_urdf_violations": 0,
       "timestamp_monotonic": true,
       "valid_frames": 559,
-      "velocity_derivative_valid": 558,
       "warnings": []
     },
     {
@@ -1562,7 +1546,6 @@
       "frames": 628,
       "max_dt_s": 0.03333473205566406,
       "median_dt_s": 0.03333330154418945,
-      "nonpositive_intervals": 0,
       "source_episode_index": 8,
       "state_firmware_violations": 0,
       "state_gripper_max_m": 0.09929999999843539,
@@ -1651,7 +1634,6 @@
       "state_urdf_violations": 34,
       "timestamp_monotonic": true,
       "valid_frames": 628,
-      "velocity_derivative_valid": 627,
       "warnings": []
     },
     {
@@ -1740,7 +1722,6 @@
       "frames": 487,
       "max_dt_s": 0.03333473205566406,
       "median_dt_s": 0.03333330154418945,
-      "nonpositive_intervals": 0,
       "source_episode_index": 9,
       "state_firmware_violations": 0,
       "state_gripper_max_m": 0.09929999999843539,
@@ -1829,7 +1810,6 @@
       "state_urdf_violations": 0,
       "timestamp_monotonic": true,
       "valid_frames": 487,
-      "velocity_derivative_valid": 486,
       "warnings": []
     },
     {
@@ -1918,7 +1898,6 @@
       "frames": 424,
       "max_dt_s": 0.033333778381347656,
       "median_dt_s": 0.03333330154418945,
-      "nonpositive_intervals": 0,
       "source_episode_index": 10,
       "state_firmware_violations": 0,
       "state_gripper_max_m": 0.09929999999843539,
@@ -2007,7 +1986,6 @@
       "state_urdf_violations": 0,
       "timestamp_monotonic": true,
       "valid_frames": 424,
-      "velocity_derivative_valid": 423,
       "warnings": []
     },
     {
@@ -2096,7 +2074,6 @@
       "frames": 483,
       "max_dt_s": 0.03333473205566406,
       "median_dt_s": 0.03333330154418945,
-      "nonpositive_intervals": 0,
       "source_episode_index": 11,
       "state_firmware_violations": 0,
       "state_gripper_max_m": 0.09929999999843539,
@@ -2185,7 +2162,6 @@
       "state_urdf_violations": 0,
       "timestamp_monotonic": true,
       "valid_frames": 483,
-      "velocity_derivative_valid": 482,
       "warnings": []
     },
     {
@@ -2274,7 +2250,6 @@
       "frames": 460,
       "max_dt_s": 0.033333778381347656,
       "median_dt_s": 0.03333330154418945,
-      "nonpositive_intervals": 0,
       "source_episode_index": 12,
       "state_firmware_violations": 0,
       "state_gripper_max_m": 0.09929999999843539,
@@ -2363,7 +2338,6 @@
       "state_urdf_violations": 15,
       "timestamp_monotonic": true,
       "valid_frames": 460,
-      "velocity_derivative_valid": 459,
       "warnings": []
     },
     {
@@ -2452,7 +2426,6 @@
       "frames": 486,
       "max_dt_s": 0.03333473205566406,
       "median_dt_s": 0.03333330154418945,
-      "nonpositive_intervals": 0,
       "source_episode_index": 13,
       "state_firmware_violations": 0,
       "state_gripper_max_m": 0.09929999999843539,
@@ -2541,7 +2514,6 @@
       "state_urdf_violations": 0,
       "timestamp_monotonic": true,
       "valid_frames": 486,
-      "velocity_derivative_valid": 485,
       "warnings": []
     },
     {
@@ -2630,7 +2602,6 @@
       "frames": 500,
       "max_dt_s": 0.03333473205566406,
       "median_dt_s": 0.03333330154418945,
-      "nonpositive_intervals": 0,
       "source_episode_index": 14,
       "state_firmware_violations": 0,
       "state_gripper_max_m": 0.09929999999843539,
@@ -2719,7 +2690,6 @@
       "state_urdf_violations": 0,
       "timestamp_monotonic": true,
       "valid_frames": 500,
-      "velocity_derivative_valid": 499,
       "warnings": []
     },
     {
@@ -2808,7 +2778,6 @@
       "frames": 478,
       "max_dt_s": 0.033333778381347656,
       "median_dt_s": 0.03333330154418945,
-      "nonpositive_intervals": 0,
       "source_episode_index": 15,
       "state_firmware_violations": 0,
       "state_gripper_max_m": 0.09929999999843539,
@@ -2897,7 +2866,6 @@
       "state_urdf_violations": 0,
       "timestamp_monotonic": true,
       "valid_frames": 478,
-      "velocity_derivative_valid": 477,
       "warnings": []
     },
     {
@@ -2986,7 +2954,6 @@
       "frames": 418,
       "max_dt_s": 0.033333778381347656,
       "median_dt_s": 0.03333330154418945,
-      "nonpositive_intervals": 0,
       "source_episode_index": 16,
       "state_firmware_violations": 0,
       "state_gripper_max_m": 0.09929999999843539,
@@ -3075,7 +3042,6 @@
       "state_urdf_violations": 0,
       "timestamp_monotonic": true,
       "valid_frames": 418,
-      "velocity_derivative_valid": 417,
       "warnings": []
     },
     {
@@ -3164,7 +3130,6 @@
       "frames": 373,
       "max_dt_s": 0.033333778381347656,
       "median_dt_s": 0.03333330154418945,
-      "nonpositive_intervals": 0,
       "source_episode_index": 17,
       "state_firmware_violations": 0,
       "state_gripper_max_m": 0.09929999999843539,
@@ -3253,7 +3218,6 @@
       "state_urdf_violations": 14,
       "timestamp_monotonic": true,
       "valid_frames": 373,
-      "velocity_derivative_valid": 372,
       "warnings": []
     },
     {
@@ -3342,7 +3306,6 @@
       "frames": 464,
       "max_dt_s": 0.033333778381347656,
       "median_dt_s": 0.03333330154418945,
-      "nonpositive_intervals": 0,
       "source_episode_index": 18,
       "state_firmware_violations": 0,
       "state_gripper_max_m": 0.09929999999843539,
@@ -3431,7 +3394,6 @@
       "state_urdf_violations": 0,
       "timestamp_monotonic": true,
       "valid_frames": 464,
-      "velocity_derivative_valid": 463,
       "warnings": []
     },
     {
@@ -3520,7 +3482,6 @@
       "frames": 416,
       "max_dt_s": 0.033333778381347656,
       "median_dt_s": 0.03333330154418945,
-      "nonpositive_intervals": 0,
       "source_episode_index": 19,
       "state_firmware_violations": 0,
       "state_gripper_max_m": 0.09929999999843539,
@@ -3609,7 +3570,6 @@
       "state_urdf_violations": 0,
       "timestamp_monotonic": true,
       "valid_frames": 416,
-      "velocity_derivative_valid": 415,
       "warnings": []
     }
   ],
@@ -3651,7 +3611,9 @@
     "evidence": [
       "1127-20 action/state sequence: start/end ~0.2, grasp plateau 93-99",
       "DTC-CRM dataset episode identification, gripper channel inversion note",
-      "own-real-piper_x-20261129-000004 starts/ends near 0 and opens positive"
+      "own-real-piper_x-20261129-000004 starts/ends near 0 and opens positive",
+      "same LeRobot v3 schema and robot_type as the verified reference recorder",
+      "gripper direction inferred from start/end 0.2 and grasp plateau 93-99"
     ],
     "fingerprint": "sha256:0321c056a93f0276c6c7cba07bdb631287729b45afed8529a55d7febdcb5bf4c",
     "gripper_stroke_m": 0.0995,
@@ -3676,7 +3638,7 @@
       0.0
     ]
   },
-  "model_fingerprint": null,
+  "model_fingerprint": "sha256:004c8d1277ce20288011eabf36111fb6c259ebe5aff96eedf08d51e3f473e80a",
   "read_only_source": true,
   "schema": "jcheng.kic.historical_reconstruction.v1",
   "source_semantics": {
