@@ -631,8 +631,8 @@
           "urdf_violations": 201
         },
         "joint5": {
-          "firmware_lower": -1.1344640137963142,
-          "firmware_upper": 1.1344640137963142,
+          "firmware_lower": -1.2217304763960306,
+          "firmware_upper": 1.2217304763960306,
           "firmware_violations": 0,
           "max": 0.7162656906343965,
           "max_urdf_excess": 0.0,
@@ -642,8 +642,8 @@
           "urdf_violations": 0
         },
         "joint6": {
-          "firmware_lower": -1.7453292519943295,
-          "firmware_upper": 2.2689280275926285,
+          "firmware_lower": -2.0943951023931953,
+          "firmware_upper": 2.0943951023931953,
           "firmware_violations": 0,
           "max": 1.6978039772088886,
           "max_urdf_excess": 0.0,
@@ -731,6 +731,7 @@
             130.0
           ]
         },
+        "gripper_inverted": true,
         "gripper_stroke_m": 0.0995,
         "signs": [
           1,
@@ -809,8 +810,8 @@
           "urdf_violations": 72
         },
         "joint5": {
-          "firmware_lower": -1.1344640137963142,
-          "firmware_upper": 1.1344640137963142,
+          "firmware_lower": -1.2217304763960306,
+          "firmware_upper": 1.2217304763960306,
           "firmware_violations": 0,
           "max": 0.7175572305524469,
           "max_urdf_excess": 0.0,
@@ -820,8 +821,8 @@
           "urdf_violations": 0
         },
         "joint6": {
-          "firmware_lower": -1.7453292519943295,
-          "firmware_upper": 2.2689280275926285,
+          "firmware_lower": -2.0943951023931953,
+          "firmware_upper": 2.0943951023931953,
           "firmware_violations": 0,
           "max": 1.6987288930554731,
           "max_urdf_excess": 0.0,
@@ -891,8 +892,8 @@
           "urdf_violations": 201
         },
         "joint5": {
-          "firmware_lower": -1.1344640137963142,
-          "firmware_upper": 1.1344640137963142,
+          "firmware_lower": -1.2217304763960306,
+          "firmware_upper": 1.2217304763960306,
           "firmware_violations": 0,
           "max": 0.7162656906343965,
           "max_urdf_excess": 0.0,
@@ -902,8 +903,8 @@
           "urdf_violations": 0
         },
         "joint6": {
-          "firmware_lower": -1.7453292519943295,
-          "firmware_upper": 2.2689280275926285,
+          "firmware_lower": -2.0943951023931953,
+          "firmware_upper": 2.0943951023931953,
           "firmware_violations": 0,
           "max": 1.6978039772088886,
           "max_urdf_excess": 0.0,
@@ -991,6 +992,7 @@
             130.0
           ]
         },
+        "gripper_inverted": false,
         "gripper_stroke_m": 0.0995,
         "signs": [
           1,
@@ -1069,8 +1071,8 @@
           "urdf_violations": 72
         },
         "joint5": {
-          "firmware_lower": -1.1344640137963142,
-          "firmware_upper": 1.1344640137963142,
+          "firmware_lower": -1.2217304763960306,
+          "firmware_upper": 1.2217304763960306,
           "firmware_violations": 0,
           "max": 0.7175572305524469,
           "max_urdf_excess": 0.0,
@@ -1080,8 +1082,8 @@
           "urdf_violations": 0
         },
         "joint6": {
-          "firmware_lower": -1.7453292519943295,
-          "firmware_upper": 2.2689280275926285,
+          "firmware_lower": -2.0943951023931953,
+          "firmware_upper": 2.0943951023931953,
           "firmware_violations": 0,
           "max": 1.6987288930554731,
           "max_urdf_excess": 0.0,
@@ -1151,9 +1153,9 @@
           "urdf_violations": 201
         },
         "joint5": {
-          "firmware_lower": -1.1344640137963142,
-          "firmware_upper": 1.1344640137963142,
-          "firmware_violations": 18,
+          "firmware_lower": -1.2217304763960306,
+          "firmware_upper": 1.2217304763960306,
+          "firmware_violations": 14,
           "max": 1.1019472163606103,
           "max_urdf_excess": 0.0,
           "min": -1.3714797581750773,
@@ -1162,8 +1164,8 @@
           "urdf_violations": 0
         },
         "joint6": {
-          "firmware_lower": -1.7453292519943295,
-          "firmware_upper": 2.2689280275926285,
+          "firmware_lower": -2.0943951023931953,
+          "firmware_upper": 2.0943951023931953,
           "firmware_violations": 0,
           "max": 1.2486996429649906,
           "max_urdf_excess": 0.0,
@@ -1226,6 +1228,7 @@
       },
       "mapping": {
         "calibration_deg": null,
+        "gripper_inverted": false,
         "gripper_stroke_m": null,
         "signs": [
           1,
@@ -1304,9 +1307,9 @@
           "urdf_violations": 72
         },
         "joint5": {
-          "firmware_lower": -1.1344640137963142,
-          "firmware_upper": 1.1344640137963142,
-          "firmware_violations": 18,
+          "firmware_lower": -1.2217304763960306,
+          "firmware_upper": 1.2217304763960306,
+          "firmware_violations": 13,
           "max": 1.1039342008499184,
           "max_urdf_excess": 0.0,
           "min": -1.3705935913223535,
@@ -1315,8 +1318,8 @@
           "urdf_violations": 0
         },
         "joint6": {
-          "firmware_lower": -1.7453292519943295,
-          "firmware_upper": 2.2689280275926285,
+          "firmware_lower": -2.0943951023931953,
+          "firmware_upper": 2.0943951023931953,
           "firmware_violations": 0,
           "max": 1.2495039176141944,
           "max_urdf_excess": 0.0,
@@ -1386,9 +1389,9 @@
           "urdf_violations": 25930
         },
         "joint5": {
-          "firmware_lower": -1.1344640137963142,
-          "firmware_upper": 1.1344640137963142,
-          "firmware_violations": 22980,
+          "firmware_lower": -1.2217304763960306,
+          "firmware_upper": 1.2217304763960306,
+          "firmware_violations": 22817,
           "max": 63.136924743652344,
           "max_urdf_excess": 77.02665883105469,
           "min": -78.58000183105469,
@@ -1397,9 +1400,9 @@
           "urdf_violations": 22504
         },
         "joint6": {
-          "firmware_lower": -1.7453292519943295,
-          "firmware_upper": 2.2689280275926285,
-          "firmware_violations": 24058,
+          "firmware_lower": -2.0943951023931953,
+          "firmware_upper": 2.0943951023931953,
+          "firmware_violations": 23987,
           "max": 71.54521942138672,
           "max_urdf_excess": 97.0329403,
           "min": -100.0,
@@ -1461,6 +1464,7 @@
       },
       "mapping": {
         "calibration_deg": null,
+        "gripper_inverted": false,
         "gripper_stroke_m": null,
         "signs": [
           1,
@@ -1539,9 +1543,9 @@
           "urdf_violations": 25931
         },
         "joint5": {
-          "firmware_lower": -1.1344640137963142,
-          "firmware_upper": 1.1344640137963142,
-          "firmware_violations": 22970,
+          "firmware_lower": -1.2217304763960306,
+          "firmware_upper": 1.2217304763960306,
+          "firmware_violations": 22877,
           "max": 63.250770568847656,
           "max_urdf_excess": 76.97588521044922,
           "min": -78.52922821044922,
@@ -1550,9 +1554,9 @@
           "urdf_violations": 22544
         },
         "joint6": {
-          "firmware_lower": -1.7453292519943295,
-          "firmware_upper": 2.2689280275926285,
-          "firmware_violations": 24023,
+          "firmware_lower": -2.0943951023931953,
+          "firmware_upper": 2.0943951023931953,
+          "firmware_violations": 23957,
           "max": 71.59130096435547,
           "max_urdf_excess": 97.0329403,
           "min": -100.0,
@@ -1609,9 +1613,6 @@
     }
   },
   "read_only": true,
-  "recorder_evidence": [
-    "exact first-frame match to own-real-piper_x-20261129-000004 canonical state",
-    "dataset manifest source_dataset=/home/ckw/Areas/robotics-lab/piper_datasets/piper_20261129_085556"
-  ],
+  "recorder_evidence": [],
   "schema": "jcheng.kic.piper_dataset_audit.v1"
 }

@@ -85,6 +85,14 @@ def test_mapping_domains_fail_closed():
         get_profile("not-a-mapping")
 
 
+@pytest.mark.parametrize("invalid", [float("nan"), float("inf"), float("-inf")])
+def test_mapping_rejects_non_finite_recorder_values(invalid):
+    raw = np.asarray(REFERENCE_RAW, dtype=np.float64)
+    raw[6] = invalid
+    with pytest.raises(ValueError, match="must be finite"):
+        canonicalize(raw)
+
+
 def test_degrees_hypothesis_is_rejected_by_model_limits():
     degrees = canonicalize(np.asarray([[-100.0] + [100.0] * 5 + [50.0]]), "raw_degrees_hypothesis")
     report = limit_report(degrees)

@@ -231,6 +231,8 @@ def canonicalize(
     array = np.asarray(values, dtype=np.float64)
     if array.shape[-1] != 7:
         raise ValueError(f"expected 7 values, got shape {array.shape}")
+    if not np.isfinite(array).all():
+        raise ValueError("PiPER recorder values must be finite")
     profile = get_profile(mapping_id)
     arm = array[..., :6]
     grip = array[..., 6]
