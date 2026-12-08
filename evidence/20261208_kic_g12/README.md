@@ -9,8 +9,9 @@ native dataset.
 - 26,127 raw → 25,541 kept; 586 dropped;
 - 492 duplicate-state, 94 unique-state drops;
 - 51/51 episode counts and state sequences match;
-- sample native PNG pixel hashes match decoded raw frames;
-- duplicate camera counts: top 381, left wrist 242;
+- one native top-camera PNG sample per episode matches decoded raw pixels;
+- duplicate camera counts: top 381, left wrist 242. Each drop records its
+  current and previous kept-frame hashes for both cameras;
 - native timeline compression 19.53 s total, max 0.93 s per episode;
 - 5 unique-state drops during gripper motion.
 

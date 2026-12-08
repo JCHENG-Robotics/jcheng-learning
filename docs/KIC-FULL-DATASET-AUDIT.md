@@ -79,18 +79,17 @@ Reproduced with the actual videos and the importer rule:
 - 586 dropped exactly; 492 duplicate-state, 94 unique-state;
 - all 51 episodes' kept counts match the native dataset;
 - all kept canonical state sequences match exactly;
-- sampled native PNG pixel hashes match the raw decoded frames;
+- native top-camera PNG pixels match the decoded raw sample in all 51 episodes;
 - duplicate-camera counts: top 381, left wrist 242 (a frame can duplicate in
   either camera);
-- 94 unique-state drops: 5 during gripper motion; state jumps across the drop
-  are ≤0.00916 versus a baseline one-frame step median of 0.01446;
+- 94 unique-state drops, 5 during gripper motion. The seven-coordinate jump
+  norm has a p95 of 0.01694 and a max of 0.03615. The baseline one-frame step
+  median is 0.01446. The norm is descriptive and mixes radians and metres;
 - native re-timing compresses the timeline by 19.53 s total (max 0.93 s per
   episode).
 
-Interpretation: **static kinematic states are exact; the native training
-timeline is compressed.** A short gripper phase can lose a frame, and the
-action/state pair stays paired but moves earlier relative to the raw timeline.
-This is a temporal-dataset bias, not a kinematic mapping error.
+The kept state sequence matches exactly. Deduplication and re-timing compress
+the training timeline and can remove frames during a short gripper phase.
 
 Evidence: `evidence/20261208_kic_g12/image_dedup_audit.json`.
 
@@ -112,8 +111,8 @@ Audited `1119`, `1123-50`, `1124-100` with per-arm FK at 1/10 stride.
 - Relative wrist pose under a **model-default identity base transform** spans
   large ranges (e.g. 1119 relative translation up to ~0.45 m); this is not a
   physical inter-arm extrinsic.
-- Swapping the 7-D blocks changes wrist positions by 0.50–0.77 m mean
-  (max 1.70–1.87 m); no independent evidence selects left/right.
+- Swapping the 7-D blocks changes model-frame wrist positions by 0.188–0.201 m
+  on average (dataset maxima 0.348–0.484 m). Physical left/right identity is ambiguous.
 - A shared 14-D row is simultaneous by construction, not proof of hardware
   clock synchronization.
 - Handover semantics: no labels; UNKNOWN.
