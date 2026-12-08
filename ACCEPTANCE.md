@@ -24,6 +24,10 @@
 > command exists; the M3 node publishes intent only and the mock loop executes
 > on a simulated plant. No robot was contacted.
 
+## Historical observation replay (2026-12-07)
+
+The [2026-12-06 batch report](evidence/20261206_dtc/batch_replay.json) records 51/51 observation-only episodes, 25,541 monotonic frames, and zero maximum state reconstruction error. It supplies no policy-quality or motion evidence.
+
 ## 1. Gates
 
 | Gate | Command | Level | Result | Evidence |
