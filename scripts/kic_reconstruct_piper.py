@@ -74,8 +74,15 @@ def main() -> int:
     args = parser.parse_args()
     root = Path(args.dataset)
     reader = LeRobotV3Reader(root)
-    if reader.state_names != tuple(f"{name}.pos" for name in FIELD_NAMES):
+    expected_names = tuple(f"{name}.pos" for name in FIELD_NAMES)
+    if reader.state_names != expected_names:
         raise SystemExit(f"unexpected state names {reader.state_names}")
+    if reader.action_names != expected_names:
+        raise SystemExit(
+            "unexpected action names "
+            f"{reader.action_names}; expected {expected_names} in the canonical "
+            "field order"
+        )
     profile = get_profile(args.mapping)
     episodes: list[dict[str, object]] = []
     reconstructed: dict[str, np.ndarray] = {}
@@ -92,9 +99,17 @@ def main() -> int:
         valid = _valid_mask(state)
         dt = np.diff(timestamps)
         velocity = np.zeros_like(state)
+        derivative_valid = dt > 0
         if len(timestamps) > 1:
-            velocity[1:] = np.diff(state, axis=0) / np.maximum(dt[:, None], 1e-9)
-            velocity[0] = velocity[1]
+            # A nonpositive interval is not a valid derivative: leave those
+            # rows at zero and report the count instead of dividing by a
+            # fabricated 1e-9 duration.
+            velocity[1:][derivative_valid] = (
+                np.diff(state, axis=0)[derivative_valid] / dt[derivative_valid, None]
+            )
+            first = np.flatnonzero(derivative_valid)
+            if first.size:
+                velocity[0] = velocity[1 + int(first[0])]
         state_report = limit_report(state)
         action_report = limit_report(action)
         urdf_violations = sum(item["urdf_violations"] for item in state_report.values())
@@ -118,6 +133,8 @@ def main() -> int:
                 "valid_frames": int(valid.sum()),
                 "timestamp_monotonic": bool(np.all(dt >= 0)) if len(dt) else True,
                 "duplicate_timestamps": int(np.count_nonzero(dt == 0)) if len(dt) else 0,
+                "nonpositive_intervals": int(np.count_nonzero(dt <= 0)) if len(dt) else 0,
+                "velocity_derivative_valid": int(np.count_nonzero(derivative_valid)),
                 "median_dt_s": float(np.median(dt)) if len(dt) else None,
                 "max_dt_s": float(dt.max()) if len(dt) else None,
                 "state_invalid_frames": int(np.count_nonzero(~valid)),
@@ -129,7 +146,7 @@ def main() -> int:
                 "state_limits": state_report,
                 "action_limits": action_report,
                 "warnings": []
-                if valid.all() and np.all(dt >= 0)
+                if valid.all() and np.all(dt > 0)
                 else ["NON_MONOTONIC_OR_INVALID_FRAME"],
             }
         )
