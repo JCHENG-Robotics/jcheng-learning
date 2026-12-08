@@ -49,6 +49,10 @@ evaluate policies offline, and — only from M3 — publish skill **intent** for
 system layer to validate and execute. It never drives a device, never rebuilds
 motion itself and never bypasses `jcheng-system`.
 
+## PiPER X historical kinematics audit (2026-12-08)
+
+The [Learning audit](https://github.com/JCHENG-Robotics/jcheng-learning/pull/73) matched 25,541 native states in order and traced 586 skipped frames to image deduplication. Of those frames, 94 had unique states. The canonical kinematic schema remains a candidate.
+
 ## Historical observation replay (2026-12-07)
 
 The [offline batch replay](evidence/20261206_dtc/batch_replay.json) covered 51/51 authorised historical episodes (25,541 frames). The [data collection inventory](docs/data-collection-inventory.v1.json) tracks dataset provenance and availability.
