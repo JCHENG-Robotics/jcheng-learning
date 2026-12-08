@@ -115,6 +115,7 @@ class CanonicalJointState:
     provenance: Mapping[str, Any]
     valid: bool = True
     schema: str = SCHEMA
+    raw_scales: tuple[float, ...] | None = None
 
     def __post_init__(self) -> None:
         if self.schema != SCHEMA:
@@ -164,6 +165,12 @@ class CanonicalJointState:
                 raise ContractError(f"{name}: non-finite zero offset")
         if not all(len(layer.lower) == count for layer in self.limits):
             raise ContractError("each limit layer must cover every joint")
+        if any(layer.units != self.units for layer in self.limits):
+            raise ContractError("limit layer units must match the corresponding state units")
+        if self.raw_scales is not None and (
+            len(self.raw_scales) != count or not all(math.isfinite(value) and value > 0 for value in self.raw_scales)
+        ):
+            raise ContractError("raw_scales must contain one finite positive value per joint")
         if not isinstance(self.provenance, Mapping) or not self.provenance:
             raise ContractError("provenance must be a non-empty mapping")
         # Round-trip through JSON so a state can always be serialized.
@@ -186,6 +193,7 @@ class CanonicalJointState:
             "joint_types": list(self.joint_types),
             "signs": list(self.signs),
             "zero_offsets": list(self.zero_offsets),
+            **({"raw_scales": list(self.raw_scales)} if self.raw_scales is not None else {}),
             "limits": [
                 {
                     "name": layer.name,
@@ -243,6 +251,7 @@ class CanonicalJointState:
             source=str(payload["source"]),
             provenance=dict(payload["provenance"]),
             valid=bool(payload.get("valid", True)),
+            raw_scales=tuple(float(value) for value in payload["raw_scales"]) if "raw_scales" in payload else None,
         )
 
     def limit_report(self) -> dict[str, Any]:
@@ -257,21 +266,25 @@ class CanonicalJointState:
         }
 
     def canonical_from_raw(self, raw: Sequence[float]) -> tuple[float, ...]:
-        """Apply the declared sign/offset map to raw recorder values."""
+        """Apply scale, sign and SI offset. Without raw_scales, input is already SI."""
         if len(raw) != len(self.names):
             raise ContractError("raw vector length mismatch")
         return tuple(
-            sign * float(value) + offset
-            for value, sign, offset in zip(raw, self.signs, self.zero_offsets)
+            sign * float(value) * scale + offset
+            for value, sign, offset, scale in zip(
+                raw, self.signs, self.zero_offsets, self.raw_scales or (1.0,) * len(self.names)
+            )
         )
 
     def raw_from_canonical(self, canonical: Sequence[float]) -> tuple[float, ...]:
-        """Invert the sign/offset map for traceability (no implicit clipping)."""
+        """Invert the declared affine map on its valid domain, without clipping."""
         if len(canonical) != len(self.names):
             raise ContractError("canonical vector length mismatch")
         return tuple(
-            (float(value) - offset) / sign
-            for value, sign, offset in zip(canonical, self.signs, self.zero_offsets)
+            (float(value) - offset) / (sign * scale)
+            for value, sign, offset, scale in zip(
+                canonical, self.signs, self.zero_offsets, self.raw_scales or (1.0,) * len(self.names)
+            )
         )
 
 
@@ -294,6 +307,7 @@ def from_positions(
     limits: Sequence[JointLimitSet] = (),
     signs: Sequence[int] | None = None,
     zero_offsets: Sequence[float] | None = None,
+    raw_scales: Sequence[float] | None = None,
 ) -> CanonicalJointState:
     count = len(positions)
     return CanonicalJointState(
@@ -315,4 +329,5 @@ def from_positions(
         model_revision=model_revision,
         source=source,
         provenance=dict(provenance or {"source": source}),
+        raw_scales=tuple(raw_scales) if raw_scales is not None else None,
     )

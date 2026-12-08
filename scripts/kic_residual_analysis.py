@@ -62,6 +62,10 @@ def _stats(values: np.ndarray) -> dict[str, float | None]:
     }
 
 
+def _format(value: float | None, spec: str) -> str:
+    return format(value, spec) if value is not None else "unavailable"
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--raw", required=True)
@@ -69,6 +73,8 @@ def main() -> int:
     parser.add_argument("--out-dir", required=True)
     parser.add_argument("--tolerance", type=float, default=TOL)
     args = parser.parse_args()
+    if not math.isfinite(args.tolerance) or args.tolerance < 0:
+        parser.error("tolerance must be finite and non-negative")
     raw_root = Path(args.raw)
     native_root = Path(args.native)
     table = pq.read_table(raw_root / "data/chunk-000/file-000.parquet").to_pydict()
@@ -91,7 +97,6 @@ def main() -> int:
         cursor = 0
         skipped: list[int] = []
         matched = 0
-        unmatched_native = 0
         max_residual = 0.0
         for native_row in native:
             while cursor < len(raw_episode) and not np.allclose(
@@ -100,7 +105,6 @@ def main() -> int:
                 skipped.append(cursor)
                 cursor += 1
             if cursor >= len(raw_episode):
-                unmatched_native += 1
                 break
             residual = np.abs(raw_episode[cursor] - native_row)
             max_residual = max(max_residual, float(residual.max()))
@@ -145,7 +149,7 @@ def main() -> int:
                 "matched": matched,
                 "skipped": len(skipped),
                 "skipped_unique": sum(1 for item in skipped_rows if item["episode"] == episode and item["unique_state_in_native"]),
-                "unmatched_native": unmatched_native,
+                "unmatched_native": len(native) - matched,
                 "max_matched_residual": max_residual,
             }
         )
@@ -182,21 +186,39 @@ def main() -> int:
     episode_counts = {}
     for row in unique_rows:
         episode_counts[int(row["episode"])] = episode_counts.get(int(row["episode"]), 0) + 1
+    matched_total = len(matched_array)
+    max_residual = float(matched_array.max()) if matched_total else None
+    aligned = (
+        (len(native_episodes), len(raw), len(native_all), matched_total, len(skipped_rows), len(unique_rows))
+        == (51, 26127, 25541, 25541, 586, 94)
+        and set(episode_index) == set(range(51))
+        and max_residual is not None and max_residual <= TOL
+    )
+    findings = (
+        [
+            "All native states match an ordered subsequence of mapped raw states within tolerance.",
+            "The skipped count agrees with the documented 586-frame image-dedup count.",
+            "Of the skipped states, 94 do not occur in the native state sequence.",
+        ] if aligned else [
+            "The reference episode/frame counts, ordered state matches or residual tolerance differ.",
+            "The skipped frames cannot be attributed from this state-only comparison.",
+        ]
+    )
     payload = {
         "schema": "jcheng.kic.residual_analysis.v1",
         "task": "KIC-20261208-G1.1",
-        "raw_dataset": str(raw_root),
-        "native_dataset": str(native_root),
+        "raw_dataset": raw_root.name,
+        "native_dataset": native_root.name,
         "raw_frames": int(len(raw)),
         "native_frames": int(len(native_all)),
         "episodes": len(native_episodes),
         "compatibility_tolerance": args.tolerance,
-        "native_states_matched_in_order": int(sum(item["matched"] for item in episode_summary)),
-        "native_states_unmatched": int(sum(item["unmatched_native"] for item in episode_summary)),
+        "native_states_matched_in_order": matched_total,
+        "native_states_unmatched": len(native_all) - matched_total,
         "skipped_raw_frames": len(skipped_rows),
         "skipped_unique_state_frames": len(unique_rows),
         "skipped_duplicate_state_frames": len(duplicate_rows),
-        "max_matched_abs_residual": float(matched_array.max()) if len(matched_array) else None,
+        "max_matched_abs_residual": max_residual,
         "per_joint": per_joint,
         "unique_skipped_episode_counts": episode_counts,
         "skipped_consecutive_run_lengths_all_frames": all_run_lengths,
@@ -204,18 +226,12 @@ def main() -> int:
         "episode_summary": episode_summary,
         "unique_skipped_frames": unique_rows,
         "attribution": {
-            "classification": "DEDUP_SKIPPED_UNIQUE_STATE",
-            "evidence": [
-                "All native states are an ordered subsequence of the mapped raw states.",
-                "The number of skipped raw frames equals the documented 586-frame image dedup.",
-                "No native state is unmatched; the maximum matched residual is at float noise level.",
-                "The 94 unique skipped states are raw frames whose images were deduplicated but whose state values were not repeated elsewhere.",
-            ],
-            "not_an_error": True,
+            "classification": "DEDUP_SKIPPED_UNIQUE_STATE" if aligned else "UNVERIFIED",
+            "evidence": findings,
+            "not_an_error": aligned,
             "physical_claim": "NO",
         },
         "notes": [
-            "A 5-decimal set comparison counts unique dropped states as 'non-exact'; it is not a mapping discrepancy.",
             "The alignment uses state values only; image hashes were not re-read in this analysis.",
             "A future image-level check can name the exact duplicate pair for each dropped frame.",
         ],
@@ -231,7 +247,7 @@ def main() -> int:
         f"- Skipped raw frames: **{len(skipped_rows)}** (documented dedup: 586).",
         f"- Skipped with a duplicated state elsewhere: **{len(duplicate_rows)}**.",
         f"- Skipped with a unique state: **{len(unique_rows)}**.",
-        f"- Maximum matched absolute residual: **{payload['max_matched_abs_residual']:.3e}**.",
+        f"- Maximum matched absolute residual: **{_format(max_residual, '.3e')}**.",
         "",
         "## Per-joint matched residual",
         "",
@@ -240,7 +256,9 @@ def main() -> int:
     ]
     for name, stats in per_joint.items():
         s = stats["matched_abs_residual"]
-        lines.append(f"| {name} | {s['max']:.3e} | {s['median']:.3e} | {s['rmse']:.3e} | {s['p95']:.3e} | {s['p99']:.3e} |")
+        lines.append(f"| {name} | " + " | ".join(
+            _format(s[key], ".3e") for key in ("max", "median", "rmse", "p95", "p99")
+        ) + " |")
     lines += [
         "",
         "## Unique skipped states",
@@ -251,15 +269,15 @@ def main() -> int:
     for name, stats in per_joint.items():
         s = stats["unique_skipped_signed_to_nearest"]
         a = stats["unique_skipped_abs_to_nearest"]
-        lines.append(f"| {name} | {s['mean']:.6f} | {s['median']:.6f} | {a['max']:.6f} | {a['p95']:.6f} |")
+        lines.append(f"| {name} | " + " | ".join(
+            _format(value, ".6f") for value in (s["mean"], s["median"], a["max"], a["p95"])
+        ) + " |")
     lines += [
         "",
         "## Attribution",
         "",
-        "The native states are an exact ordered subsequence of the mapped raw states.",
-        "The 586 skipped raw frames equal the documented duplicate-image import drop.",
-        "The 94 'residual' states are dropped frames whose state is not repeated elsewhere,",
-        "not a conversion or mapping error. No native state is unmatched.",
+        f"**{payload['attribution']['classification']}**",
+        *findings,
         "",
         "This is a data-lineage result, not a physical validation. The image hashes were",
         "not re-read here; a future image-level check can name the duplicate pair.",
@@ -267,7 +285,7 @@ def main() -> int:
     (out_dir / "residual_analysis.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(out_dir / "residual_analysis.json")
     print(json.dumps({k: payload[k] for k in ("native_states_matched_in_order", "native_states_unmatched", "skipped_raw_frames", "skipped_unique_state_frames", "skipped_duplicate_state_frames", "max_matched_abs_residual")}, indent=2))
-    return 0
+    return 0 if aligned else 1
 
 
 if __name__ == "__main__":

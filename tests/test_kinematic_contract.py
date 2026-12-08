@@ -16,6 +16,7 @@ from jcheng_learning.kinematics import (
     FrameTransform,
     JointLimitSet,
 )
+from jcheng_learning.lerobot.piper_semantics import canonicalize
 
 FIXTURE = Path(__file__).resolve().parent / "fixtures" / "kic" / "piper_x_state.json"
 SCHEMA = (
@@ -40,10 +41,11 @@ def test_schema_and_round_trip():
     assert state.raw_from_canonical(state.canonical_from_raw((0.0,) * 7)) == pytest.approx((0.0,) * 7)
 
 
-def test_sign_offset_map_is_invertible_without_clipping():
+@pytest.mark.parametrize("raw", [(0.0,) * 7, (12.5, -100.0, 100.0, 4.0, -2.0, 9.0, 33.0)])
+def test_recorder_mapping_matches_reference_and_is_invertible(raw):
     state = CanonicalJointState.from_dict(_payload())
-    raw = (12.5, -100.0, 100.0, 4.0, -2.0, 9.0, 33.0)
     canonical = state.canonical_from_raw(raw)
+    assert canonical == pytest.approx(canonicalize(raw), abs=1e-12)
     assert state.raw_from_canonical(canonical) == pytest.approx(raw)
 
 
@@ -57,6 +59,11 @@ def test_invalid_states_are_rejected():
     bad = copy.deepcopy(payload)
     bad["units"][0] = "deg"
     with pytest.raises(ContractError, match="expected rad"):
+        CanonicalJointState.from_dict(bad)
+
+    bad = copy.deepcopy(payload)
+    bad["limits"][0]["units"][0] = "m"
+    with pytest.raises(ContractError, match="limit layer units"):
         CanonicalJointState.from_dict(bad)
 
     bad = copy.deepcopy(payload)

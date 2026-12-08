@@ -28,6 +28,10 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from jcheng_learning.io.hashing import file_sha256  # noqa: E402
 
+PIPER_NAMES = [*(f"joint{i}" for i in range(1, 7)), "gripper"]
+PIPER_UNITS = ["rad"] * 6 + ["m"]
+REFERENCE_RAW_FINGERPRINT = "sha256:3ddf453677fd905994551ee1ef9f56ba20ffdf84279cd7ddf02d4bfea534d595"
+
 
 def _fingerprint(root: Path) -> str:
     digest = hashlib.sha256()
@@ -40,28 +44,38 @@ def _fingerprint(root: Path) -> str:
     return "sha256:" + digest.hexdigest()
 
 
-def _ranges(root: Path) -> dict[str, dict[str, float]] | None:
+def _ranges(root: Path) -> dict[str, object] | None:
     files = sorted((root / "data").rglob("*.parquet"))
     if not files:
         return None
-    table = pq.read_table(files[0])
-    columns = table.to_pydict()
-    result = {}
-    for key in ("observation.state", "action"):
-        rows = columns.get(key)
-        if not rows:
+    keys = ("observation.state", "action")
+    extrema = {}
+    incomplete = set()
+    for path in files:
+        shard = pq.ParquetFile(path)
+        if shard.metadata.num_rows == 0:
             continue
-        try:
-            array = np.asarray(rows, dtype=np.float64)
-        except ValueError:
-            continue
-        if array.ndim != 2 or not np.isfinite(array).all():
-            continue
-        result[key] = {
-            "dimensions": int(array.shape[1]),
-            "min": [float(value) for value in array.min(axis=0)],
-            "max": [float(value) for value in array.max(axis=0)],
-        }
+        columns = shard.read(columns=list(keys)).to_pydict()
+        for key in keys:
+            try:
+                array = np.asarray(columns.get(key), dtype=np.float64)
+            except (TypeError, ValueError):
+                incomplete.add(key)
+                continue
+            previous = extrema.get(key)
+            if array.ndim != 2 or not array.shape[1] or not np.isfinite(array).all() or (
+                previous is not None and len(previous[0]) != array.shape[1]
+            ):
+                incomplete.add(key)
+                continue
+            lower, upper = array.min(axis=0), array.max(axis=0)
+            extrema[key] = (lower, upper) if previous is None else (
+                np.minimum(previous[0], lower), np.maximum(previous[1], upper)
+            )
+    result = {
+        key: {"dimensions": int(len(lower)), "min": lower.tolist(), "max": upper.tolist()}
+        for key, (lower, upper) in extrema.items() if key not in incomplete
+    }
     return result or None
 
 
@@ -112,21 +126,34 @@ def _lerobot(root: Path) -> dict[str, object]:
 def _native(root: Path) -> dict[str, object]:
     dataset = yaml.safe_load((root / "dataset.yaml").read_text(encoding="utf-8"))
     sums = root / "SHA256SUMS"
+    robot = dataset.get("robot", {})
+    state = dataset.get("state", {})
+    action = dataset.get("action", {})
+    canonical = (
+        dataset.get("schema") == "jcheng.dataset.v1"
+        and robot.get("adapter_id") == "piper_x" and robot.get("dof") == 6
+        and robot.get("has_gripper") is True
+        and all(
+            space.get("names") == PIPER_NAMES and space.get("units") == PIPER_UNITS
+            and space.get("si_conformant") is True
+            for space in (state, action)
+        )
+    )
     return {
         "format": "jcheng.dataset.v1",
         "episodes": len(dataset.get("episodes", [])),
         "frames": sum(int(item.get("frames", 0)) for item in dataset.get("episodes", [])),
         "fps": int(dataset.get("timing", {}).get("nominal_fps", 0)),
-        "robot_type": dataset.get("robot", {}).get("adapter_id"),
-        "representation": "canonical_si_7d",
-        "semantic_status": "CANONICAL_SI_VERIFIED",
+        "robot_type": robot.get("adapter_id"),
+        "representation": "canonical_si_7d" if canonical else "unknown",
+        "semantic_status": "CANONICAL_SI_VERIFIED" if canonical else "UNKNOWN",
         "manifest_present": True,
         "manifest_sha256": file_sha256(root / "dataset.yaml"),
         "fingerprint": "sha256:" + file_sha256(sums) if sums.is_file() else None,
-        "state_units": dataset.get("state", {}).get("units"),
-        "action_units": dataset.get("action", {}).get("units"),
-        "truth": dataset.get("state", {}).get("truth"),
-        "truth_source": dataset.get("state", {}).get("truth_source"),
+        "state_units": state.get("units"),
+        "action_units": action.get("units"),
+        "truth": state.get("truth"),
+        "truth_source": state.get("truth_source"),
         "missing_metadata": [],
     }
 
@@ -164,26 +191,25 @@ def main() -> int:
                 item = {"format": "jcheng.dataset.v1", "semantic_status": "UNKNOWN", "error": str(exc)}
             item.update({"dataset_id": dataset.name, "path": str(dataset)})
             datasets.append(item)
-    # Apply the G1-verified status to the two known datasets.
+    # Preserve the verified raw status only for the fingerprint audited in G1.
     for item in datasets:
-        if item["dataset_id"] == "1127-20":
-            item["semantic_status"] = "RAW_NORMALIZED_7D_INFERRED"
+        status = item.get("semantic_status")
+        if item["dataset_id"] == "1127-20" and status == "RAW_NORMALIZED_7D_INFERRED":
             item["known_limitations"] = [
                 "no recorder manifest; mapping inferred from sibling raw dataset",
                 "gripper direction inverted relative to own-real",
                 "K1 reconstruction only; K2/K3 blocked",
             ]
-        elif item["dataset_id"] == "piper_20261129_085556_train":
+        elif item.get("fingerprint") == REFERENCE_RAW_FINGERPRINT and status == "RAW_NORMALIZED_7D_INFERRED":
             item["semantic_status"] = "RAW_NORMALIZED_7D_VERIFIED"
             item["known_limitations"] = [
                 "reference recorder mapping verified by exact ordered subsequence against the canonical native dataset",
             ]
-        elif item["dataset_id"] == "own-real-piper_x-20261129-000004":
-            item["semantic_status"] = "CANONICAL_SI_VERIFIED"
+        elif item["dataset_id"] == "own-real-piper_x-20261129-000004" and status == "CANONICAL_SI_VERIFIED":
             item["known_limitations"] = [
                 "state truth_source is a bus-read claim; measurements.jsonl is a copy of state (G1 finding)",
             ]
-        elif item.get("semantic_status") == "UNKNOWN":
+        elif status == "UNKNOWN" and item.get("format") == "LeRobot v3":
             item.setdefault("known_limitations", ["no recorder manifest or calibration source"])
     payload = {
         "schema": "jcheng.kic.historical_dataset_inventory.v1",
