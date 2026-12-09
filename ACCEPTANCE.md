@@ -24,6 +24,10 @@
 > command exists; the M3 node publishes intent only and the mock loop executes
 > on a simulated plant. No robot was contacted.
 
+## PiPER X historical kinematics audit (2026-12-08)
+
+The [Learning audit](https://github.com/JCHENG-Robotics/jcheng-learning/pull/73) records 0 unmatched native states and 409 tests passed with 11 skipped. Its findings cover historical data and contract validation. Physical calibration remains unverified.
+
 ## Historical observation replay (2026-12-07)
 
 The [2026-12-06 batch report](evidence/20261206_dtc/batch_replay.json) records 51/51 observation-only episodes, 25,541 monotonic frames, and zero maximum state reconstruction error. It supplies no policy-quality or motion evidence.

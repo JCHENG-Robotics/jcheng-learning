@@ -6,6 +6,8 @@ All notable changes to this project are documented here. Format based on
 
 ## [Unreleased]
 
+- **2026-12-08.** The [Learning audit](https://github.com/JCHENG-Robotics/jcheng-learning/pull/73) matched 25,541 native states in order and traced 586 skipped frames to image deduplication. Of those frames, 94 had unique states. The canonical kinematic schema remains a candidate.
+
 - The [offline batch replay](evidence/20261206_dtc/batch_replay.json) covered 51/51 authorised historical episodes (25,541 frames). The [data collection inventory](docs/data-collection-inventory.v1.json) tracks dataset provenance and availability.
 
 - OCU Closure L3 (2026-12-06, offline): read-only historical observation replay

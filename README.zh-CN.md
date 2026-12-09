@@ -37,6 +37,10 @@
 变成版本化数据集，离线训练和评估策略，并且只在 M3 才向系统层发布技能**意图**。
 它不驱动设备、不重建运动、不绕过 `jcheng-system`。
 
+## PiPER X 历史运动学审计 (2026-12-08)
+
+[Learning audit](https://github.com/JCHENG-Robotics/jcheng-learning/pull/73) 按序匹配 25,541 个原生状态，并将 586 帧的缺失归因于图像去重，其中 94 帧有独有状态。规范运动学 Schema 仍是候选。
+
 ## 历史观测回放（2026-12-07）
 
 [离线批量回放](evidence/20261206_dtc/batch_replay.json)覆盖全部 51 个获授权的历史回合（25,541 帧）。[数据采集清单](docs/data-collection-inventory.v1.json)记录数据来源和可用性。
