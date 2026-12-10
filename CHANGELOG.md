@@ -6,7 +6,32 @@ All notable changes to this project are documented here. Format based on
 
 ## [Unreleased]
 
+- **2026-12-10.** Offline batch dataset QC: `jcheng-dataset qc plan` and
+  `qc decide` sample a native dataset, evaluate reviewer pass/fail records
+  against a declared failure percentage, and export only reviewed passing
+  episodes through `convert --qc-selection`. Decision states are `approved`,
+  `rejected` and `pending_reviews` (exit 0/1/4). Reviewer identities are
+  self-reported and no physical-capture validation is claimed. Adds `qc.py`,
+  the CLI/export wiring, 510 lines of tests and `docs/DATASET-QC.md`.
+
 - **2026-12-08.** The [Learning audit](https://github.com/JCHENG-Robotics/jcheng-learning/pull/73) matched 25,541 native states in order and traced 586 skipped frames to image deduplication. Of those frames, 94 had unique states. The canonical kinematic schema remains a candidate.
+  - KIC G1: PiPER recorder semantics (`piper_semantics.py`) and a canonical
+    1127-20 reconstruction. The reference `RANGE_M100_100` mapping reproduces
+    26,033/26,127 raw states at 5-decimal rounding; `1127-20` is valid under it
+    (9,600/9,600 frames, 63 beyond the narrower URDF J4 limit) but stays
+    INFERRED for lack of a recorder manifest.
+  - KIC G1.1: residual audit (25,541/25,541 ordered, 0 unmatched, 0.0 maximum
+    residual) and a ten-dataset historical inventory. The 94 unique skipped
+    states are dedup, not mapping errors; the 1127-20 provenance was not
+    recovered.
+  - KIC G1.2: image-level lineage (26,127 raw → 25,541 kept; 492 duplicate and
+    94 unique-state drops; 51/51 episode counts match) and canonical
+    contract/fixture tests.
+  - A repository-local canonical kinematic contract candidate
+    (`docs/KIC-CANONICAL-KINEMATIC-CONTRACT.md`) with explicit joint-state,
+    limit-layer, gripper, sign/offset and calibration provenance fields. It is
+    not a published cross-repository interface and carries no physical
+    calibration claim.
 
 - The [offline batch replay](evidence/20261206_dtc/batch_replay.json) covered 51/51 authorised historical episodes (25,541 frames). The [data collection inventory](docs/data-collection-inventory.v1.json) tracks dataset provenance and availability.
 
