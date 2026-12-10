@@ -2,7 +2,7 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-> Status: **Experimental** as of 2026-12-06. Version 0.3.0 release candidate,
+> Status: **Experimental** as of 2026-12-10. Version 0.3.0 release candidate,
 > pin `jcheng-interfaces` v0.5.0. The installed package version deliberately
 > trails the repository `VERSION` and is declared in `release-policy.yaml` (a
 > package source, not a repository version source).
@@ -40,6 +40,12 @@
 > centre-crop fallback); the full 1015-corpus run is recorded outside git, and
 > HXE E02–E17 experimental evidence is recorded under
 > `runs/historical-experience-utilization/`.
+> Since 2026-12-08 the KIC historical-data work reconstructs the 1127-20
+> capture under the reference-verified recorder mapping, audits ten accessible
+> PiPER X datasets and publishes a repository-local canonical kinematic contract
+> candidate plus image-level dedup lineage. Since 2026-12-10 offline batch
+> dataset QC (`jcheng-dataset qc plan|decide`, `--qc-selection`) gates a
+> reviewed episode subset for LeRobot export.
 > No policy-quality, hardware or motion claim follows from these offline paths.
 > English canonical; the Chinese README is a translation.
 
@@ -49,13 +55,39 @@ evaluate policies offline, and — only from M3 — publish skill **intent** for
 system layer to validate and execute. It never drives a device, never rebuilds
 motion itself and never bypasses `jcheng-system`.
 
-## PiPER X historical kinematics audit (2026-12-08)
+## PiPER X historical kinematics (KIC G1–G1.2, 2026-12-08)
 
-The [Learning audit](https://github.com/JCHENG-Robotics/jcheng-learning/pull/73) matched 25,541 native states in order and traced 586 skipped frames to image deduplication. Of those frames, 94 had unique states. The canonical kinematic schema remains a candidate.
+The [Learning audit](https://github.com/JCHENG-Robotics/jcheng-learning/pull/73)
+reconstructs the `1127-20` capture and audits the historical corpus:
+25,541 / 25,541 native states match the reference raw sequence in order with 0
+unmatched and 0.0 maximum residual; the 586 skipped raw frames are the
+documented image dedup (492 duplicate-state, 94 unique-state), not mapping
+errors. The verified reference mapping `RANGE_M100_100` → calibration degrees →
+radians reproduces 26,033 / 26,127 states at 5-decimal rounding (99.64%).
+`1127-20` is valid under that arm mapping (9,600 / 9,600 frames, 0 firmware
+violations, 63 frames beyond the narrower URDF J4 limit) but remains
+**INFERRED**, not verified, because no recorder manifest or calibration exists.
+Ten accessible PiPER X datasets are inventoried with explicit semantic status.
+The canonical kinematic schema in `docs/KIC-CANONICAL-KINEMATIC-CONTRACT.md` is a
+**repository-local candidate**, not a published cross-repository interface;
+limit layers stay separate and the J4 model-fitting offset is not part of it.
+Image-level lineage reproduces 26,127 raw → 25,541 kept frames and 51/51 episode
+counts. Physical calibration, gripper-direction ground truth and independent 6-D
+observation remain unverified; no hardware or motion evidence is claimed.
 
 ## Historical observation replay (2026-12-07)
 
 The [offline batch replay](evidence/20261206_dtc/batch_replay.json) covered 51/51 authorised historical episodes (25,541 frames). The [data collection inventory](docs/data-collection-inventory.v1.json) tracks dataset provenance and availability.
+
+## Offline batch dataset QC (2026-12-10)
+
+`jcheng-dataset qc plan` samples a native dataset deterministically, `qc decide`
+evaluates reviewer pass/fail records against a pre-declared failure percentage,
+and `convert --qc-selection` revalidates the decision before exporting only
+reviewed passing episodes. The decision is `approved`, `rejected` or
+`pending_reviews` with exit `0`/`1`/`4`. Reviewer pseudonyms are self-reported;
+the QC path is local and offline and does not validate physical capture. See
+[docs/DATASET-QC.md](docs/DATASET-QC.md).
 
 ## Scope and boundary
 
@@ -260,7 +292,7 @@ The operator-run compatibility suite is in [compat/](compat/README.md).
 
 | Claim | Status | Evidence |
 |---|---|---|
-| Repository gate and unit tests pass | Verified (L0/L1, 2026-12-06) | `bash scripts/check_repo_gate.sh`: 376 passed / 11 skipped in the locked test environment; gate OK |
+| Repository gate and unit tests pass | Verified (L0/L1, 2026-12-10) | `bash scripts/check_repo_gate.sh`: 443 passed / 11 skipped in the locked test environment; gate OK |
 | JCR-MMR-002 sealed-episode conversion (events → 16-D ecosystem order, projection, pre-flight, writer/retry, media verification) | Verified (L1, 2026-12-05) | `src/jcheng_learning/lerobot/jcr-mmr-002_{events,projection,conversion,writer,media}.py`; `tests/test_jcr-mmr-002_*`; `docs/JCR-MMR-002-EVENTS.md` |
 | Durable JCR-MMR-002 event journal (fsync-before-ACK, crash-tail repair, manifests) | Verified (L1, 2026-12-05) | `src/jcheng_learning/lerobot/jcr-mmr-002_journal.py`; `tests/test_jcr-mmr-002_journal.py`; `docs/JCR-MMR-002-EVENT-STREAM.md` |
 | Token media-gateway fetcher | Verified (L1, 2026-12-04) | `src/jcheng_learning/lerobot/jcr-mmr-002_media_gateway.py`; `tests/test_jcr-mmr-002_media_gateway.py`; no live gateway was contacted |
@@ -278,7 +310,12 @@ The operator-run compatibility suite is in [compat/](compat/README.md).
 | M3 runtime adapter smoke (formal checkpoint) | Verified (L1, 2026-11-30) | frame 0: `(50, 7)`, MAE 0.0628 rad; one frame, not an evaluation; [evidence/20261130_m3-adapter-smoke/](evidence/20261130_m3-adapter-smoke/README.md) |
 | M3 mock closed loop (intent → system intake) | Verified (L2, 2026-11-30) | sim plant + formal checkpoint + `ep_0050` frames: 16 intents → 85 `JOINT_STEP`s, all `COMPLETED`, 0 stale refusals, clean node shutdown; mock only, not policy quality or hardware; [evidence/20261130_m3-closed-loop/](evidence/20261130_m3-closed-loop/README.md) |
 | M0 scaffold and admission manifest | Verified (L0/L1, 2026-11-26) | `evidence/20261126_scaffold/`; CI run 45733617970 |
-| Native dataset schema, validator and CLI | Verified (L1, 2026-11-26) | `evidence/20261126_m1/`; 65 tests at M1 acceptance (376 passed / 11 skipped on current `main`) |
+| Native dataset schema, validator and CLI | Verified (L1, 2026-11-26) | `evidence/20261126_m1/`; 65 tests at M1 acceptance (443 passed / 11 skipped on 2026-12-10) |
+| KIC PiPER recorder semantics and 1127-20 reconstruction | Verified (L1, 2026-12-08): reference mapping reproduces 26,033/26,127 raw states; 1127-20 reconstruction is INFERRED | `src/jcheng_learning/lerobot/piper_semantics.py`; `tests/test_piper_semantics.py`; `evidence/20261208_kic/` |
+| KIC historical residual and full dataset audit | Verified (L1, 2026-12-08): 25,541/25,541 ordered, 0 unmatched; 10 datasets inventoried; 1127-20 provenance NOT recovered | `evidence/20261208_kic/residual_analysis.json`; `historical_dataset_inventory.json`; `docs/KIC-FULL-DATASET-AUDIT.md` |
+| KIC canonical kinematic contract | Candidate (L1, 2026-12-08): repository-local schema and contract tests; not a published interface | `docs/KIC-CANONICAL-KINEMATIC-CONTRACT.md`; `src/jcheng_learning/kinematics/contract.py`; `tests/test_kinematic_contract.py` |
+| KIC image-level dedup lineage | Verified (L1, 2026-12-08): 26,127 raw → 25,541 kept, 51/51 episodes match | `evidence/20261208_kic_g12/image_dedup_audit.json` |
+| Offline batch dataset QC (`qc plan/decide`, `--qc-selection`) | Verified (L1, 2026-12-10): deterministic plan, decision states, export revalidation and selected-episode enforcement | `src/jcheng_learning/qc.py`; `tests/test_batch_qc.py`; `tests/test_qc_export.py`; `docs/DATASET-QC.md` |
 | Own-real LeRobot v3 import (video decode, dedup, measurements) | Verified (L1, 2026-11-29) | `tests/test_own_real_import.py`; [evidence/20261129_m2-formal-entry/](evidence/20261129_m2-formal-entry/README.md) |
 | Legacy JCR-MMR-002 dual-arm import (16-dim, two layouts, image dedup) | Verified (L1, 2026-12-02) | `jcr-mmr-002` profile (alias `jcr-mmr-002`); `tests/test_legacy_jcr-mmr-002_import.py`; real 0813 ep0 / 0826 ep74 slices pass; [docs/LEGACY-JCR-MMR-002.md](docs/LEGACY-JCR-MMR-002.md) |
 | Owner-Teleop JCR-MMR-002 corpus import (2026-09..11, 468 eps) | Verified (L1, 2026-12-03) | `jcr-mmr-002` 0.2.0 envelope + provenance overrides; 5 native datasets, 468 eps / 295,831 frames, all quality `pass`; [docs/OWNER-TELEOP-JCR-MMR-002.md](docs/OWNER-TELEOP-JCR-MMR-002.md) |
@@ -298,6 +335,7 @@ The operator-run compatibility suite is in [compat/](compat/README.md).
 | Shadow rollout and train/holdout overfit diagnostics | Verified (L1, 2026-11-30) | feedback MAE 0.462 rad; chunked 0.065→0.253 rad; train/holdout 0.76; diagnostics only, not acceptance; [evidence/20261130_m2-diagnostics/](evidence/20261130_m2-diagnostics/README.md) |
 | Policy inference intent (runtime) | Partially verified (L2, 2026-11-30) | Node, contract, adapter smoke and mock closed loop verified; production domain-42 relay deployment, camera-key binding and hardware Unverified; [evidence/20261130_m3-closed-loop/](evidence/20261130_m3-closed-loop/README.md) |
 | Hardware behavior | Unverified | No L5 session; M1/M2 never touch a robot |
+| KIC physical calibration and 1127-20 provenance | Unverified | No recorder manifest/calibration for `1127-20`; gripper direction and 14-D inter-arm semantics remain inferred/unknown |
 | M2.0 rehearsal harness (not a policy) | Verified (L1, 2026-11-26) | `evidence/20261126_m2-rehearsal/`; `evidence/20261126_m2-mve0/` |
 | M2 multi-seed stability + suite proposal | Verified (L1, 2026-11-26) | `evidence/20261126_m2-sweep/`; `docs/m2/BENCHMARK-PROPOSAL.md` |
 

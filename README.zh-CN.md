@@ -2,7 +2,7 @@
 
 **简体中文** | [English](README.md)
 
-> 状态：**实验性**，2026-12-06。版本 0.3.0 release candidate，pin
+> 状态：**实验性**，2026-12-10。版本 0.3.0 release candidate，pin
 > `jcheng-interfaces` v0.5.0。已安装包版本有意落后于仓库 `VERSION`，并在
 > `release-policy.yaml` 中声明为包源、而非仓库版本源。
 > M1 离线数据基础设施已完成；正式 M2 训练产出了带哈希的 SmolVLA checkpoint、
@@ -30,6 +30,10 @@
 > 加入 JCR-MMR-002 离线瓶子标注与数据集 QA（QA v2：带时间窗的歧义判定与腕部中心裁剪
 > 兜底）；1015 全量运行记录在仓库外，HXE E02–E17 实验证据记录在
 > `runs/historical-experience-utilization/`。
+> 自 2026-12-08 起，KIC 历史数据工作按已验证的录制器映射重建 1127-20，审计 10 个
+> 可访问的 PiPER X 数据集，并发布仓库内规范运动学契约候选与图像级去重谱系。
+> 自 2026-12-10 起，离线批量数据质检（`jcheng-dataset qc plan|decide`、
+> `--qc-selection`）为 LeRobot 导出提供经审核的 episode 子集门禁。
 > 这些离线路径不构成策略质量、硬件或运动声明。
 > 本文为英文主文档的中文对照；如有歧义，以英文版为准。
 
@@ -37,13 +41,32 @@
 变成版本化数据集，离线训练和评估策略，并且只在 M3 才向系统层发布技能**意图**。
 它不驱动设备、不重建运动、不绕过 `jcheng-system`。
 
-## PiPER X 历史运动学审计 (2026-12-08)
+## PiPER X 历史运动学（KIC G1–G1.2，2026-12-08）
 
-[Learning audit](https://github.com/JCHENG-Robotics/jcheng-learning/pull/73) 按序匹配 25,541 个原生状态，并将 586 帧的缺失归因于图像去重，其中 94 帧有独有状态。规范运动学 Schema 仍是候选。
+[Learning audit](https://github.com/JCHENG-Robotics/jcheng-learning/pull/73) 重建
+`1127-20` 并审计历史语料：25,541 / 25,541 个原生状态按序匹配参考原始序列，0 个
+未匹配，最大残差 0.0；586 个被跳过的原始帧是已记录的图像去重（492 帧状态重复、
+94 帧状态唯一），不是映射错误。已验证参考映射 `RANGE_M100_100` → 标定角度 →
+弧度在 5 位小数下复现 26,033 / 26,127 个状态（99.64%）。`1127-20` 在该臂映射下
+有效（9,600 / 9,600 帧，0 个固件越界，63 帧超出更窄的 URDF J4 限位），但仍为
+**INFERRED** 而非已验证，因为没有录制器清单或标定文件。10 个可访问的 PiPER X
+数据集已带显式语义状态入册。`docs/KIC-CANONICAL-KINEMATIC-CONTRACT.md` 中的规范
+运动学 Schema 是**仓库内候选**，不是已发布的跨仓库接口；各限位层保持分离，J4
+模型拟合偏移不属于该契约。图像级谱系复现 26,127 原始帧 → 25,541 保留帧与 51/51
+个 episode 计数。物理标定、夹爪方向真值与独立 6 维观测仍未验证；不作硬件或运动
+声明。
 
 ## 历史观测回放（2026-12-07）
 
 [离线批量回放](evidence/20261206_dtc/batch_replay.json)覆盖全部 51 个获授权的历史回合（25,541 帧）。[数据采集清单](docs/data-collection-inventory.v1.json)记录数据来源和可用性。
+
+## 离线批量数据质检（2026-12-10）
+
+`jcheng-dataset qc plan` 确定性地抽样原生数据集，`qc decide` 按预先声明的失败
+百分比评估审核者的 pass/fail 记录，`convert --qc-selection` 在导出前重新校验决定，
+只导出审核通过的样本。决定状态为 `approved`、`rejected` 或 `pending_reviews`，
+退出码 `0`/`1`/`4`。审核者代号为自报；质检路径本地离线，不验证物理采集。见
+[docs/DATASET-QC.md](docs/DATASET-QC.md)。
 
 ## 范围与边界
 
@@ -230,7 +253,7 @@ uv run jcheng-train formal \
 
 | 声明 | 状态 | 证据 |
 |---|---|---|
-| 仓库门禁与单元测试通过 | Verified（L0/L1，2026-12-06） | `bash scripts/check_repo_gate.sh`：376 passed / 11 skipped；门禁通过 |
+| 仓库门禁与单元测试通过 | Verified（L0/L1，2026-12-10） | `bash scripts/check_repo_gate.sh`：443 passed / 11 skipped；门禁通过 |
 | JCR-MMR-002 封存事件转换（16 维生态顺序、投影、预检、写入/重试、媒体校验） | Verified（L1，2026-12-05） | `lerobot/jcr-mmr-002_{events,projection,conversion,writer,media}.py`；`docs/JCR-MMR-002-EVENTS.md` |
 | JCR-MMR-002 持久事件日志 | Verified（L1，2026-12-05） | `lerobot/jcr-mmr-002_journal.py`；先 fsync 后 ACK、尾修复、清单；`docs/JCR-MMR-002-EVENT-STREAM.md` |
 | token 媒体网关抓取器 | Verified（L1，2026-12-04） | `lerobot/jcr-mmr-002_media_gateway.py`；未连接真实网关 |
@@ -247,7 +270,12 @@ uv run jcheng-train formal \
 | M3 运行时 adapter smoke（正式 checkpoint） | Verified（L1，2026-11-30） | frame 0：`(50, 7)`、MAE 0.0628 rad；单帧，不是评测；[evidence/20261130_m3-adapter-smoke/](evidence/20261130_m3-adapter-smoke/README.md) |
 | M3 mock 闭环（intent → system intake） | Verified（L2，2026-11-30） | sim plant + 正式 checkpoint + `ep_0050` 帧：16 个 intent → 85 个 `JOINT_STEP`，全部 `COMPLETED`，0 个 stale 拒绝，节点干净退出；仅 mock，不是策略质量或硬件声明；[evidence/20261130_m3-closed-loop/](evidence/20261130_m3-closed-loop/README.md) |
 | M0 scaffold 与准入清单 | Verified（L0/L1，2026-11-26） | `evidence/20261126_scaffold/`；CI run 45733617970 |
-| 原生数据集 schema、校验器与 CLI | Verified（L1，2026-11-26） | `evidence/20261126_m1/`；M1 验收时 65 个测试（当前 376 passed / 11 skipped） |
+| 原生数据集 schema、校验器与 CLI | Verified（L1，2026-11-26） | `evidence/20261126_m1/`；M1 验收时 65 个测试（2026-12-10 为 443 passed / 11 skipped） |
+| KIC PiPER 录制器语义与 1127-20 重建 | Verified（L1，2026-12-08）：参考映射复现 26,033/26,127 原始状态；1127-20 重建为 INFERRED | `src/jcheng_learning/lerobot/piper_semantics.py`；`tests/test_piper_semantics.py`；`evidence/20261208_kic/` |
+| KIC 历史残差与全量数据审计 | Verified（L1，2026-12-08）：25,541/25,541 按序、0 未匹配；10 个数据集入册；1127-20 来源未恢复 | `evidence/20261208_kic/residual_analysis.json`；`historical_dataset_inventory.json`；`docs/KIC-FULL-DATASET-AUDIT.md` |
+| KIC 规范运动学契约 | 候选（L1，2026-12-08）：仓库内 Schema 与契约测试；不是已发布接口 | `docs/KIC-CANONICAL-KINEMATIC-CONTRACT.md`；`src/jcheng_learning/kinematics/contract.py`；`tests/test_kinematic_contract.py` |
+| KIC 图像级去重谱系 | Verified（L1，2026-12-08）：26,127 原始帧 → 25,541 保留帧，51/51 episode 匹配 | `evidence/20261208_kic_g12/image_dedup_audit.json` |
+| 离线批量数据质检（`qc plan/decide`、`--qc-selection`） | Verified（L1，2026-12-10）：确定性抽样、决定状态、导出复验与仅导出选中 episode | `src/jcheng_learning/qc.py`；`tests/test_batch_qc.py`；`tests/test_qc_export.py`；`docs/DATASET-QC.md` |
 | own-real LeRobot v3 导入（视频解码、去重、measurements） | Verified（L1，2026-11-29） | `tests/test_own_real_import.py`；[evidence/20261129_m2-formal-entry/](evidence/20261129_m2-formal-entry/README.md) |
 | 正式 M2 配置、冻结划分与 dry-run | Verified（L1，2026-11-29） | `tests/test_m2_formal.py`；`configs/m2/piper-x-own-real-v1.yaml`；[evidence/20261129_m2-formal-entry/](evidence/20261129_m2-formal-entry/README.md) |
 | 正式 M2 数据集准入（51 集 own-real） | Verified（L1，2026-11-30） | 质量 `pass`，0 errors / 0 warnings；`evidence/20261129_m2-formal-entry/own-real-piper_x-20261129-000004.quality.json` |
@@ -262,6 +290,7 @@ uv run jcheng-train formal \
 | shadow rollout 与训练/留出过拟合诊断 | Verified（L1，2026-11-30） | feedback MAE 0.462 rad；chunked 0.065→0.253 rad；train/holdout 0.76；仅诊断，不是验收；[evidence/20261130_m2-diagnostics/](evidence/20261130_m2-diagnostics/README.md) |
 | 策略推理意图（运行时） | Partially verified（L2，2026-11-30） | 节点、契约与 mock 闭环已验证；生产域 42 中继与部署 Unverified；[evidence/20261130_m3-closed-loop/](evidence/20261130_m3-closed-loop/README.md) |
 | 硬件行为 | Unverified | 无 L5 会话；M1/M2 不接触机器人 |
+| KIC 物理标定与 1127-20 来源 | Unverified | `1127-20` 无录制器清单/标定；夹爪方向与 14 维双臂语义仍为推断/未知 |
 | JCR-MMR-002 离线标注与数据集 QA（`annot` extra） | Verified（L1，2026-12-05） | QA v2 时间窗歧义、腕部优先判定、中心裁剪兜底；1015 全量 41 OK / 0 flags（固定检测结果） |
 | HXE E02–E17 历史经验实验 | 已记录（2026-12-03/04）；仅研究 | `runs/historical-experience-utilization/`；无策略质量或硬件声明 |
 | M2.0 排练 harness（不是策略） | Verified（L1，2026-11-26） | `evidence/20261126_m2-rehearsal/`；`evidence/20261126_m2-mve0/` |

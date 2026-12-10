@@ -2,8 +2,9 @@
 
 > Status: **pass (M1 pass L1) as of 2026-11-26; M2 inconclusive as of 2026-11-30;
 > v0.3.0 release candidate reuses this evidence;
-> M3 partial/L1 plus offline A17/D15/R8b, the `annot` extra (QA v2 / 1015 run)
-> and the JCR-MMR-002 offline conversion/journal/runtime surfaces as of 2026-12-06.**
+> M3 partial/L1 plus offline A17/D15/R8b, the `annot` extra (QA v2 / 1015 run),
+> the JCR-MMR-002 offline conversion/journal/runtime surfaces and KIC G1–G1.2
+> as of 2026-12-08; offline batch dataset QC as of 2026-12-10.**
 > Version: v0.3.0 (repository; the installed package version trails it by policy),
 > pin `jcheng-interfaces` v0.5.0. Operator: JerichoCheng.
 > Reviewer: pending.
@@ -26,7 +27,34 @@
 
 ## PiPER X historical kinematics audit (2026-12-08)
 
-The [Learning audit](https://github.com/JCHENG-Robotics/jcheng-learning/pull/73) records 0 unmatched native states and 409 tests passed with 11 skipped. Its findings cover historical data and contract validation. Physical calibration remains unverified.
+The [Learning audit](https://github.com/JCHENG-Robotics/jcheng-learning/pull/73) records 0 unmatched native states and 409 tests passed with 11 skipped at that merge. Its findings cover historical data and contract validation. Physical calibration remains unverified.
+
+## KIC G1–G1.2 evidence (2026-12-08)
+
+- G1 reconstructs the 1127-20 capture and establishes recorder semantics: the
+  reference mapping reproduces 26,033/26,127 raw states at 5-decimal rounding
+  (99.64%); 1127-20 is valid under it (9,600/9,600 frames, 0 firmware
+  violations, 63 frames beyond the narrower URDF J4 limit) but remains
+  **INFERRED**.
+- G1.1 aligns 25,541/25,541 native states in order (0 unmatched, 0.0 maximum
+  residual); the 586 skipped raw frames are image dedup (492 duplicate-state,
+  94 unique-state). Ten datasets are inventoried; 1127-20 provenance was not
+  recovered and cannot be upgraded from INFERRED.
+- G1.2 reproduces image-level lineage: 26,127 raw → 25,541 kept, 51/51 episode
+  counts and sequences match, one native top-camera PNG per episode matches
+  decoded raw pixels.
+- The canonical kinematic contract is a **repository-local candidate** with
+  contract tests and a golden fixture; it is not a published interface and the
+  J4 model-fitting offset is excluded.
+
+## Offline batch dataset QC (2026-12-10)
+
+`jcheng-dataset qc plan` deterministically samples episodes from a native
+dataset, `qc decide` evaluates reviewer pass/fail records against a declared
+failure percentage, and `convert --qc-selection` revalidates the decision and
+exports only reviewed passing episodes. States are `approved` (exit 0),
+`rejected` (1) and `pending_reviews` (4). Reviewer pseudonyms are
+self-reported; no physical-capture validity is asserted.
 
 ## Historical observation replay (2026-12-07)
 
@@ -37,8 +65,11 @@ The [2026-12-06 batch report](evidence/20261206_dtc/batch_replay.json) records 5
 | Gate | Command | Level | Result | Evidence |
 |---|---|---|---|---|
 | Repository gate | `bash scripts/check_repo_gate.sh` | L0 | pass | `evidence/20261126_m1/gate.txt` |
-| Unit/integration tests | `bash scripts/check_repo_gate.sh` | L1 | pass (376 passed / 11 skipped in the locked test environment, 2026-12-06; `lerobot`/`av`-dependent tests skip) | `tests/`; gate output |
+| Unit/integration tests | `bash scripts/check_repo_gate.sh` | L1 | pass (443 passed / 11 skipped in the locked test environment, 2026-12-10; `lerobot`/`av`/`sklearn`-dependent tests skip) | `tests/`; gate output |
 | JCR-MMR-002 offline annotation/QA (`annot`) | `bash scripts/check_repo_gate.sh` (annot extra) | L1 | pass (QA v2 and 1015 run, 2026-12-05) | `src/jcheng_learning/annot/`; `tests/`; `docs/m4/01-OFFLINE-ANNOT.md` |
+| KIC semantics/reconstruction tests | `pytest tests/test_piper_semantics.py` | L1 | pass (2026-12-08): reference mapping and 1127-20 validity; no physical calibration | `src/jcheng_learning/lerobot/piper_semantics.py`; `evidence/20261208_kic/` |
+| KIC contract tests | `pytest tests/test_kinematic_contract.py tests/test_kinematic_portability.py` | L1 | pass (2026-12-08): canonical state schema, limit layers, sign/offset round-trip, golden fixture | `src/jcheng_learning/kinematics/contract.py`; `tests/fixtures/kic/piper_x_state.json` |
+| Batch QC tests | `pytest tests/test_batch_qc.py tests/test_qc_export.py` | L1 | pass (2026-12-10): deterministic plan, decision states, export revalidation, selected-episode enforcement | `src/jcheng_learning/qc.py`; `tests/` |
 | JCR-MMR-002 conversion/journal/runtime units | `pytest tests/test_jcr-mmr-002_*.py tests/test_recording_session.py tests/test_eval_units.py` | L1 | pass (2026-12-06); no real bridge, gateway or device | `src/jcheng_learning/lerobot/jcr-mmr-002_*`; `native/session.py`; `evaluate.py` |
 | LeRobot 0.7.1 pin | `pyproject.toml` / `uv.lock` | L0 | pass (git source `712d75a8`, 2026-12-04) | `pyproject.toml`; `uv.lock` |
 | Release policy | `cat release-policy.yaml` | L0 | pass (pyproject declared a package source) | `release-policy.yaml` |
@@ -85,6 +116,10 @@ The [2026-12-06 batch report](evidence/20261206_dtc/batch_replay.json) records 5
 | The checkpoint validator reads normalizer/config/safetensors headers and rejects a wrong 16-D or B3 order without loading the model | L1 | `inference/jcr-mmr-002_checkpoint.py`; tests |
 | The recording session gate enforces opener identity, blocks an unacked sealed episode and fails closed on a full buffer | L1 | `native/session.py`; 14 tests |
 | Evaluation metrics carry explicit units and per-frame per-dimension evidence | L1 | `evaluate.py`; `tests/test_eval_units.py`; legacy fields labelled |
+| The verified reference recorder mapping reproduces the canonical native sequence and the 1127-20 reconstruction is valid under it | L1 | 26,033/26,127 at 5-decimal; 9,600/9,600 valid; `evidence/20261208_kic/`; no physical calibration |
+| 25,541 native states are an exact ordered subsequence of the reference raw sequence; the 586 skipped frames are image dedup | L1 | 0 unmatched, 0.0 maximum residual; 492 duplicate-state / 94 unique-state drops; `evidence/20261208_kic/residual_analysis.json`; `evidence/20261208_kic_g12/image_dedup_audit.json` |
+| The canonical kinematic contract round-trips signs/offsets/scales and keeps limit layers separate | L1 | `tests/test_kinematic_contract.py`; repository-local candidate only |
+| QC plan/decide/export revalidate the dataset and enforce only reviewed passing episodes | L1 | `tests/test_batch_qc.py`; `tests/test_qc_export.py`; `qc.py` |
 
 ## 3. Not verified
 
@@ -105,6 +140,10 @@ The [2026-12-06 batch report](evidence/20261206_dtc/batch_replay.json) records 5
 | Checkpoint loading on this host | `jcr-mmr-002_loader` imports lerobot lazily; tests that need lerobot skip in the locked test environment | Loader behaviour with the real 0.7.1 stack is only recorded in external dry-run evidence |
 | Annotation/detector accuracy | The 1015 QA run is recorded outside git on fixed detections; no accuracy metric is asserted here | Detection quality on new captures is unmeasured |
 | HXE E02–E17 results | Research evidence under `runs/`; no frozen evaluation or policy training | Not a policy-quality result |
+| KIC physical calibration and 1127-20 provenance | No recorder manifest, `MotorCalibration` file or session identity was recovered; the only recovered conversion project is a different dual-arm robot | `1127-20` stays INFERRED; limits and gripper direction are not physical truth |
+| KIC historical 14-D bimanual semantics | Unit, sign, zero and gripper conventions are not verified; inter-arm extrinsic is unmeasured | Per-arm FK is a candidate, not a calibrated model |
+| Canonical kinematic contract as an ecosystem interface | Repository-local candidate; no `jcheng-interfaces` review or version | Other repositories must not consume it as a published contract |
+| QC reviewer decisions | Reviewer pseudonyms are self-reported; the QC path validates files, not capture validity | A QC `approved` is a selection decision, not dataset or physical validity |
 
 ## 4. Limitations
 
@@ -379,7 +418,7 @@ benchmark pass on the new holdout is still required to close M2.
 | D15 event stream | `pytest tests/test_event_stream.py` | L1 | pass (14 mock-transport tests: strict sequences, fsync-before-ACK, crash repair, ACK reconciliation) | `src/jcheng_learning/lerobot/event_stream.py`; `docs/event-stream.md` |
 | D15 JCR-MMR-002 JSON-line adapter | `pytest tests/test_jcr-mmr-002_stream.py` | L1 | pass (11 fake-bridge tests incl. recorder round-trip) | `docs/jcr-mmr-002-stream-adapter.md` |
 | R8b refill envelope | `pytest tests/test_refill.py` | L1 | pass (10 tests: generation per observation, stale/foreign ACK, over-acceptance) | `docs/refill.md` |
-| Full suite and gate | `bash scripts/check_repo_gate.sh` | L1 | pass (376 passed / 11 skipped, 2026-12-06; 207 at the 2026-12-02 snapshot) | gate output |
+| Full suite and gate | `bash scripts/check_repo_gate.sh` | L1 | pass (443 passed / 11 skipped, 2026-12-10; 376 at 2026-12-06; 207 at the 2026-12-02 snapshot) | gate output |
 
 ### 9.2 Verified claims
 

@@ -1,6 +1,6 @@
 # jcheng-learning roadmap
 
-> Status: **v0.3.0 release candidate** as of 2026-12-06, pin `jcheng-interfaces` v0.5.0. M1
+> Status: **v0.3.0 release candidate** as of 2026-12-10, pin `jcheng-interfaces` v0.5.0. M1
 > offline dataset infrastructure is complete and verified at L1, and the legacy
 > JCR-MMR-002 dual-arm corpus (A17) now imports through a semantic-name importer. The formal M2
 > run, seed-0 reproducibility rerun and held-out evaluation are recorded; the
@@ -21,9 +21,25 @@
 > optional `annot` extra now has QA v2 and a full 1015-corpus run. HXE E02–E17
 > experimental evidence is recorded. No policy-quality claim or hardware access.
 
-## PiPER X historical kinematics audit (2026-12-08)
+## PiPER X historical kinematics (KIC G1–G1.2, 2026-12-08)
 
-The [Learning audit](https://github.com/JCHENG-Robotics/jcheng-learning/pull/73) matched 25,541 native states in order and traced 586 skipped frames to image deduplication. Of those frames, 94 had unique states. The canonical kinematic schema remains a candidate. Keep the 1127-20 mapping labelled Inferred and the historical 14-D bimanual semantics Unknown pending independent evidence.
+The [Learning audit](https://github.com/JCHENG-Robotics/jcheng-learning/pull/73)
+matched 25,541 native states in order and traced 586 skipped frames to image
+deduplication (492 duplicate-state, 94 unique-state); 0 states are unmatched.
+The reference recorder mapping reproduces 26,033/26,127 raw states at 5-decimal
+rounding. `1127-20` reconstructs under that mapping (9,600/9,600 frames valid,
+63 beyond the narrower URDF J4 limit) but stays **INFERRED**: no recorder
+manifest or calibration was recovered. Ten datasets are inventoried and the
+canonical kinematic schema is a repository-local candidate. Physical
+calibration remains unverified.
+
+## Offline batch dataset QC (2026-12-10)
+
+`jcheng-dataset qc plan` deterministically samples episodes, `qc decide`
+evaluates pass/fail reviews against a declared failure percentage, and
+`convert --qc-selection` revalidates and exports only reviewed passing
+episodes (`approved`/`rejected`/`pending_reviews`). Reviewer identities are
+self-reported; no physical-capture validation.
 
 ## Historical observation replay (2026-12-07)
 
@@ -64,6 +80,11 @@ The [offline batch replay](evidence/20261206_dtc/batch_replay.json) covered 51/5
 | Recording session gate | Complete, offline (2026-12-04): `(episode_id, consumer_token)`, unacked blocking, fail-closed buffer, crashed/failed recovery | `src/jcheng_learning/native/session.py`; `docs/RECORDING-SEMANTICS.md` |
 | Unit-consistent evaluation metrics | Complete (2026-12-05): explicit joint rad / gripper m, per-frame per-dimension evidence; frozen v2 untouched | `src/jcheng_learning/evaluate.py`; `tests/test_eval_units.py` |
 | LeRobot 0.7.1 pin | Complete (2026-12-04): git source `712d75a8`; PyPI has no 0.7.1 | `pyproject.toml`; `uv.lock` |
+| KIC PiPER recorder semantics and 1127-20 reconstruction | Complete, offline (2026-12-08): reference mapping 26,033/26,127; 1127-20 INFERRED | `src/jcheng_learning/lerobot/piper_semantics.py`; `tests/test_piper_semantics.py`; `evidence/20261208_kic/` |
+| KIC historical residual / full dataset audit | Complete, offline (2026-12-08): 25,541/25,541 ordered, 0 unmatched; 10 datasets inventoried | `evidence/20261208_kic/residual_analysis.json`; `historical_dataset_inventory.json`; `docs/KIC-FULL-DATASET-AUDIT.md` |
+| KIC canonical kinematic contract | Candidate, repository-local (2026-12-08): schema + contract tests; no interfaces publication | `docs/KIC-CANONICAL-KINEMATIC-CONTRACT.md`; `src/jcheng_learning/kinematics/contract.py` |
+| KIC image-level lineage | Complete, offline (2026-12-08): 26,127 → 25,541 kept, 51/51 episodes match | `evidence/20261208_kic_g12/image_dedup_audit.json` |
+| Offline batch dataset QC | Complete, offline (2026-12-10): plan/decide/selection with export revalidation | `src/jcheng_learning/qc.py`; `docs/DATASET-QC.md`; `tests/test_batch_qc.py` |
 | System intake and domain-42 relay deployment | Not done here (2026-11-30): system intake is mock/local; the state and camera relays are implemented but not deployed on the cell | `jcheng-system` `docs/SKILL-INTAKE.md`; `jcheng-perception` `docs/RELAY.md` |
 | Camera-key binding (`top`/`left_wrist` -> cell sources) | Not started; deployment decision, not a rename | `docs/m3/01-NODE.md` |
 | Hardware acceptance | Not started (M4) | — |
@@ -121,7 +142,12 @@ The [offline batch replay](evidence/20261206_dtc/batch_replay.json) covered 51/5
    confirm the slot/lever-arm preconditions, then run `jcheng-benchmark`. Do
    not score the 2026-11-30 samples with v2, and do not reuse `ep_0050`. Until
    a pass exists M2 stays In progress and policy quality stays unverified.
-2. **M3 — close the deployment gap.** The fail-closed core, `SkillIntent`
+2. **KIC — recover provenance before promoting any mapping.** `1127-20` stays
+   INFERRED until the recorder manifest, calibration file, session identity and
+   conversion command are found. The canonical kinematic schema needs
+   `jcheng-interfaces` review and versioning before it can be a cross-repository
+   contract; do not close KIC-SD-001/002/003/007/012 with synthetic evidence.
+3. **M3 — close the deployment gap.** The fail-closed core, `SkillIntent`
    mapping, Jazzy node and one-frame adapter smoke are in place. Next: bind the
    node's `top`/`left_wrist` camera keys to the PiPER cell sources, deploy the
    domain-42 state and camera relays, and prove the system intake + lease +
@@ -135,6 +161,9 @@ The [offline batch replay](evidence/20261206_dtc/batch_replay.json) covered 51/5
    backend. Phase B needs the real endpoint, a powered-but-not-moving bridge,
    the camera sensor-id map and an operator-authorized low-speed step. None of
    this is claimed by the current evidence.
+5. **Batch QC adoption.** Use `qc plan/decide` on the next capture before
+   training; reviewer decisions remain self-reported and do not replace
+   physical-capture validation.
 
 ## Out of scope
 
