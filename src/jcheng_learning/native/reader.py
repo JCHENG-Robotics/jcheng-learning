@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Iterator
+from typing import Any, Iterator, Sequence
 
 import numpy as np
 
@@ -78,10 +78,23 @@ class NativeDatasetReader:
     def root_hash(self) -> str:
         return root_hash(self.root)
 
-    def episodes(self) -> Iterator[Episode]:
+    def episodes(self, *, episode_ids: Sequence[str] | None = None) -> Iterator[Episode]:
+        """Read every episode, or only the requested IDs in the given order."""
         episodes = self.manifest.get("episodes")
         if not isinstance(episodes, list) or not episodes:
             raise DatasetError("manifest has no episodes")
+        if episode_ids is not None:
+            if not episode_ids:
+                raise DatasetError("episode selection is empty")
+            if len(set(episode_ids)) != len(episode_ids):
+                raise DatasetError("episode selection contains duplicates")
+            by_id = {str(entry["id"]): entry for entry in episodes}
+            if len(by_id) != len(episodes):
+                raise DatasetError("manifest contains duplicate episode ids")
+            missing = [episode_id for episode_id in episode_ids if episode_id not in by_id]
+            if missing:
+                raise DatasetError(f"unknown episodes: {', '.join(missing)}")
+            episodes = [by_id[episode_id] for episode_id in episode_ids]
         for entry in episodes:
             episode_id = safe_component(str(entry["id"]), "episode id")
             directory = resolve_member(self.root / "episodes", episode_id)

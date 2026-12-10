@@ -223,6 +223,11 @@ uv run --extra lerobot jcheng-dataset convert /tmp/jcheng-m1/synthetic-armpi_ult
 Episode subsets are exported by id (unknown, duplicate or empty selections are
 rejected): `jcheng-dataset convert ... --episodes ep_0000,ep_0001`.
 
+For reviewed subsets, use `jcheng-dataset qc plan` to sample a native dataset,
+record a local review for each sampled episode, then run `jcheng-dataset qc decide`.
+Pass the approved decision to `jcheng-dataset convert ... --qc-selection decision.json`
+to export the reviewed passing episodes. [Offline dataset quality control](docs/DATASET-QC.md)
+
 Formal M2 uses a pre-registered config and refuses a mismatched dataset. Keep
 the training venv outside the repository so the repository gate does not scan
 installed packages:
