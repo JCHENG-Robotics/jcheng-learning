@@ -194,6 +194,11 @@ uv run --extra lerobot jcheng-dataset convert /tmp/jcheng-m1/synthetic-armpi_ult
 按 episode id 导出子集（未知、重复或空选择会被拒绝）：
 `jcheng-dataset convert ... --episodes ep_0000,ep_0001`。
 
+需要审核的子集可用 `jcheng-dataset qc plan` 对原生数据集抽样，逐条记录本地审核后运行
+`jcheng-dataset qc decide`。将通过判定的文件交给
+`jcheng-dataset convert ... --qc-selection decision.json`，即可导出审核通过的样本。
+[离线数据集质检](docs/DATASET-QC.md)
+
 正式 M2 使用预注册配置，并拒绝不匹配的数据集。训练 venv 请放在仓库外，
 避免仓库门禁扫描已安装的包：
 

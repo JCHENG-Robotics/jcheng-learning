@@ -19,6 +19,10 @@ All notable changes to this project are documented here. Format based on
 
 ### Added
 
+- `jcheng-dataset qc plan` and `qc decide` for reproducible native dataset
+  sampling, episode review and batch decisions. The LeRobot exporter accepts an
+  approved decision through `--qc-selection`, revalidates it, and sends only the
+  passing reviewed episodes to the writer. [QC workflow](docs/DATASET-QC.md)
 - OCU Generation-1 historical-experience utilization (2026-12-06): a native
   dataset inventory and quality summary, leakage-safe episode/time-block/
   near-duplicate split manifests (`jcheng.split_manifest.v1`), and the

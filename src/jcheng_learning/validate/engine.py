@@ -18,7 +18,7 @@ from typing import Any
 import numpy as np
 
 from ..errors import DatasetError
-from ..io.hashing import read_sha256sums, root_hash, verify_sha256sums
+from ..io.hashing import root_hash, verify_sha256sums
 from ..io.image import read_rgb
 from ..io.jsonl import read_jsonl
 from ..io.paths import resolve_member, safe_component
@@ -167,10 +167,12 @@ def _stats(values: list[float]) -> dict[str, Any]:
 def _episode_digest(episode_dir: Path) -> str:
     digest = hashlib.sha256()
     for path in sorted(episode_dir.rglob("*")):
-        if not path.is_file():
+        if path.is_symlink() or not path.is_file():
             continue
         digest.update(path.relative_to(episode_dir).as_posix().encode("utf-8"))
-        digest.update(path.read_bytes())
+        with path.open("rb") as handle:
+            while block := handle.read(1024 * 1024):
+                digest.update(block)
     return digest.hexdigest()
 
 
@@ -283,11 +285,10 @@ class Validator:
             _check(self.checks, "DQ-M04", "fail", "missing SHA256SUMS")
             return
         try:
-            read_sha256sums(sums_path)
+            problems = verify_sha256sums(self.root)
         except DatasetError as exc:
             _check(self.checks, "DQ-M04", "fail", str(exc))
             return
-        problems = verify_sha256sums(self.root)
         if problems:
             _check(self.checks, "DQ-M04", "fail", "; ".join(problems), {"problems": len(problems)})
             missing = [p for p in problems if p.startswith("missing file:")]
@@ -354,8 +355,12 @@ class Validator:
     def _read_episode_meta(
         self, episode_id: str, directory: Path, entry: dict[str, Any]
     ) -> tuple[dict[str, Any], list[dict[str, Any]]] | None:
-        meta_path = directory / "meta.json"
-        frames_path = directory / "frames.jsonl"
+        try:
+            meta_path = resolve_member(directory, "meta.json")
+            frames_path = resolve_member(directory, "frames.jsonl")
+        except DatasetError as exc:
+            _check(self.checks, "DQ-M05", "fail", f"{episode_id}: {exc}")
+            return None
         if not meta_path.is_file() or not frames_path.is_file():
             _check(
                 self.checks,

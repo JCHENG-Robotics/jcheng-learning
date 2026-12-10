@@ -19,6 +19,7 @@ import numpy as np
 
 from ..errors import DatasetError, DependencyError
 from ..io.hashing import file_sha256, root_hash
+from ..io.paths import resolve_member
 from ..native import Episode, NativeDatasetReader
 from ..profiles import load_profile
 from ..validate import validate_dataset
@@ -53,6 +54,13 @@ def _lerobot_version() -> str:
         return "unknown"
 
 
+def _qc_root_sha256(source: Path) -> str:
+    try:
+        return "sha256:" + file_sha256(resolve_member(source, "SHA256SUMS"))
+    except OSError as exc:
+        raise DatasetError(f"could not read QC source SHA256SUMS: {source}") from exc
+
+
 def export_native_dataset(
     source: Path,
     out: Path,
@@ -64,15 +72,52 @@ def export_native_dataset(
     repo_id: str | None = None,
     verify: bool = True,
     validate_source: bool = True,
+    qc_selection: Path | None = None,
 ) -> ExportResult:
     if sample_policy != "strict":
         raise DatasetError("only --sample-policy strict is implemented")
-    reader = NativeDatasetReader(source, verify=verify)
+    out = Path(out)
+    report = None
+    selection = None
+    qc_root = None
+    if qc_selection is not None:
+        from ..qc import load_qc_selection, validate_qc_source
+
+        if episodes is not None:
+            raise DatasetError("QC selection cannot be combined with explicit episode IDs")
+        if not verify or not validate_source:
+            raise DatasetError("QC selection requires source integrity and quality validation")
+        source = Path(source).resolve()
+        if out.is_symlink():
+            raise DatasetError(f"output already exists: {out}")
+        out = out.resolve()
+        if out.is_relative_to(source):
+            raise DatasetError("QC export output must be outside the source dataset")
+        if out.exists():
+            raise DatasetError(f"output already exists: {out}")
+        report = validate_qc_source(source)
+        qc_root = report["dataset"]["root_sha256"]
+        summary = report["summary"]
+        if summary["usable_for_training"] is not True:
+            raise DatasetError(f"automatic dataset validation did not pass ({summary['result']})")
+
+    # In QC mode the full validator checks the source hashes as well as quality.
+    reader = NativeDatasetReader(source, verify=verify and qc_selection is None)
     manifest = reader.manifest
-    selected = _select_episodes(list(reader.episodes()), episodes)
+    if qc_selection is None:
+        selected = _select_episodes(list(reader.episodes()), episodes)
+    else:
+        selection = load_qc_selection(
+            qc_selection,
+            dataset_id=reader.dataset_id,
+            root_sha256=qc_root,
+            report=report,
+        )
+        selected = list(reader.episodes(episode_ids=selection.episode_ids))
+        if _qc_root_sha256(source) != qc_root:
+            raise DatasetError("QC source root hash changed during validation")
     profile = load_profile(str(manifest["robot"]["adapter_id"]))
     fps = int(manifest["timing"]["nominal_fps"])
-    out = Path(out)
     if out.exists():
         raise DatasetError(f"output already exists: {out}")
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -138,7 +183,8 @@ def export_native_dataset(
             (source / "provenance.json").read_text(encoding="utf-8"), encoding="utf-8"
         )
         if validate_source:
-            report = validate_dataset(source).to_dict()
+            if report is None:
+                report = validate_dataset(source).to_dict()
             (sidecar / "quality.json").write_text(
                 json.dumps(report, indent=2, sort_keys=True) + "\n",
                 encoding="utf-8",
@@ -149,7 +195,7 @@ def export_native_dataset(
             "codebase_version": info.get("codebase_version"),
             "source": {
                 "dataset_id": reader.dataset_id,
-                "root_sha256": "sha256:" + root_hash(source),
+                "root_sha256": qc_root or "sha256:" + root_hash(source),
             },
             "fps": fps,
             "mode": mode,
@@ -164,13 +210,27 @@ def export_native_dataset(
             ),
             "feature_map": feature_rename_map(features),
         }
+        if selection is not None:
+            export_record["qc_selection_sha256"] = selection.sha256
         (sidecar / "export.json").write_text(
             json.dumps(export_record, indent=2, sort_keys=True) + "\n", encoding="utf-8"
         )
         (sidecar / "info.sha256").write_text(
             file_sha256(info_path) + "  meta/info.json\n", encoding="utf-8"
         )
-        tmp_root.rename(out)
+        if qc_root is not None:
+            if report["dataset"]["root_sha256"] != qc_root:
+                raise DatasetError("QC validation reported a different dataset snapshot")
+            if _qc_root_sha256(source) != qc_root:
+                raise DatasetError("QC source root hash changed during export")
+            if out.exists() or out.is_symlink():
+                raise DatasetError(f"output already exists: {out}")
+        try:
+            tmp_root.rename(out)
+        except OSError as exc:
+            if qc_root is None:
+                raise
+            raise DatasetError(f"could not publish QC export to {out}: {exc}") from exc
         return ExportResult(
             root=out,
             dataset_id=reader.dataset_id,

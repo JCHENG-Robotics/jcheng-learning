@@ -12,12 +12,15 @@ import sys
 from pathlib import Path
 
 from .errors import DatasetError, InconclusiveError, JchengError, UsageError
+from .io.paths import resolve_member
+from .io.yaml_io import load_yaml
 from .lerobot import import_lerobot_v3
 from .lerobot.legacy_dualarm import import_legacy_dualarm_v3
 from .lerobot.own_real import import_own_real_v3
 from .lerobot.export import export_native_dataset
 from .native.reader import NativeDatasetReader
 from .profiles import list_profiles, load_profile
+from .qc import write_qc_decision, write_qc_plan
 from .report import render_markdown
 from .synthetic import generate
 from .validate import validate_dataset
@@ -238,28 +241,54 @@ def _cmd_import_legacy_dualarm(args: argparse.Namespace) -> int:
 def _cmd_convert(args: argparse.Namespace) -> int:
     if args.to != "lerobot":
         raise UsageError("only --to lerobot is implemented")
-    reader = NativeDatasetReader(Path(args.dataset), verify=False)
-    fps = int(reader.manifest["timing"]["nominal_fps"])
-    if args.fps is not None and args.fps != fps:
-        raise UsageError(f"--fps {args.fps} != dataset fps {fps}; resampling is not implemented")
+    source = Path(args.dataset)
+    if args.fps is not None:
+        manifest_path = resolve_member(source, "dataset.yaml")
+        try:
+            fps = int(load_yaml(manifest_path)["timing"]["nominal_fps"])
+        except (KeyError, OSError, TypeError, ValueError) as exc:
+            raise DatasetError(f"cannot read nominal FPS from {manifest_path}: {exc}") from exc
+        if args.fps != fps:
+            raise UsageError(f"--fps {args.fps} != dataset fps {fps}; resampling is not implemented")
     episodes = (
         [item.strip() for item in args.episodes.split(",") if item.strip()]
         if args.episodes
         else None
     )
     result = export_native_dataset(
-        Path(args.dataset),
+        source,
         Path(args.out),
         mode=args.mode,
         include_images=not args.no_images,
         sample_policy=args.sample_policy,
         episodes=episodes,
+        qc_selection=args.qc_selection,
     )
     print(f"export: {result.root}")
     print(
         f"episodes={result.episodes} frames={result.frames} "
         f"dropped={result.dropped_frames} lerobot={result.lerobot_version}"
     )
+    return 0
+
+
+def _cmd_qc_plan(args: argparse.Namespace) -> int:
+    write_qc_plan(
+        Path(args.dataset), args.out,
+        sample_size=args.sample_size,
+        max_failure_percent=args.max_failure_percent,
+    )
+    print(f"QC plan: {args.out}")
+    return 0
+
+
+def _cmd_qc_decide(args: argparse.Namespace) -> int:
+    status = write_qc_decision(Path(args.dataset), args.plan, args.reviews, args.out)
+    print(f"QC decision: {status} ({args.out})")
+    if status == "pending_reviews":
+        raise InconclusiveError("QC sample still needs operator reviews")
+    if status == "rejected":
+        raise DatasetError("QC rejected the batch")
     return 0
 
 
@@ -450,12 +479,32 @@ def _build_parser() -> argparse.ArgumentParser:
     convert.add_argument("--fps", type=int, default=None)
     convert.add_argument("--sample-policy", choices=["strict", "hold"], default="strict")
     convert.add_argument("--no-images", action="store_true")
-    convert.add_argument(
+    selection = convert.add_mutually_exclusive_group()
+    selection.add_argument(
         "--episodes",
         default=None,
         help="comma-separated episode ids to export; default is every episode",
     )
+    selection.add_argument(
+        "--qc-selection", type=Path, help="export episodes from an approved QC decision",
+    )
     convert.set_defaults(func=_cmd_convert)
+
+    qc = subparsers.add_parser("qc", help="plan and decide offline dataset batch reviews")
+    qc_sub = qc.add_subparsers(dest="qc_command", required=True)
+    plan = qc_sub.add_parser("plan", help="validate a dataset and freeze an episode sample")
+    plan.add_argument("dataset")
+    plan.add_argument("--sample-size", type=int, required=True)
+    plan.add_argument("--max-failure-percent", type=int, required=True)
+    plan.add_argument("--out", type=Path, required=True)
+    plan.set_defaults(func=_cmd_qc_plan)
+
+    decide = qc_sub.add_parser("decide", help="apply operator reviews to a QC plan")
+    decide.add_argument("dataset")
+    decide.add_argument("--plan", type=Path, required=True)
+    decide.add_argument("--reviews", type=Path, required=True)
+    decide.add_argument("--out", type=Path, required=True)
+    decide.set_defaults(func=_cmd_qc_decide)
 
     annot = subparsers.add_parser(
         "annot", help="JCR-MMR-002 bottle annotation / QA / audit (optional annot extra)"
