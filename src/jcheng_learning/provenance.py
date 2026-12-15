@@ -61,3 +61,12 @@ def software_block() -> dict[str, Any]:
 
 def now_iso() -> str:
     return datetime.now(timezone.utc).isoformat()
+
+
+def has_imported_piper_state(provenance: dict[str, Any]) -> bool:
+    """Older PiPER importers labelled a copy of observation.state as a bus read."""
+    steps = provenance.get("transformations")
+    return isinstance(steps, list) and any(
+        isinstance(step, dict) and step.get("operation") == "import-own-real-lerobot-v3"
+        for step in steps
+    )

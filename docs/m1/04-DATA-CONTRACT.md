@@ -353,10 +353,12 @@ tasks: ["pick the cube"]
   或 internal，用 `origin.public` 区分。
 - `truth_source` 必须与 `source_class` 匹配：`synthetic → generator_truth`、
   `simulation → simulator_truth|source_dataset`（public 导入用后者）、
-  `own-real → bus_read|command_cache`、
+  `own-real → bus_read|command_cache|source_dataset`、
   `public-real → source_dataset|unknown`；不匹配 = error（DQ-P07）。
-- `truth: unknown` 只允许出现在 `public-real` 导入；own-real/sim/synth 必须
-  明确 `measured` 或 `commanded`。
+- `own-real` 从 LeRobot 状态列派生、缺乏独立总线证据时，使用
+  `truth: unknown` 和 `truth_source: source_dataset`。DQ-P07 返回
+  `inconclusive`，训练准入保持关闭。详见[导入映射](../LEROBOT-ROW-MAPPING.md)。
+  `public-real` 和 `simulation` 导入也可保留未知状态，合成集必须明确来源。
 - 与 `jcheng-system` 的 `RobotState` 对齐：`truth=measured` + `verification=bus`
   → `truth_source=bus_read`；`truth=commanded` → `command_cache`；
   `truth=measured` 但 `verification!=bus`（`timed`/`open_loop`）视为不一致，

@@ -377,3 +377,95 @@ def test_worker_error_cannot_seal_partial_dataset(tmp_path, monkeypatch):
     with pytest.raises(OSError, match="encoder failed"):
         _import(source, tmp_path, image_workers=2)
     assert not list(tmp_path.rglob("SHA256SUMS"))
+
+
+def test_parallel_checks_match_and_reject_resigned_camera_metadata(tmp_path):
+    from jcheng_learning.io.hashing import write_sha256sums
+    from jcheng_learning.io.jsonl import write_jsonl
+
+    source = _write_v3(tmp_path / "source", with_videos=True, duplicate_frame=1)
+    root, _ = _import(source, tmp_path)
+    serial = validate_dataset(root).to_dict()
+    parallel = validate_dataset(root, workers=2).to_dict()
+    for payload in (serial, parallel):
+        del payload["run"]
+    assert serial == parallel
+    first = next(NativeDatasetReader(root).episodes())
+    rows = _mapping(first)
+    rows[1]["cameras"]["top"]["duplicate"] = False
+    write_jsonl(first.directory / "source_frames.jsonl", rows)
+    write_sha256sums(root)
+    report = validate_dataset(root, workers=2).to_dict()
+    assert any(c["id"] == "DQ-P03" and "repeat flag" in c["message"] for c in report["checks"])
+    assert report["summary"]["result"] == "fail"
+
+
+@pytest.mark.parametrize(("file", "field", "value"), [
+    ("source_frames", "source_index", True),
+    ("source_frames", "source_timestamp_s", 9.0),
+    ("source_frames", "physical_capture_ns", 1000000000),
+    ("measurements", "independent", True),
+    ("measurements", "source", "GetBusServoState"),
+])
+def test_rejects_resigned_inconsistent_sidecars(tmp_path, file, field, value):
+    from jcheng_learning.io.hashing import write_sha256sums
+    from jcheng_learning.io.jsonl import write_jsonl
+
+    source = _write_v3(tmp_path / "source", with_videos=False)
+    root, _ = _import(source, tmp_path, include_images=False)
+    path = root / "episodes" / "ep_0001" / f"{file}.jsonl"
+    rows = [json.loads(line) for line in path.read_text().splitlines()]
+    rows[1][field] = value
+    write_jsonl(path, rows)
+    write_sha256sums(root)
+    report = validate_dataset(root).to_dict()
+    assert report["summary"]["result"] == "fail"
+    assert any(c["id"] == "DQ-P03" and c["status"] == "fail" for c in report["checks"])
+
+
+def test_source_count_drift_and_regressing_clock_are_not_sealed(tmp_path):
+    source = _write_v3(tmp_path / "source", with_videos=False)
+    path = source / "data/chunk-000/file-000.parquet"
+    table = pq.read_table(path)
+    pq.write_table(table.slice(0, 7), path)
+    with pytest.raises(DatasetError, match="row count"):
+        _import(source, tmp_path / "short", include_images=False)
+    pq.write_table(table.set_column(2, "timestamp", pa.array([0.0, 0.1, 0.1, 0.4] * 2)), path)
+    with pytest.raises(DatasetError, match="increase"):
+        _import(source, tmp_path / "clock", include_images=False, dedup_images=True)
+    assert not list(tmp_path.rglob("SHA256SUMS"))
+
+
+def test_legacy_copied_state_cannot_establish_bus_evidence(tmp_path):
+    import yaml
+    from jcheng_learning.formal import _check_dataset
+    from jcheng_learning.io.hashing import write_sha256sums
+    from jcheng_learning.io.jsonl import write_jsonl
+    from jcheng_learning.replay.offline_replay import replay_observation
+
+    source = _write_v3(tmp_path / "source", with_videos=False)
+    root, _ = _import(source, tmp_path, include_images=False)
+    reader = NativeDatasetReader(root)
+    manifest = reader.manifest
+    manifest["state"].update(truth="measured", truth_source="bus_read")
+    (root / "dataset.yaml").write_text(yaml.safe_dump(manifest))
+    history = reader.provenance
+    history["transformations"][-1]["params"] = {"dedup_images": True}
+    history["transformations"][-1].pop("params_sha256")
+    (root / "provenance.json").write_text(json.dumps(history))
+    for episode in reader.episodes():
+        (episode.directory / "source_frames.jsonl").unlink()
+        for frame in episode.frames:
+            frame["observation"]["truth"] = "measured"
+        write_jsonl(episode.directory / "frames.jsonl", list(episode.frames))
+        write_jsonl(episode.directory / "measurements.jsonl", [
+            dict(t_ns=f["t_ns"], source="GetBusServoState", positions_rad=f["observation"]["state"])
+            for f in episode.frames
+        ])
+    write_sha256sums(root)
+    _assert_unverified(root)
+    assert replay_observation(root).state_measurement_max_abs_diff is None
+    config = dict(dataset=dict(dataset_id=root.name, source_class="own-real",
+                               profile="piper_x", root_sha256="sha256:" + reader.root_hash))
+    with pytest.raises(DatasetError, match="independent bus"):
+        _check_dataset(config, root, verify=True)

@@ -112,7 +112,7 @@ def _cmd_validate(args: argparse.Namespace) -> int:
         actual = str(reader.manifest.get("robot", {}).get("adapter_id"))
         if actual != args.profile:
             raise DatasetError(f"dataset profile is {actual!r}, not {args.profile!r}")
-    report = validate_dataset(root)
+    report = validate_dataset(root, workers=args.workers)
     payload = report.to_dict()
     if args.report:
         target = Path(args.report)
@@ -393,6 +393,7 @@ def _build_parser() -> argparse.ArgumentParser:
     validate.add_argument("dataset")
     validate.add_argument("--profile", default=None)
     validate.add_argument("--report", default=None)
+    validate.add_argument("--workers", type=int, default=1, help="parallel episode checks (1..64)")
     validate.add_argument("--json", action="store_true")
     validate.set_defaults(func=_cmd_validate)
 

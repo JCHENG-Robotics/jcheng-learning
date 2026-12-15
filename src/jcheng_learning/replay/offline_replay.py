@@ -27,6 +27,7 @@ from typing import Any
 from ..errors import DatasetError
 from ..io.jsonl import read_jsonl
 from ..native.reader import Episode, NativeDatasetReader
+from ..provenance import has_imported_piper_state
 
 
 class ReplayMode(str, Enum):
@@ -60,7 +61,7 @@ class ReplayReport:
     mean_dt_ns: float
     max_dt_ns: int
     monotonic: bool
-    state_measurement_max_abs_diff: float
+    state_measurement_max_abs_diff: float | None
     action_alignment_max_abs_diff: float
     digest: str
     truth_labels: tuple[str, ...]
@@ -163,13 +164,13 @@ def replay_observation(
         if episode_id is not None
         else next(reader.episodes())
     )
-    measurements = _measurements(episode)
+    measurements = {} if has_imported_piper_state(reader.provenance) else _measurements(episode)
 
     samples: list[ReplaySample] = []
     previous_t: int | None = None
     monotonic = True
     times: list[int] = []
-    state_vs_measurement = 0.0
+    state_vs_measurement = None
     action_skew = 0.0
     valid = 0
     truth_labels: set[str] = set()
@@ -202,7 +203,7 @@ def replay_observation(
         recorded = measurements.get(t_ns)
         if recorded is not None and len(recorded) == len(state):
             state_vs_measurement = max(
-                state_vs_measurement,
+                state_vs_measurement or 0.0,
                 max(abs(a - b) for a, b in zip(state, recorded)),
             )
 

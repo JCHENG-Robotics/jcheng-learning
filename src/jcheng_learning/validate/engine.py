@@ -9,8 +9,10 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
+from multiprocessing import get_context
 from pathlib import Path
 from time import monotonic
 from typing import Any
@@ -25,7 +27,9 @@ from ..io.paths import resolve_member, safe_component
 from ..io.yaml_io import load_yaml
 from ..native.writer import _profile_sha256
 from ..profiles import Profile, load_profile
+from ..provenance import has_imported_piper_state
 from ..version import __version__
+from .lineage import check_mapping
 
 SOURCE_CLASSES = {"synthetic", "simulation", "public-real", "own-real"}
 TRUTH_SOURCES = {
@@ -427,6 +431,24 @@ class Validator:
             else:
                 _check(self.checks, "DQ-T07", "pass")
 
+        repeats = None
+        steps = self.provenance.get("transformations")
+        last = steps[-1] if isinstance(steps, list) and steps else {}
+        params = last.get("params", {}) if isinstance(last, dict) else {}
+        mapped = isinstance(params, dict) and params.get("mapping") == "source_frames.jsonl"
+        imported = (self.manifest.get("source_class") == "own-real" and
+                    _get(self.manifest, "state", "truth_source") == "source_dataset")
+        if mapped or imported or (directory / "source_frames.jsonl").is_file():
+            try:
+                operation = last.get("operation")
+                if (not mapped or operation not in {
+                    "import-own-real-lerobot-v3", "import-legacy-dualarm-lerobot-v3"
+                } or (operation == "import-own-real-lerobot-v3") != imported):
+                    raise DatasetError("inconsistent mapping provenance")
+                repeats = check_mapping(directory, frames, self.manifest, params, derived=imported)
+            except (DatasetError, KeyError, TypeError, ValueError, ArithmeticError) as exc:
+                _check(self.checks, "DQ-P03", "fail", f"{episode_id}: {exc}")
+        last_pixels: dict[str, str] = {}
         previous_t: int | None = None
         seen_t: set[int] = set()
         seen_stamps: dict[str, set[int]] = {}
@@ -698,6 +720,9 @@ class Validator:
                     if t_ns is not None and abs(stamp - t_ns) > max_skew_ns:
                         _check(self.checks, "DQ-T06", "fail", f"{where}: camera skew")
                 digest = hashlib.sha256(pixels.tobytes()).hexdigest()
+                if repeats is not None and repeats[expected][camera_key] != (last_pixels.get(camera_key) == digest):
+                    _check(self.checks, "DQ-P03", "fail", f"{where}: {camera_key} repeat flag mismatch")
+                last_pixels[camera_key] = digest
                 if digest in image_hashes.setdefault(camera_key, set()):
                     _check(self.checks, "DQ-I08", "fail", f"{where}: duplicate image")
                 image_hashes[camera_key].add(digest)
@@ -759,6 +784,8 @@ class Validator:
                 _check(self.checks, "DQ-P07", "fail", "derived state must have unknown truth")
             else:
                 _check(self.checks, "DQ-P07", "inconclusive", "no independent measurement evidence")
+        elif source_class == "own-real" and truth_source == "bus_read" and has_imported_piper_state(prov):
+            _check(self.checks, "DQ-P07", "inconclusive", "legacy import copied state as bus evidence")
         else:
             _check(self.checks, "DQ-P07", "pass")
 
@@ -806,6 +833,15 @@ class Validator:
             _check(self.checks, "DQ-P03", "fail", "transformations is not a list")
         else:
             _check(self.checks, "DQ-P03", "pass", counts={"entries": len(transformations)})
+            if source_class == "own-real" and truth_source == "source_dataset":
+                for step in transformations:
+                    try:
+                        encoded = json.dumps(step["params"], sort_keys=True, separators=(",", ":"), allow_nan=False)
+                        if step.get("params_sha256") != "sha256:" + hashlib.sha256(encoded.encode()).hexdigest():
+                            raise ValueError("parameter digest mismatch")
+                    except (ValueError, KeyError, TypeError):
+                        _check(self.checks, "DQ-P03", "fail", "invalid transformation parameters")
+                        break
 
         if source_class == "own-real" and _get(self.manifest, "state", "truth_source") == "bus_read":
             if not self._has_measurements():
@@ -868,13 +904,26 @@ class Validator:
                 _check(self.checks, check_id, "pass")
 
     # ------------------------------------------------------------------- run
-    def run(self) -> Report:
+    def run(self, *, workers: int = 1) -> Report:
+        if type(workers) is not int or not 1 <= workers <= 64:
+            raise DatasetError("expected 1..64 validation workers")
         started = monotonic()
         started_at = datetime.now(timezone.utc).isoformat()
         if self._load():
-            for entry in self.manifest.get("episodes", []):
-                if isinstance(entry, dict):
+            entries = [e for e in self.manifest.get("episodes", []) if isinstance(e, dict)]
+            if workers == 1:
+                for entry in entries:
                     self._check_episode(entry)
+            else:
+                # Merge in manifest order so cross-episode checks, stats and diagnostics
+                # are identical to the synchronous path.
+                jobs = ((self.root, self.manifest, self.provenance, self.profile, e) for e in entries)
+                with ProcessPoolExecutor(max_workers=workers, mp_context=get_context("spawn")) as pool:
+                    for checks, episodes, values in pool.map(_validate_episode, jobs):
+                        self.checks.extend(checks)
+                        self.episodes.extend(episodes)
+                        for key, column in values.items():
+                            self.feature_values[key].extend(column)
             self._check_provenance()
             self._check_cross()
             self._check_features()
@@ -937,5 +986,13 @@ class Validator:
         )
 
 
-def validate_dataset(root: Path) -> Report:
-    return Validator(Path(root)).run()
+def _validate_episode(job):
+    root, manifest, provenance, profile, entry = job
+    local = Validator(root)
+    local.manifest, local.provenance, local.profile = manifest, provenance, profile
+    local._check_episode(entry)
+    return local.checks, local.episodes, local.feature_values
+
+
+def validate_dataset(root: Path, *, workers: int = 1) -> Report:
+    return Validator(Path(root)).run(workers=workers)
