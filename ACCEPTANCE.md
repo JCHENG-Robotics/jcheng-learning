@@ -25,6 +25,10 @@
 > command exists; the M3 node publishes intent only and the mock loop executes
 > on a simulated plant. No robot was contacted.
 
+## PiPER v3 import evidence (2026-12-15)
+
+[Learning #78](https://github.com/JCHENG-Robotics/jcheng-learning/pull/78) preserves selected LeRobot source rows, timestamps and per-camera repeat flags, and distinguishes state-derived measurements. [Learning #79](https://github.com/JCHENG-Robotics/jcheng-learning/pull/79) requires a reviewed, SHA-256-pinned session mapping for own-real PiPER v3 imports. The 2026-12-15 offline reimport and same-platform replay covered 179 historical episodes and 115,989 rows. The episodes remain quarantined from formal training pending independent review, calibration binding and action acknowledgement. The reimport restored 4,345 rows. The independent reader cross-checked 231,978 decoded RGB pairs and 4,836 repeat flags. Source-grid timing does not establish physical clock synchronization. The mapping carries no physical calibration or commissioning approval.
+
 ## PiPER X historical kinematics audit (2026-12-08)
 
 The [Learning audit](https://github.com/JCHENG-Robotics/jcheng-learning/pull/73) records 0 unmatched native states and 409 tests passed with 11 skipped at that merge. Its findings cover historical data and contract validation. Physical calibration remains unverified.

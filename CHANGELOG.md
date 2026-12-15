@@ -6,10 +6,7 @@ All notable changes to this project are documented here. Format based on
 
 ## [Unreleased]
 
-- **2026-12-15.** Own-real PiPER and legacy dual-arm video imports keep
-  selected source rows and annotate repeated images per camera. See the
-  [row mapping and migration guide](docs/LEROBOT-ROW-MAPPING.md) for timing,
-  transformation history and the unverified status of state-derived records.
+- **2026-12-15.** [Learning #78](https://github.com/JCHENG-Robotics/jcheng-learning/pull/78) preserves selected LeRobot source rows, timestamps and per-camera repeat flags, and distinguishes state-derived measurements. [Learning #79](https://github.com/JCHENG-Robotics/jcheng-learning/pull/79) requires a reviewed, SHA-256-pinned session mapping for own-real PiPER v3 imports. The 2026-12-15 offline reimport and same-platform replay covered 179 historical episodes and 115,989 rows. The episodes remain quarantined from formal training pending independent review, calibration binding and action acknowledgement.
 
 - **2026-12-10.** Offline batch dataset QC: `jcheng-dataset qc plan` and
   `qc decide` sample a native dataset, evaluate reviewer pass/fail records

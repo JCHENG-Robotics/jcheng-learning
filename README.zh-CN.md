@@ -41,6 +41,10 @@
 变成版本化数据集，离线训练和评估策略，并且只在 M3 才向系统层发布技能**意图**。
 它不驱动设备、不重建运动、不绕过 `jcheng-system`。
 
+## PiPER v3 导入证据（2026-12-15）
+
+[Learning #78](https://github.com/JCHENG-Robotics/jcheng-learning/pull/78) 保留所选 LeRobot 源行、时间戳及逐相机重复帧标记，并区分由状态推导的测量值。[Learning #79](https://github.com/JCHENG-Robotics/jcheng-learning/pull/79) 要求 PiPER 自有实采 v3 导入绑定经评审且固定 SHA-256 的会话映射。12 月 15 日的离线重导和同平台复核覆盖 179 个历史片段、115,989 行，正式训练准入仍待独立评审、标定绑定和动作确认。
+
 ## PiPER X 历史运动学（KIC G1–G1.2，2026-12-08）
 
 [Learning audit](https://github.com/JCHENG-Robotics/jcheng-learning/pull/73) 重建

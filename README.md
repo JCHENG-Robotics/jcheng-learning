@@ -55,6 +55,10 @@ evaluate policies offline, and — only from M3 — publish skill **intent** for
 system layer to validate and execute. It never drives a device, never rebuilds
 motion itself and never bypasses `jcheng-system`.
 
+## PiPER v3 import evidence (2026-12-15)
+
+[Learning #78](https://github.com/JCHENG-Robotics/jcheng-learning/pull/78) preserves selected LeRobot source rows, timestamps and per-camera repeat flags, and distinguishes state-derived measurements. [Learning #79](https://github.com/JCHENG-Robotics/jcheng-learning/pull/79) requires a reviewed, SHA-256-pinned session mapping for own-real PiPER v3 imports. The 2026-12-15 offline reimport and same-platform replay covered 179 historical episodes and 115,989 rows. The episodes remain quarantined from formal training pending independent review, calibration binding and action acknowledgement.
+
 ## PiPER X historical kinematics (KIC G1–G1.2, 2026-12-08)
 
 The [Learning audit](https://github.com/JCHENG-Robotics/jcheng-learning/pull/73)
