@@ -55,6 +55,11 @@ def main() -> int:
             failures.append({"episode_id": episode_id, "error": "not replayed"})
 
     digests = [item["digest"] for item in results]
+    measurement_differences = (
+        item["state_measurement_max_abs_diff"]
+        for item in results
+        if item["state_measurement_max_abs_diff"] is not None
+    )
     payload = {
         "task": "DTC-20261206-G1",
         "workstream": "E-batch-replay",
@@ -70,9 +75,7 @@ def main() -> int:
         "episodes_failed": len(failures),
         "frames_total": sum(item["frame_count"] for item in results),
         "all_monotonic": all(item["monotonic"] for item in results),
-        "max_state_reconstruction_error": max(
-            (item["state_measurement_max_abs_diff"] for item in results), default=None
-        ),
+        "max_state_reconstruction_error": max(measurement_differences, default=None),
         "unique_digests": len(set(digests)),
         "digests_unique": len(set(digests)) == len(digests),
         "coverage": (len(results) / len(episode_ids)) if episode_ids else 0.0,

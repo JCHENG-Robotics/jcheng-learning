@@ -18,18 +18,17 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+from contextlib import closing
 from pathlib import Path
-from typing import Any, Iterator
+from typing import Any
 
-import numpy as np
-import pyarrow as pa
-import pyarrow.parquet as pq
-
-from ..errors import DatasetError, DependencyError
+from ..errors import DatasetError
+from ..io.jsonl import write_jsonl
 from ..io.hashing import file_sha256
 from ..native.writer import NativeDatasetWriter
 from ..profiles import load_profile
 from ..provenance import now_iso, software_block
+from .frame_mapping import FrameMapper, episode_video_rows, mapping_params
 from .v3_reader import LeRobotV3Reader
 
 SOURCE_CLASS = "own-real"
@@ -45,7 +44,6 @@ DEFAULT_CALIBRATION_DEG = {
 }
 # follower_speed.py GRIPPER_RANGE_MAX = 99500 (0.0995 m), 2026-11-19.
 DEFAULT_GRIPPER_STROKE_M = 0.0995
-VIDEO_PREFIX = "videos/"
 
 
 def _strip_pos(name: str) -> str:
@@ -98,71 +96,25 @@ def _to_meters(value: float, stroke_m: float) -> float:
     return max(0.0, min(stroke_m, value / 100.0 * stroke_m))
 
 
-def _episode_video_rows(source: Path) -> dict[int, dict[str, Any]]:
-    files = sorted((source / "meta" / "episodes").rglob("*.parquet"))
-    if not files:
-        raise DatasetError(f"{source}: no meta/episodes/*.parquet")
-    table = pa.concat_tables([pq.read_table(path) for path in files])
-    rows = table.to_pylist()
-    return {int(row["episode_index"]): row for row in rows}
-
-
-class _VideoFrameReader:
-    """Decode frames on demand from one LeRobot v3 video stream."""
-
-    def __init__(self, path: Path) -> None:
-        try:
-            import av
-        except ImportError as exc:  # pragma: no cover - dependency boundary
-            raise DependencyError(
-                "video decoding needs the optional [video] extra (av)"
-            ) from exc
-        self._av = av
-        self.path = path
-        self._container = None
-        self._stream = None
-        self._current = None
-        self._current_t = -1.0
-        self._frames: Any = None
-
-    def _open(self) -> None:
-        self._container = self._av.open(str(self.path))
-        self._stream = self._container.streams.video[0]
-        self._frames = self._container.decode(self._stream)
-
-    def frame_at(self, t_s: float) -> np.ndarray:
-        if self._container is None:
-            self._open()
-        assert self._frames is not None and self._stream is not None
-        while self._current is None or self._current_t < t_s - 1e-6:
-            try:
-                frame = next(self._frames)
-            except StopIteration as exc:
-                raise DatasetError(
-                    f"{self.path}: video ended before {t_s:.3f}s"
-                ) from exc
-            self._current = frame
-            self._current_t = float(frame.pts * self._stream.time_base)
-        return self._current.to_ndarray(format="rgb24")
-
-    def close(self) -> None:
-        if self._container is not None:
-            self._container.close()
-            self._container = None
-            self._stream = None
-            self._frames = None
-
-
-def _video_path(
-    source: Path, feature_key: str, chunk_index: int, file_index: int
-) -> Path:
-    return (
-        source
-        / "videos"
-        / feature_key
-        / f"chunk-{chunk_index:03d}"
-        / f"file-{file_index:03d}.mp4"
-    )
+def _history(path: Path | None, files_digest: str) -> list[dict[str, Any]]:
+    if path is None:
+        return []
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise DatasetError(f"cannot read source history: {exc}") from exc
+    if not isinstance(data, dict) or data.get("files_sha256") != files_digest:
+        raise DatasetError("source history does not match input files")
+    entries = data.get("transformations")
+    if not isinstance(entries, list) or not entries:
+        raise DatasetError("source history requires transformations")
+    for step in entries:
+        if (not isinstance(step, dict) or not isinstance(step.get("params"), dict)
+                or not isinstance(step.get("input"), dict)
+                or not all(isinstance(step.get(k), str) and step[k].strip()
+                           for k in ("operation", "tool", "version"))):
+            raise DatasetError("invalid source history step")
+    return entries
 
 
 def import_own_real_v3(
@@ -180,6 +132,8 @@ def import_own_real_v3(
     outcome: str = "unknown",
     include_images: bool = True,
     dedup_images: bool = False,
+    source_history: Path | None = None,
+    image_workers: int = 1,
     created_at: str | None = None,
     dataset_id: str | None = None,
 ) -> tuple[Path, str]:
@@ -215,10 +169,35 @@ def import_own_real_v3(
                 raise DatasetError(
                     f"profile camera {camera.key!r} has no matching video feature"
                 )
-    video_rows = _episode_video_rows(source)
+    video_rows = episode_video_rows(source)
     created = created_at or now_iso()
     safe_id = dataset_id or f"own-real-{profile.id}-{created[:10]}-000001"
+    if (out / safe_id).resolve().is_relative_to(source.resolve()):
+        raise DatasetError("output must be outside the source dataset")
     files, files_digest = _files_digest(source)
+    history = _history(source_history, files_digest)
+    software = software_block()
+    params = {
+        **mapping_params(dedup_images),
+        "profile": profile.id,
+        "calibration": "custom" if calibration_deg else "piper_plugin_m100_100",
+        "gripper_stroke_m": gripper_stroke_m,
+        "include_images": include_images,
+        "measurements": "derived from LeRobot observation.state in SI units",
+        "action_receipt": "unknown",
+        "task_override": task_override,
+        "outcome_fallback": outcome,
+        "outcome_source": "episode outcome when present, otherwise fallback",
+        "history_source": "supplied" if history else "unavailable",
+    }
+    conversion = {"params": params}
+    for step in [*history, conversion]:
+        digest = hashlib.sha256(json.dumps(
+            step["params"], sort_keys=True, separators=(",", ":"), allow_nan=False
+        ).encode()).hexdigest()
+        if "params_sha256" in step and step["params_sha256"] != "sha256:" + digest:
+            raise DatasetError("source history parameter digest mismatch")
+        step["params_sha256"] = "sha256:" + digest
     writer = NativeDatasetWriter(
         out,
         safe_id,
@@ -226,17 +205,18 @@ def import_own_real_v3(
         profile,
         fps=reader.fps,
         created_at=created,
-        state_truth="measured",
-        truth_source="bus_read",
+        clock_source="lerobot",
+        state_truth="unknown",
+        truth_source="source_dataset",
         operator_session_id=operator_session_id,
         capture={
             "method": "recording",
             "operator_session_id": operator_session_id,
             "authorization_ref": authorization_ref,
-            "started_at": created,
-            "ended_at": created,
+            "started_at": None,
+            "ended_at": None,
         },
-        calibration=_calibration_block(calibration, gripper_stroke_m, str(source)),
+        calibration=_calibration_block(calibration, gripper_stroke_m, params["calibration"]),
         license_block={
             "dataset": license or "internal",
             "consent": consent,
@@ -247,35 +227,32 @@ def import_own_real_v3(
             "public": False,
             "tool": "piper_web/lerobot",
         },
-        software=software_block(),
+        software=software,
         upstream={
-            "repo_id": "local",
-            "revision": "local",
+            "repo_id": source.name,
+            "revision": files_digest,
+            "splits": reader.info.get("splits"),
             "files": files,
             "files_sha256": files_digest,
         },
         transformations=[
+            *history,
             {
                 "tool": "jcheng-dataset",
-                "version": software_block()["jcheng_learning"],
+                "version": software["jcheng_learning"],
                 "at": created,
                 "operation": "import-own-real-lerobot-v3",
-                "input": {"files_sha256": files_digest},
-                "params": {
-                    "profile": profile.id,
-                    "calibration": "piper_plugin_m100_100",
-                    "gripper_stroke_m": gripper_stroke_m,
-                    "include_images": include_images,
-                    "dedup_images": dedup_images,
-                },
-            }
+                "input": {"dataset_id": source.name, "files_sha256": files_digest},
+                **conversion,
+            },
         ],
         include_images=include_images,
     )
 
-    video_readers: dict[tuple[str, int, int], _VideoFrameReader] = {}
+    cameras = [camera.key for camera in profile.cameras] if include_images else []
     start_ns = 1_000_000_000
-    try:
+    frame_count = 0
+    with closing(FrameMapper(source, cameras, reader.fps)) as mapper, writer.image_workers(image_workers):
         for episode in reader.episodes():
             row = video_rows.get(episode.episode_index)
             if row is None:
@@ -287,17 +264,18 @@ def import_own_real_v3(
                 or (episode.tasks[0] if episode.tasks else "")
                 or "own-real episode"
             )
+            label = row.get("outcome") or "unknown"
+            if label != "unknown" and outcome not in ("unknown", label):
+                raise DatasetError("outcome conflicts with source episode label")
             writer.begin_episode(
                 f"ep_{episode.episode_index:04d}",
                 task,
-                outcome=outcome,
+                outcome=label if label != "unknown" else outcome,
                 start_ns=start_ns,
             )
-            measured: list[tuple[int, list[float]]] = []
-            previous_hashes: dict[str, str] = {}
-            kept = 0
-            first_timestamp = episode.frames[0].timestamp
-            for frame in episode.frames:
+            measurements = []
+            mapping = []
+            for frame, images, source_row in mapper.map_episode(episode.frames, row, start_ns):
                 values = list(frame.state)
                 joints = [
                     _to_radians(values[index], *calibration[name])
@@ -309,82 +287,36 @@ def import_own_real_v3(
                     _to_radians(action_values[index], *calibration[name])
                     for index, name in enumerate(JOINT_NAMES)
                 ] + [_to_meters(action_values[6], gripper_stroke_m)]
-                t_ns = (
-                    start_ns + round(kept / reader.fps * 1e9)
-                    if dedup_images
-                    else start_ns
-                    + round((frame.timestamp - first_timestamp) * 1e9)
-                )
-                images: dict[str, tuple[np.ndarray, int]] = {}
-                if include_images:
-                    for camera in profile.cameras:
-                        feature = f"observation.images.{camera.key}"
-                        chunk = int(row[f"videos/{feature}/chunk_index"])
-                        file_index = int(row[f"videos/{feature}/file_index"])
-                        start_s = float(row[f"videos/{feature}/from_timestamp"])
-                        key = (feature, chunk, file_index)
-                        decoder = video_readers.get(key)
-                        if decoder is None:
-                            path = _video_path(source, feature, chunk, file_index)
-                            if not path.is_file():
-                                raise DatasetError(f"missing video {path}")
-                            decoder = _VideoFrameReader(path)
-                            video_readers[key] = decoder
-                        pixels = decoder.frame_at(start_s + frame.timestamp)
-                        images[camera.key] = (pixels, t_ns)
-                if dedup_images and images:
-                    hashes = {
-                        camera: hashlib.sha256(pixels.tobytes()).hexdigest()
-                        for camera, (pixels, _) in images.items()
-                    }
-                    if any(
-                        previous_hashes.get(camera) == digest
-                        for camera, digest in hashes.items()
-                    ):
-                        continue
-                    previous_hashes.update(hashes)
-                measured.append((t_ns, state))
-                writer.add_frame(
-                    t_ns=t_ns,
-                    state=state,
-                    action=action,
-                    images=images,
-                    truth="measured",
-                )
-                kept += 1
+                t_ns = source_row["t_ns"]
+                writer.add_frame(t_ns=t_ns, state=state, action=action, images=images)
+                mapping.append(source_row)
+                measurements.append({
+                    "t_ns": t_ns,
+                    "source_index": frame.index,
+                    "source": "lerobot.observation.state",
+                    "independent": False,
+                    "values": state,
+                    "units": list(profile.state_space().units),
+                })
             writer.end_episode()
-            episode_dir = (
-                writer.root / "episodes" / f"ep_{episode.episode_index:04d}"
-            )
-            with (episode_dir / "measurements.jsonl").open(
-                "w", encoding="utf-8"
-            ) as handle:
-                for t_ns, positions in measured:
-                    handle.write(
-                        json.dumps(
-                            {
-                                "t_ns": t_ns,
-                                "source": "GetBusServoState",
-                                "positions_rad": positions,
-                                "latency_ms": None,
-                            },
-                            separators=(",", ":"),
-                        )
-                        + "\n"
-                    )
-    finally:
-        for decoder in video_readers.values():
-            decoder.close()
+            episode_dir = writer.root / "episodes" / f"ep_{episode.episode_index:04d}"
+            write_jsonl(episode_dir / "source_frames.jsonl", mapping)
+            write_jsonl(episode_dir / "measurements.jsonl", measurements)
+            frame_count += len(mapping)
+    if frame_count != reader.total_frames or len(video_rows) != reader.total_episodes:
+        raise DatasetError("input frame or episode count mismatch")
+    if _files_digest(source)[1] != files_digest:
+        raise DatasetError("source changed during import")
     digest = writer.finalize()
     return writer.root, digest
 
 
 def _files_digest(root: Path) -> tuple[list[dict[str, str]], str]:
-    import hashlib
-
     files = []
     aggregate = hashlib.sha256()
     for path in sorted(root.rglob("*")):
+        if path.is_symlink():
+            raise DatasetError(f"source symlink: {path}")
         if not path.is_file():
             continue
         rel = path.relative_to(root).as_posix()

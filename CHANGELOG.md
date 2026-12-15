@@ -6,6 +6,11 @@ All notable changes to this project are documented here. Format based on
 
 ## [Unreleased]
 
+- **2026-12-15.** Own-real PiPER and legacy dual-arm video imports keep
+  selected source rows and annotate repeated images per camera. See the
+  [row mapping and migration guide](docs/LEROBOT-ROW-MAPPING.md) for timing,
+  transformation history and the unverified status of state-derived records.
+
 - **2026-12-10.** Offline batch dataset QC: `jcheng-dataset qc plan` and
   `qc decide` sample a native dataset, evaluate reviewer pass/fail records
   against a declared failure percentage, and export only reviewed passing
