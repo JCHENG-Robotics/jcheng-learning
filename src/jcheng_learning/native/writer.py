@@ -174,7 +174,7 @@ class NativeDatasetWriter:
     @contextmanager
     def image_workers(self, count: int) -> Iterator[None]:
         """Bound outstanding PNGs and surface worker errors before sealing the store."""
-        if not 1 <= count <= 64 or self._pool is not None:
+        if type(count) is not int or not 1 <= count <= 64 or self._pool is not None:
             raise DatasetError("expected 1..64 image workers and a single writer context")
         if count == 1:
             yield
@@ -185,16 +185,21 @@ class NativeDatasetWriter:
             try:
                 yield
                 while self._writes:
-                    self._writes.popleft().result()
+                    self._finish_image()
             finally:
                 self._pool = None
+
+    def _finish_image(self) -> None:
+        # Keep a failed write visible to finalize even if the caller catches it.
+        self._writes[0].result()
+        self._writes.popleft()
 
     def _write_image(self, path: Path, array: np.ndarray) -> None:
         if self._pool is None:
             write_rgb(path, array)
             return
         if len(self._writes) >= self._capacity:
-            self._writes.popleft().result()
+            self._finish_image()
         self._writes.append(self._pool.submit(write_rgb, path, array.copy()))
 
     # ---------------------------------------------------------------- episodes

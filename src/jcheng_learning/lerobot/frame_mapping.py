@@ -13,6 +13,7 @@ import pyarrow.parquet as pq
 from ..errors import DatasetError, DependencyError
 from .v3_reader import ForeignFrame
 
+
 def episode_video_rows(source: Path) -> dict[int, dict[str, Any]]:
     files = sorted((source / "meta" / "episodes").rglob("*.parquet"))
     if not files:
@@ -47,6 +48,8 @@ class _VideoFrameReader:
     def _open(self) -> None:
         self._container = self._av.open(str(self.path))
         self._stream = self._container.streams.video[0]
+        # PyAV otherwise allocates up to one thread per CPU for every file.
+        self._stream.thread_count = 2
         self._frames = self._container.decode(self._stream)
 
     def frame_at(self, t_s: float, fps: int) -> tuple[np.ndarray, int, list[int]]:
@@ -82,6 +85,8 @@ class _VideoFrameReader:
             self._container = None
             self._stream = None
             self._frames = None
+            self._current = None
+            self._current_t = -1.0
 
 
 def _video_path(
@@ -119,6 +124,7 @@ class FrameMapper:
         self.cameras = cameras
         self.fps = fps
         self.readers: dict[Path, _VideoFrameReader] = {}
+        self.active: dict[str, _VideoFrameReader] = {}
 
     def close(self) -> None:
         for decoder in self.readers.values():
@@ -147,12 +153,16 @@ class FrameMapper:
                     if not path.is_file():
                         raise DatasetError(f"missing video {path}")
                     self.readers[path] = _VideoFrameReader(path)
+                decoder = self.readers[path]
+                if camera in self.active and self.active[camera] is not decoder:
+                    self.active[camera].close()
+                self.active[camera] = decoder
                 start = float(meta[prefix + "from_timestamp"])
                 end = float(meta[prefix + "to_timestamp"])
                 target = start + frame.timestamp
                 if not math.isfinite(end) or start < 0 or target >= end:
                     raise DatasetError(f"{path}: timestamp outside episode video window")
-                pixels, pts, base = self.readers[path].frame_at(target, self.fps)
+                pixels, pts, base = decoder.frame_at(target, self.fps)
                 if pts * base[0] / base[1] >= end:
                     raise DatasetError(f"{path}: video PTS outside episode window")
                 details[camera] = {

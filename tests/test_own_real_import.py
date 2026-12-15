@@ -469,3 +469,27 @@ def test_legacy_copied_state_cannot_establish_bus_evidence(tmp_path):
                                profile="piper_x", root_sha256="sha256:" + reader.root_hash))
     with pytest.raises(DatasetError, match="independent bus"):
         _check_dataset(config, root, verify=True)
+
+
+def test_video_file_rollover_releases_old_decoder(tmp_path):
+    from contextlib import closing
+    from shutil import copyfile
+
+    from jcheng_learning.lerobot.frame_mapping import FrameMapper, episode_video_rows
+    from jcheng_learning.lerobot.v3_reader import LeRobotV3Reader
+
+    source = _write_v3(tmp_path / "source", with_videos=True)
+    folder = source / "videos/observation.images.top/chunk-000"
+    copyfile(folder / "file-000.mp4", folder / "file-001.mp4")
+    meta = episode_video_rows(source)
+    meta[1]["videos/observation.images.top/file_index"] = 1
+    first, second = LeRobotV3Reader(source).episodes()
+    with closing(FrameMapper(source, ["top"], FPS)) as mapper:
+        list(mapper.map_episode(first.frames, meta[0], 0))
+        previous = mapper.active["top"]
+        rows = list(mapper.map_episode(second.frames, meta[1], 0))
+        assert previous._container is None and previous._current is None
+        assert rows[0][2]["cameras"]["top"]["path"].endswith("file-001.mp4")
+        assert not rows[0][2]["cameras"]["top"]["duplicate"]
+        with pytest.raises(DatasetError, match="overlapping"):
+            list(mapper.map_episode(first.frames, meta[0], 0))
