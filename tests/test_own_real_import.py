@@ -423,6 +423,28 @@ def test_rejects_resigned_inconsistent_sidecars(tmp_path, file, field, value):
     assert any(c["id"] == "DQ-P03" and c["status"] == "fail" for c in report["checks"])
 
 
+@pytest.mark.parametrize("workers", [1, 2])
+def test_validation_reports_non_object_final_transformation(tmp_path, workers):
+    from jcheng_learning.io.hashing import write_sha256sums
+
+    source = _write_v3(tmp_path / "source", with_videos=False)
+    root, _ = _import(source, tmp_path, include_images=False)
+    path = root / "provenance.json"
+    provenance = json.loads(path.read_text())
+    provenance["transformations"][-1] = None
+    path.write_text(json.dumps(provenance))
+    write_sha256sums(root)
+
+    report = validate_dataset(root, workers=workers).to_dict()
+    assert report["summary"]["result"] == "fail"
+    assert any(
+        check["id"] == "DQ-P03"
+        and check["status"] == "fail"
+        and "final transformation must be an object" in check["message"]
+        for check in report["checks"]
+    )
+
+
 def test_source_count_drift_and_regressing_clock_are_not_sealed(tmp_path):
     source = _write_v3(tmp_path / "source", with_videos=False)
     path = source / "data/chunk-000/file-000.parquet"
@@ -437,6 +459,9 @@ def test_source_count_drift_and_regressing_clock_are_not_sealed(tmp_path):
 
 
 def test_legacy_copied_state_cannot_establish_bus_evidence(tmp_path):
+    import subprocess
+    import sys
+
     import yaml
     from jcheng_learning.formal import _check_dataset
     from jcheng_learning.io.hashing import write_sha256sums
@@ -465,6 +490,16 @@ def test_legacy_copied_state_cannot_establish_bus_evidence(tmp_path):
     write_sha256sums(root)
     _assert_unverified(root)
     assert replay_observation(root).state_measurement_max_abs_diff is None
+    script = Path(__file__).resolve().parents[1] / "scripts/dtc_batch_replay.py"
+    result = subprocess.run(
+        [sys.executable, str(script), "--dataset", str(root)],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    report = json.loads(result.stdout)
+    assert report["episodes_replayed"] == 2
+    assert report["max_state_reconstruction_error"] is None
     config = dict(dataset=dict(dataset_id=root.name, source_class="own-real",
                                profile="piper_x", root_sha256="sha256:" + reader.root_hash))
     with pytest.raises(DatasetError, match="independent bus"):

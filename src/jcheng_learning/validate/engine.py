@@ -440,6 +440,8 @@ class Validator:
                     _get(self.manifest, "state", "truth_source") == "source_dataset")
         if mapped or imported or (directory / "source_frames.jsonl").is_file():
             try:
+                if not isinstance(last, dict):
+                    raise DatasetError("final transformation must be an object")
                 operation = last.get("operation")
                 if (not mapped or operation not in {
                     "import-own-real-lerobot-v3", "import-legacy-dualarm-lerobot-v3"
