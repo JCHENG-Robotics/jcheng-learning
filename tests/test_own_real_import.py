@@ -87,6 +87,7 @@ def _write_v3(
     *,
     with_videos: bool,
     duplicate_frame: int | None = None,
+    repeat: tuple[str, ...] = CAMERAS,
 ) -> Path:
     root.mkdir(parents=True)
     (root / "meta" / "episodes").mkdir(parents=True)
@@ -205,7 +206,7 @@ def _write_v3(
     if with_videos:
         for camera in CAMERAS:
             frames = [
-                _image(episode, frame, camera, duplicate_frame)
+                _image(episode, frame, camera, duplicate_frame if camera in repeat else None)
                 for episode in range(EPISODES)
                 for frame in range(FRAMES)
             ]
@@ -268,60 +269,111 @@ def test_import_without_images(tmp_path):
     import yaml
 
     manifest = yaml.safe_load((root / "dataset.yaml").read_text(encoding="utf-8"))
-    assert manifest["state"]["truth"] == "measured"
-    assert manifest["state"]["truth_source"] == "bus_read"
+    assert manifest["timing"]["clock_source"] == "lerobot"
+    assert manifest["state"]["truth"] == "unknown"
+    assert manifest["state"]["truth_source"] == "source_dataset"
     assert manifest["state"]["units"] == ["rad"] * 6 + ["m"]
     first = (
         root / "episodes" / "ep_0000" / "measurements.jsonl"
     ).read_text(encoding="utf-8").splitlines()[0]
     payload = json.loads(first)
-    assert payload["source"] == "GetBusServoState"
-    assert len(payload["positions_rad"]) == len(JOINT_NAMES)
+    assert payload["source"] == "lerobot.observation.state"
+    assert payload["independent"] is False
+    assert payload["units"] == ["rad"] * 6 + ["m"]
+    assert payload["values"] == next(NativeDatasetReader(root).episodes()).frames[0]["observation"]["state"]
+    assert "positions_rad" not in payload
+    _assert_unverified(root)
 
+
+def _assert_unverified(root, *, repeats=False):
     report = validate_dataset(root).to_dict()
-    assert report["summary"]["result"] == "pass", [
-        (check["id"], check["status"], check["message"])
-        for check in report["checks"]
-        if check["status"] not in {"pass", "skip"}
-    ]
+    assert report["summary"]["result"] == "inconclusive"
+    assert not report["summary"]["usable_for_training"]
+    problems = {c["id"]: c["status"] for c in report["checks"]
+                if c["status"] not in {"pass", "skip"}}
+    expected = {"DQ-P07": "inconclusive"}
+    if repeats:
+        expected["DQ-I08"] = "fail"
+    assert problems == expected
 
 
-def test_import_with_videos(tmp_path):
-    pytest.importorskip("av")
-    source = _write_v3(tmp_path / "source", with_videos=True)
-    root, _ = _import(source, tmp_path)
+def _mapping(episode):
+    return [json.loads(line) for line in
+            (episode.directory / "source_frames.jsonl").read_text().splitlines()]
 
 
-
+@pytest.mark.parametrize(("repeat", "legacy"), [
+    ((), False), (("top",), True), (("left_wrist",), False), (CAMERAS, True),
+])
+def test_video_row_mapping(tmp_path, repeat, legacy):
+    source = _write_v3(tmp_path / "source", with_videos=True, duplicate_frame=1, repeat=repeat)
+    root, _ = _import(source, tmp_path, dedup_images=legacy, image_workers=2)
     reader = NativeDatasetReader(root)
-    first = list(reader.episodes())[0]
-    assert first.image(0, "top").shape == (HEIGHT, WIDTH, 3)
-    assert first.image(0, "left_wrist").shape == (HEIGHT, WIDTH, 3)
-    report = validate_dataset(root).to_dict()
-    assert report["summary"]["result"] == "pass", [
-        (check["id"], check["status"], check["message"])
-        for check in report["checks"]
-        if check["status"] not in {"pass", "skip"}
-    ]
-
-
-def test_dedup_images_drops_repeated_frames(tmp_path):
-    pytest.importorskip("av")
-    source = _write_v3(tmp_path / "source", with_videos=True, duplicate_frame=1)
-    root, _ = _import(source, tmp_path, dedup_images=True)
-
-
-
-    reader = NativeDatasetReader(root)
+    assert reader.provenance["capture"]["started_at"] is None
+    params = reader.provenance["transformations"][-1]["params"]
+    assert params["dedup_images"] is False
+    assert params["legacy_dedup_requested"] is legacy
     episodes = list(reader.episodes())
-    assert [len(episode.frames) for episode in episodes] == [FRAMES - 1, FRAMES]
-    stamps = [frame["t_ns"] for frame in episodes[0].frames]
-    # Dropped frames are re-timed on the nominal grid, so the residual jitter
-    # stays below the manifest threshold instead of inheriting capture gaps.
-    assert stamps == [1_000_000_000, 1_200_000_000, 1_400_000_000]
-    report = validate_dataset(root).to_dict()
-    assert report["summary"]["result"] == "pass", [
-        (check["id"], check["status"], check["message"])
-        for check in report["checks"]
-        if check["status"] not in {"pass", "skip"}
-    ]
+    assert len(episodes) == EPISODES
+    for i, episode in enumerate(episodes):
+        assert len(episode.frames) == FRAMES
+        assert episode.frames[0]["action"] != episode.frames[1]["action"]
+        for j, (row, frame) in enumerate(zip(_mapping(episode), episode.frames, strict=True)):
+            assert row["frame_index"] == row["source_frame_index"] == j
+            assert row["source_episode_index"] == i
+            assert row["source_index"] == i * FRAMES + j
+            assert row["source_timestamp_s"] == float(np.float32(j / FPS))
+            assert row["physical_capture_ns"] is None
+            assert row["t_ns"] == frame["t_ns"] == 10**9 + round(row["source_timestamp_s"] * 1e9)
+            assert set(row["cameras"]) == set(CAMERAS)
+            for name, camera in row["cameras"].items():
+                num, den = camera["time_base"]
+                assert camera["pts"] * num / den == pytest.approx((i * FRAMES + j) / FPS)
+                assert camera["duplicate"] is (i == 0 and j == 1 and name in repeat)
+                assert episode.image(j, name).shape == (HEIGHT, WIDTH, 3)
+    _assert_unverified(root, repeats=bool(repeat))
+
+
+def test_nonuniform_and_nonzero_source_time(tmp_path):
+    source = _write_v3(tmp_path / "source", with_videos=False)
+    file = source / "data/chunk-000/file-000.parquet"
+    table = pq.read_table(file)
+    stamps = [2.0, 2.21, 2.39, 2.6] * EPISODES
+    pq.write_table(table.set_column(2, "timestamp", pa.array(stamps)), file)
+    root, _ = _import(source, tmp_path, include_images=False, dedup_images=True)
+    first = next(NativeDatasetReader(root).episodes())
+    assert [r["source_timestamp_s"] for r in _mapping(first)] == stamps[:FRAMES]
+    assert [f["t_ns"] for f in first.frames] == [1000000000, 1210000000, 1390000000, 1600000000]
+
+
+def test_source_history_is_bound_and_labels_are_preserved(tmp_path):
+    from jcheng_learning.lerobot.own_real import _files_digest
+
+    source = _write_v3(tmp_path / "source", with_videos=False)
+    file = source / "meta/episodes/chunk-000.parquet"
+    table = pq.read_table(file).append_column("outcome", pa.array(["success", "failure"]))
+    pq.write_table(table, file)
+    history = tmp_path / "history.json"
+    step = dict(tool="example", version="1", operation="trim", input={}, params={"start": 5})
+    history.write_text(json.dumps(dict(files_sha256=_files_digest(source)[1], transformations=[step])))
+    root, _ = _import(source, tmp_path, source_history=history, include_images=False)
+    reader = NativeDatasetReader(root)
+    assert [e.meta["outcome"] for e in reader.episodes()] == ["success", "failure"]
+    assert reader.provenance["transformations"][0]["params"] == step["params"]
+    with pytest.raises(DatasetError, match="already exists"):
+        _import(source, tmp_path, include_images=False)
+    with pytest.raises(DatasetError, match="conflicts"):
+        _import(source, tmp_path / "bad", include_images=False, outcome="failure")
+    (source / "changed").touch()
+    with pytest.raises(DatasetError, match="history"):
+        _import(source, tmp_path / "other", source_history=history, include_images=False)
+
+
+def test_worker_error_cannot_seal_partial_dataset(tmp_path, monkeypatch):
+    source = _write_v3(tmp_path / "source", with_videos=True)
+    def fail(*args):
+        raise OSError("encoder failed")
+    monkeypatch.setattr("jcheng_learning.native.writer.write_rgb", fail)
+    with pytest.raises(OSError, match="encoder failed"):
+        _import(source, tmp_path, image_workers=2)
+    assert not list(tmp_path.rglob("SHA256SUMS"))

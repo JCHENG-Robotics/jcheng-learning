@@ -189,10 +189,14 @@ def _cmd_import(args: argparse.Namespace) -> int:
             outcome=args.outcome,
             include_images=not args.no_images,
             dedup_images=args.dedup_images,
+            source_history=Path(args.source_history) if args.source_history else None,
+            image_workers=args.image_workers,
             created_at=args.created_at,
             dataset_id=args.dataset_id,
         )
     else:
+        if args.source_history or args.image_workers != 1:
+            raise UsageError("--source-history and --image-workers require own-real")
         root, digest = import_lerobot_v3(
             source=Path(args.source),
             profile_id=args.profile,
@@ -410,8 +414,10 @@ def _build_parser() -> argparse.ArgumentParser:
     import_cmd.add_argument(
         "--dedup-images",
         action="store_true",
-        help="drop a source frame when any camera repeats the previous kept image",
+        help="compatibility flag; repeated images are always marked, no rows dropped",
     )
+    import_cmd.add_argument("--source-history", help="own-real upstream history JSON bound to input files")
+    import_cmd.add_argument("--image-workers", type=int, default=1, help="own-real PNG encoder threads (1..64)")
     import_cmd.add_argument("--created-at", default=None)
     import_cmd.add_argument("--dataset-id", default=None)
     import_cmd.add_argument("--operator-session-id", default=None)
@@ -435,7 +441,7 @@ def _build_parser() -> argparse.ArgumentParser:
     legacy.add_argument(
         "--dedup-images",
         action="store_true",
-        help="drop a frame when any camera repeats the previous kept image",
+        help="compatibility flag; repeated images are always marked, no rows dropped",
     )
     legacy.add_argument(
         "--drop-startup-frames",

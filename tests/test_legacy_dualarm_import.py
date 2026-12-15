@@ -368,19 +368,20 @@ def test_import_with_videos_and_episode_selection(tmp_path):
     ]
 
 
-def test_dedup_images_drops_repeated_frames(tmp_path):
+def test_legacy_duplicate_images_keep_rows(tmp_path):
     source = _write_legacy(
         tmp_path / "source", interleaved=False, with_videos=True, duplicate_frame=1
     )
     root, _ = _import(source, tmp_path / "out", include_images=True, dedup_images=True)
     reader = NativeDatasetReader(root)
-    assert len(list(reader.episodes())[0].frames) == FRAMES - 1
+    first = next(reader.episodes())
+    assert len(first.frames) == FRAMES
+    mapping = [json.loads(row) for row in (first.directory / "source_frames.jsonl").read_text().splitlines()]
+    assert all(camera["duplicate"] for camera in mapping[1]["cameras"].values())
+    assert [row["source_frame_index"] for row in mapping] == list(range(FRAMES))
     report = validate_dataset(root).to_dict()
-    assert report["summary"]["result"] == "pass", [
-        (check["id"], check["status"], check["message"])
-        for check in report["checks"]
-        if check["status"] != "pass"
-    ]
+    assert report["summary"]["result"] == "degraded"
+    assert [c["id"] for c in report["checks"] if c["status"] == "fail"] == ["DQ-I08"]
 
 
 def test_drop_startup_frames_removes_teleop_transient(tmp_path):

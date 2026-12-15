@@ -129,6 +129,8 @@ class LeRobotV3Reader:
             raise DatasetError(f"{self.root}: no data/*.parquet files")
         tables = [pq.read_table(path) for path in files]
         table = pa.concat_tables(tables) if len(tables) > 1 else tables[0]
+        if table.num_rows != self.total_frames:
+            raise DatasetError("data row count differs from total_frames")
         if "index" not in table.column_names:
             raise DatasetError("data table has no index column")
         table = table.sort_by("index")
@@ -153,6 +155,8 @@ class LeRobotV3Reader:
         columns = table.to_pydict()
         tasks = self.tasks()
         rows = self._episode_rows()
+        if len(rows) != self.total_episodes or sum(int(row["length"]) for row in rows) != table.num_rows:
+            raise DatasetError("episode coverage differs from data table")
         expected_start = 0
         for row in rows:
             episode_index = int(row["episode_index"])

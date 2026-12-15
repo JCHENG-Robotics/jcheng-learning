@@ -1,7 +1,7 @@
 """Writer for the immutable JCHENG native episode store (``jcheng.dataset.v1``).
 
-The writer is deliberately synchronous and single-threaded: deterministic
-output matters more than throughput in M1. LeRobot is not imported here.
+Frame order and metadata are synchronous. Importers may opt in to bounded
+parallel PNG encoding. LeRobot is not imported here.
 """
 
 from __future__ import annotations
@@ -11,9 +11,12 @@ import json
 import math
 import platform
 import re
+from collections import deque
+from concurrent.futures import Future, ThreadPoolExecutor
+from contextlib import contextmanager
 from datetime import datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, Iterator
 
 import numpy as np
 
@@ -116,7 +119,8 @@ class NativeDatasetWriter:
         if state_truth not in TRUTHS:
             raise DatasetError(f"invalid state truth: {state_truth!r}")
         if state_truth == "unknown" and source_class not in {"public-real", "simulation"}:
-            raise DatasetError("state truth 'unknown' is only allowed for public imports")
+            if source_class != "own-real" or truth_source != "source_dataset":
+                raise DatasetError("unknown state truth requires a source dataset")
         if not isinstance(fps, int) or fps < 1:
             raise DatasetError("fps must be a positive integer")
         try:
@@ -163,6 +167,35 @@ class NativeDatasetWriter:
         self._current: dict[str, Any] | None = None
         self._last_t_ns: int | None = None
         self._finalized = False
+        self._pool: ThreadPoolExecutor | None = None
+        self._writes: deque[Future[None]] = deque()
+        self._capacity = 0
+
+    @contextmanager
+    def image_workers(self, count: int) -> Iterator[None]:
+        """Bound outstanding PNGs and surface worker errors before sealing the store."""
+        if not 1 <= count <= 64 or self._pool is not None:
+            raise DatasetError("expected 1..64 image workers and a single writer context")
+        if count == 1:
+            yield
+            return
+        with ThreadPoolExecutor(max_workers=count) as pool:
+            self._pool = pool
+            self._capacity = 2 * count
+            try:
+                yield
+                while self._writes:
+                    self._writes.popleft().result()
+            finally:
+                self._pool = None
+
+    def _write_image(self, path: Path, array: np.ndarray) -> None:
+        if self._pool is None:
+            write_rgb(path, array)
+            return
+        if len(self._writes) >= self._capacity:
+            self._writes.popleft().result()
+        self._writes.append(self._pool.submit(write_rgb, path, array.copy()))
 
     # ---------------------------------------------------------------- episodes
     def begin_episode(
@@ -252,7 +285,7 @@ class NativeDatasetWriter:
                     f"got {array.dtype} {array.shape}"
                 )
             rel = f"images/{camera.key}/{frame_index:06d}.png"
-            write_rgb(self._current["dir"] / rel, array)
+            self._write_image(self._current["dir"] / rel, array)
             image_records[camera.key] = {
                 "path": rel,
                 "stamp_ns": int(stamp_ns),
@@ -440,6 +473,8 @@ class NativeDatasetWriter:
     def finalize(self) -> str:
         if self._current is not None:
             raise DatasetError("cannot finalize with an open episode")
+        if self._pool is not None or self._writes:
+            raise DatasetError("cannot finalize while encoding images")
         if self._finalized:
             return root_hash(self.root)
         if not self._episodes:

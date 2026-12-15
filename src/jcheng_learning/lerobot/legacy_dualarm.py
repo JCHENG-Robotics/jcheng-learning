@@ -22,16 +22,16 @@ from __future__ import annotations
 import ast
 import hashlib
 import re
+from contextlib import closing
 from pathlib import Path
 from typing import Any, Iterable
 
-import numpy as np
-
 from ..errors import DatasetError
+from ..io.jsonl import write_jsonl
 from ..native.writer import NativeDatasetWriter
 from ..profiles import Profile, load_profile
 from ..provenance import now_iso, software_block
-from .own_real import _VideoFrameReader, _episode_video_rows, _video_path
+from .frame_mapping import FrameMapper, episode_video_rows, mapping_params
 from .v3_reader import LeRobotV3Reader
 
 SOURCE_CLASS = "own-real"
@@ -197,7 +197,7 @@ def import_legacy_dualarm_v3(
         for camera in profile.cameras:
             if f"{_CAMERA_PREFIX}{camera.key}" not in reader.video_keys:
                 raise DatasetError(f"profile camera {camera.key!r} has no matching video feature")
-        video_rows = _episode_video_rows(source)
+        video_rows = episode_video_rows(source)
     else:
         video_rows = {}
 
@@ -221,8 +221,8 @@ def import_legacy_dualarm_v3(
             "method": "legacy-teleop-export",
             "operator_session_id": operator_session_id,
             "authorization_ref": authorization_ref,
-            "started_at": created,
-            "ended_at": created,
+            "started_at": None,
+            "ended_at": None,
         },
         calibration=[
             {
@@ -273,7 +273,7 @@ def import_legacy_dualarm_v3(
                     "state_order": state_order,
                     "action_order": action_order,
                     "include_images": include_images,
-                    "dedup_images": dedup_images,
+                    **mapping_params(dedup_images),
                     "drop_startup_frames": drop_startup_frames,
                     "episodes": episodes,
                     "truth": TRUTH,
@@ -283,10 +283,10 @@ def import_legacy_dualarm_v3(
         include_images=include_images,
     )
 
-    video_readers: dict[tuple[str, int, int], _VideoFrameReader] = {}
+    cameras = [camera.key for camera in profile.cameras] if include_images else []
     cursor_ns = 1_000_000_000
     imported = 0
-    try:
+    with closing(FrameMapper(source, cameras, reader.fps)) as mapper:
         for episode in reader.episodes():
             index = int(episode.episode_index)
             length = int(episode.length)
@@ -309,53 +309,23 @@ def import_legacy_dualarm_v3(
                     f"episode {index}: {len(frames)} frames left after dropping "
                     f"{drop_startup_frames} startup frames; need at least 2"
                 )
-            first_timestamp = frames[0].timestamp
             row = video_rows.get(index)
             if include_images and row is None:
                 raise DatasetError(f"episode {index}: no meta/episodes row")
-            previous_hashes: dict[str, str] = {}
-            kept = 0
-            for frame in frames:
+            mapping = []
+            for frame, images, source_row in mapper.map_episode(frames, row or {}, cursor_ns):
                 state = [float(frame.state[i]) for i in state_order]
                 action = [float(frame.action[i]) for i in action_order]
                 _check_envelope(state, profile, f"episode {index} state")
                 _check_envelope(action, profile, f"episode {index} action")
-                if dedup_images and include_images:
-                    t_ns = cursor_ns + round(kept / reader.fps * 1e9)
-                else:
-                    t_ns = cursor_ns + round((frame.timestamp - first_timestamp) * 1e9)
-                images: dict[str, tuple[np.ndarray, int]] = {}
-                if include_images and row is not None:
-                    for camera in profile.cameras:
-                        feature = f"{_CAMERA_PREFIX}{camera.key}"
-                        chunk = int(row[f"videos/{feature}/chunk_index"])
-                        file_index = int(row[f"videos/{feature}/file_index"])
-                        start_s = float(row[f"videos/{feature}/from_timestamp"])
-                        key = (feature, chunk, file_index)
-                        decoder = video_readers.get(key)
-                        if decoder is None:
-                            path = _video_path(source, feature, chunk, file_index)
-                            if not path.is_file():
-                                raise DatasetError(f"missing video {path}")
-                            decoder = _VideoFrameReader(path)
-                            video_readers[key] = decoder
-                        images[camera.key] = (decoder.frame_at(start_s + frame.timestamp), t_ns)
-                if dedup_images and images:
-                    hashes = {
-                        camera: hashlib.sha256(pixels.tobytes()).hexdigest()
-                        for camera, (pixels, _) in images.items()
-                    }
-                    if any(previous_hashes.get(camera) == digest for camera, digest in hashes.items()):
-                        continue
-                    previous_hashes.update(hashes)
-                writer.add_frame(t_ns=t_ns, state=state, action=action, images=images, truth=TRUTH)
-                kept += 1
+                writer.add_frame(t_ns=source_row["t_ns"], state=state, action=action,
+                                 images=images, truth=TRUTH)
+                mapping.append(source_row)
             writer.end_episode()
+            episode_dir = writer.root / "episodes" / f"ep_{index:04d}"
+            write_jsonl(episode_dir / "source_frames.jsonl", mapping)
             imported += 1
             cursor_ns += round(length / reader.fps * 1e9) + round(1e9 / reader.fps)
-    finally:
-        for decoder in video_readers.values():
-            decoder.close()
 
     root_hash = writer.finalize()
     return writer.root, root_hash

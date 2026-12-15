@@ -32,7 +32,7 @@ TRUTH_SOURCES = {
     "synthetic": {"generator_truth"},
     "simulation": {"simulator_truth", "source_dataset"},
     "public-real": {"source_dataset", "unknown"},
-    "own-real": {"bus_read", "command_cache"},
+    "own-real": {"bus_read", "command_cache", "source_dataset"},
 }
 UNITS = {"rad", "rad_s", "m", "m_s", "normalized", "deg", "px", "pulse"}
 SI_UNITS = {"rad", "rad_s", "m", "m_s", "normalized"}
@@ -754,6 +754,11 @@ class Validator:
         truth_source = _get(self.manifest, "state", "truth_source")
         if truth_source not in TRUTH_SOURCES.get(source_class, set()):
             _check(self.checks, "DQ-P07", "fail", f"truth_source {truth_source!r} invalid")
+        elif source_class == "own-real" and truth_source == "source_dataset":
+            if _get(self.manifest, "state", "truth") != "unknown":
+                _check(self.checks, "DQ-P07", "fail", "derived state must have unknown truth")
+            else:
+                _check(self.checks, "DQ-P07", "inconclusive", "no independent measurement evidence")
         else:
             _check(self.checks, "DQ-P07", "pass")
 
