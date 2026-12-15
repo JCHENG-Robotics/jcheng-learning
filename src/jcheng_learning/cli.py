@@ -162,19 +162,6 @@ def _cmd_import(args: argparse.Namespace) -> int:
     if args.format != "lerobot":
         raise UsageError("only --format lerobot is implemented in S3")
     if args.source_class == "own-real":
-        calibration = None
-        if args.calibration:
-            payload = json.loads(
-                Path(args.calibration).read_text(encoding="utf-8")
-            )
-            if not isinstance(payload, dict):
-                raise UsageError(
-                    "--calibration must be a JSON object of joint ranges"
-                )
-            calibration = {
-                str(name): (float(value[0]), float(value[1]))
-                for name, value in payload.items()
-            }
         root, digest = import_own_real_v3(
             source=Path(args.source),
             profile_id=args.profile,
@@ -183,8 +170,8 @@ def _cmd_import(args: argparse.Namespace) -> int:
             authorization_ref=args.authorization_ref or "",
             license=args.license,
             consent=args.consent,
-            calibration_deg=calibration,
-            gripper_stroke_m=args.gripper_stroke_m,
+            session_mapping=args.session_mapping,
+            mapping_sha256=args.mapping_sha256,
             task_override=args.task,
             outcome=args.outcome,
             include_images=not args.no_images,
@@ -195,6 +182,8 @@ def _cmd_import(args: argparse.Namespace) -> int:
             dataset_id=args.dataset_id,
         )
     else:
+        if args.session_mapping is not None or args.mapping_sha256 is not None:
+            raise UsageError("session mapping options require own-real")
         if args.source_history or args.image_workers != 1:
             raise UsageError("--source-history and --image-workers require own-real")
         root, digest = import_lerobot_v3(
@@ -423,8 +412,8 @@ def _build_parser() -> argparse.ArgumentParser:
     import_cmd.add_argument("--dataset-id", default=None)
     import_cmd.add_argument("--operator-session-id", default=None)
     import_cmd.add_argument("--authorization-ref", default=None)
-    import_cmd.add_argument("--calibration", default=None)
-    import_cmd.add_argument("--gripper-stroke-m", type=float, default=0.0995)
+    import_cmd.add_argument("--session-mapping", type=Path, help="own-real PiPER mapping JSON")
+    import_cmd.add_argument("--mapping-sha256", help="expected sha256:<hex> of the mapping file")
     import_cmd.add_argument("--consent", default=None)
     import_cmd.add_argument("--task", default=None)
     import_cmd.add_argument("--outcome", choices=["success", "failure", "unknown", "aborted"], default="unknown")

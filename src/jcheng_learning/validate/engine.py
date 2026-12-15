@@ -25,6 +25,8 @@ from ..io.image import read_rgb
 from ..io.jsonl import read_jsonl
 from ..io.paths import resolve_member, safe_component
 from ..io.yaml_io import load_yaml
+from ..lerobot.own_real import _calibration_block
+from ..lerobot.session_mapping import MAPPING_FILE, load_mapping
 from ..native.writer import _profile_sha256
 from ..profiles import Profile, load_profile
 from ..provenance import has_imported_piper_state
@@ -805,6 +807,8 @@ class Validator:
                 _check(self.checks, "DQ-P05", "fail", "own-real lacks operator_session_id")
             if not _get(prov, "capture", "authorization_ref"):
                 _check(self.checks, "DQ-P05", "fail", "own-real lacks authorization_ref")
+            if truth_source == "source_dataset" and has_imported_piper_state(prov):
+                self._check_piper_mapping(prov)
             if not prov.get("calibration"):
                 _check(self.checks, "DQ-P02", "fail", "own-real lacks calibration")
         else:
@@ -848,6 +852,27 @@ class Validator:
         if source_class == "own-real" and _get(self.manifest, "state", "truth_source") == "bus_read":
             if not self._has_measurements():
                 _check(self.checks, "DQ-P02", "fail", "bus_read without measurements.jsonl")
+
+    def _check_piper_mapping(self, prov: dict) -> None:
+        try:
+            steps = prov["transformations"]
+            params = steps[-1]["params"]
+            path = self.root / MAPPING_FILE
+            if ("session_mapping_sha256" not in params and not path.exists()
+                    and params.get("calibration") in ("custom", "piper_plugin_m100_100")):
+                _check(self.checks, "DQ-P02", "inconclusive", "legacy PiPER mapping is unbound")
+                return
+            upstream = prov["upstream"]
+            bound = load_mapping(
+                path, params["session_mapping_sha256"], profile=self.manifest["robot"]["adapter_id"],
+                operator=prov["capture"]["operator_session_id"], source=upstream["repo_id"],
+                digest=upstream["files_sha256"], history=steps[:-1], count=len(self.manifest["episodes"]),
+            )
+            if (any(params.get(k) != v for k, v in bound.params.items())
+                    or prov["calibration"] != _calibration_block(bound.ranges, bound.stroke, MAPPING_FILE)):
+                raise DatasetError("conversion differs from bound session mapping")
+        except (DatasetError, TypeError, KeyError, AttributeError, ValueError) as exc:
+            _check(self.checks, "DQ-P02", "fail", f"invalid PiPER calibration: {exc}")
 
     # ----------------------------------------------------------------- cross
     def _check_cross(self) -> None:

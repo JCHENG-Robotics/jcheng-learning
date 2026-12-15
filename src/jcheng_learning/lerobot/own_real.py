@@ -2,8 +2,8 @@
 
 The capture stack stores six joints normalized to ``RANGE_M100_100`` over the
 PiPER plugin calibration and the gripper normalized to ``RANGE_0_100`` over the
-measured stroke. This module converts to the SI spaces declared by the profile
-(rad / m), keeps commanded and measured values separate, and records the
+configured stroke. This module converts to the SI spaces declared by the profile
+(rad / m), keeps requests and derived observations separate, and records the
 calibration, operator session, authorization reference and truth source that
 the M1 validator requires for ``own-real``.
 
@@ -29,21 +29,10 @@ from ..native.writer import NativeDatasetWriter
 from ..profiles import load_profile
 from ..provenance import now_iso, software_block
 from .frame_mapping import FrameMapper, episode_video_rows, mapping_params
+from .session_mapping import JOINT_NAMES, MAPPING_FILE, load_mapping
 from .v3_reader import LeRobotV3Reader
 
 SOURCE_CLASS = "own-real"
-JOINT_NAMES = ("joint1", "joint2", "joint3", "joint4", "joint5", "joint6")
-# lerobot_robot_piper.piper_follower MotorCalibration, converted to degrees.
-DEFAULT_CALIBRATION_DEG = {
-    "joint1": (-150.0, 150.0),
-    "joint2": (0.0, 180.0),
-    "joint3": (-170.0, 0.0),
-    "joint4": (-100.0, 100.0),
-    "joint5": (-65.0, 65.0),
-    "joint6": (-100.0, 130.0),
-}
-# follower_speed.py GRIPPER_RANGE_MAX = 99500 (0.0995 m), 2026-11-19.
-DEFAULT_GRIPPER_STROKE_M = 0.0995
 
 
 def _strip_pos(name: str) -> str:
@@ -84,14 +73,14 @@ def _calibration_block(
 
 
 def _to_radians(value: float, lower: float, upper: float) -> float:
-    if not -100.5 <= value <= 100.5:
+    if not -100 <= value <= 100:
         raise DatasetError(f"joint value {value:+.2f} is not m100_100")
     degrees = lower + (value + 100.0) / 200.0 * (upper - lower)
     return math.radians(degrees)
 
 
 def _to_meters(value: float, stroke_m: float) -> float:
-    if not -0.5 <= value <= 100.5:
+    if not 0 <= value <= 100:
         raise DatasetError(f"gripper value {value:+.2f} is not 0..100")
     return max(0.0, min(stroke_m, value / 100.0 * stroke_m))
 
@@ -126,8 +115,8 @@ def import_own_real_v3(
     authorization_ref: str,
     license: str | None = None,
     consent: str | None = None,
-    calibration_deg: dict[str, tuple[float, float]] | None = None,
-    gripper_stroke_m: float = DEFAULT_GRIPPER_STROKE_M,
+    session_mapping: Path | None = None,
+    mapping_sha256: str | None = None,
     task_override: str | None = None,
     outcome: str = "unknown",
     include_images: bool = True,
@@ -141,7 +130,6 @@ def import_own_real_v3(
         raise DatasetError("own-real import requires --operator-session-id")
     if not authorization_ref.strip():
         raise DatasetError("own-real import requires --authorization-ref")
-    calibration = calibration_deg or DEFAULT_CALIBRATION_DEG
     reader = LeRobotV3Reader(source)
     profile = load_profile(profile_id)
     state_names = [_strip_pos(name) for name in reader.state_names]
@@ -176,12 +164,18 @@ def import_own_real_v3(
         raise DatasetError("output must be outside the source dataset")
     files, files_digest = _files_digest(source)
     history = _history(source_history, files_digest)
+    if sorted(video_rows) != list(range(reader.total_episodes)):
+        raise DatasetError("session mapping requires contiguous zero-based episodes")
+    bound = load_mapping(
+        session_mapping, mapping_sha256, profile=profile.id, operator=operator_session_id,
+        source=source.name, digest=files_digest, history=history, count=reader.total_episodes,
+    )
+    calibration, gripper_stroke_m = bound.ranges, bound.stroke
     software = software_block()
     params = {
         **mapping_params(dedup_images),
         "profile": profile.id,
-        "calibration": "custom" if calibration_deg else "piper_plugin_m100_100",
-        "gripper_stroke_m": gripper_stroke_m,
+        **bound.params,
         "include_images": include_images,
         "measurements": "derived from LeRobot observation.state in SI units",
         "action_receipt": "unknown",
@@ -249,6 +243,7 @@ def import_own_real_v3(
         include_images=include_images,
     )
 
+    (writer.root / MAPPING_FILE).write_bytes(bound.raw)
     cameras = [camera.key for camera in profile.cameras] if include_images else []
     start_ns = 1_000_000_000
     frame_count = 0
@@ -307,6 +302,8 @@ def import_own_real_v3(
         raise DatasetError("input frame or episode count mismatch")
     if _files_digest(source)[1] != files_digest:
         raise DatasetError("source changed during import")
+    if (writer.root / MAPPING_FILE).read_bytes() != bound.raw:
+        raise DatasetError("session mapping changed during import")
     digest = writer.finalize()
     return writer.root, digest
 

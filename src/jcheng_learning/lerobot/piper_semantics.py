@@ -113,8 +113,8 @@ PROFILES: dict[str, MappingProfile] = {
         zero_offsets_rad=(0.0,) * 6,
         status="DOCUMENTED",
         evidence=(
-            "jcheng-learning:src/jcheng_learning/lerobot/own_real.py "
-            "DEFAULT_CALIBRATION_DEG",
+            "jcheng-learning:src/jcheng_learning/lerobot/piper_semantics.py "
+            "CALIBRATION_DEG",
             "own-real-piper_x-20261129-000004/provenance.json calibration",
             "piper_20261129_085556_train raw-to-canonical frame match",
         ),
