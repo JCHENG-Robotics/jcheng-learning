@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 from pathlib import Path
@@ -13,7 +14,7 @@ import pytest
 
 from jcheng_learning.errors import DatasetError
 from jcheng_learning.lerobot.own_real import (
-    DEFAULT_GRIPPER_STROKE_M,
+    _files_digest,
     _to_meters,
     _to_radians,
     import_own_real_v3,
@@ -221,6 +222,25 @@ def _write_v3(
     return root
 
 
+def _mapping_input(root):
+    source = {"dataset_id": root.name, "files_sha256": _files_digest(root)[1]}
+    axes = dict(order=[name.removesuffix(".pos") for name in JOINT_NAMES],
+                units=["rad"] * 6 + ["m"], deg=[[-150, 150], [0, 180], [-170, 0],
+                                                [-89, 89], [-89, 89], [-120, 120]],
+                gripper_m=[0, 0.0995], sign=[1] * 6, offset_rad=[0] * 6)
+    return dict(schema="jcheng.piper.session-mapping.v1", profile="piper_x",
+                operator_session_id="test-session", source=source,
+                sessions=[dict(**source, basis="runtime_snapshot",
+                               evidence_sha256="sha256:" + "a" * 64, leader=axes, follower=axes)],
+                episode_sessions=[root.name] * EPISODES, import_mapping=axes)
+
+
+def _pin(root, doc):
+    path = root.parent / "mapping.json"
+    path.write_text(json.dumps(doc))
+    return dict(session_mapping=path, mapping_sha256="sha256:" + hashlib.sha256(path.read_bytes()).hexdigest())
+
+
 def _import(root: Path, out: Path, **kwargs):
     options = {
         "source": root,
@@ -233,6 +253,8 @@ def _import(root: Path, out: Path, **kwargs):
         "dataset_id": "own-real-piper_x-test-000001",
         "created_at": "2026-01-01T00:00:00+08:00",
     }
+    if "session_mapping" not in kwargs:
+        options.update(_pin(root, _mapping_input(root)))
     options.update(kwargs)
     return import_own_real_v3(**options)
 
@@ -243,12 +265,12 @@ def test_unit_conversions():
     assert _to_radians(100.0, -170.0, 0.0) == pytest.approx(0.0)
     with pytest.raises(DatasetError, match="m100_100"):
         _to_radians(101.0, 0.0, 180.0)
-    assert _to_meters(0.0, DEFAULT_GRIPPER_STROKE_M) == 0.0
-    assert _to_meters(100.0, DEFAULT_GRIPPER_STROKE_M) == pytest.approx(
-        DEFAULT_GRIPPER_STROKE_M
+    assert _to_meters(0.0, 0.0995) == 0.0
+    assert _to_meters(100.0, 0.0995) == pytest.approx(
+        0.0995
     )
     with pytest.raises(DatasetError, match="0..100"):
-        _to_meters(-1.0, DEFAULT_GRIPPER_STROKE_M)
+        _to_meters(-1.0, 0.0995)
 
 
 def test_import_requires_session_and_authorization(tmp_path):
@@ -528,3 +550,103 @@ def test_video_file_rollover_releases_old_decoder(tmp_path):
         assert not rows[0][2]["cameras"]["top"]["duplicate"]
         with pytest.raises(DatasetError, match="overlapping"):
             list(mapper.map_episode(first.frames, meta[0], 0))
+
+
+@pytest.mark.parametrize("bad", [
+    "absent", "pin", "digest", "owner", "operator", "basis", "evidence", "missing",
+    "duplicate", "role", "profile", "order", "units", "sign", "offset", "zero-width",
+    "boolean", "nonfinite", "gripper", "missing-axis", "extra", "duplicate-key",
+])
+def test_mapping_rejected_before_writing(tmp_path, bad):
+    source = _write_v3(tmp_path / "source", with_videos=False)
+    doc = json.loads(json.dumps(_mapping_input(source)))
+    rec = doc["sessions"][0]
+    axes = rec["leader"]
+    if bad == "digest":
+        doc["source"]["files_sha256"] = "sha256:" + "b" * 64
+    elif bad == "owner":
+        doc["episode_sessions"][0] = "other"
+    elif bad == "operator":
+        doc["operator_session_id"] = "other"
+    elif bad == "basis":
+        rec["basis"] = "default"
+    elif bad == "evidence":
+        del rec["evidence_sha256"]
+    elif bad == "missing":
+        doc["sessions"] = []
+    elif bad == "duplicate":
+        doc["sessions"].append(rec)
+    elif bad == "role":
+        rec["follower"]["deg"][5] = [-100, 130]
+    elif bad == "profile":
+        doc["profile"] = "other"
+    elif bad == "order":
+        axes["order"].reverse()
+    elif bad == "units":
+        axes["units"][0] = "deg"
+    elif bad == "sign":
+        axes["sign"][1] = -1
+    elif bad == "offset":
+        axes["offset_rad"][0] = 1
+    elif bad == "zero-width":
+        axes["deg"][1] = [0, 0]
+    elif bad == "boolean":
+        axes["sign"][0] = True
+    elif bad == "nonfinite":
+        axes["deg"][0][0] = float("-inf")
+    elif bad == "gripper":
+        axes["gripper_m"][1] = 99.5
+    elif bad == "missing-axis":
+        axes["deg"].pop()
+    elif bad == "extra":
+        axes["invert"] = True
+    options = _pin(source, doc)
+    if bad == "absent":
+        options["session_mapping"] = None
+    elif bad == "pin":
+        options["mapping_sha256"] = None
+    elif bad == "duplicate-key":
+        path = options["session_mapping"]
+        path.write_text('{"profile": "wrong", ' + path.read_text()[1:])
+        options["mapping_sha256"] = "sha256:" + hashlib.sha256(path.read_bytes()).hexdigest()
+    with pytest.raises(DatasetError, match="session mapping"):
+        _import(source, tmp_path / "out", include_images=False, **options)
+    assert not (tmp_path / "out").exists()
+
+
+def test_merged_sessions_and_mapping_recheck(tmp_path):
+    source = _write_v3(tmp_path / "source", with_videos=False)
+    doc = _mapping_input(source)
+    a, b = "first", "second"
+    doc["episode_sessions"] = [a, b]
+    doc["sessions"] = [dict(doc["sessions"][0], dataset_id=name, files_sha256="sha256:" + c * 64)
+                       for name, c in [(a, "b"), (b, "c")]]
+    inputs = [{k: rec[k] for k in ("dataset_id", "files_sha256")} for rec in doc["sessions"]]
+    rows = [dict(clean_episode=i, session=name) for i, name in enumerate((a, b))]
+    step = dict(tool="merge", version="1", operation="merge", input=dict(sessions=inputs),
+                params=dict(episode_mapping=rows))
+    history = tmp_path / "history.json"
+    history.write_text(json.dumps(dict(files_sha256=doc["source"]["files_sha256"], transformations=[step])))
+    for key in ("episode_sessions", "sessions"):
+        doc[key].reverse()
+        if key == "sessions":
+            doc[key][0]["files_sha256"] = inputs[0]["files_sha256"]
+        with pytest.raises(DatasetError, match="session mapping"):
+            _import(source, tmp_path, include_images=False, source_history=history, **_pin(source, doc))
+        doc[key].reverse()
+    doc["sessions"][1]["files_sha256"] = inputs[1]["files_sha256"]
+    options = _pin(source, doc)
+    root, _ = _import(source, tmp_path, include_images=False, source_history=history, **options)
+    reader = NativeDatasetReader(root)
+    row = next(reader.episodes()).frames[1]
+    expected = [math.radians(x) for x in (1.78, -1.78, 1.2)] + [0.00995]
+    assert row["observation"]["state"][3:] == pytest.approx(expected)
+    assert row["action"]["values"][3:] == pytest.approx(expected)
+    _assert_unverified(root)
+    from jcheng_learning.io.hashing import write_sha256sums
+    mapping = root / "session_mapping.json"
+    assert mapping.read_bytes() == options["session_mapping"].read_bytes()
+    mapping.write_bytes(mapping.read_bytes() + b" ")
+    write_sha256sums(root)
+    checks = validate_dataset(root).to_dict()["checks"]
+    assert any(c["id"] == "DQ-P02" and c["status"] == "fail" for c in checks)

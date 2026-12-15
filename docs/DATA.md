@@ -103,3 +103,41 @@ A failed dataset is terminal. The operator re-exports under a new
 - A deterministic synthetic set is accepted, and 17 injected anomalies are
   rejected, with results under `evidence/20261126_m1/`.
 - No robot access is used and no data enters git.
+
+## PiPER own-real LeRobot v3 imports
+
+Use a separately pinned session document. The generic range table and loose
+gripper override are no longer accepted. Include the following flags in the
+existing import command.
+
+```sh
+--session-mapping /path/to/session_mapping.json --mapping-sha256 "sha256:$REVIEWED_SHA256"
+```
+
+The JSON schema identifier is `jcheng.piper.session-mapping.v1`. The top-level
+fields are `schema`, `profile` (piper_x), `operator_session_id`, `source`,
+`episode_sessions`, `sessions` and `import_mapping`. Source has `dataset_id`
+(the input directory name) and `files_sha256` (the existing SHA-256 over sorted
+relative paths and raw file digests). All digests include the sha256 prefix.
+
+Each session has its original dataset_id and files_sha256, an evidence_sha256,
+a basis of runtime_snapshot or offline_reconstruction, and separately derived
+leader and follower mappings. Check the original evidence and the mapping pin
+outside the importer. A hash alone provides no independent review. For a direct
+recording use the source as its only session. For a merged recording provide
+`--source-history` with input.sessions and params.episode_mapping. The
+episode_sessions array is indexed by zero-based cleaned episode and names the
+original dataset_id. Keep excluded episodes in history.
+
+Each mapping has order (joint1 through joint6 followed by gripper), units
+(six rad and one m), deg (six increasing degree pairs), gripper_m (zero to
+configured stroke in metres), sign (six +1), and offset_rad (six zeros).
+Version 1 requires both roles of all original sessions to match import_mapping.
+Split mixed recordings before import. Preserve raw inputs. Any unsupported
+direction, nonzero offset, or ambiguous history requires further analysis.
+
+The native root stores the exact mapping file under SHA256SUMS. DQ-P02
+rechecks the pin, session links and calibration. The SI conversion preserves
+requests and derived states. Physical calibration, execution, independent
+measurements and training approval remain unverified. The KIC reference
+profile is historical and its range table cannot authorize another session.
