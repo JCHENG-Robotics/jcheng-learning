@@ -2,7 +2,7 @@
 
 **简体中文** | [English](README.md)
 
-> 状态：**实验性**，2026-12-10。版本 0.3.0 release candidate，pin
+> 状态：**实验性**，2026-12-16。版本 0.3.0 release candidate，pin
 > `jcheng-interfaces` v0.5.0。已安装包版本有意落后于仓库 `VERSION`，并在
 > `release-policy.yaml` 中声明为包源、而非仓库版本源。
 > M1 离线数据基础设施已完成；正式 M2 训练产出了带哈希的 SmolVLA checkpoint、
@@ -33,7 +33,9 @@
 > 自 2026-12-08 起，KIC 历史数据工作按已验证的录制器映射重建 1127-20，审计 10 个
 > 可访问的 PiPER X 数据集，并发布仓库内规范运动学契约候选与图像级去重谱系。
 > 自 2026-12-10 起，离线批量数据质检（`jcheng-dataset qc plan|decide`、
-> `--qc-selection`）为 LeRobot 导出提供经审核的 episode 子集门禁。
+> `--qc-selection`）为 LeRobot 导出提供经审核的 episode 子集门禁。自 2026-12-15
+> 起，LeRobot 导入保留源行、精确视频 PTS 与测量来源信息，own-real PiPER 导入
+> 要求固定 session 映射并校验其谱系。
 > 这些离线路径不构成策略质量、硬件或运动声明。
 > 本文为英文主文档的中文对照；如有歧义，以英文版为准。
 
@@ -41,9 +43,30 @@
 变成版本化数据集，离线训练和评估策略，并且只在 M3 才向系统层发布技能**意图**。
 它不驱动设备、不重建运动、不绕过 `jcheng-system`。
 
-## PiPER v3 导入证据（2026-12-15）
+## 历史数据离线复核（2026-12-15）
 
-[Learning #78](https://github.com/JCHENG-Robotics/jcheng-learning/pull/78) 保留所选 LeRobot 源行、时间戳及逐相机重复帧标记，并区分由状态推导的测量值。[Learning #79](https://github.com/JCHENG-Robotics/jcheng-learning/pull/79) 要求 PiPER 自有实采 v3 导入绑定经评审且固定 SHA-256 的会话映射。12 月 15 日的离线重导和同平台复核覆盖 179 个历史片段、115,989 行，正式训练准入仍待独立评审、标定绑定和动作确认。
+**PiPER 数据离线复核。** [Learning #78](https://github.com/JCHENG-Robotics/jcheng-learning/pull/78) 记录了在同一平台离线重导 179 个历史片段，保留 115,989 行源数据，找回 4,345 行。正式训练准入仍待独立评审、标定绑定和动作确认。
+
+## LeRobot 导入来源与 PiPER session 映射（2026-12-15）
+
+- **源行与来源保留（[#78](https://github.com/JCHENG-Robotics/jcheng-learning/pull/78)）。**
+  own-real PiPER 与旧双臂 LeRobot 导入在单个或全部相机图像重复时仍保留选中的
+  源行，并按相机标注重复图像。每条映射行记录源索引与原生索引、精确视频 PTS、
+  时序以及源绑定的变换历史。状态派生记录对训练保持**未验证**；复制的总线证据
+  与自比较被排除在独立测量证据之外，损坏的来源信息会被处理，旧文件保留，
+  视频解码器在文件切换时有界。见 [docs/LEROBOT-ROW-MAPPING.md](docs/LEROBOT-ROW-MAPPING.md)。
+- **固定 PiPER session 映射（[#79](https://github.com/JCHENG-Robotics/jcheng-learning/pull/79)）。**
+  own-real PiPER 导入现要求单独固定的 session 文档
+  （`jcheng.piper.session-mapping.v1`），通过 `--session-mapping` 与
+  `--mapping-sha256` 传入；通用范围表与宽松夹爪覆盖不再接受。该文档绑定源数据集
+  与文件摘要、每会话证据与依据（`runtime_snapshot` 或
+  `offline_reconstruction`），以及分别推导的 leader/follower 映射（关节顺序、
+  单位、角度范围、夹爪行程、符号与偏移）。DQ-P02 重新校验固定哈希、会话链接与
+  标定；仅有哈希不构成独立审核。见 [docs/DATA.md](docs/DATA.md)。
+- **范围。** 这些是离线工具与校验变更。未为训练重新导出数据集，也未改变任何策略
+  结果；物理标定、执行、独立测量、物理时序与训练批准仍未验证。仓库门禁：
+  **477 passed, 16 skipped**（2026-12-16 本地运行；缺少可选
+  `lerobot`/`av`/`sklearn` extra）。
 
 ## PiPER X 历史运动学（KIC G1–G1.2，2026-12-08）
 
@@ -257,7 +280,7 @@ uv run jcheng-train formal \
 
 | 声明 | 状态 | 证据 |
 |---|---|---|
-| 仓库门禁与单元测试通过 | Verified（L0/L1，2026-12-10） | `bash scripts/check_repo_gate.sh`：443 passed / 11 skipped；门禁通过 |
+| 仓库门禁与单元测试通过 | Verified（L0/L1，2026-12-16） | `bash scripts/check_repo_gate.sh`：477 passed / 16 skipped；门禁通过 |
 | JCR-MMR-002 封存事件转换（16 维生态顺序、投影、预检、写入/重试、媒体校验） | Verified（L1，2026-12-05） | `lerobot/jcr-mmr-002_{events,projection,conversion,writer,media}.py`；`docs/JCR-MMR-002-EVENTS.md` |
 | JCR-MMR-002 持久事件日志 | Verified（L1，2026-12-05） | `lerobot/jcr-mmr-002_journal.py`；先 fsync 后 ACK、尾修复、清单；`docs/JCR-MMR-002-EVENT-STREAM.md` |
 | token 媒体网关抓取器 | Verified（L1，2026-12-04） | `lerobot/jcr-mmr-002_media_gateway.py`；未连接真实网关 |
@@ -274,12 +297,14 @@ uv run jcheng-train formal \
 | M3 运行时 adapter smoke（正式 checkpoint） | Verified（L1，2026-11-30） | frame 0：`(50, 7)`、MAE 0.0628 rad；单帧，不是评测；[evidence/20261130_m3-adapter-smoke/](evidence/20261130_m3-adapter-smoke/README.md) |
 | M3 mock 闭环（intent → system intake） | Verified（L2，2026-11-30） | sim plant + 正式 checkpoint + `ep_0050` 帧：16 个 intent → 85 个 `JOINT_STEP`，全部 `COMPLETED`，0 个 stale 拒绝，节点干净退出；仅 mock，不是策略质量或硬件声明；[evidence/20261130_m3-closed-loop/](evidence/20261130_m3-closed-loop/README.md) |
 | M0 scaffold 与准入清单 | Verified（L0/L1，2026-11-26） | `evidence/20261126_scaffold/`；CI run 45733617970 |
-| 原生数据集 schema、校验器与 CLI | Verified（L1，2026-11-26） | `evidence/20261126_m1/`；M1 验收时 65 个测试（2026-12-10 为 443 passed / 11 skipped） |
+| 原生数据集 schema、校验器与 CLI | Verified（L1，2026-11-26） | `evidence/20261126_m1/`；M1 验收时 65 个测试（2026-12-16 为 477 passed / 16 skipped） |
 | KIC PiPER 录制器语义与 1127-20 重建 | Verified（L1，2026-12-08）：参考映射复现 26,033/26,127 原始状态；1127-20 重建为 INFERRED | `src/jcheng_learning/lerobot/piper_semantics.py`；`tests/test_piper_semantics.py`；`evidence/20261208_kic/` |
 | KIC 历史残差与全量数据审计 | Verified（L1，2026-12-08）：25,541/25,541 按序、0 未匹配；10 个数据集入册；1127-20 来源未恢复 | `evidence/20261208_kic/residual_analysis.json`；`historical_dataset_inventory.json`；`docs/KIC-FULL-DATASET-AUDIT.md` |
 | KIC 规范运动学契约 | 候选（L1，2026-12-08）：仓库内 Schema 与契约测试；不是已发布接口 | `docs/KIC-CANONICAL-KINEMATIC-CONTRACT.md`；`src/jcheng_learning/kinematics/contract.py`；`tests/test_kinematic_contract.py` |
 | KIC 图像级去重谱系 | Verified（L1，2026-12-08）：26,127 原始帧 → 25,541 保留帧，51/51 episode 匹配 | `evidence/20261208_kic_g12/image_dedup_audit.json` |
 | 离线批量数据质检（`qc plan/decide`、`--qc-selection`） | Verified（L1，2026-12-10）：确定性抽样、决定状态、导出复验与仅导出选中 episode | `src/jcheng_learning/qc.py`；`tests/test_batch_qc.py`；`tests/test_qc_export.py`；`docs/DATASET-QC.md` |
+| LeRobot 行映射与测量来源 | Verified（L1，2026-12-15）：保留源行与重复图像、源/原生索引、精确视频 PTS、变换历史，拒绝复制的总线证据；状态派生记录对训练未验证 | `docs/LEROBOT-ROW-MAPPING.md`；`tests/test_own_real_import.py`；`tests/test_legacy_dualarm_import.py` |
+| 固定 PiPER session 映射与谱系 | Verified（L1，2026-12-15）：`jcheng.piper.session-mapping.v1` 与 `--session-mapping`/`--mapping-sha256`；拒绝通用范围表与宽松夹爪覆盖；DQ-P02 复检固定哈希、会话链接与标定 | `docs/DATA.md`；`src/jcheng_learning/lerobot/session_mapping.py`；`tests/test_own_real_import.py` |
 | own-real LeRobot v3 导入（视频解码、去重、measurements） | Verified（L1，2026-11-29） | `tests/test_own_real_import.py`；[evidence/20261129_m2-formal-entry/](evidence/20261129_m2-formal-entry/README.md) |
 | 正式 M2 配置、冻结划分与 dry-run | Verified（L1，2026-11-29） | `tests/test_m2_formal.py`；`configs/m2/piper-x-own-real-v1.yaml`；[evidence/20261129_m2-formal-entry/](evidence/20261129_m2-formal-entry/README.md) |
 | 正式 M2 数据集准入（51 集 own-real） | Verified（L1，2026-11-30） | 质量 `pass`，0 errors / 0 warnings；`evidence/20261129_m2-formal-entry/own-real-piper_x-20261129-000004.quality.json` |

@@ -4,7 +4,8 @@
 > v0.3.0 release candidate reuses this evidence;
 > M3 partial/L1 plus offline A17/D15/R8b, the `annot` extra (QA v2 / 1015 run),
 > the JCR-MMR-002 offline conversion/journal/runtime surfaces and KIC G1–G1.2
-> as of 2026-12-08; offline batch dataset QC as of 2026-12-10.**
+> as of 2026-12-08; offline batch dataset QC as of 2026-12-10; LeRobot row
+> mapping and pinned PiPER session mapping as of 2026-12-15.**
 > Version: v0.3.0 (repository; the installed package version trails it by policy),
 > pin `jcheng-interfaces` v0.5.0. Operator: JerichoCheng.
 > Reviewer: pending.
@@ -25,9 +26,36 @@
 > command exists; the M3 node publishes intent only and the mock loop executes
 > on a simulated plant. No robot was contacted.
 
-## PiPER v3 import evidence (2026-12-15)
+## Historical data replay (2026-12-15)
 
-[Learning #78](https://github.com/JCHENG-Robotics/jcheng-learning/pull/78) preserves selected LeRobot source rows, timestamps and per-camera repeat flags, and distinguishes state-derived measurements. [Learning #79](https://github.com/JCHENG-Robotics/jcheng-learning/pull/79) requires a reviewed, SHA-256-pinned session mapping for own-real PiPER v3 imports. The 2026-12-15 offline reimport and same-platform replay covered 179 historical episodes and 115,989 rows. The episodes remain quarantined from formal training pending independent review, calibration binding and action acknowledgement. The reimport restored 4,345 rows. The independent reader cross-checked 231,978 decoded RGB pairs and 4,836 repeat flags. Source-grid timing does not establish physical clock synchronization. The mapping carries no physical calibration or commissioning approval.
+**Offline PiPER data replay.** [Learning #78](https://github.com/JCHENG-Robotics/jcheng-learning/pull/78) records a same-platform offline reimport of 179 historical episodes. It preserved 115,989 source rows and recovered 4,345 rows. Formal training admission remains pending independent review, calibration binding and action acknowledgement. The independent reader on the same host compared 231,978 RGB pairs and 4,836 camera repeat flags. The retained timestamps establish source-grid timing. Physical clock synchronization remains unverified.
+
+## LeRobot import provenance and PiPER session mapping (2026-12-15)
+
+- **Source-row and provenance preservation ([#78](https://github.com/JCHENG-Robotics/jcheng-learning/pull/78)).**
+  The own-real PiPER and legacy dual-arm LeRobot imports keep selected source
+  rows even when one or all camera images repeat, and annotate repeated images
+  per camera. Each mapped row records its source and native index, exact video
+  PTS, timing and source-bound transformation history. State-derived records
+  stay **unverified for training**; copied bus evidence and self-comparisons
+  are rejected as independent measurement evidence, malformed provenance is
+  handled, existing files are preserved, and video decoders are bounded across
+  file changes. See [docs/LEROBOT-ROW-MAPPING.md](docs/LEROBOT-ROW-MAPPING.md).
+- **Pinned PiPER session mapping ([#79](https://github.com/JCHENG-Robotics/jcheng-learning/pull/79)).**
+  Own-real PiPER imports now require a separately pinned session document
+  (`jcheng.piper.session-mapping.v1`) passed with `--session-mapping` and
+  `--mapping-sha256`; the generic range table and loose gripper override are no
+  longer accepted. The document binds the source dataset and file digests,
+  per-session evidence and basis (`runtime_snapshot` or
+  `offline_reconstruction`), and separately derived leader/follower mappings
+  (joint order, units, degree ranges, gripper stroke, sign and offsets). DQ-P02
+  rechecks the pin, session links and calibration; a hash alone provides no
+  independent review. See [docs/DATA.md](docs/DATA.md).
+- **Scope.** These are offline tooling and validation changes. No dataset was
+  re-exported for training, no policy result changed, and physical calibration,
+  execution, independent measurements, physical timing and training approval
+  remain unverified. Repository gate: **477 passed, 16 skipped** (local run
+  2026-12-16; optional `lerobot`/`av`/`sklearn` extras absent).
 
 ## PiPER X historical kinematics audit (2026-12-08)
 
@@ -69,11 +97,12 @@ The [2026-12-06 batch report](evidence/20261206_dtc/batch_replay.json) records 5
 | Gate | Command | Level | Result | Evidence |
 |---|---|---|---|---|
 | Repository gate | `bash scripts/check_repo_gate.sh` | L0 | pass | `evidence/20261126_m1/gate.txt` |
-| Unit/integration tests | `bash scripts/check_repo_gate.sh` | L1 | pass (443 passed / 11 skipped in the locked test environment, 2026-12-10; `lerobot`/`av`/`sklearn`-dependent tests skip) | `tests/`; gate output |
+| Unit/integration tests | `bash scripts/check_repo_gate.sh` | L1 | pass (477 passed / 16 skipped in the locked test environment, 2026-12-16; `lerobot`/`av`/`sklearn`-dependent tests skip) | `tests/`; gate output |
 | JCR-MMR-002 offline annotation/QA (`annot`) | `bash scripts/check_repo_gate.sh` (annot extra) | L1 | pass (QA v2 and 1015 run, 2026-12-05) | `src/jcheng_learning/annot/`; `tests/`; `docs/m4/01-OFFLINE-ANNOT.md` |
 | KIC semantics/reconstruction tests | `pytest tests/test_piper_semantics.py` | L1 | pass (2026-12-08): reference mapping and 1127-20 validity; no physical calibration | `src/jcheng_learning/lerobot/piper_semantics.py`; `evidence/20261208_kic/` |
 | KIC contract tests | `pytest tests/test_kinematic_contract.py tests/test_kinematic_portability.py` | L1 | pass (2026-12-08): canonical state schema, limit layers, sign/offset round-trip, golden fixture | `src/jcheng_learning/kinematics/contract.py`; `tests/fixtures/kic/piper_x_state.json` |
 | Batch QC tests | `pytest tests/test_batch_qc.py tests/test_qc_export.py` | L1 | pass (2026-12-10): deterministic plan, decision states, export revalidation, selected-episode enforcement | `src/jcheng_learning/qc.py`; `tests/` |
+| LeRobot row mapping / PiPER session mapping tests | `pytest tests/test_own_real_import.py tests/test_legacy_dualarm_import.py` | L1 | pass (2026-12-16): source row preservation, video PTS, transformation history, copied bus evidence rejection, pinned session mapping and lineage | `tests/`; `docs/LEROBOT-ROW-MAPPING.md`; `docs/DATA.md` |
 | JCR-MMR-002 conversion/journal/runtime units | `pytest tests/test_jcr-mmr-002_*.py tests/test_recording_session.py tests/test_eval_units.py` | L1 | pass (2026-12-06); no real bridge, gateway or device | `src/jcheng_learning/lerobot/jcr-mmr-002_*`; `native/session.py`; `evaluate.py` |
 | LeRobot 0.7.1 pin | `pyproject.toml` / `uv.lock` | L0 | pass (git source `712d75a8`, 2026-12-04) | `pyproject.toml`; `uv.lock` |
 | Release policy | `cat release-policy.yaml` | L0 | pass (pyproject declared a package source) | `release-policy.yaml` |
@@ -422,7 +451,7 @@ benchmark pass on the new holdout is still required to close M2.
 | D15 event stream | `pytest tests/test_event_stream.py` | L1 | pass (14 mock-transport tests: strict sequences, fsync-before-ACK, crash repair, ACK reconciliation) | `src/jcheng_learning/lerobot/event_stream.py`; `docs/event-stream.md` |
 | D15 JCR-MMR-002 JSON-line adapter | `pytest tests/test_jcr-mmr-002_stream.py` | L1 | pass (11 fake-bridge tests incl. recorder round-trip) | `docs/jcr-mmr-002-stream-adapter.md` |
 | R8b refill envelope | `pytest tests/test_refill.py` | L1 | pass (10 tests: generation per observation, stale/foreign ACK, over-acceptance) | `docs/refill.md` |
-| Full suite and gate | `bash scripts/check_repo_gate.sh` | L1 | pass (443 passed / 11 skipped, 2026-12-10; 376 at 2026-12-06; 207 at the 2026-12-02 snapshot) | gate output |
+| Full suite and gate | `bash scripts/check_repo_gate.sh` | L1 | pass (477 passed / 16 skipped, 2026-12-16; 443 at 2026-12-10; 376 at 2026-12-06; 207 at the 2026-12-02 snapshot) | gate output |
 
 ### 9.2 Verified claims
 
