@@ -1,6 +1,6 @@
 # jcheng-learning roadmap
 
-> Status: **v0.3.0 release candidate** as of 2026-12-10, pin `jcheng-interfaces` v0.5.0. M1
+> Status: **v0.3.0 release candidate** as of 2026-12-16, pin `jcheng-interfaces` v0.5.0. M1
 > offline dataset infrastructure is complete and verified at L1, and the legacy
 > JCR-MMR-002 dual-arm corpus (A17) now imports through a semantic-name importer. The formal M2
 > run, seed-0 reproducibility rerun and held-out evaluation are recorded; the
@@ -20,6 +20,33 @@
 > evaluation metrics are unit-explicit with frame-level evidence, and the
 > optional `annot` extra now has QA v2 and a full 1015-corpus run. HXE E02–E17
 > experimental evidence is recorded. No policy-quality claim or hardware access.
+
+## LeRobot import provenance and PiPER session mapping (2026-12-15)
+
+- **Source-row and provenance preservation ([#78](https://github.com/JCHENG-Robotics/jcheng-learning/pull/78)).**
+  The own-real PiPER and legacy dual-arm LeRobot imports keep selected source
+  rows even when one or all camera images repeat, and annotate repeated images
+  per camera. Each mapped row records its source and native index, exact video
+  PTS, timing and source-bound transformation history. State-derived records
+  stay **unverified for training**; copied bus evidence and self-comparisons
+  are rejected as independent measurement evidence, malformed provenance is
+  handled, existing files are preserved, and video decoders are bounded across
+  file changes. See [docs/LEROBOT-ROW-MAPPING.md](docs/LEROBOT-ROW-MAPPING.md).
+- **Pinned PiPER session mapping ([#79](https://github.com/JCHENG-Robotics/jcheng-learning/pull/79)).**
+  Own-real PiPER imports now require a separately pinned session document
+  (`jcheng.piper.session-mapping.v1`) passed with `--session-mapping` and
+  `--mapping-sha256`; the generic range table and loose gripper override are no
+  longer accepted. The document binds the source dataset and file digests,
+  per-session evidence and basis (`runtime_snapshot` or
+  `offline_reconstruction`), and separately derived leader/follower mappings
+  (joint order, units, degree ranges, gripper stroke, sign and offsets). DQ-P02
+  rechecks the pin, session links and calibration; a hash alone provides no
+  independent review. See [docs/DATA.md](docs/DATA.md).
+- **Scope.** These are offline tooling and validation changes. No dataset was
+  re-exported for training, no policy result changed, and physical calibration,
+  execution, independent measurements, physical timing and training approval
+  remain unverified. Repository gate: **477 passed, 16 skipped** (local run
+  2026-12-16; optional `lerobot`/`av`/`sklearn` extras absent).
 
 ## PiPER X historical kinematics (KIC G1–G1.2, 2026-12-08)
 
@@ -85,6 +112,8 @@ The [offline batch replay](evidence/20261206_dtc/batch_replay.json) covered 51/5
 | KIC canonical kinematic contract | Candidate, repository-local (2026-12-08): schema + contract tests; no interfaces publication | `docs/KIC-CANONICAL-KINEMATIC-CONTRACT.md`; `src/jcheng_learning/kinematics/contract.py` |
 | KIC image-level lineage | Complete, offline (2026-12-08): 26,127 → 25,541 kept, 51/51 episodes match | `evidence/20261208_kic_g12/image_dedup_audit.json` |
 | Offline batch dataset QC | Complete, offline (2026-12-10): plan/decide/selection with export revalidation | `src/jcheng_learning/qc.py`; `docs/DATASET-QC.md`; `tests/test_batch_qc.py` |
+| LeRobot row mapping and measurement provenance | Complete, offline (2026-12-15): source rows, repeated images, exact video PTS, transformation history; copied bus evidence rejected; state-derived records unverified for training | `docs/LEROBOT-ROW-MAPPING.md`; `tests/test_own_real_import.py` |
+| Pinned PiPER session mapping and lineage | Complete, offline (2026-12-15): `jcheng.piper.session-mapping.v1`; generic range table and loose gripper override rejected; DQ-P02 rechecks pin, session links and calibration | `docs/DATA.md`; `src/jcheng_learning/lerobot/session_mapping.py`; `tests/test_own_real_import.py` |
 | System intake and domain-42 relay deployment | Not done here (2026-11-30): system intake is mock/local; the state and camera relays are implemented but not deployed on the cell | `jcheng-system` `docs/SKILL-INTAKE.md`; `jcheng-perception` `docs/RELAY.md` |
 | Camera-key binding (`top`/`left_wrist` -> cell sources) | Not started; deployment decision, not a rename | `docs/m3/01-NODE.md` |
 | Hardware acceptance | Not started (M4) | — |

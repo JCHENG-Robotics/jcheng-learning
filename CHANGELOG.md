@@ -6,6 +6,22 @@ All notable changes to this project are documented here. Format based on
 
 ## [Unreleased]
 
+- **2026-12-16 (sync).** Documentation sync through 2026-12-16 covering the
+  LeRobot source-row and provenance fix
+  ([#78](https://github.com/JCHENG-Robotics/jcheng-learning/pull/78)) and the
+  pinned PiPER session-mapping lineage check
+  ([#79](https://github.com/JCHENG-Robotics/jcheng-learning/pull/79)). Offline
+  only: repository gate 477 passed, 16 skipped (optional extras absent); no
+  physical timing, dataset export or training approval.
+
+- **2026-12-15.** PiPER own-real LeRobot imports require a separately pinned
+  session mapping document (`jcheng.piper.session-mapping.v1`) supplied with
+  `--session-mapping` and `--mapping-sha256`; the generic range table and
+  loose gripper override are no longer accepted, and DQ-P02 rechecks the pin,
+  session links and calibration. See [docs/DATA.md](docs/DATA.md). Offline
+  only; no physical calibration, execution, independent measurement or training
+  approval is claimed.
+
 - **2026-12-15.** Own-real PiPER and legacy dual-arm video imports keep
   selected source rows and annotate repeated images per camera. See the
   [row mapping and migration guide](docs/LEROBOT-ROW-MAPPING.md) for timing,
