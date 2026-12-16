@@ -2,7 +2,7 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-> Status: **Experimental** as of 2026-12-10. Version 0.3.0 release candidate,
+> Status: **Experimental** as of 2026-12-16. Version 0.3.0 release candidate,
 > pin `jcheng-interfaces` v0.5.0. The installed package version deliberately
 > trails the repository `VERSION` and is declared in `release-policy.yaml` (a
 > package source, not a repository version source).
@@ -45,7 +45,9 @@
 > PiPER X datasets and publishes a repository-local canonical kinematic contract
 > candidate plus image-level dedup lineage. Since 2026-12-10 offline batch
 > dataset QC (`jcheng-dataset qc plan|decide`, `--qc-selection`) gates a
-> reviewed episode subset for LeRobot export.
+> reviewed episode subset for LeRobot export. Since 2026-12-15 LeRobot imports
+> preserve source rows, exact video PTS and measurement provenance, and own-real
+> PiPER imports require a pinned session mapping with lineage verification.
 > No policy-quality, hardware or motion claim follows from these offline paths.
 > English canonical; the Chinese README is a translation.
 
@@ -54,6 +56,33 @@ charter is to turn recorded robot episodes into versioned datasets, train and
 evaluate policies offline, and — only from M3 — publish skill **intent** for the
 system layer to validate and execute. It never drives a device, never rebuilds
 motion itself and never bypasses `jcheng-system`.
+
+## LeRobot import provenance and PiPER session mapping (2026-12-15)
+
+- **Source-row and provenance preservation ([#78](https://github.com/JCHENG-Robotics/jcheng-learning/pull/78)).**
+  The own-real PiPER and legacy dual-arm LeRobot imports keep selected source
+  rows even when one or all camera images repeat, and annotate repeated images
+  per camera. Each mapped row records its source and native index, exact video
+  PTS, timing and source-bound transformation history. State-derived records
+  stay **unverified for training**; copied bus evidence and self-comparisons
+  are rejected as independent measurement evidence, malformed provenance is
+  handled, existing files are preserved, and video decoders are bounded across
+  file changes. See [docs/LEROBOT-ROW-MAPPING.md](docs/LEROBOT-ROW-MAPPING.md).
+- **Pinned PiPER session mapping ([#79](https://github.com/JCHENG-Robotics/jcheng-learning/pull/79)).**
+  Own-real PiPER imports now require a separately pinned session document
+  (`jcheng.piper.session-mapping.v1`) passed with `--session-mapping` and
+  `--mapping-sha256`; the generic range table and loose gripper override are no
+  longer accepted. The document binds the source dataset and file digests,
+  per-session evidence and basis (`runtime_snapshot` or
+  `offline_reconstruction`), and separately derived leader/follower mappings
+  (joint order, units, degree ranges, gripper stroke, sign and offsets). DQ-P02
+  rechecks the pin, session links and calibration; a hash alone provides no
+  independent review. See [docs/DATA.md](docs/DATA.md).
+- **Scope.** These are offline tooling and validation changes. No dataset was
+  re-exported for training, no policy result changed, and physical calibration,
+  execution, independent measurements, physical timing and training approval
+  remain unverified. Repository gate: **477 passed, 16 skipped** (local run
+  2026-12-16; optional `lerobot`/`av`/`sklearn` extras absent).
 
 ## PiPER X historical kinematics (KIC G1–G1.2, 2026-12-08)
 
@@ -292,7 +321,7 @@ The operator-run compatibility suite is in [compat/](compat/README.md).
 
 | Claim | Status | Evidence |
 |---|---|---|
-| Repository gate and unit tests pass | Verified (L0/L1, 2026-12-10) | `bash scripts/check_repo_gate.sh`: 443 passed / 11 skipped in the locked test environment; gate OK |
+| Repository gate and unit tests pass | Verified (L0/L1, 2026-12-16) | `bash scripts/check_repo_gate.sh`: 477 passed / 16 skipped in the locked test environment; gate OK |
 | JCR-MMR-002 sealed-episode conversion (events → 16-D ecosystem order, projection, pre-flight, writer/retry, media verification) | Verified (L1, 2026-12-05) | `src/jcheng_learning/lerobot/jcr-mmr-002_{events,projection,conversion,writer,media}.py`; `tests/test_jcr-mmr-002_*`; `docs/JCR-MMR-002-EVENTS.md` |
 | Durable JCR-MMR-002 event journal (fsync-before-ACK, crash-tail repair, manifests) | Verified (L1, 2026-12-05) | `src/jcheng_learning/lerobot/jcr-mmr-002_journal.py`; `tests/test_jcr-mmr-002_journal.py`; `docs/JCR-MMR-002-EVENT-STREAM.md` |
 | Token media-gateway fetcher | Verified (L1, 2026-12-04) | `src/jcheng_learning/lerobot/jcr-mmr-002_media_gateway.py`; `tests/test_jcr-mmr-002_media_gateway.py`; no live gateway was contacted |
@@ -310,12 +339,14 @@ The operator-run compatibility suite is in [compat/](compat/README.md).
 | M3 runtime adapter smoke (formal checkpoint) | Verified (L1, 2026-11-30) | frame 0: `(50, 7)`, MAE 0.0628 rad; one frame, not an evaluation; [evidence/20261130_m3-adapter-smoke/](evidence/20261130_m3-adapter-smoke/README.md) |
 | M3 mock closed loop (intent → system intake) | Verified (L2, 2026-11-30) | sim plant + formal checkpoint + `ep_0050` frames: 16 intents → 85 `JOINT_STEP`s, all `COMPLETED`, 0 stale refusals, clean node shutdown; mock only, not policy quality or hardware; [evidence/20261130_m3-closed-loop/](evidence/20261130_m3-closed-loop/README.md) |
 | M0 scaffold and admission manifest | Verified (L0/L1, 2026-11-26) | `evidence/20261126_scaffold/`; CI run 45733617970 |
-| Native dataset schema, validator and CLI | Verified (L1, 2026-11-26) | `evidence/20261126_m1/`; 65 tests at M1 acceptance (443 passed / 11 skipped on 2026-12-10) |
+| Native dataset schema, validator and CLI | Verified (L1, 2026-11-26) | `evidence/20261126_m1/`; 65 tests at M1 acceptance (477 passed / 16 skipped on 2026-12-16) |
 | KIC PiPER recorder semantics and 1127-20 reconstruction | Verified (L1, 2026-12-08): reference mapping reproduces 26,033/26,127 raw states; 1127-20 reconstruction is INFERRED | `src/jcheng_learning/lerobot/piper_semantics.py`; `tests/test_piper_semantics.py`; `evidence/20261208_kic/` |
 | KIC historical residual and full dataset audit | Verified (L1, 2026-12-08): 25,541/25,541 ordered, 0 unmatched; 10 datasets inventoried; 1127-20 provenance NOT recovered | `evidence/20261208_kic/residual_analysis.json`; `historical_dataset_inventory.json`; `docs/KIC-FULL-DATASET-AUDIT.md` |
 | KIC canonical kinematic contract | Candidate (L1, 2026-12-08): repository-local schema and contract tests; not a published interface | `docs/KIC-CANONICAL-KINEMATIC-CONTRACT.md`; `src/jcheng_learning/kinematics/contract.py`; `tests/test_kinematic_contract.py` |
 | KIC image-level dedup lineage | Verified (L1, 2026-12-08): 26,127 raw → 25,541 kept, 51/51 episodes match | `evidence/20261208_kic_g12/image_dedup_audit.json` |
 | Offline batch dataset QC (`qc plan/decide`, `--qc-selection`) | Verified (L1, 2026-12-10): deterministic plan, decision states, export revalidation and selected-episode enforcement | `src/jcheng_learning/qc.py`; `tests/test_batch_qc.py`; `tests/test_qc_export.py`; `docs/DATASET-QC.md` |
+| LeRobot row mapping and measurement provenance | Verified (L1, 2026-12-15): source rows and repeated images preserved, source/native indexes, exact video PTS, transformation history, copied bus evidence rejected; state-derived records unverified for training | `docs/LEROBOT-ROW-MAPPING.md`; `tests/test_own_real_import.py`; `tests/test_legacy_dualarm_import.py` |
+| Pinned PiPER session mapping and lineage | Verified (L1, 2026-12-15): `jcheng.piper.session-mapping.v1` with `--session-mapping`/`--mapping-sha256`; generic range table and loose gripper override rejected; DQ-P02 rechecks pin, session links and calibration | `docs/DATA.md`; `src/jcheng_learning/lerobot/session_mapping.py`; `tests/test_own_real_import.py` |
 | Own-real LeRobot v3 import (video decode, dedup, measurements) | Verified (L1, 2026-11-29) | `tests/test_own_real_import.py`; [evidence/20261129_m2-formal-entry/](evidence/20261129_m2-formal-entry/README.md) |
 | Legacy JCR-MMR-002 dual-arm import (16-dim, two layouts, image dedup) | Verified (L1, 2026-12-02) | `jcr-mmr-002` profile (alias `jcr-mmr-002`); `tests/test_legacy_jcr-mmr-002_import.py`; real 0813 ep0 / 0826 ep74 slices pass; [docs/LEGACY-JCR-MMR-002.md](docs/LEGACY-JCR-MMR-002.md) |
 | Owner-Teleop JCR-MMR-002 corpus import (2026-09..11, 468 eps) | Verified (L1, 2026-12-03) | `jcr-mmr-002` 0.2.0 envelope + provenance overrides; 5 native datasets, 468 eps / 295,831 frames, all quality `pass`; [docs/OWNER-TELEOP-JCR-MMR-002.md](docs/OWNER-TELEOP-JCR-MMR-002.md) |
