@@ -2,7 +2,7 @@
 
 **简体中文** | [English](README.md)
 
-> 状态：**实验性**，2026-12-16。版本 0.3.0 release candidate，pin
+> 状态：**实验性**，2026-12-17。版本 0.3.0 release candidate，pin
 > `jcheng-interfaces` v0.5.0。已安装包版本有意落后于仓库 `VERSION`，并在
 > `release-policy.yaml` 中声明为包源、而非仓库版本源。
 > M1 离线数据基础设施已完成；正式 M2 训练产出了带哈希的 SmolVLA checkpoint、
@@ -42,6 +42,10 @@
 `jcheng-learning` 是 JCHENG 生态的 L3 学习能力。职责是把录制的机器人 episode
 变成版本化数据集，离线训练和评估策略，并且只在 M3 才向系统层发布技能**意图**。
 它不驱动设备、不重建运动、不绕过 `jcheng-system`。
+
+## 进展（截至 2026-12-17）
+
+2026-12-16 同步之后唯一的提交是 PiPER 导入与训练证据的文档同步（[#80](https://github.com/JCHENG-Robotics/jcheng-learning/pull/80)，2026-12-17）。它记录了来自 [#78](https://github.com/JCHENG-Robotics/jcheng-learning/pull/78) 的同平台离线 PiPER 重导：179 个历史片段，保留 115,989 行源数据并找回 4,345 行；同一主机上的独立读取器比对了 231,978 对 RGB 与 4,836 个相机重复标记。正式训练准入仍待独立评审、标定绑定和动作确认。没有代码、数据集导出或策略结果变化；物理时钟同步、标定与执行仍未验证。仓库门禁于 2026-12-17 本地重跑：**477 passed，16 skipped**（缺少可选 `lerobot`/`av`/`sklearn` extra）。
 
 ## 历史数据离线复核（2026-12-15）
 
@@ -280,7 +284,7 @@ uv run jcheng-train formal \
 
 | 声明 | 状态 | 证据 |
 |---|---|---|
-| 仓库门禁与单元测试通过 | Verified（L0/L1，2026-12-16） | `bash scripts/check_repo_gate.sh`：477 passed / 16 skipped；门禁通过 |
+| 仓库门禁与单元测试通过 | Verified（L0/L1，2026-12-17） | `bash scripts/check_repo_gate.sh`：477 passed / 16 skipped；门禁通过 |
 | JCR-MMR-002 封存事件转换（16 维生态顺序、投影、预检、写入/重试、媒体校验） | Verified（L1，2026-12-05） | `lerobot/jcr-mmr-002_{events,projection,conversion,writer,media}.py`；`docs/JCR-MMR-002-EVENTS.md` |
 | JCR-MMR-002 持久事件日志 | Verified（L1，2026-12-05） | `lerobot/jcr-mmr-002_journal.py`；先 fsync 后 ACK、尾修复、清单；`docs/JCR-MMR-002-EVENT-STREAM.md` |
 | token 媒体网关抓取器 | Verified（L1，2026-12-04） | `lerobot/jcr-mmr-002_media_gateway.py`；未连接真实网关 |

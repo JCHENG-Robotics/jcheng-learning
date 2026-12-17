@@ -2,7 +2,7 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-> Status: **Experimental** as of 2026-12-16. Version 0.3.0 release candidate,
+> Status: **Experimental** as of 2026-12-17. Version 0.3.0 release candidate,
 > pin `jcheng-interfaces` v0.5.0. The installed package version deliberately
 > trails the repository `VERSION` and is declared in `release-policy.yaml` (a
 > package source, not a repository version source).
@@ -56,6 +56,21 @@ charter is to turn recorded robot episodes into versioned datasets, train and
 evaluate policies offline, and — only from M3 — publish skill **intent** for the
 system layer to validate and execute. It never drives a device, never rebuilds
 motion itself and never bypasses `jcheng-system`.
+
+## Progress through 2026-12-17
+
+The only commit after the 2026-12-16 sync is the documentation sync for PiPER
+import and training evidence
+([#80](https://github.com/JCHENG-Robotics/jcheng-learning/pull/80), 2026-12-17).
+It records the same-platform offline PiPER reimport from
+[#78](https://github.com/JCHENG-Robotics/jcheng-learning/pull/78): 179 historical
+episodes, 115,989 source rows preserved and 4,345 rows recovered, with the
+independent reader on the same host comparing 231,978 RGB pairs and 4,836
+camera repeat flags. Formal training admission remains pending independent
+review, calibration binding and action acknowledgement. No code, dataset export
+or policy result changed, and physical clock synchronization, calibration and
+execution remain unverified. The repository gate re-ran locally on 2026-12-17:
+**477 passed, 16 skipped** (optional `lerobot`/`av`/`sklearn` extras absent).
 
 ## Historical data replay (2026-12-15)
 
@@ -325,7 +340,7 @@ The operator-run compatibility suite is in [compat/](compat/README.md).
 
 | Claim | Status | Evidence |
 |---|---|---|
-| Repository gate and unit tests pass | Verified (L0/L1, 2026-12-16) | `bash scripts/check_repo_gate.sh`: 477 passed / 16 skipped in the locked test environment; gate OK |
+| Repository gate and unit tests pass | Verified (L0/L1, 2026-12-17) | `bash scripts/check_repo_gate.sh`: 477 passed / 16 skipped in the locked test environment; gate OK |
 | JCR-MMR-002 sealed-episode conversion (events → 16-D ecosystem order, projection, pre-flight, writer/retry, media verification) | Verified (L1, 2026-12-05) | `src/jcheng_learning/lerobot/jcr-mmr-002_{events,projection,conversion,writer,media}.py`; `tests/test_jcr-mmr-002_*`; `docs/JCR-MMR-002-EVENTS.md` |
 | Durable JCR-MMR-002 event journal (fsync-before-ACK, crash-tail repair, manifests) | Verified (L1, 2026-12-05) | `src/jcheng_learning/lerobot/jcr-mmr-002_journal.py`; `tests/test_jcr-mmr-002_journal.py`; `docs/JCR-MMR-002-EVENT-STREAM.md` |
 | Token media-gateway fetcher | Verified (L1, 2026-12-04) | `src/jcheng_learning/lerobot/jcr-mmr-002_media_gateway.py`; `tests/test_jcr-mmr-002_media_gateway.py`; no live gateway was contacted |
@@ -343,7 +358,7 @@ The operator-run compatibility suite is in [compat/](compat/README.md).
 | M3 runtime adapter smoke (formal checkpoint) | Verified (L1, 2026-11-30) | frame 0: `(50, 7)`, MAE 0.0628 rad; one frame, not an evaluation; [evidence/20261130_m3-adapter-smoke/](evidence/20261130_m3-adapter-smoke/README.md) |
 | M3 mock closed loop (intent → system intake) | Verified (L2, 2026-11-30) | sim plant + formal checkpoint + `ep_0050` frames: 16 intents → 85 `JOINT_STEP`s, all `COMPLETED`, 0 stale refusals, clean node shutdown; mock only, not policy quality or hardware; [evidence/20261130_m3-closed-loop/](evidence/20261130_m3-closed-loop/README.md) |
 | M0 scaffold and admission manifest | Verified (L0/L1, 2026-11-26) | `evidence/20261126_scaffold/`; CI run 45733617970 |
-| Native dataset schema, validator and CLI | Verified (L1, 2026-11-26) | `evidence/20261126_m1/`; 65 tests at M1 acceptance (477 passed / 16 skipped on 2026-12-16) |
+| Native dataset schema, validator and CLI | Verified (L1, 2026-11-26) | `evidence/20261126_m1/`; 65 tests at M1 acceptance (477 passed / 16 skipped on 2026-12-17) |
 | KIC PiPER recorder semantics and 1127-20 reconstruction | Verified (L1, 2026-12-08): reference mapping reproduces 26,033/26,127 raw states; 1127-20 reconstruction is INFERRED | `src/jcheng_learning/lerobot/piper_semantics.py`; `tests/test_piper_semantics.py`; `evidence/20261208_kic/` |
 | KIC historical residual and full dataset audit | Verified (L1, 2026-12-08): 25,541/25,541 ordered, 0 unmatched; 10 datasets inventoried; 1127-20 provenance NOT recovered | `evidence/20261208_kic/residual_analysis.json`; `historical_dataset_inventory.json`; `docs/KIC-FULL-DATASET-AUDIT.md` |
 | KIC canonical kinematic contract | Candidate (L1, 2026-12-08): repository-local schema and contract tests; not a published interface | `docs/KIC-CANONICAL-KINEMATIC-CONTRACT.md`; `src/jcheng_learning/kinematics/contract.py`; `tests/test_kinematic_contract.py` |

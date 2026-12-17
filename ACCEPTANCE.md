@@ -5,7 +5,8 @@
 > M3 partial/L1 plus offline A17/D15/R8b, the `annot` extra (QA v2 / 1015 run),
 > the JCR-MMR-002 offline conversion/journal/runtime surfaces and KIC G1–G1.2
 > as of 2026-12-08; offline batch dataset QC as of 2026-12-10; LeRobot row
-> mapping and pinned PiPER session mapping as of 2026-12-15.**
+> mapping and pinned PiPER session mapping as of 2026-12-15; offline PiPER data
+> replay recorded as of 2026-12-17.**
 > Version: v0.3.0 (repository; the installed package version trails it by policy),
 > pin `jcheng-interfaces` v0.5.0. Operator: JerichoCheng.
 > Reviewer: pending.
@@ -25,6 +26,10 @@
 > closed-loop-control or hardware claim is made. No policy, device or motion
 > command exists; the M3 node publishes intent only and the mock loop executes
 > on a simulated plant. No robot was contacted.
+
+## Progress through 2026-12-17
+
+The only commit after the 2026-12-16 sync is the documentation sync for PiPER import and training evidence ([#80](https://github.com/JCHENG-Robotics/jcheng-learning/pull/80), 2026-12-17), which records the same-platform offline PiPER reimport from [#78](https://github.com/JCHENG-Robotics/jcheng-learning/pull/78): 179 historical episodes, 115,989 source rows preserved and 4,345 rows recovered, with the independent reader on the same host comparing 231,978 RGB pairs and 4,836 camera repeat flags. Formal training admission remains pending independent review, calibration binding and action acknowledgement; physical clock synchronization, calibration and execution remain unverified. No code, dataset export or policy result changed. The repository gate re-ran locally on 2026-12-17: **477 passed, 16 skipped** (optional `lerobot`/`av`/`sklearn` extras absent).
 
 ## Historical data replay (2026-12-15)
 
@@ -97,7 +102,7 @@ The [2026-12-06 batch report](evidence/20261206_dtc/batch_replay.json) records 5
 | Gate | Command | Level | Result | Evidence |
 |---|---|---|---|---|
 | Repository gate | `bash scripts/check_repo_gate.sh` | L0 | pass | `evidence/20261126_m1/gate.txt` |
-| Unit/integration tests | `bash scripts/check_repo_gate.sh` | L1 | pass (477 passed / 16 skipped in the locked test environment, 2026-12-16; `lerobot`/`av`/`sklearn`-dependent tests skip) | `tests/`; gate output |
+| Unit/integration tests | `bash scripts/check_repo_gate.sh` | L1 | pass (477 passed / 16 skipped in the locked test environment, 2026-12-17; `lerobot`/`av`/`sklearn`-dependent tests skip) | `tests/`; gate output |
 | JCR-MMR-002 offline annotation/QA (`annot`) | `bash scripts/check_repo_gate.sh` (annot extra) | L1 | pass (QA v2 and 1015 run, 2026-12-05) | `src/jcheng_learning/annot/`; `tests/`; `docs/m4/01-OFFLINE-ANNOT.md` |
 | KIC semantics/reconstruction tests | `pytest tests/test_piper_semantics.py` | L1 | pass (2026-12-08): reference mapping and 1127-20 validity; no physical calibration | `src/jcheng_learning/lerobot/piper_semantics.py`; `evidence/20261208_kic/` |
 | KIC contract tests | `pytest tests/test_kinematic_contract.py tests/test_kinematic_portability.py` | L1 | pass (2026-12-08): canonical state schema, limit layers, sign/offset round-trip, golden fixture | `src/jcheng_learning/kinematics/contract.py`; `tests/fixtures/kic/piper_x_state.json` |
@@ -177,6 +182,7 @@ The [2026-12-06 batch report](evidence/20261206_dtc/batch_replay.json) records 5
 | KIC historical 14-D bimanual semantics | Unit, sign, zero and gripper conventions are not verified; inter-arm extrinsic is unmeasured | Per-arm FK is a candidate, not a calibrated model |
 | Canonical kinematic contract as an ecosystem interface | Repository-local candidate; no `jcheng-interfaces` review or version | Other repositories must not consume it as a published contract |
 | QC reviewer decisions | Reviewer pseudonyms are self-reported; the QC path validates files, not capture validity | A QC `approved` is a selection decision, not dataset or physical validity |
+| PiPER replay formal training admission and physical clock synchronization | The 2026-12-15 offline reimport is recorded, but formal training admission still needs independent review, calibration binding and action acknowledgement; physical clock sync is unverified | Replayed data is not admitted for training and source-grid timing is not physical clock truth |
 
 ## 4. Limitations
 
@@ -451,7 +457,7 @@ benchmark pass on the new holdout is still required to close M2.
 | D15 event stream | `pytest tests/test_event_stream.py` | L1 | pass (14 mock-transport tests: strict sequences, fsync-before-ACK, crash repair, ACK reconciliation) | `src/jcheng_learning/lerobot/event_stream.py`; `docs/event-stream.md` |
 | D15 JCR-MMR-002 JSON-line adapter | `pytest tests/test_jcr-mmr-002_stream.py` | L1 | pass (11 fake-bridge tests incl. recorder round-trip) | `docs/jcr-mmr-002-stream-adapter.md` |
 | R8b refill envelope | `pytest tests/test_refill.py` | L1 | pass (10 tests: generation per observation, stale/foreign ACK, over-acceptance) | `docs/refill.md` |
-| Full suite and gate | `bash scripts/check_repo_gate.sh` | L1 | pass (477 passed / 16 skipped, 2026-12-16; 443 at 2026-12-10; 376 at 2026-12-06; 207 at the 2026-12-02 snapshot) | gate output |
+| Full suite and gate | `bash scripts/check_repo_gate.sh` | L1 | pass (477 passed / 16 skipped, 2026-12-17; 443 at 2026-12-10; 376 at 2026-12-06; 207 at the 2026-12-02 snapshot) | gate output |
 
 ### 9.2 Verified claims
 

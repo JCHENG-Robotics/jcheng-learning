@@ -1,6 +1,6 @@
 # jcheng-learning roadmap
 
-> Status: **v0.3.0 release candidate** as of 2026-12-16, pin `jcheng-interfaces` v0.5.0. M1
+> Status: **v0.3.0 release candidate** as of 2026-12-17, pin `jcheng-interfaces` v0.5.0. M1
 > offline dataset infrastructure is complete and verified at L1, and the legacy
 > JCR-MMR-002 dual-arm corpus (A17) now imports through a semantic-name importer. The formal M2
 > run, seed-0 reproducibility rerun and held-out evaluation are recorded; the
@@ -20,6 +20,18 @@
 > evaluation metrics are unit-explicit with frame-level evidence, and the
 > optional `annot` extra now has QA v2 and a full 1015-corpus run. HXE E02–E17
 > experimental evidence is recorded. No policy-quality claim or hardware access.
+
+## Progress through 2026-12-17
+
+The only commit after the 2026-12-16 sync is the documentation sync PiPER
+import and training evidence (#80, 2026-12-17). It records the same-platform
+offline PiPER reimport (#78): 179 historical episodes, 115,989 source rows
+preserved and 4,345 rows recovered; the independent reader compared 231,978 RGB
+pairs and 4,836 camera repeat flags. Formal training admission remains pending
+independent review, calibration binding and action acknowledgement. No code,
+dataset export or policy result changed; physical clock synchronization,
+calibration and execution remain unverified. Local gate on 2026-12-17: 477
+passed, 16 skipped (optional `lerobot`/`av`/`sklearn` extras absent).
 
 ## Historical data replay (2026-12-15)
 
