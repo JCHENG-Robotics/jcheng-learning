@@ -6,6 +6,17 @@ All notable changes to this project are documented here. Format based on
 
 ## [Unreleased]
 
+- **2026-12-17 (sync).** Documentation sync through 2026-12-17 records the
+  offline PiPER data replay documented in
+  [#80](https://github.com/JCHENG-Robotics/jcheng-learning/pull/80): 179
+  historical episodes, 115,989 source rows preserved and 4,345 rows recovered,
+  with 231,978 RGB pairs and 4,836 camera repeat flags compared by the
+  independent reader. Formal training admission remains pending independent
+  review, calibration binding and action acknowledgement; physical clock
+  synchronization remains unverified. No code, dataset export or policy result
+  changed. Local gate: 477 passed, 16 skipped (optional `lerobot`/`av`/`sklearn`
+  extras absent).
+
 - **Offline PiPER data replay.** [Learning #78](https://github.com/JCHENG-Robotics/jcheng-learning/pull/78) records a same-platform offline reimport of 179 historical episodes. It preserved 115,989 source rows and recovered 4,345 rows. Formal training admission remains pending independent review, calibration binding and action acknowledgement.
 
 - **2026-12-16 (sync).** Documentation sync through 2026-12-16 covering the
