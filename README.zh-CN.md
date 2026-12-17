@@ -43,6 +43,10 @@
 变成版本化数据集，离线训练和评估策略，并且只在 M3 才向系统层发布技能**意图**。
 它不驱动设备、不重建运动、不绕过 `jcheng-system`。
 
+## 历史数据离线复核（2026-12-15）
+
+**PiPER 数据离线复核。** [Learning #78](https://github.com/JCHENG-Robotics/jcheng-learning/pull/78) 记录了在同一平台离线重导 179 个历史片段，保留 115,989 行源数据，找回 4,345 行。正式训练准入仍待独立评审、标定绑定和动作确认。
+
 ## LeRobot 导入来源与 PiPER session 映射（2026-12-15）
 
 - **源行与来源保留（[#78](https://github.com/JCHENG-Robotics/jcheng-learning/pull/78)）。**

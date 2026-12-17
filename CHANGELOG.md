@@ -6,6 +6,8 @@ All notable changes to this project are documented here. Format based on
 
 ## [Unreleased]
 
+- **Offline PiPER data replay.** [Learning #78](https://github.com/JCHENG-Robotics/jcheng-learning/pull/78) records a same-platform offline reimport of 179 historical episodes. It preserved 115,989 source rows and recovered 4,345 rows. Formal training admission remains pending independent review, calibration binding and action acknowledgement.
+
 - **2026-12-16 (sync).** Documentation sync through 2026-12-16 covering the
   LeRobot source-row and provenance fix
   ([#78](https://github.com/JCHENG-Robotics/jcheng-learning/pull/78)) and the

@@ -26,6 +26,10 @@
 > command exists; the M3 node publishes intent only and the mock loop executes
 > on a simulated plant. No robot was contacted.
 
+## Historical data replay (2026-12-15)
+
+**Offline PiPER data replay.** [Learning #78](https://github.com/JCHENG-Robotics/jcheng-learning/pull/78) records a same-platform offline reimport of 179 historical episodes. It preserved 115,989 source rows and recovered 4,345 rows. Formal training admission remains pending independent review, calibration binding and action acknowledgement. The independent reader on the same host compared 231,978 RGB pairs and 4,836 camera repeat flags. The retained timestamps establish source-grid timing. Physical clock synchronization remains unverified.
+
 ## LeRobot import provenance and PiPER session mapping (2026-12-15)
 
 - **Source-row and provenance preservation ([#78](https://github.com/JCHENG-Robotics/jcheng-learning/pull/78)).**
