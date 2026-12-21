@@ -21,8 +21,12 @@ uv run jcheng-dataset qc plan "$dataset" \
 ```
 
 The plan runs the existing automatic checks against the entire native root and
-requires the quality report to mark the dataset `usable_for_training`. It
-orders episodes by a SHA-256 derived from the dataset root digest and episode
+requires the quality report to mark the dataset `usable_for_qc`. `usable_for_qc`
+is true when there are no structural errors and the only inconclusive check is
+`DQ-P07` (truth-measurement independence). A state-derived own-real dataset can
+therefore enter QC review and export while `usable_for_training` remains false
+and `DQ-P07` remains inconclusive; formal training admission is unchanged.
+It orders episodes by a SHA-256 derived from the dataset root digest and episode
 ID, then takes the requested number of episodes. It records each sampled
 episode's digest from that report. The same dataset and sampling parameters
 give the same sample. Choose an integer sample size from one to the number of
@@ -147,6 +151,12 @@ per exported frame with `output_episode_index`, `output_frame_index`,
 `episode_id`, `native_frame_index`, optional `source_index` /
 `source_frame_index` / `t_ns`, and `source_map` when the native episode keeps a
 `source_frames.jsonl` sidecar; `export.json` records its row count and digest.
+For traceability the export record also states `truth_source`,
+`independent_measurement`, `training_admission` (`qualified` / `pending`) and
+`qc_admission` (`qualified` / `qc_only`). A state-derived QC-only export keeps
+`truth_source=source_dataset`, `independent_measurement=false`,
+`training_admission=pending` and `qc_admission=qc_only`; it never implies
+independent measurement or training qualification.
 
 The CLI workflow runs locally and needs only the native files, review JSON and
 the writer dependency for export. Reviewer pseudonyms are self-reported, and

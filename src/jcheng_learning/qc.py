@@ -89,7 +89,7 @@ def _build_plan(
     report: dict[str, Any], *, sample_size: int, max_failure_percent: int
 ) -> dict[str, Any]:
     summary = report["summary"]
-    if summary["usable_for_training"] is not True:
+    if summary.get("usable_for_qc") is not True:
         raise DatasetError(f"automatic dataset validation did not pass ({summary['result']})")
     if type(max_failure_percent) is not int or not 0 <= max_failure_percent <= 100:
         raise DatasetError("maximum failure percent must be an integer from 0 to 100")

@@ -38,10 +38,11 @@
     },
     "summary": {
       "type": "object",
-      "required": ["result", "usable_for_training", "errors", "warnings", "skipped", "inconclusive", "checks"],
+      "required": ["result", "usable_for_training", "usable_for_qc", "errors", "warnings", "skipped", "inconclusive", "checks"],
       "properties": {
         "result": {"enum": ["pass", "degraded", "fail", "inconclusive"]},
         "usable_for_training": {"type": "boolean"},
+        "usable_for_qc": {"type": "boolean"},
         "errors": {"type": "integer", "minimum": 0},
         "warnings": {"type": "integer", "minimum": 0},
         "skipped": {"type": "integer", "minimum": 0},

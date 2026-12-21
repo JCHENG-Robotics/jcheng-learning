@@ -58,7 +58,11 @@ action, truth and image references with session-monotonic nanosecond stamps.
    copied-state legacy imports do not qualify as independent measurement. A
    genuine independently measured control sample passes validation and formal
    admission on that evidence. See [ERRATA](ERRATA.md) for the 2026-12-19
-   correction of the legacy M2 dataset.
+   correction of the legacy M2 dataset. Structural QC export is separate: a
+   state-derived dataset with `truth_source=source_dataset` keeps
+   `DQ-P07=inconclusive` and `usable_for_training=false` but may be
+   `usable_for_qc=true`; its export record explicitly marks
+   `independent_measurement=false` and `training_admission=pending`.
 2. **No fabricated fill.** Missing depth, TF or joint state is recorded as
    missing. The exporter must not interpolate, hold or zero-fill and present
    the result as observed data.

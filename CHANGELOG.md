@@ -6,6 +6,15 @@ All notable changes to this project are documented here. Format based on
 
 ## [Unreleased]
 
+- **2026-12-21 — QC-only admission for state-derived datasets (owner-approved).**
+  Separates structural QC export from training admission. Validation summary
+  adds `usable_for_qc` (no errors and only `DQ-P07` may be inconclusive);
+  `qc plan` and QC `convert` use `usable_for_qc`. `DQ-P07` stays
+  `inconclusive` and `usable_for_training=false` for state-derived own-real
+  data, formal training still rejects it, and `jcheng/export.json` records
+  `truth_source`, `independent_measurement`, `training_admission` and
+  `qc_admission` (`qc_only` for this path).
+
 - **2026-12-19 — M2 provenance errata (audit F2-0004).** Corrects the
   `own-real-piper_x-20261129-000004` `truth_source=bus_read` overstatement:
   its `measurements.jsonl` copies state, so zero reconstruction error was
