@@ -115,11 +115,21 @@ def test_positive_dataset_passes_and_schema(dataset):
     assert payload["summary"]["result"] == "pass"
     assert payload["summary"]["errors"] == 0
     assert payload["summary"]["usable_for_training"] is True
+    assert payload["summary"]["usable_for_qc"] is True
     jsonschema.validate(payload, SCHEMA)
     ids = {check["id"] for check in payload["checks"]}
     assert "DQ-M04" in ids
     assert "DQ-J02" in ids
     assert "DQ-I04" in ids
+
+
+def test_structural_error_blocks_qc_eligibility(dataset):
+    path, rows = _frames(dataset)
+    rows[0]["observation"]["state"][0] = float("nan")
+    _write_frames(path, rows, dataset)
+    payload = validate_dataset(dataset).to_dict()
+    assert payload["summary"]["errors"] > 0
+    assert payload["summary"]["usable_for_qc"] is False
 
 
 def test_nan_state(dataset):

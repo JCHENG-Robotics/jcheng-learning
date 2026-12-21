@@ -99,7 +99,7 @@ def export_native_dataset(
         report = validate_qc_source(source)
         qc_root = report["dataset"]["root_sha256"]
         summary = report["summary"]
-        if summary["usable_for_training"] is not True:
+        if summary.get("usable_for_qc") is not True:
             raise DatasetError(f"automatic dataset validation did not pass ({summary['result']})")
 
     # In QC mode the full validator checks the source hashes as well as quality.
@@ -227,6 +227,23 @@ def export_native_dataset(
                 json.dumps(report, indent=2, sort_keys=True) + "\n",
                 encoding="utf-8",
             )
+        state = manifest.get("state") if isinstance(manifest.get("state"), dict) else {}
+        truth_source = state.get("truth_source")
+        summary = report.get("summary") if report else {}
+        training_qualified = summary.get("usable_for_training") is True
+        qc_qualified = summary.get("usable_for_qc") is True
+        independent_measurement: bool | None = None
+        if report:
+            checks = report.get("checks", [])
+            measurement_problem = any(
+                check.get("id") in {"DQ-P02", "DQ-P07"} and check.get("status") != "pass"
+                for check in checks
+            )
+            independent_measurement = bool(
+                truth_source == "bus_read"
+                and summary.get("errors") == 0
+                and not measurement_problem
+            )
         export_record = {
             "schema": "jcheng.lerobot-export.v1",
             "lerobot_version": _lerobot_version(),
@@ -235,6 +252,17 @@ def export_native_dataset(
                 "dataset_id": reader.dataset_id,
                 "root_sha256": qc_root or "sha256:" + root_hash(source),
             },
+            "truth_source": truth_source,
+            "independent_measurement": independent_measurement,
+            "training_admission": (
+                "qualified" if training_qualified
+                else "pending" if report else "unknown"
+            ),
+            "qc_admission": (
+                ("qc_only" if qc_qualified and not training_qualified
+                 else "qualified" if qc_qualified else "blocked")
+                if report else "unknown"
+            ),
             "fps": fps,
             "mode": mode,
             "include_images": include_images,

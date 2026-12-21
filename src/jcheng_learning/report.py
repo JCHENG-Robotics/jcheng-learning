@@ -17,6 +17,7 @@ def render_markdown(report: dict[str, Any]) -> str:
         f"- Root SHA-256: `{dataset.get('root_sha256')}`",
         f"- Result: **{summary.get('result')}**",
         f"- Usable for training: `{summary.get('usable_for_training')}`",
+        f"- Usable for QC: `{summary.get('usable_for_qc')}`",
         "",
         "## Summary",
         "",

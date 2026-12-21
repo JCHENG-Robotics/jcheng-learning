@@ -311,12 +311,148 @@ def _assert_unverified(root, *, repeats=False):
     report = validate_dataset(root).to_dict()
     assert report["summary"]["result"] == "inconclusive"
     assert not report["summary"]["usable_for_training"]
+    assert report["summary"]["usable_for_qc"] is True
     problems = {c["id"]: c["status"] for c in report["checks"]
                 if c["status"] not in {"pass", "skip"}}
     expected = {"DQ-P07": "inconclusive"}
     if repeats:
         expected["DQ-I08"] = "fail"
     assert problems == expected
+
+
+def test_state_derived_import_supports_qc_only_plan_and_export(tmp_path, monkeypatch):
+    from jcheng_learning.cli import main
+    from jcheng_learning.lerobot import export
+
+    class FakeLeRobotDataset:
+        def __init__(self, root: Path):
+            self.root = root
+            self.total_frames = 0
+            self.total_episodes = 0
+
+        @classmethod
+        def create(cls, *, root, **_):
+            return cls(root)
+
+        def add_frame(self, row):
+            self.total_frames += 1
+
+        def save_episode(self):
+            self.total_episodes += 1
+
+        def finalize(self):
+            meta = self.root / "meta"
+            meta.mkdir(parents=True)
+            (meta / "info.json").write_text(
+                json.dumps({
+                    "total_frames": self.total_frames,
+                    "total_episodes": self.total_episodes,
+                    "codebase_version": "v3.0",
+                }),
+                encoding="utf-8",
+            )
+
+    source = _write_v3(tmp_path / "source", with_videos=False)
+    root, _ = _import(source, tmp_path, include_images=False)
+    monkeypatch.setattr(export, "_lerobot", lambda: FakeLeRobotDataset)
+    plan_path = tmp_path / "plan.json"
+    assert main([
+        "qc", "plan", str(root), "--sample-size", "2",
+        "--max-failure-percent", "50", "--out", str(plan_path),
+    ]) == 0
+    plan = json.loads(plan_path.read_text(encoding="utf-8"))
+    sample = plan["sample"]
+    reviews = tmp_path / "reviews.json"
+    reviews.write_text(json.dumps({
+        "schema": "jcheng.dataset-qc-reviews.v1",
+        "plan_sha256": "sha256:" + hashlib.sha256(plan_path.read_bytes()).hexdigest(),
+        "reviews": [
+            {"episode_id": row["episode_id"], "verdict": "pass", "reviewer": "operator"}
+            for row in sample
+        ],
+    }), encoding="utf-8")
+    decision = tmp_path / "decision.json"
+    assert main([
+        "qc", "decide", str(root), "--plan", str(plan_path),
+        "--reviews", str(reviews), "--out", str(decision),
+    ]) == 0
+    output = tmp_path / "export"
+    assert main([
+        "convert", str(root), "--qc-selection", str(decision),
+        "--no-images", "--out", str(output),
+    ]) == 0
+    record = json.loads((output / "jcheng" / "export.json").read_text(encoding="utf-8"))
+    assert record["truth_source"] == "source_dataset"
+    assert record["independent_measurement"] is False
+    assert record["training_admission"] == "pending"
+    assert record["qc_admission"] == "qc_only"
+    quality = json.loads((output / "jcheng" / "quality.json").read_text(encoding="utf-8"))
+    assert quality["summary"]["result"] == "inconclusive"
+    assert quality["summary"]["usable_for_training"] is False
+    assert quality["summary"]["usable_for_qc"] is True
+    assert any(
+        check["id"] == "DQ-P07" and check["status"] == "inconclusive"
+        for check in quality["checks"]
+    )
+
+
+def test_normal_export_does_not_claim_independence_without_validated_measurements(
+    tmp_path, monkeypatch
+):
+    import yaml
+
+    from jcheng_learning.io.hashing import write_sha256sums
+    from jcheng_learning.lerobot import export
+
+    class FakeLeRobotDataset:
+        def __init__(self, root: Path):
+            self.root = root
+            self.total_frames = 0
+            self.total_episodes = 0
+
+        @classmethod
+        def create(cls, *, root, **_):
+            return cls(root)
+
+        def add_frame(self, row):
+            self.total_frames += 1
+
+        def save_episode(self):
+            self.total_episodes += 1
+
+        def finalize(self):
+            meta = self.root / "meta"
+            meta.mkdir(parents=True)
+            (meta / "info.json").write_text(
+                json.dumps({
+                    "total_frames": self.total_frames,
+                    "total_episodes": self.total_episodes,
+                    "codebase_version": "v3.0",
+                }),
+                encoding="utf-8",
+            )
+
+    source = _write_v3(tmp_path / "source", with_videos=False)
+    root, _ = _import(source, tmp_path, include_images=False)
+    manifest = yaml.safe_load((root / "dataset.yaml").read_text(encoding="utf-8"))
+    manifest["state"]["truth_source"] = "bus_read"
+    manifest["state"]["truth"] = "measured"
+    (root / "dataset.yaml").write_text(
+        yaml.safe_dump(manifest, sort_keys=False, allow_unicode=True), encoding="utf-8"
+    )
+    write_sha256sums(root)
+    monkeypatch.setattr(export, "_lerobot", lambda: FakeLeRobotDataset)
+    output = tmp_path / "export"
+    export.export_native_dataset(root, output, include_images=False, validate_source=True)
+    record = json.loads((output / "jcheng" / "export.json").read_text(encoding="utf-8"))
+    assert record["truth_source"] == "bus_read"
+    assert record["independent_measurement"] is False
+    quality = json.loads((output / "jcheng" / "quality.json").read_text(encoding="utf-8"))
+    assert quality["summary"]["errors"] > 0
+    assert any(
+        check["id"] == "DQ-P02" and check["status"] == "fail"
+        for check in quality["checks"]
+    )
 
 
 def _mapping(episode):

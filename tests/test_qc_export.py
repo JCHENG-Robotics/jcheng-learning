@@ -241,6 +241,9 @@ def test_export_writes_source_row_to_output_frame_map(tmp_path, dataset, monkeyp
     assert metadata["episode_map"] == "jcheng/episode-map.jsonl"
     assert metadata["episode_map_rows"] == len(rows)
     assert metadata["episode_map_sha256"] == "sha256:" + hashlib.sha256(mapping.read_bytes()).hexdigest()
+    assert metadata["independent_measurement"] is None
+    assert metadata["training_admission"] == "unknown"
+    assert metadata["qc_admission"] == "unknown"
 
 
 def test_export_frame_map_joins_source_sidecar_for_dropped_frames(tmp_path, dataset, monkeypatch):

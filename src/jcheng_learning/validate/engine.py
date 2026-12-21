@@ -965,6 +965,10 @@ class Validator:
             result = "degraded"
         else:
             result = "pass"
+        inconclusive_ids = {c.id for c in self.checks if c.status == "inconclusive"}
+        # DQ-P07 records the independence of truth measurements, not structural
+        # completeness. It blocks training admission but not QC-only export.
+        usable_for_qc = errors == 0 and not (inconclusive_ids - {"DQ-P07"})
 
         software = self.provenance.get("software", {}) if self.provenance else {}
         dataset_id = str(self.manifest.get("dataset_id", ""))
@@ -993,6 +997,7 @@ class Validator:
             summary={
                 "result": result,
                 "usable_for_training": result == "pass",
+                "usable_for_qc": usable_for_qc,
                 "errors": errors,
                 "warnings": warnings,
                 "skipped": skipped,
