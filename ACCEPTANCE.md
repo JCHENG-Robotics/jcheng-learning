@@ -26,6 +26,12 @@
 > closed-loop-control or hardware claim is made. No policy, device or motion
 > command exists; the M3 node publishes intent only and the mock loop executes
 > on a simulated plant. No robot was contacted.
+> **Erratum (2026-12-19, audit F2-0004):** the M2 dataset
+> `own-real-piper_x-20261129-000004` `truth_source=bus_read` provenance claim
+> is corrected below. Its `measurements.jsonl` copies the state vector, so it
+> is not independent measurement; the legacy dataset is rejected by current
+> validation/formal admission, and old weights/metrics/raw evidence are
+> retained. See [docs/ERRATA.md](docs/ERRATA.md).
 
 ## Progress through 2026-12-17
 
@@ -239,8 +245,12 @@ RTX 3060. Peak reported memory was 3.80 GB. The final checkpoint is `008000`;
 `model.safetensors` is `sha256:29de9ffe…b25ec4`. Held-out teacher-forced error
 is `action_mae 0.1680 rad` / `action_rmse 0.2557 rad` over all 388 frames.
 `m2-action-error-v1` registers no thresholds, so the benchmark verdict is
-`inconclusive`; this is not an acceptance and no hardware claim applies. See
-`evidence/20261130_m2-formal-train/README.md`.
+`inconclusive`; this is not an acceptance and no hardware claim applies. The
+dataset's `truth_source=bus_read` provenance was later contradicted by the KIC
+audit (`measurements.jsonl` copies state); this erratum leaves the historical
+weights and metrics in place but reclassifies the dataset as legacy
+copied-state, not independent measurement. See
+`evidence/20261130_m2-formal-train/README.md` and [docs/ERRATA.md](docs/ERRATA.md).
 
 Still not verified: a formal `jcheng-benchmark` pass (thresholds unregistered),
 closed-loop behavior and every hardware path (M3/M4). The M2 acceptance record
@@ -319,6 +329,10 @@ against `jcheng-interfaces/schemas/acceptance-report.v1.schema.json`.
 > formal 8000-micro-batch run, seed-0 reproducibility rerun, held-out
 > teacher-forced evaluation and the `jcheng-benchmark` replay.
 > No closed-loop, policy-quality or hardware claim.
+> **Erratum (2026-12-19, audit F2-0004):** the dataset's `bus_read` claim is
+> contradicted by the KIC audit (`measurements.jsonl` copies state). The
+> dataset is legacy copied-state, not independent measurement; old evidence
+> and metrics remain preserved. See [docs/ERRATA.md](docs/ERRATA.md).
 
 ### 7.1 Gates
 
@@ -326,7 +340,7 @@ against `jcheng-interfaces/schemas/acceptance-report.v1.schema.json`.
 |---|---|---|---|---|
 | Repository gate | `bash scripts/check_repo_gate.sh` | L0 | pass | `evidence/20261130_m2-acceptance/gate.txt` |
 | Tests | `pytest -q tests` | L1 | pass (102 tests) | `evidence/20261130_m2-acceptance/pytest.txt` |
-| Dataset admission | `jcheng-dataset validate` | L1 | pass (0 errors / 0 warnings; 51 eps / 25,541 frames) | `evidence/20261129_m2-formal-entry/own-real-piper_x-20261129-000004.quality.json` |
+| Dataset admission | `jcheng-dataset validate` | L1 | pass (0 errors / 0 warnings; 51 eps / 25,541 frames) — structural quality only; `truth_source=bus_read` provenance corrected 2026-12-19 | `evidence/20261129_m2-formal-entry/own-real-piper_x-20261129-000004.quality.json`; [docs/ERRATA.md](docs/ERRATA.md) |
 | Formal training | `jcheng-train formal --reuse-exports` | L1 | pass (8000 micro-batches / 1000 updates) | `evidence/20261130_m2-formal-train/train-record.json` |
 | Reproducibility rerun | same config, seed and budget, new `--out` | L1 | pass (same record structure; weights bit-identical) | `evidence/20261130_m2-acceptance/reproducibility.json` |
 | Held-out evaluation | `jcheng-eval --samples 388 --seed 0` | L1 | pass (388 frames, 7 dims, no NaN/Inf) | `evidence/20261130_m2-formal-train/eval.json` |
@@ -338,11 +352,11 @@ against `jcheng-interfaces/schemas/acceptance-report.v1.schema.json`.
 
 | # | Condition | Result |
 |---|---|---|
-| 1 | Accepted dataset (`pass`) with `dataset_id`, root hash and source class | pass |
+| 1 | Accepted dataset (`pass`) with `dataset_id`, root hash and source class | pass (structural quality only; provenance corrected 2026-12-19) |
 | 2 | Reproducible training: fixed seed/batch/steps/dependencies; same record structure | pass (weights bit-identical) |
 | 3 | Hashed checkpoint and policy card; weights outside git | pass |
 | 4 | Pre-registered evaluation and formal benchmark acceptance | **inconclusive** |
-| 5 | own-real state `measured` with `truth_source=bus_read` | pass |
+| 5 | own-real state `measured` with `truth_source=bus_read` | **corrected** — metadata label only; measurements copied state, not independent (F2-0004) |
 | 6 | No hardware motion path | pass |
 
 Overall: **inconclusive**. Condition 4 cannot be repaired after the fact: the
@@ -355,7 +369,7 @@ pre-registered for the next holdout (§7.8); it does not change this result.
 
 | Claim | Level | Evidence |
 |---|---|---|
-| The accepted own-real dataset is `pass` with 0 errors / 0 warnings and `truth_source=bus_read` | L1 | `evidence/20261129_m2-formal-entry/own-real-piper_x-20261129-000004.quality.json` |
+| The own-real dataset passed structural quality checks (0 errors / 0 warnings); its `truth_source=bus_read` provenance is contradicted by the KIC audit (legacy copied-state, not independent measurement) | Corrected (2026-12-19) | `evidence/20261129_m2-formal-entry/own-real-piper_x-20261129-000004.quality.json`; `docs/KIC-HISTORICAL-DATA-AUDIT.md`; [docs/ERRATA.md](docs/ERRATA.md) |
 | The `piper_x` 1.1.0 profile uses the firmware command envelope and the 2026-11-30 top/wrist calibration ids | L1 | `src/jcheng_learning/profiles/piper_x.yaml`; `tests/test_own_real_import.py` |
 | The formal runner refuses a mismatch and records the config hash, frozen split, exports and checkpoint hashes | L1 | `evidence/20261130_m2-formal-train/train-record.json`; `tests/test_m2_formal.py` |
 | 8000 micro-batches / 1000 optimizer updates at seed 0 completed; checkpoint `008000` is hashed | L1 | `evidence/20261130_m2-formal-train/train-record.json` |

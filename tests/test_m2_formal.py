@@ -10,8 +10,11 @@ import yaml
 
 from jcheng_learning.errors import DatasetError, UsageError
 from jcheng_learning.formal import formal_plan, load_formal_config, train_formal
+from jcheng_learning.io.hashing import write_sha256sums
+from jcheng_learning.io.jsonl import read_jsonl, write_jsonl
 from jcheng_learning.lerobot.export import _select_episodes, export_native_dataset
 from jcheng_learning.native import NativeDatasetReader, NativeDatasetWriter
+from jcheng_learning.validate import validate_dataset
 from jcheng_learning.profiles import load_profile
 from jcheng_learning.provenance import software_block
 from jcheng_learning.train import main as train_main
@@ -78,6 +81,19 @@ def _native_own_real(tmp_path: Path, *, episodes: int = 2) -> Path:
                 truth="measured",
             )
         writer.end_episode()
+        # Genuine independent control evidence: a named bus read, not the
+        # LeRobot observation.state column.
+        write_jsonl(
+            writer.root / "episodes" / f"ep_{episode:04d}" / "measurements.jsonl",
+            [
+                {
+                    "t_ns": 1_000_000_000 + frame * 200_000_000,
+                    "source": "GetBusServoState",
+                    "positions_rad": list(STATE),
+                }
+                for frame in range(4)
+            ],
+        )
     writer.finalize()
     return writer.root
 
@@ -132,6 +148,18 @@ def test_plan_uses_frozen_split(tmp_path):
     assert not (tmp_path / "work").exists()
 
 
+def test_independent_control_sample_is_admitted(tmp_path):
+    root = _native_own_real(tmp_path)
+    report = validate_dataset(root).to_dict()
+    assert report["summary"]["result"] == "pass"
+    assert report["summary"]["usable_for_training"] is True
+    plan = formal_plan(
+        config_path=_write_config(tmp_path, _config_payload(root)),
+        dataset_root=root,
+    )
+    assert plan["dataset"]["dataset_id"] == "own-real-piper_x-test-000001"
+
+
 def test_plan_rejects_overlap(tmp_path):
     root = _native_own_real(tmp_path)
     payload = _config_payload(root)
@@ -177,6 +205,55 @@ def test_plan_rejects_command_cache_truth(tmp_path):
             config_path=_write_config(tmp_path, payload),
             dataset_root=root,
             verify=False,
+        )
+
+
+def test_plan_rejects_missing_measurements(tmp_path):
+    root = _native_own_real(tmp_path)
+    for path in root.glob("episodes/*/measurements.jsonl"):
+        path.unlink()
+    write_sha256sums(root)
+    payload = _config_payload(root)
+    with pytest.raises(DatasetError, match="independent measurement evidence"):
+        formal_plan(
+            config_path=_write_config(tmp_path, payload),
+            dataset_root=root,
+        )
+
+
+@pytest.mark.parametrize(("source", "independent"), [
+    ("lerobot.observation.state", False),
+    ("GetBusServoState", False),
+    ("lerobot.observation.state", True),
+])
+def test_plan_rejects_state_derived_measurements(tmp_path, source, independent):
+    root = _native_own_real(tmp_path)
+    path = root / "episodes" / "ep_0000" / "measurements.jsonl"
+    rows = [row for _, row in read_jsonl(path)]
+    rows[0].update(source=source, independent=independent)
+    write_jsonl(path, rows)
+    write_sha256sums(root)
+    payload = _config_payload(root)
+    with pytest.raises(DatasetError, match="state-derived"):
+        formal_plan(
+            config_path=_write_config(tmp_path, payload),
+            dataset_root=root,
+        )
+
+
+def test_plan_requires_measurement_to_cover_episode(tmp_path):
+    root = _native_own_real(tmp_path)
+    path = root / "episodes" / "ep_0001" / "measurements.jsonl"
+    rows = [row for _, row in read_jsonl(path)]
+    for row in rows:
+        row["t_ns"] += 10_000_000_000
+    write_jsonl(path, rows)
+    write_sha256sums(root)
+    payload = _config_payload(root)
+    with pytest.raises(DatasetError, match="episode time span"):
+        formal_plan(
+            config_path=_write_config(tmp_path, payload),
+            dataset_root=root,
         )
 
 

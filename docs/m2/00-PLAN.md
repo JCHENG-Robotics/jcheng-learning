@@ -3,6 +3,13 @@
 > 状态：**M2.0 排练 harness 已实现**（2026-11-26）。这不是 M2 完成，也不是
 > 有效策略；正式训练仍以已接受的数据集和预注册评测为前提。
 > 本目录是 `docs/` 下的中文设计/协议材料；根文档保持英文。
+>
+> **勘误（2026-12-19，审计 F2-0004）。** 2026-11-30 数据集
+> `own-real-piper_x-20261129-000004` 曾声明 `measured` +
+> `truth_source=bus_read`，但 KIC 审计发现 `measurements.jsonl` 复制了
+> `observation.state`；它不具备独立测量资格。旧权重、指标与原始证据保留，
+> 当前校验将其判为 inconclusive，正式 M2 准入拒绝该旧复制状态导入。需要新的
+> 独立测量数据集。见 [ERRATA](../ERRATA.md)。
 
 ## 0. 训练宿主决定（2026-11-26）
 
@@ -85,12 +92,15 @@ seed 0 重跑得到相同的 `model.safetensors` 哈希与相同评估指标。�
 3. checkpoint 与 policy card 有哈希；权重在 `/opt/jcheng/models/`，不入 git。
 4. 评测协议已预注册（[EVAL.md](EVAL.md)），并在 `jcheng-benchmark` 中以同一
    指标定义做正式验收；learning 的 JSON 不是正式验收。
-5. own-real 数据若进入训练，必须 `truth_source=bus_read`；否则拒绝。
+5. own-real 数据若进入训练，必须 `truth_source=bus_read` 且有每集独立测量证据；
+   否则拒绝（2026-12-19 勘误：仅有标签或复制状态不构成独立测量）。
 6. 无任何硬件运动路径；M4 之前不做硬件有效性声明。
 
-验收结果：条件 1/2/3/5/6 满足；条件 4 为 `inconclusive`——`m2-action-error-v1`
-未注册阈值，benchmark 退出码 2。按预注册规则，不得在看到结果后补阈值，
-因此 M2 不以策略质量通过关闭。总体验收结果 `inconclusive`，记录见
+验收结果：条件 1/2/3/6 满足；条件 5 的旧数据集来源已被 2026-12-19 勘误否定
+（`measurements.jsonl` 复制状态，不构成独立测量；旧权重/指标保留）；条件 4 为
+`inconclusive`——`m2-action-error-v1` 未注册阈值，benchmark 退出码 2。按预注册
+规则，不得在看到结果后补阈值，因此 M2 不以策略质量通过关闭。总体验收结果
+`inconclusive`，记录见
 [evidence/20261130_m2-acceptance/](../../evidence/20261130_m2-acceptance/README.md)。
 
 ## 6. 风险
@@ -100,7 +110,7 @@ seed 0 重跑得到相同的 `model.safetensors` 哈希与相同评估指标。�
 | 合成数据没有科学价值 | 排练指标不可外推 | 只作为管线证据；政策/模型卡标 `rehearsal-only` |
 | 6 GB 批量边界未二分 | 真实数据可能 OOM | 以 batch 8 起步；必要时梯度累积 |
 | 评测是 teacher-forced | 不能代表闭环 | 正式验收交给 benchmark / M4 监督会话 |
-| 训练数据未定 | M2 无法进入正式阶段 | 先接受 own-real 数据并确认 `bus_read` |
+| 训练数据未定 | M2 无法进入正式阶段 | 先接受 own-real 数据并确认独立测量证据（不是仅 `bus_read` 标签） |
 | 评测后调参 | 指标不可信 | 协议冻结；变更需新协议版本并记录 |
 
 ## 7. 正式 M2 入口（2026-11-29；2026-11-30 已运行）
@@ -128,15 +138,18 @@ uv run jcheng-train formal --config configs/m2/piper-x-own-real-v1.yaml \
 |---|---|
 | 数据集 | `own-real-piper_x-20261129-000004`（去重导入，时间戳重采样） |
 | 规模 | 51 集 / 25,541 帧（`--dedup-images` 丢弃 586 个重复帧） |
-| 状态真值 | `measured` + `bus_read`；每集有 `measurements.jsonl` |
+| 状态真值 | 历史声明 `measured` + `bus_read`；**已由 2026-12-19 勘误更正**：旧 `measurements.jsonl` 复制状态，不构成独立测量（见 [ERRATA](../ERRATA.md)） |
 | 划分 | `ep_0000`–`ep_0049` 训练（25,153 帧）；`ep_0050` 留出（388 帧） |
 | 预算 | batch 8 × grad-accum 8，1000 optimizer updates = 8000 micro-batches |
 | 产物 | `<artifact-root>` 下 train-record、日志和 checkpoint 哈希 |
 
 入口的 fail-closed 条件：配置 schema 违约、`dataset_id`/root hash/profile/
-source class 不符、own-real 非 `bus_read`、划分重叠或含未知 episode、输出或
-导出目录已存在。训练记录写入配置哈希、冻结划分、两份导出（含
-`meta/info.json` 哈希）和 checkpoint 哈希。
+source class 不符、own-real 非 `bus_read`、导入/复制状态来源、任一 episode
+缺少独立测量证据、划分重叠或含未知 episode、输出或导出目录已存在。对
+`truth_source=bus_read`，每集必须有有效 `measurements.jsonl`（非状态来源、
+`independent` 不为 false、有限 `positions_rad` 覆盖 episode 时段）；满足证据
+的真实独立对照样本会被准入，状态派生或旧复制状态样本被拒绝。训练记录写入
+配置哈希、冻结划分、两份导出（含 `meta/info.json` 哈希）和 checkpoint 哈希。
 
 当前状态：**正式训练已于 2026-11-30 完成，seed-0 重跑验证了结构一致且权重逐位
 相同**（见第 8 节）。训练指标仍不是验收；`jcheng-benchmark` 按预注册 suite

@@ -6,6 +6,7 @@ import pytest
 import yaml
 
 from jcheng_learning.io.hashing import write_sha256sums
+from jcheng_learning.io.jsonl import write_jsonl
 from jcheng_learning.synthetic import generate
 from jcheng_learning.validate import validate_dataset
 
@@ -227,6 +228,73 @@ def test_bus_read_requires_measurements(dataset):
     _set_source(dataset, "own-real", truth_source="bus_read")
     report = validate_dataset(dataset)
     assert _has_fail(report, "DQ-P02")
+
+
+def _write_bus_measurements(dataset, **overrides):
+    path, frames = _frames(dataset)
+    records = []
+    for frame in frames:
+        record = {
+            "t_ns": frame["t_ns"],
+            "source": "GetBusServoState",
+            "positions_rad": list(frame["observation"]["state"]),
+        }
+        record.update(overrides)
+        records.append(record)
+    write_jsonl(path.parent / "measurements.jsonl", records)
+    _resign(dataset)
+
+
+def test_own_real_independent_measurement_control_passes(dataset):
+    _set_source(dataset, "own-real", truth_source="bus_read")
+    _write_bus_measurements(dataset)
+    payload = validate_dataset(dataset).to_dict()
+    assert payload["summary"]["result"] == "pass"
+    assert payload["summary"]["usable_for_training"] is True
+    assert not any(check["status"] == "fail" for check in payload["checks"])
+
+
+@pytest.mark.parametrize(("source", "independent"), [
+    ("lerobot.observation.state", False),
+    ("GetBusServoState", False),
+    ("observation.state", True),
+])
+def test_state_derived_measurements_do_not_qualify(dataset, source, independent):
+    _set_source(dataset, "own-real", truth_source="bus_read")
+    _write_bus_measurements(dataset, source=source, independent=independent)
+    payload = validate_dataset(dataset).to_dict()
+    assert payload["summary"]["result"] == "fail"
+    assert payload["summary"]["usable_for_training"] is False
+    assert any(
+        check["id"] == "DQ-P02"
+        and check["status"] == "fail"
+        and "state-derived" in check["message"]
+        for check in payload["checks"]
+    )
+
+
+def test_bus_read_measurement_must_cover_episode(dataset):
+    _set_source(dataset, "own-real", truth_source="bus_read")
+    path, frames = _frames(dataset)
+    write_jsonl(
+        path.parent / "measurements.jsonl",
+        [
+            {
+                "t_ns": frames[-1]["t_ns"] + 10_000_000_000,
+                "source": "GetBusServoState",
+                "positions_rad": list(frames[-1]["observation"]["state"]),
+            }
+        ],
+    )
+    _resign(dataset)
+    payload = validate_dataset(dataset).to_dict()
+    assert payload["summary"]["result"] == "fail"
+    assert any(
+        check["id"] == "DQ-P02"
+        and check["status"] == "fail"
+        and "episode time span" in check["message"]
+        for check in payload["checks"]
+    )
 
 
 def test_truth_source_must_match_source_class(dataset):

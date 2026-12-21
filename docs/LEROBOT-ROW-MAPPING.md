@@ -60,9 +60,14 @@ execution receipt by default. Legacy dual-arm command semantics are unchanged.
 
 The earlier PiPER importer copied the same state into a record marked
 `GetBusServoState`. Existing stores remain readable. The validation and M2
-checks recognize that import operation and decline to treat its bus label as
-independent evidence. Offline replay returns null for the state comparison
-when no independent positions were compared.
+checks recognize state-derived import operations and decline to treat the bus
+label as independent evidence: `truth_source=bus_read` requires per-episode
+measurement records with a non-state source, `independent` not false and finite
+`positions_rad` covering the episode span. Copied-state legacy samples and
+state-derived new samples therefore do not qualify; a genuine independently
+measured control sample does. Offline replay returns null for the state
+comparison when no independent positions were compared. See
+[ERRATA](ERRATA.md) for the corrected legacy M2 dataset.
 
 Per-episode outcomes take precedence. A conflicting explicit outcome is
 rejected. A fallback can supply an unknown outcome. Imported labels do not

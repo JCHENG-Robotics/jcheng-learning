@@ -8,6 +8,9 @@
 > M1 离线数据基础设施已完成；正式 M2 训练产出了带哈希的 SmolVLA checkpoint、
 > 权重逐位相同的 seed-0 可复现重跑，以及留出集 teacher-forced 评估。正式
 > benchmark 门禁为 `inconclusive`（suite 无阈值），因此不作策略质量声明。
+> 2026-12-19 的勘误更正了 M2 数据集来源：旧 `own-real-piper_x-20261129-000004`
+> 的 `truth_source=bus_read` 声明不构成独立测量（`measurements.jsonl` 复制了状态）；
+> 旧权重与指标保留。见 [docs/ERRATA.md](docs/ERRATA.md)。
 > 旧 JCR-MMR-002 双臂语料（A17）现可通过语义名导入器（`jcr-mmr-002`，16 维）导入；
 > JCR-MMR-002 JSON-line 事件流适配器（D15）接在 canonical event-stream 消费端之后；
 > 观测绑定的 refill envelope（R8b）把提案绑定到 observation generation。三者
@@ -136,18 +139,27 @@
 设计与冻结的数据契约见 [docs/m1/](docs/m1/00-INDEX.md)。M1 证据见
 [evidence/20261126_m1/](evidence/20261126_m1/README.md)。
 
-## M2 状态（2026-11-30）
+## M2 状态（2026-11-30；来源已于 2026-12-19 更正）
 
-- **数据集**：`own-real-piper_x-20261129-000004`（51 集 / 25,541 帧）质量
-  `pass`（0 errors / 0 warnings），`truth_source=bus_read`。
-- **训练**：正式运行使用 50 个训练集 episode / 25,153 帧，冻结留出
-  `ep_0050` / 388 帧；8000 micro-batches、1000 次 optimizer 更新
-  （grad-accum 8）、seed 0，在 6 GB RTX 3060 上完成。checkpoint `008000`
-  有哈希，权重存放在仓库外。
+> **勘误（2026-12-19，审计 F2-0004）。** 本节原来的 `truth_source=bus_read`
+> 声明被夸大。`docs/KIC-HISTORICAL-DATA-AUDIT.md` 记录
+> `measurements.jsonl` 是 `observation.state` 的副本，零重建误差属于自比较，
+> 不是独立测量。该旧数据集不具备独立测量资格；当前校验报告 `DQ-P07`
+> inconclusive，正式 M2 准入会拒绝它。旧权重、指标、日志与原始证据均保留，
+> 仍归属于该旧数据集。见 [docs/ERRATA.md](docs/ERRATA.md)。
+
+- **数据集**：`own-real-piper_x-20261129-000004`（51 集 / 25,541 帧）通过了
+  结构性质量检查（0 errors / 0 warnings），但其声明的 `truth_source=bus_read`
+  不是独立证据：审计发现 `measurements.jsonl` 复制了状态向量。它是旧复制状态
+  数据集，不是独立测量数据集。
+- **训练**：历史正式运行（在该旧数据集上）使用 50 个训练集 episode /
+  25,153 帧，冻结留出 `ep_0050` / 388 帧；8000 micro-batches、1000 次
+  optimizer 更新（grad-accum 8）、seed 0，在 6 GB RTX 3060 上完成。checkpoint
+  `008000` 有哈希，权重存放在仓库外。
 - **可复现性**：seed-0 重跑得到相同的 train-record 结构与参数；权重与
   processor 文件逐位相同（只有 `train_config.json` 因输出路径/时间不同）。
-- **评估**：留出 388 帧的 teacher-forced 误差：`action_mae` 0.1680 rad、
-  `action_rmse` 0.2557 rad（p95 MAE 0.5563 rad）。
+- **评估**：留出 388 帧的 teacher-forced 误差（旧数据集）：`action_mae`
+  0.1680 rad、`action_rmse` 0.2557 rad（p95 MAE 0.5563 rad）。
 - **Benchmark**：`jcheng-benchmark` 运行 `m2-action-error-v1`，结果为
   `inconclusive`（exit 2），因为冻结 suite 没有阈值。策略质量未验证，
   M2 不以质量通过关闭。
@@ -273,10 +285,13 @@ uv run jcheng-train formal \
 ```
 
 正式入口会拒绝错误的 `dataset_id`、root hash、profile 或 source class，拒绝
-重叠或含未知 episode 的划分，以及 own-real 中非 `measured` 或
-`truth_source=bus_read` 的状态。train record 记录配置哈希、冻结划分、两份
-导出和 checkpoint 哈希。排练运行仍然可用：
-`jcheng-train rehearsal --train <lerobot-root> --out <dir>`。
+重叠或含未知 episode 的划分、own-real 中非 `measured` 或
+`truth_source=bus_read` 的状态、导入/复制状态来源，以及缺少独立测量证据的
+episode。对 `truth_source=bus_read`，每集必须有有效 `measurements.jsonl`
+记录（非状态来源、`independent` 不为 false、有限 `positions_rad` 且覆盖
+episode 时段）；满足证据的真实独立对照样本会被准入，而状态派生记录与旧复制
+状态导入会被拒绝。train record 记录配置哈希、冻结划分、两份导出和 checkpoint
+哈希。排练运行仍然可用：`jcheng-train rehearsal --train <lerobot-root> --out <dir>`。
 
 操作员运行的兼容性套件在 [compat/](compat/README.md)。
 
@@ -308,15 +323,16 @@ uv run jcheng-train formal \
 | KIC 图像级去重谱系 | Verified（L1，2026-12-08）：26,127 原始帧 → 25,541 保留帧，51/51 episode 匹配 | `evidence/20261208_kic_g12/image_dedup_audit.json` |
 | 离线批量数据质检（`qc plan/decide`、`--qc-selection`） | Verified（L1，2026-12-10）：确定性抽样、决定状态、导出复验与仅导出选中 episode | `src/jcheng_learning/qc.py`；`tests/test_batch_qc.py`；`tests/test_qc_export.py`；`docs/DATASET-QC.md` |
 | LeRobot 行映射与测量来源 | Verified（L1，2026-12-15）：保留源行与重复图像、源/原生索引、精确视频 PTS、变换历史，拒绝复制的总线证据；状态派生记录对训练未验证 | `docs/LEROBOT-ROW-MAPPING.md`；`tests/test_own_real_import.py`；`tests/test_legacy_dualarm_import.py` |
+| M2 数据集来源勘误（F2-0004） | 已更正（2026-12-19）：`own-real-piper_x-20261129-000004` 的 `truth_source=bus_read` 被否定（measurements 复制状态）；旧复制状态样本不得合格；真实独立对照样本按证据准入；旧权重/指标/原始数据保留 | [docs/ERRATA.md](docs/ERRATA.md)；`docs/KIC-HISTORICAL-DATA-AUDIT.md`；`src/jcheng_learning/provenance.py`；`src/jcheng_learning/validate/engine.py`；`src/jcheng_learning/formal.py`；`tests/test_own_real_import.py`；`tests/test_validate.py`；`tests/test_m2_formal.py` |
 | 固定 PiPER session 映射与谱系 | Verified（L1，2026-12-15）：`jcheng.piper.session-mapping.v1` 与 `--session-mapping`/`--mapping-sha256`；拒绝通用范围表与宽松夹爪覆盖；DQ-P02 复检固定哈希、会话链接与标定 | `docs/DATA.md`；`src/jcheng_learning/lerobot/session_mapping.py`；`tests/test_own_real_import.py` |
 | own-real LeRobot v3 导入（视频解码、去重、measurements） | Verified（L1，2026-11-29） | `tests/test_own_real_import.py`；[evidence/20261129_m2-formal-entry/](evidence/20261129_m2-formal-entry/README.md) |
 | 正式 M2 配置、冻结划分与 dry-run | Verified（L1，2026-11-29） | `tests/test_m2_formal.py`；`configs/m2/piper-x-own-real-v1.yaml`；[evidence/20261129_m2-formal-entry/](evidence/20261129_m2-formal-entry/README.md) |
-| 正式 M2 数据集准入（51 集 own-real） | Verified（L1，2026-11-30） | 质量 `pass`，0 errors / 0 warnings；`evidence/20261129_m2-formal-entry/own-real-piper_x-20261129-000004.quality.json` |
+| 正式 M2 数据集准入（51 集 own-real） | 已更正（2026-12-19）：仅结构性质量 `pass`（0 errors / 0 warnings）；`truth_source=bus_read` 来源被否定——旧复制状态数据集，不是独立测量 | 质量报告 `evidence/20261129_m2-formal-entry/own-real-piper_x-20261129-000004.quality.json`；[docs/ERRATA.md](docs/ERRATA.md)；`docs/KIC-HISTORICAL-DATA-AUDIT.md` |
 | 公开 LeRobot v3 导入与导出 | Verified（L1，2026-11-26） | pusht 206 eps/25,650 frames；SO-101 50 eps/11,939 frames；表格数据 round-trip 完全一致 |
 | 确定性合成转换 | Verified（L1，2026-11-26） | 相同 `root_sha256`；图像像素差 0 |
 | 17 类异常检测 | Verified（L1，2026-11-26） | `evidence/20261126_m1/anomaly-matrix.json` |
-| 正式 M2 离线训练（own-real，8000 微批） | Verified（L1，2026-11-30） | checkpoint `008000`，`model.safetensors` `sha256:29de9ffe…b25ec4`；[evidence/20261130_m2-formal-train/](evidence/20261130_m2-formal-train/README.md) |
-| 留出集 teacher-forced 动作误差（ep_0050，388 帧） | Verified（L1，2026-11-30） | MAE 0.1680 rad / RMSE 0.2557 rad，重跑精确复现；benchmark 无阈值 → `inconclusive`；[evidence/20261130_m2-formal-train/](evidence/20261130_m2-formal-train/README.md) |
+| 正式 M2 离线训练（own-real，8000 微批） | Verified（L1，2026-11-30；来源已由 2026-12-19 更正）：旧复制状态数据集上的历史运行，权重保留 | checkpoint `008000`，`model.safetensors` `sha256:29de9ffe…b25ec4`；[evidence/20261130_m2-formal-train/](evidence/20261130_m2-formal-train/README.md)；[docs/ERRATA.md](docs/ERRATA.md) |
+| 留出集 teacher-forced 动作误差（ep_0050，388 帧） | Verified（L1，2026-11-30；旧数据集）：MAE 0.1680 rad / RMSE 0.2557 rad，重跑精确复现；benchmark 无阈值 → `inconclusive` | [evidence/20261130_m2-formal-train/](evidence/20261130_m2-formal-train/README.md)；来源由 [docs/ERRATA.md](docs/ERRATA.md) 更正 |
 | M2 训练可复现性（seed-0 重跑） | Verified（L1，2026-11-30） | train-record 结构与参数一致，权重逐位相同；[evidence/20261130_m2-acceptance/](evidence/20261130_m2-acceptance/README.md) |
 | 正式 M2 benchmark replay | Inconclusive（L4，2026-11-30）：suite 无阈值；exit 2 | `evidence/20261130_m2-formal-train/benchmark-report.json` |
 | M2 benchmark v2 预注册 | Complete（2026-11-30）：首步 ≤1°；需下一次留出集 | `docs/m2/EVAL-v2.md`；`docs/m2/suites/m2-action-error-v2.yaml` |

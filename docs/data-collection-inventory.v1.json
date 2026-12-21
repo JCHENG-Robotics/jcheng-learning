@@ -608,7 +608,7 @@
       ],
       "location": "datasets/jcheng-native/own-real-piper_x-20261129-000004",
       "quality": "pass",
-      "note": "Orin single-arm unit; 25,153 train frames + 388 holdout.",
+      "note": "Orin single-arm unit; 25,153 train frames + 388 holdout. Legacy copied-state truth_source=bus_read label corrected 2026-12-19 (docs/ERRATA.md); structural quality pass only.",
       "available": true
     },
     {
