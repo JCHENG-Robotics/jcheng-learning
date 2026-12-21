@@ -50,12 +50,17 @@ def _episode(number, status="passed", *, verdict=None, reviewer=None, task=None,
     }
 
 
-def _snapshot(episodes, *, qualified=True, consistent=True):
+def _snapshot(episodes, *, qualified=True, consistent=True, qc_qualified=False):
     candidates = [
         {"episode": row["episode"], "fingerprint": row["fingerprint"],
          "review_task": row["review_task"], "review_version": row["review_version"]}
         for row in episodes if row["status"] == "passed"
     ]
+    evidence = {"status": "current" if (qualified or qc_qualified) else "stale",
+                "qualified": qualified, "result": "pass",
+                "source_sha256": "a" * 64, "report_sha256": "b" * 64}
+    if qc_qualified:
+        evidence["qc_qualified"] = True
     document = {
         "schema": SNAPSHOT_SCHEMA,
         "dataset": "share38:source:task",
@@ -67,9 +72,7 @@ def _snapshot(episodes, *, qualified=True, consistent=True):
         "batch_id": "batch-1",
         "generated_at": "2026-12-19T00:00:00+00:00",
         "generated_by": "主管",
-        "evidence": {"status": "current" if qualified else "stale",
-                     "qualified": qualified, "result": "pass",
-                     "source_sha256": "a" * 64, "report_sha256": "b" * 64},
+        "evidence": evidence,
         "counts": {"total": len(episodes), "candidates": len(candidates),
                    "excluded": len(episodes) - len(candidates), "exclusions": {}},
         "episodes": episodes,
@@ -196,6 +199,19 @@ def test_bridge_leaves_missing_and_pending_reviews_empty(tmp_path):
     assert [row["source_reviewer"] for row in report["samples"]] == ["审核甲", None]
     assert _decide(plan, reviews)["status"] == "pending_reviews"
     assert _decide(plan, reviews)["counts"]["missing"] == 2
+
+
+def test_bridge_accepts_qc_admitted_snapshot(tmp_path):
+    snapshot = _snapshot(
+        [_episode(0, "passed"), _episode(1, "failed")],
+        qualified=False, qc_qualified=True,
+    )
+    plan = _plan()
+    code, _, _, _, reviews_path, report_path = _run(
+        tmp_path, snapshot, plan, _mapping(snapshot, plan))
+    assert code == 0
+    assert json.loads(report_path.read_text(encoding="utf-8"))["status"] == "ready"
+    assert len(json.loads(reviews_path.read_text(encoding="utf-8"))["reviews"]) == 2
 
 
 def test_bridge_keeps_existing_pass_while_other_sample_is_pending(tmp_path):
