@@ -19,7 +19,7 @@ import numpy as np
 
 from ..errors import DatasetError, DependencyError
 from ..io.hashing import file_sha256, root_hash
-from ..io.jsonl import write_jsonl
+from ..io.jsonl import read_jsonl, write_jsonl
 from ..io.paths import resolve_member
 from ..native import Episode, NativeDatasetReader
 from ..profiles import load_profile
@@ -151,6 +151,20 @@ def export_native_dataset(
                 f"episodes/{episode.episode_id}/source_frames.jsonl"
                 if (episode.directory / "source_frames.jsonl").is_file() else None
             )
+            source_rows: dict[int, dict[str, Any]] = {}
+            if source_map is not None:
+                for _, source_row in read_jsonl(episode.directory / "source_frames.jsonl"):
+                    native_index = source_row.get("frame_index")
+                    if (type(native_index) is not int or native_index < 0
+                            or native_index in source_rows):
+                        raise DatasetError(
+                            f"{episode.episode_id}: invalid source frame mapping"
+                        )
+                    source_rows[native_index] = source_row
+                if len(source_rows) != len(episode.frames):
+                    raise DatasetError(
+                        f"{episode.episode_id}: incomplete source frame mapping"
+                    )
             for frame_index, frame in enumerate(episode.frames):
                 if not frame.get("valid", True):
                     dropped += 1
@@ -169,13 +183,20 @@ def export_native_dataset(
                             frame_index, key
                         )
                 ds.add_frame(row)
+                source_row = source_rows.get(frame_index)
                 frame_map.append({
                     "episode_id": episode.episode_id,
                     "native_frame_index": frame_index,
                     "output_episode_index": output_episode_index,
                     "output_frame_index": episode_frames,
-                    "source_frame_index": frame.get("source_frame_index"),
-                    "source_index": frame.get("source_index"),
+                    "source_frame_index": (
+                        source_row.get("source_frame_index")
+                        if source_row is not None else frame.get("source_frame_index")
+                    ),
+                    "source_index": (
+                        source_row.get("source_index")
+                        if source_row is not None else frame.get("source_index")
+                    ),
                     "source_map": source_map,
                     "t_ns": frame.get("t_ns"),
                 })
