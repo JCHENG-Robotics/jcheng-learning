@@ -19,6 +19,7 @@ import numpy as np
 
 from ..errors import DatasetError, DependencyError
 from ..io.hashing import file_sha256, root_hash
+from ..io.jsonl import write_jsonl
 from ..io.paths import resolve_member
 from ..native import Episode, NativeDatasetReader
 from ..profiles import load_profile
@@ -142,9 +143,14 @@ def export_native_dataset(
         )
         dropped = 0
         exported_frames = 0
+        frame_map: list[dict[str, Any]] = []
         native_frames = sum(len(episode.frames) for episode in selected)
-        for episode in selected:
+        for output_episode_index, episode in enumerate(selected):
             episode_frames = 0
+            source_map = (
+                f"episodes/{episode.episode_id}/source_frames.jsonl"
+                if (episode.directory / "source_frames.jsonl").is_file() else None
+            )
             for frame_index, frame in enumerate(episode.frames):
                 if not frame.get("valid", True):
                     dropped += 1
@@ -163,6 +169,16 @@ def export_native_dataset(
                             frame_index, key
                         )
                 ds.add_frame(row)
+                frame_map.append({
+                    "episode_id": episode.episode_id,
+                    "native_frame_index": frame_index,
+                    "output_episode_index": output_episode_index,
+                    "output_frame_index": episode_frames,
+                    "source_frame_index": frame.get("source_frame_index"),
+                    "source_index": frame.get("source_index"),
+                    "source_map": source_map,
+                    "t_ns": frame.get("t_ns"),
+                })
                 episode_frames += 1
                 exported_frames += 1
             if episode_frames < 2:
@@ -179,6 +195,7 @@ def export_native_dataset(
 
         sidecar = tmp_root / "jcheng"
         sidecar.mkdir()
+        write_jsonl(sidecar / "episode-map.jsonl", frame_map)
         (sidecar / "provenance.json").write_text(
             (source / "provenance.json").read_text(encoding="utf-8"), encoding="utf-8"
         )
@@ -209,6 +226,9 @@ def export_native_dataset(
                 exported_frames / native_frames if native_frames else 0.0
             ),
             "feature_map": feature_rename_map(features),
+            "episode_map": "jcheng/episode-map.jsonl",
+            "episode_map_rows": len(frame_map),
+            "episode_map_sha256": "sha256:" + file_sha256(sidecar / "episode-map.jsonl"),
         }
         if selection is not None:
             export_record["qc_selection_sha256"] = selection.sha256
@@ -228,9 +248,11 @@ def export_native_dataset(
         try:
             tmp_root.rename(out)
         except OSError as exc:
-            if qc_root is None:
-                raise
-            raise DatasetError(f"could not publish QC export to {out}: {exc}") from exc
+            if qc_root is not None:
+                raise DatasetError(f"could not publish QC export to {out}: {exc}") from exc
+            if out.exists() or out.is_symlink():
+                raise DatasetError(f"output already exists: {out}") from exc
+            raise
         return ExportResult(
             root=out,
             dataset_id=reader.dataset_id,
