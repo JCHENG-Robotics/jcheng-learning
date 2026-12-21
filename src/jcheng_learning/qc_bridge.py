@@ -125,10 +125,12 @@ def _check_snapshot(snapshot: dict[str, Any] | None, blockers: list[dict[str, An
     if not _valid_text(snapshot.get("dataset")):
         blockers.append(_blocker("snapshot_dataset_invalid", "snapshot dataset must be a nonempty string"))
     evidence = snapshot.get("evidence")
-    if not isinstance(evidence, dict) or evidence.get("status") != "current" or evidence.get("qualified") is not True:
+    if not isinstance(evidence, dict) or evidence.get("status") != "current" or not (
+        evidence.get("qualified") is True or evidence.get("qc_qualified") is True
+    ):
         blockers.append(_blocker(
             "batch_not_qualified",
-            "snapshot Learning evidence is not current and qualified (batch did not pass automatic checks)",
+            "snapshot Learning evidence is not current and qualified or QC-admitted",
         ))
     rows = snapshot.get("episodes")
     if not isinstance(rows, list) or not rows:
