@@ -9,7 +9,11 @@
 > M1 offline dataset infrastructure is complete; the formal M2 run produced a
 > hashed SmolVLA checkpoint, a seed-0 reproducibility rerun with bit-identical
 > weights and a held-out teacher-forced evaluation. The formal benchmark gate
-> is `inconclusive` (no thresholds), so no policy-quality claim is made. The
+> is `inconclusive` (no thresholds), so no policy-quality claim is made. An
+> erratum on 2026-12-19 corrects the M2 dataset provenance: the legacy
+> `own-real-piper_x-20261129-000004` `truth_source=bus_read` claim is not
+> independent measurement because `measurements.jsonl` copied the state; old
+> weights and metrics are retained. See [docs/ERRATA.md](docs/ERRATA.md). The
 > legacy JCR-MMR-002 dual-arm corpus (A17) now imports through a semantic-name
 > importer (`jcr-mmr-002`, 16 dims) and the JCR-MMR-002 JSON-line event-stream
 > adapter (D15) sits behind the canonical event-stream consumer; the
@@ -180,20 +184,32 @@ before anything moves.
 The design and the frozen data contract are in [docs/m1/](docs/m1/00-INDEX.md).
 M1 evidence is in [evidence/20261126_m1/](evidence/20261126_m1/README.md).
 
-## M2 status (2026-11-30)
+## M2 status (2026-11-30; provenance corrected 2026-12-19)
+
+> **Erratum (2026-12-19, audit F2-0004).** The `truth_source=bus_read` claim
+> in this section was overstated. `docs/KIC-HISTORICAL-DATA-AUDIT.md` records
+> that `measurements.jsonl` is a copy of `observation.state`, so its zero
+> reconstruction error is self-comparison, not independent measurement. The
+> legacy dataset does not qualify as independently measured; current validation
+> reports `DQ-P07` inconclusive and formal M2 admission rejects it. The old
+> weights, metrics, logs and raw evidence are preserved and remain attributed
+> to this legacy dataset. See [docs/ERRATA.md](docs/ERRATA.md).
 
 - **Dataset.** `own-real-piper_x-20261129-000004` (51 episodes / 25,541
-  frames) is accepted with quality `pass` (0 errors / 0 warnings) and
-  `truth_source=bus_read`.
-- **Training.** The formal run used 50 train episodes / 25,153 frames and a
-  frozen `ep_0050` holdout / 388 frames: 8000 micro-batches, 1000 optimizer
-  updates at grad-accum 8, seed 0, on the 6 GB RTX 3060. Checkpoint `008000`
-  is hashed and stored outside git.
+  frames) passed structural quality checks (0 errors / 0 warnings), but its
+  declared `truth_source=bus_read` was not independent evidence: the audit
+  found `measurements.jsonl` copied the state vector. It is a legacy
+  copied-state dataset, not an independently measured one.
+- **Training.** The historical formal run (on that legacy dataset) used 50
+  train episodes / 25,153 frames and a frozen `ep_0050` holdout / 388 frames:
+  8000 micro-batches, 1000 optimizer updates at grad-accum 8, seed 0, on the
+  6 GB RTX 3060. Checkpoint `008000` is hashed and stored outside git.
 - **Reproducibility.** A seed-0 rerun reproduced the same train-record
   structure and parameters; all weights and processor files are bit-identical
   (only `train_config.json` differs by output path/time).
-- **Evaluation.** Teacher-forced over the 388 held-out frames: `action_mae`
-  0.1680 rad and `action_rmse` 0.2557 rad (p95 MAE 0.5563 rad).
+- **Evaluation.** Teacher-forced over the 388 held-out frames (legacy
+  dataset): `action_mae` 0.1680 rad and `action_rmse` 0.2557 rad (p95 MAE
+  0.5563 rad).
 - **Benchmark.** `jcheng-benchmark` ran `m2-action-error-v1` and returned
   `inconclusive` (exit 2) because the frozen suite has no thresholds. Policy
   quality is unverified; M2 is not closed by a quality pass.
@@ -329,10 +345,16 @@ uv run jcheng-train formal \
 ```
 
 The formal entry rejects a wrong `dataset_id`, root hash, profile or source
-class, a split that overlaps or names unknown episodes, and own-real state that
-is not `measured` with `truth_source=bus_read`. The run record stores the config
-hash, the frozen split, both exports and the checkpoint hashes. A rehearsal run
-is still available: `jcheng-train rehearsal --train <lerobot-root> --out <dir>`.
+class, a split that overlaps or names unknown episodes, own-real state that is
+not `measured` with `truth_source=bus_read`, imported/copied-state provenance,
+and any episode lacking independent measurement evidence. With
+`truth_source=bus_read`, each episode must carry valid `measurements.jsonl`
+records with a non-state source, `independent` not false, and finite
+`positions_rad` covering the episode span; a genuine independent control sample
+is admitted on that evidence, while state-derived records and the legacy
+copied-state import are rejected. The run record stores the config hash, the
+frozen split, both exports and the checkpoint hashes. A rehearsal run is still
+available: `jcheng-train rehearsal --train <lerobot-root> --out <dir>`.
 
 The operator-run compatibility suite is in [compat/](compat/README.md).
 
@@ -365,6 +387,7 @@ The operator-run compatibility suite is in [compat/](compat/README.md).
 | KIC image-level dedup lineage | Verified (L1, 2026-12-08): 26,127 raw → 25,541 kept, 51/51 episodes match | `evidence/20261208_kic_g12/image_dedup_audit.json` |
 | Offline batch dataset QC (`qc plan/decide`, `--qc-selection`) | Verified (L1, 2026-12-10): deterministic plan, decision states, export revalidation and selected-episode enforcement | `src/jcheng_learning/qc.py`; `tests/test_batch_qc.py`; `tests/test_qc_export.py`; `docs/DATASET-QC.md` |
 | LeRobot row mapping and measurement provenance | Verified (L1, 2026-12-15): source rows and repeated images preserved, source/native indexes, exact video PTS, transformation history, copied bus evidence rejected; state-derived records unverified for training | `docs/LEROBOT-ROW-MAPPING.md`; `tests/test_own_real_import.py`; `tests/test_legacy_dualarm_import.py` |
+| M2 dataset provenance erratum (F2-0004) | Corrected (2026-12-19): `own-real-piper_x-20261129-000004` `truth_source=bus_read` contradicted (measurements copied state); legacy copied-state sample cannot qualify; independent control sample admitted on measurement evidence; old weights/metrics/raw data preserved | [docs/ERRATA.md](docs/ERRATA.md); `docs/KIC-HISTORICAL-DATA-AUDIT.md`; `src/jcheng_learning/provenance.py`; `src/jcheng_learning/validate/engine.py`; `src/jcheng_learning/formal.py`; `tests/test_own_real_import.py`; `tests/test_validate.py`; `tests/test_m2_formal.py` |
 | Pinned PiPER session mapping and lineage | Verified (L1, 2026-12-15): `jcheng.piper.session-mapping.v1` with `--session-mapping`/`--mapping-sha256`; generic range table and loose gripper override rejected; DQ-P02 rechecks pin, session links and calibration | `docs/DATA.md`; `src/jcheng_learning/lerobot/session_mapping.py`; `tests/test_own_real_import.py` |
 | Own-real LeRobot v3 import (video decode, dedup, measurements) | Verified (L1, 2026-11-29) | `tests/test_own_real_import.py`; [evidence/20261129_m2-formal-entry/](evidence/20261129_m2-formal-entry/README.md) |
 | Legacy JCR-MMR-002 dual-arm import (16-dim, two layouts, image dedup) | Verified (L1, 2026-12-02) | `jcr-mmr-002` profile (alias `jcr-mmr-002`); `tests/test_legacy_jcr-mmr-002_import.py`; real 0813 ep0 / 0826 ep74 slices pass; [docs/LEGACY-JCR-MMR-002.md](docs/LEGACY-JCR-MMR-002.md) |
@@ -373,12 +396,12 @@ The operator-run compatibility suite is in [compat/](compat/README.md).
 | HXE E02–E17 historical-experience experiments | Evidence recorded (2026-12-03/04); research only | `runs/historical-experience-utilization/`; no policy-quality or hardware claim |
 | Package version policy (`release-policy.yaml`) | Verified (L0, 2026-12-03) | `release-policy.yaml`; `pyproject.toml` is a package source, not a repository version source |
 | Formal M2 config, frozen split and dry-run | Verified (L1, 2026-11-29) | `tests/test_m2_formal.py`; `configs/m2/piper-x-own-real-v1.yaml`; [evidence/20261129_m2-formal-entry/](evidence/20261129_m2-formal-entry/README.md) |
-| Formal M2 dataset accepted (51 own-real episodes) | Verified (L1, 2026-11-30) | quality `pass`, 0 errors / 0 warnings; `evidence/20261129_m2-formal-entry/own-real-piper_x-20261129-000004.quality.json` |
+| Formal M2 dataset accepted (51 own-real episodes) | Corrected (2026-12-19): structural quality `pass` (0 errors / 0 warnings) only; `truth_source=bus_read` provenance contradicted — legacy copied-state dataset, not independently measured | quality report `evidence/20261129_m2-formal-entry/own-real-piper_x-20261129-000004.quality.json`; [docs/ERRATA.md](docs/ERRATA.md); `docs/KIC-HISTORICAL-DATA-AUDIT.md` |
 | Public LeRobot v3 import and export | Verified (L1, 2026-11-26) | pusht 206 eps/25,650 frames; SO-101 50 eps/11,939 frames; exact tabular round-trip |
 | Deterministic synthetic conversion | Verified (L1, 2026-11-26) | identical `root_sha256`; image pixel diff 0 |
 | 17-case anomaly detection | Verified (L1, 2026-11-26) | `evidence/20261126_m1/anomaly-matrix.json` |
-| Formal M2 offline training (own-real, 8000 micro-batches) | Verified (L1, 2026-11-30) | checkpoint `008000`, `model.safetensors` `sha256:29de9ffe…b25ec4`; [evidence/20261130_m2-formal-train/](evidence/20261130_m2-formal-train/README.md) |
-| Teacher-forced held-out action error (ep_0050, 388 frames) | Verified (L1, 2026-11-30) | MAE 0.1680 rad / RMSE 0.2557 rad, exact rerun; benchmark `inconclusive` (no thresholds); [evidence/20261130_m2-formal-train/](evidence/20261130_m2-formal-train/README.md) |
+| Formal M2 offline training (own-real, 8000 micro-batches) | Verified (L1, 2026-11-30; dataset provenance corrected 2026-12-19): historical run on legacy copied-state dataset, weights retained | checkpoint `008000`, `model.safetensors` `sha256:29de9ffe…b25ec4`; [evidence/20261130_m2-formal-train/](evidence/20261130_m2-formal-train/README.md); [docs/ERRATA.md](docs/ERRATA.md) |
+| Teacher-forced held-out action error (ep_0050, 388 frames) | Verified (L1, 2026-11-30; legacy dataset): MAE 0.1680 rad / RMSE 0.2557 rad, exact rerun; benchmark `inconclusive` (no thresholds) | [evidence/20261130_m2-formal-train/](evidence/20261130_m2-formal-train/README.md); provenance corrected by [docs/ERRATA.md](docs/ERRATA.md) |
 | M2 training reproducibility (seed-0 rerun) | Verified (L1, 2026-11-30) | same train-record structure and parameters, bit-identical weights; [evidence/20261130_m2-acceptance/](evidence/20261130_m2-acceptance/README.md) |
 | Formal M2 benchmark replay | Inconclusive (L4, 2026-11-30): suite has no thresholds; exit 2 | `evidence/20261130_m2-formal-train/benchmark-report.json` |
 | M2 benchmark v2 pre-registration | Complete (2026-11-30): first-step ≤1°; next holdout required | `docs/m2/EVAL-v2.md`; `docs/m2/suites/m2-action-error-v2.yaml` |

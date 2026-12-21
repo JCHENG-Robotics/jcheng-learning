@@ -6,12 +6,15 @@ uploaded and no motion path is exercised.
 
 from __future__ import annotations
 
+import json
 import os
 from pathlib import Path
 
 import pytest
 
 from jcheng_learning.errors import DatasetError
+from jcheng_learning.io.hashing import write_sha256sums
+from jcheng_learning.io.jsonl import write_jsonl
 from jcheng_learning.replay import load_recorded_commands, replay_observation
 from jcheng_learning.synthetic import generate
 
@@ -43,6 +46,29 @@ def test_observation_replay_is_deterministic(dataset: Path) -> None:
     assert first["frame_count"] > 0
     assert first["monotonic"] is True
     assert first["truth_labels"] == ["measured"]
+
+
+def test_independent_measurement_control_is_compared(dataset: Path) -> None:
+    frames = [
+        json.loads(line)
+        for line in (dataset / "episodes" / "ep_0000" / "frames.jsonl")
+        .read_text(encoding="utf-8")
+        .splitlines()
+    ]
+    write_jsonl(
+        dataset / "episodes" / "ep_0000" / "measurements.jsonl",
+        [
+            {
+                "t_ns": frame["t_ns"],
+                "source": "GetBusServoState",
+                "positions_rad": [value + 0.001 for value in frame["observation"]["state"]],
+            }
+            for frame in frames
+        ],
+    )
+    write_sha256sums(dataset)
+    report = replay_observation(dataset).to_dict()
+    assert report["state_measurement_max_abs_diff"] == pytest.approx(0.001)
 
 
 def test_recorded_commands_are_data_not_dispatch(dataset: Path) -> None:

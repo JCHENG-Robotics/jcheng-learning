@@ -20,6 +20,11 @@
 > evaluation metrics are unit-explicit with frame-level evidence, and the
 > optional `annot` extra now has QA v2 and a full 1015-corpus run. HXE E02–E17
 > experimental evidence is recorded. No policy-quality claim or hardware access.
+> **Erratum (2026-12-19, audit F2-0004):** the M2 dataset
+> `own-real-piper_x-20261129-000004` `truth_source=bus_read` claim is
+> contradicted by the KIC audit (`measurements.jsonl` copies state); it is a
+> legacy copied-state dataset, not independent measurement, while old weights
+> and metrics are preserved. See [docs/ERRATA.md](docs/ERRATA.md).
 
 ## Progress through 2026-12-17
 
@@ -99,8 +104,8 @@ The [offline batch replay](evidence/20261206_dtc/batch_replay.json) covered 51/5
 | LeRobot v3 reader, importer and exporter | Complete (M1, 2026-11-26) | pusht 206 eps/25,650 frames; SO-101 50 eps/11,939 frames; exact tabular round-trip |
 | M2.0 rehearsal harness (train/eval/policy card) | Complete (2026-11-26) | `evidence/20261126_m2-rehearsal/` |
 | Formal M2 CLI, config and frozen split | Complete (2026-11-30): verified dry-run, no training | `configs/m2/piper-x-own-real-v1.yaml`; `tests/test_m2_formal.py`; `evidence/20261129_m2-formal-entry/` |
-| Accepted formal M2 dataset | Complete (2026-11-30): own-real, 51 eps / 25,541 frames, quality `pass` | `evidence/20261129_m2-formal-entry/own-real-piper_x-20261129-000004.quality.json` |
-| M2 formal training and evaluation | Complete (2026-11-30): 8000 micro-batches + held-out eval; rerun weights bit-identical; benchmark `inconclusive` | `evidence/20261130_m2-formal-train/`; `evidence/20261130_m2-acceptance/` |
+| Accepted formal M2 dataset | Corrected (2026-12-19): structural quality `pass` only (51 eps / 25,541 frames); `truth_source=bus_read` provenance contradicted — legacy copied-state dataset, not independent measurement | `evidence/20261129_m2-formal-entry/own-real-piper_x-20261129-000004.quality.json`; [docs/ERRATA.md](docs/ERRATA.md) |
+| M2 formal training and evaluation | Complete (2026-11-30; legacy dataset provenance corrected 2026-12-19): 8000 micro-batches + held-out eval; rerun weights bit-identical; benchmark `inconclusive`; old weights/metrics retained | `evidence/20261130_m2-formal-train/`; `evidence/20261130_m2-acceptance/`; [docs/ERRATA.md](docs/ERRATA.md) |
 | M2 `piper_x` profile calibration fix | Complete (2026-11-30): profile 1.1.0 uses the firmware command envelope (j4 ±100°, j5 ±70°, j6 ±120°) and the 2026-11-30 top/wrist calibration ids | `src/jcheng_learning/profiles/piper_x.yaml`; `configs/m2/piper-x-own-real-v1.yaml`; `tests/test_own_real_import.py` |
 | Isolated environment regression baseline | Complete, L1 (2026-11-27) | `docs/REGRESSION-20261127.md`; 68 tests, gate OK |
 | M3 inference wrapper plan (ROS 2 Jazzy) | Documented (2026-11-28); implemented (2026-11-30) | `docs/ARCHITECTURE.md` §4; `ros2_ws/src/jcheng_learning_inference/` |
@@ -169,11 +174,11 @@ The [offline batch replay](evidence/20261206_dtc/batch_replay.json) covered 51/5
 | M2 multi-seed stability | Complete (2026-11-26): seeds 0/1/2, fixed eval seed | `evidence/20261126_m2-sweep/` |
 | Benchmark suite proposal | Proposed (2026-11-26): draft L1/L4 suites validate with the benchmark loader | `docs/m2/BENCHMARK-PROPOSAL.md` |
 | Effective batch 64 on 6 GB | Complete (2026-11-26): batch 8 × accum 8, 20 updates, 3.75 GB | `evidence/20261126_m2-gradaccum/` |
-| own-real state-truth decision | Complete (2026-11-29): `measured` + `bus_read` importer; duplicate images require `--dedup-images` | `src/jcheng_learning/lerobot/own_real.py`; `tests/test_own_real_import.py` |
-| Accepted training dataset | Complete (2026-11-30): `own-real-piper_x-20261129-000004`, quality `pass` (0 errors, 0 warnings) | `evidence/20261129_m2-formal-entry/own-real-piper_x-20261129-000004.quality.json` |
+| own-real state-truth decision | Superseded (2026-12-19): the 2026-11-29 `measured` + `bus_read` importer copied state; new imports mark `truth=unknown`/`truth_source=source_dataset` and `independent=false` | [docs/ERRATA.md](docs/ERRATA.md); `src/jcheng_learning/lerobot/own_real.py`; `tests/test_own_real_import.py` |
+| Accepted training dataset | Corrected (2026-12-19): `own-real-piper_x-20261129-000004` passed structural quality `pass` (0 errors, 0 warnings), but its `truth_source=bus_read` provenance is contradicted; legacy copied-state dataset, not independent measurement | `evidence/20261129_m2-formal-entry/own-real-piper_x-20261129-000004.quality.json`; [docs/ERRATA.md](docs/ERRATA.md) |
 | Evaluation protocol pre-registration | Complete (2026-11-26): frozen v1 | `docs/m2/EVAL.md` |
 | Model-artifact and policy-card rules | Complete (2026-11-26): weights outside git, hashed policy card | `evidence/20261126_m2-rehearsal/` |
-| Formal M2 training + held-out eval | Complete (2026-11-30): 8000 micro-batches; `action_mae` 0.1680 rad; benchmark `inconclusive` | `evidence/20261130_m2-formal-train/` |
+| Formal M2 training + held-out eval | Complete (2026-11-30; legacy dataset provenance corrected 2026-12-19): 8000 micro-batches; `action_mae` 0.1680 rad; benchmark `inconclusive`; weights/metrics retained | `evidence/20261130_m2-formal-train/`; [docs/ERRATA.md](docs/ERRATA.md) |
 | Training reproducibility | Verified (L1, 2026-11-30): seed-0 rerun, same record structure, weights bit-identical | `evidence/20261130_m2-acceptance/reproducibility.json` |
 | Shadow rollout + overfit diagnostics | Complete (2026-11-30): feedback 0.462 rad; chunked 0.065→0.253 rad; train/holdout 0.76 | `evidence/20261130_m2-diagnostics/` |
 | Formal benchmark replay | Inconclusive (2026-11-30): `m2-action-error-v1` has no thresholds; exit 2 | `evidence/20261130_m2-formal-train/benchmark-report.json` |

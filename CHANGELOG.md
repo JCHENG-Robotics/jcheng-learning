@@ -6,6 +6,19 @@ All notable changes to this project are documented here. Format based on
 
 ## [Unreleased]
 
+- **2026-12-19 — M2 provenance errata (audit F2-0004).** Corrects the
+  `own-real-piper_x-20261129-000004` `truth_source=bus_read` overstatement:
+  its `measurements.jsonl` copies state, so zero reconstruction error was
+  self-comparison, not independent measurement. The legacy copied-state
+  sample cannot obtain independent-measurement qualification (validation
+  `DQ-P07` inconclusive; formal M2 admission rejects it); state-derived
+  records state `source=lerobot.observation.state`, `independent=false` and
+  unknown truth. `truth_source=bus_read` now requires per-episode independent
+  measurement records (non-state source, `independent` not false, finite
+  `positions_rad` covering the episode) and a genuine control sample is
+  admitted on that evidence. Old weights, metrics and raw evidence are
+  preserved. See [docs/ERRATA.md](docs/ERRATA.md).
+
 - **2026-12-17 (sync).** Documentation sync through 2026-12-17 records the
   offline PiPER data replay documented in
   [#80](https://github.com/JCHENG-Robotics/jcheng-learning/pull/80): 179

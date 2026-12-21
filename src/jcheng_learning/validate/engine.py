@@ -29,7 +29,11 @@ from ..lerobot.own_real import _calibration_block
 from ..lerobot.session_mapping import MAPPING_FILE, load_mapping
 from ..native.writer import _profile_sha256
 from ..profiles import Profile, load_profile
-from ..provenance import has_imported_piper_state
+from ..provenance import (
+    has_imported_piper_state,
+    has_state_derived_import,
+    independent_measurement_problem,
+)
 from ..version import __version__
 from .lineage import check_mapping
 
@@ -483,6 +487,13 @@ class Validator:
         }
         frame_period_ns = round(1e9 / fps) if fps else 0
 
+        if source_class == "own-real" and truth_source == "bus_read":
+            problem = independent_measurement_problem(
+                directory, frames, len(state_names)
+            )
+            if problem:
+                _check(self.checks, "DQ-P02", "fail", f"{episode_id}: {problem}")
+
         if profile is not None and not profile.state_space().limits_known:
             _check(self.checks, "DQ-J03", "inconclusive", "profile limits are unknown")
             _check(self.checks, "DQ-V02", "inconclusive", "profile limits are unknown")
@@ -755,19 +766,6 @@ class Validator:
         )
 
     # ------------------------------------------------------------ provenance
-    def _has_measurements(self) -> bool:
-        for entry in self.manifest.get("episodes", []):
-            try:
-                episode_dir = resolve_member(
-                    self.root / "episodes",
-                    safe_component(str(entry["id"]), "episode id"),
-                )
-            except DatasetError:
-                continue
-            if (episode_dir / "measurements.jsonl").is_file():
-                return True
-        return False
-
     def _check_provenance(self) -> None:
         prov = self.provenance
         source_class = self.manifest.get("source_class")
@@ -788,7 +786,8 @@ class Validator:
                 _check(self.checks, "DQ-P07", "fail", "derived state must have unknown truth")
             else:
                 _check(self.checks, "DQ-P07", "inconclusive", "no independent measurement evidence")
-        elif source_class == "own-real" and truth_source == "bus_read" and has_imported_piper_state(prov):
+        elif (source_class == "own-real" and truth_source == "bus_read"
+              and has_state_derived_import(prov)):
             _check(self.checks, "DQ-P07", "inconclusive", "legacy import copied state as bus evidence")
         else:
             _check(self.checks, "DQ-P07", "pass")
@@ -849,9 +848,6 @@ class Validator:
                         _check(self.checks, "DQ-P03", "fail", "invalid transformation parameters")
                         break
 
-        if source_class == "own-real" and _get(self.manifest, "state", "truth_source") == "bus_read":
-            if not self._has_measurements():
-                _check(self.checks, "DQ-P02", "fail", "bus_read without measurements.jsonl")
 
     def _check_piper_mapping(self, prov: dict) -> None:
         try:

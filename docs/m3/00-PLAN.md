@@ -86,7 +86,8 @@ profile 版本、观测时间戳和 `clamped` 标记。它**不是**轨迹命令
 - **提案单位是 chunk，不是单步。** 策略输出 50 步；节点可以直接把它映射为
   系统的轨迹意图，而不是每秒发一个孤立目标。
 - **状态必须 measured。** `/joint_states` 式的命令缓存不能作为推理输入；这与
-  M2 的 `truth_source=bus_read` 规则一致。
+  M2 的 `truth_source=bus_read` 规则一致；该标签必须由独立测量证据支持
+  （见 [ERRATA](../ERRATA.md)）。
 - **观测年龄与速率是学习侧的死区。** 系统层还有自己的 deadman 和租约；两层
   都 fail closed，不能互相替代。
 - **限位来自 profile，不来自策略。** `piper_x` 的关节范围和 gripper 行程是

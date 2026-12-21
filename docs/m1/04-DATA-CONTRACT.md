@@ -286,10 +286,13 @@ tasks: ["pick the cube"]
 规则：
 
 - 不得与 `observation.state` 混写。
-- `truth_source=bus_read` 时，必须有至少一条覆盖 episode 时段的
-  measurement（否则 DQ-P02 error）；`truth_source=simulator_truth` /
-  `generator_truth` / `command_cache` / `source_dataset` 时，measurements
-  可选。
+- `truth_source=bus_read` 时，每集必须有独立 measurement 记录覆盖 episode
+  时段（否则 DQ-P02 error）：`source` 为非状态来源（例如
+  `GetBusServoState`）、`independent` 不为 false、`positions_rad` 维度
+  正确且有限。`source=lerobot.observation.state` / `independent=false` 的
+  状态派生记录、复制状态旧样本均不构成独立测量；满足证据的真实独立对照
+  样本才可通过。`truth_source=simulator_truth` / `generator_truth` /
+  `command_cache` / `source_dataset` 时，measurements 可选。
 - `pulses` 只作诊断；训练导出不使用。
 - 无安全超时的总线读不得在 M1 实现；M1 只消费离线文件。
 
@@ -356,8 +359,11 @@ tasks: ["pick the cube"]
   `own-real → bus_read|command_cache|source_dataset`、
   `public-real → source_dataset|unknown`；不匹配 = error（DQ-P07）。
 - `own-real` 从 LeRobot 状态列派生、缺乏独立总线证据时，使用
-  `truth: unknown` 和 `truth_source: source_dataset`。DQ-P07 返回
-  `inconclusive`，训练准入保持关闭。详见[导入映射](../LEROBOT-ROW-MAPPING.md)。
+  `truth: unknown` 和 `truth_source: source_dataset`；派生
+  `measurements.jsonl` 记录必须声明 `source=lerobot.observation.state` 与
+  `independent=false`。DQ-P07 返回 `inconclusive`，训练准入保持关闭；旧复制
+  状态导入（`import-own-real-lerobot-v3`）的 `bus_read` 标签不构成独立证据
+  （见 [ERRATA](../ERRATA.md)）。详见[导入映射](../LEROBOT-ROW-MAPPING.md)。
   `public-real` 和 `simulation` 导入也可保留未知状态，合成集必须明确来源。
 - 与 `jcheng-system` 的 `RobotState` 对齐：`truth=measured` + `verification=bus`
   → `truth_source=bus_read`；`truth=commanded` → `command_cache`；

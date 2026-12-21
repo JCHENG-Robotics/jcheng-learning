@@ -27,7 +27,7 @@ from typing import Any
 from ..errors import DatasetError
 from ..io.jsonl import read_jsonl
 from ..native.reader import Episode, NativeDatasetReader
-from ..provenance import has_imported_piper_state
+from ..provenance import has_state_derived_import
 
 
 class ReplayMode(str, Enum):
@@ -164,7 +164,7 @@ def replay_observation(
         if episode_id is not None
         else next(reader.episodes())
     )
-    measurements = {} if has_imported_piper_state(reader.provenance) else _measurements(episode)
+    measurements = {} if has_state_derived_import(reader.provenance) else _measurements(episode)
 
     samples: list[ReplaySample] = []
     previous_t: int | None = None

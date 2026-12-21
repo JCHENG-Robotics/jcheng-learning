@@ -27,7 +27,12 @@ from .errors import DatasetError, UsageError
 from .io.hashing import file_sha256
 from .lerobot.export import ExportResult, export_native_dataset
 from .native import NativeDatasetReader
-from .provenance import git_info, has_imported_piper_state, lock_sha256
+from .provenance import (
+    git_info,
+    has_state_derived_import,
+    independent_measurement_problem,
+    lock_sha256,
+)
 from .training import (
     checkpoint_dir,
     checkpoint_hashes,
@@ -127,8 +132,21 @@ def _check_dataset(
         raise DatasetError(
             "formal M2 own-real training requires state.truth_source=bus_read"
         )
-    if expected["source_class"] == "own-real" and has_imported_piper_state(reader.provenance):
-        raise DatasetError("imported LeRobot state lacks independent bus measurement evidence")
+    if expected["source_class"] == "own-real":
+        if has_state_derived_import(reader.provenance):
+            raise DatasetError(
+                "imported LeRobot state lacks independent bus measurement evidence"
+            )
+        dimension = len(state.get("names", []))
+        for episode in reader.episodes():
+            problem = independent_measurement_problem(
+                episode.directory, list(episode.frames), dimension
+            )
+            if problem:
+                raise DatasetError(
+                    "formal M2 own-real training requires independent measurement "
+                    f"evidence: {episode.episode_id}: {problem}"
+                )
     actual_root = "sha256:" + reader.root_hash
     if actual_root != expected["root_sha256"]:
         raise DatasetError(

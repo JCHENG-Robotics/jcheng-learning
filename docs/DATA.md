@@ -49,8 +49,16 @@ action, truth and image references with session-monotonic nanosecond stamps.
 
 1. **Commanded and measured data are separate.** `/joint_states` from the
    vendor stack is a command cache, not a measurement. A dataset that needs
-   pose truth must declare `state.truth_source=bus_read` and carry a
-   `GetBusServoState` bus read in `measurements.jsonl`.
+   pose truth must declare `state.truth_source=bus_read` and carry an
+   independent `GetBusServoState` bus read in `measurements.jsonl`. The label
+   and file presence alone are not sufficient: every episode must have
+   measurement records with a non-state source, `independent` not false, and
+   finite `positions_rad` covering the episode time span. State-derived
+   records (`source=lerobot.observation.state`, `independent=false`) and
+   copied-state legacy imports do not qualify as independent measurement. A
+   genuine independently measured control sample passes validation and formal
+   admission on that evidence. See [ERRATA](ERRATA.md) for the 2026-12-19
+   correction of the legacy M2 dataset.
 2. **No fabricated fill.** Missing depth, TF or joint state is recorded as
    missing. The exporter must not interpolate, hold or zero-fill and present
    the result as observed data.
@@ -138,6 +146,9 @@ direction, nonzero offset, or ambiguous history requires further analysis.
 
 The native root stores the exact mapping file under SHA256SUMS. DQ-P02
 rechecks the pin, session links and calibration. The SI conversion preserves
-requests and derived states. Physical calibration, execution, independent
-measurements and training approval remain unverified. The KIC reference
-profile is historical and its range table cannot authorize another session.
+requests and derived states. The legacy M2 dataset
+`own-real-piper_x-20261129-000004` predates the pinned session mapping and its
+`bus_read` label is corrected by [ERRATA](ERRATA.md); it is not independent
+measurement. Physical calibration, execution, independent measurements and
+training approval remain unverified. The KIC reference profile is historical
+and its range table cannot authorize another session.

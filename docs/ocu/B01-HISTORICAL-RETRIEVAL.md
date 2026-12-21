@@ -3,6 +3,13 @@
 > Status: offline, historical real data, one operator session. No robot, DDS or
 > device was contacted. This is an action-prediction result, not a task-success
 > or hardware result.
+>
+> **Erratum (2026-12-19, audit F2-0004).** The dataset's
+> `truth_source=bus_read` label was contradicted by
+> `docs/KIC-HISTORICAL-DATA-AUDIT.md`: `measurements.jsonl` copied the state
+> vector, so this is legacy copied-state data, not independent measurement.
+> The recorded analysis is preserved but carries that provenance limitation.
+> See [ERRATA](../ERRATA.md).
 
 ## 1. Question and hypothesis
 
@@ -19,7 +26,7 @@ unsupported for this formulation.
 | Item | Value |
 |---|---|
 | Dataset | `own-real-piper_x-20261129-000004` |
-| Source class | `own-real`, measured, `truth_source=bus_read` |
+| Source class | `own-real`, legacy copied-state (`truth_source=bus_read` label contradicted by KIC audit — see [ERRATA](../ERRATA.md)) |
 | Episodes / frames | 51 / 25,541 |
 | State / action | 7-D: 6 arm joints (rad) + gripper (m) |
 | Rate | 30 fps |
