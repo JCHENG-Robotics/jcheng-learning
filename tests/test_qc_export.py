@@ -1,3 +1,4 @@
+import hashlib
 import json
 from pathlib import Path
 from types import SimpleNamespace
@@ -214,3 +215,69 @@ def test_qc_export_preserves_concurrent_output(tmp_path, dataset, monkeypatch):
         )
     assert list(destination.iterdir()) == [destination / "other-export"]
     assert not list(tmp_path.glob(".export.*"))
+
+
+def test_export_writes_source_row_to_output_frame_map(tmp_path, dataset, monkeypatch):
+    root, _ = dataset
+    destination = tmp_path / "export"
+    monkeypatch.setattr(export, "_lerobot", lambda: RecordingWriter)
+    result = export.export_native_dataset(
+        root, destination, include_images=False, validate_source=False
+    )
+    mapping = destination / "jcheng" / "episode-map.jsonl"
+    rows = [json.loads(line) for line in mapping.read_text(encoding="utf-8").splitlines()]
+    assert len(rows) == result.frames == 12
+    assert {(row["output_episode_index"], row["output_frame_index"]) for row in rows} == {
+        (episode, frame) for episode in range(3) for frame in range(4)
+    }
+    assert [row["episode_id"] for row in rows] == [
+        episode for episode in ("ep_0000", "ep_0001", "ep_0002") for _ in range(4)
+    ]
+    for row in rows:
+        assert row["native_frame_index"] == row["output_frame_index"]
+        assert row["source_map"] is None and row["source_index"] is None
+        assert isinstance(row["t_ns"], int)
+    metadata = json.loads((destination / "jcheng" / "export.json").read_text(encoding="utf-8"))
+    assert metadata["episode_map"] == "jcheng/episode-map.jsonl"
+    assert metadata["episode_map_rows"] == len(rows)
+    assert metadata["episode_map_sha256"] == "sha256:" + hashlib.sha256(mapping.read_bytes()).hexdigest()
+
+
+def test_export_frame_map_joins_source_sidecar_for_dropped_frames(tmp_path, dataset, monkeypatch):
+    from jcheng_learning.io.hashing import write_sha256sums
+    from jcheng_learning.io.jsonl import read_jsonl, write_jsonl
+
+    root, _ = dataset
+    for ep_index, ep_id in enumerate(("ep_0000", "ep_0001", "ep_0002")):
+        sidecar_rows = [
+            {
+                "frame_index": index,
+                "source_episode_index": 900 + ep_index,
+                "source_frame_index": ep_index * 10 + index,
+                "source_index": 1000 + ep_index * 100 + index,
+            }
+            for index in range(4)
+        ]
+        write_jsonl(root / "episodes" / ep_id / "source_frames.jsonl", sidecar_rows)
+    frames_path = root / "episodes" / "ep_0000" / "frames.jsonl"
+    frames = [frame for _, frame in read_jsonl(frames_path)]
+    frames[1]["valid"] = False
+    write_jsonl(frames_path, frames)
+    write_sha256sums(root)
+
+    destination = tmp_path / "export"
+    monkeypatch.setattr(export, "_lerobot", lambda: RecordingWriter)
+    result = export.export_native_dataset(
+        root, destination, include_images=False, validate_source=False
+    )
+    assert (result.frames, result.dropped_frames) == (11, 1)
+    rows = [json.loads(line) for line in
+            (destination / "jcheng" / "episode-map.jsonl").read_text(encoding="utf-8").splitlines()]
+    first = [row for row in rows if row["episode_id"] == "ep_0000"]
+    assert [row["native_frame_index"] for row in first] == [0, 2, 3]
+    assert [row["output_frame_index"] for row in first] == [0, 1, 2]
+    assert [row["source_index"] for row in first] == [1000, 1002, 1003]
+    assert [row["source_frame_index"] for row in first] == [0, 2, 3]
+    assert all(row["source_map"] == "episodes/ep_0000/source_frames.jsonl" for row in first)
+    second = [row for row in rows if row["episode_id"] == "ep_0001"]
+    assert [row["source_index"] for row in second] == [1100, 1101, 1102, 1103]

@@ -29,6 +29,60 @@ give the same sample. Choose an integer sample size from one to the number of
 episodes and an integer failure limit from 0 to 100 before reviewing. Keep
 the exact bytes of `plan.json` for the next steps.
 
+## Bridge Studio batch reviews
+
+When a batch was reviewed in Studio, convert its read-only review snapshot into
+Learning review receipts instead of retyping verdicts. The bridge requires a
+frozen `qc plan`, the Studio snapshot and an explicit one-to-one episode map
+derived from import evidence. The map schema is
+`jcheng.studio-episode-map.v1`:
+
+```json
+{
+  "schema": "jcheng.studio-episode-map.v1",
+  "dataset": "share38:source:task",
+  "snapshot_sha256": "<snapshot content digest>",
+  "episodes": [
+    {
+      "episode_id": "ep_0000",
+      "episode_digest": "<plan sample episode digest>",
+      "studio_episode": 0,
+      "source_batch": "src-1",
+      "source_episode": 10,
+      "fingerprint": "<64 hex>",
+      "review_task": 10,
+      "review_version": 1
+    }
+  ]
+}
+```
+
+`review_task` and `review_version` in the map are optional, but when present
+they must match the snapshot's current task version. The bridge verifies the
+snapshot digest, the canonical plan bytes and `plan_sha256`, every mapped
+identity, the plan sample digest, and one-to-one uniqueness. Stale versions,
+changed sources, missing/duplicate mappings, digest mismatches and a batch
+whose Learning evidence is not current and qualified block conversion: no
+reviews file is written and the report lists stable blocker codes.
+
+```bash
+uv run jcheng-dataset qc bridge \
+  --snapshot "$qc_dir/studio-snapshot.json" \
+  --plan "$qc_dir/plan.json" \
+  --mapping "$qc_dir/episode-map.json" \
+  --out "$qc_dir/reviews.json" \
+  --report "$qc_dir/bridge.json"
+```
+
+Only explicit current `pass`/`fail` conclusions are converted. Reviewer names
+are replaced with stable pseudonyms (`studio-<16 hex>`) in the reviews file;
+the report keeps the original task, version, verdict, reviewer, timestamp and
+snapshot/plan/mapping digests for traceability. Unreviewed, queued, pending or
+reconsideration-in-progress samples stay absent from `reviews` (their report
+row gives the reason), so `qc decide` returns `pending_reviews` instead of a
+fabricated verdict. The report always records the bridge outcome, counts and
+blockers; a blocked run exits non-zero and leaves `--out` unwritten.
+
 ## Record and evaluate reviews
 
 Inspect each episode listed in the plan against your task's acceptance
@@ -88,7 +142,11 @@ digest of the exact decision file passed to `--qc-selection`. Its
 `jcheng/quality.json` reuses the automatic report computed during decision
 verification. The automatic check covers the whole dataset, including
 unsampled episodes. For a QC export, the decision file is the sole source of
-episode selection.
+episode selection. The export also writes `jcheng/episode-map.jsonl`, one row
+per exported frame with `output_episode_index`, `output_frame_index`,
+`episode_id`, `native_frame_index`, optional `source_index` /
+`source_frame_index` / `t_ns`, and `source_map` when the native episode keeps a
+`source_frames.jsonl` sidecar; `export.json` records its row count and digest.
 
 The CLI workflow runs locally and needs only the native files, review JSON and
 the writer dependency for export. Reviewer pseudonyms are self-reported, and

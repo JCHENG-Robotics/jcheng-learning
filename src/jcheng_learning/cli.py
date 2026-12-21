@@ -21,6 +21,7 @@ from .lerobot.export import export_native_dataset
 from .native.reader import NativeDatasetReader
 from .profiles import list_profiles, load_profile
 from .qc import write_qc_decision, write_qc_plan
+from .qc_bridge import bridge_studio_reviews
 from .report import render_markdown
 from .synthetic import generate
 from .validate import validate_dataset
@@ -285,6 +286,21 @@ def _cmd_qc_decide(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_qc_bridge(args: argparse.Namespace) -> int:
+    report = bridge_studio_reviews(
+        args.snapshot, args.plan, args.mapping, args.out, args.report,
+    )
+    counts = report["counts"]
+    print(
+        f"QC bridge: {report['status']} "
+        f"({counts['reviews']} reviews, {counts['pending']} pending; {args.report})"
+    )
+    if report["status"] == "blocked":
+        codes = ", ".join(sorted({item["code"] for item in report["blockers"]}))
+        raise DatasetError(f"Studio review bridge blocked: {codes}")
+    return 0
+
+
 def _append_option(argv: list[str], flag: str, value) -> None:
     if value is not None:
         argv.extend([flag, str(value)])
@@ -501,6 +517,16 @@ def _build_parser() -> argparse.ArgumentParser:
     decide.add_argument("--reviews", type=Path, required=True)
     decide.add_argument("--out", type=Path, required=True)
     decide.set_defaults(func=_cmd_qc_decide)
+
+    bridge = qc_sub.add_parser(
+        "bridge", help="convert a Studio review snapshot into QC review receipts",
+    )
+    bridge.add_argument("--snapshot", type=Path, required=True)
+    bridge.add_argument("--plan", type=Path, required=True)
+    bridge.add_argument("--mapping", type=Path, required=True)
+    bridge.add_argument("--out", type=Path, required=True)
+    bridge.add_argument("--report", type=Path, required=True)
+    bridge.set_defaults(func=_cmd_qc_bridge)
 
     annot = subparsers.add_parser(
         "annot", help="JCR-MMR-002 bottle annotation / QA / audit (optional annot extra)"
