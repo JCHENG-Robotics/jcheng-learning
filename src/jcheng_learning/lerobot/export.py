@@ -229,13 +229,21 @@ def export_native_dataset(
             )
         state = manifest.get("state") if isinstance(manifest.get("state"), dict) else {}
         truth_source = state.get("truth_source")
-        dq_p07_inconclusive = bool(report and any(
-            check.get("id") == "DQ-P07" and check.get("status") == "inconclusive"
-            for check in report.get("checks", [])
-        ))
         summary = report.get("summary") if report else {}
         training_qualified = summary.get("usable_for_training") is True
         qc_qualified = summary.get("usable_for_qc") is True
+        independent_measurement: bool | None = None
+        if report:
+            checks = report.get("checks", [])
+            measurement_problem = any(
+                check.get("id") in {"DQ-P02", "DQ-P07"} and check.get("status") != "pass"
+                for check in checks
+            )
+            independent_measurement = bool(
+                truth_source == "bus_read"
+                and summary.get("errors") == 0
+                and not measurement_problem
+            )
         export_record = {
             "schema": "jcheng.lerobot-export.v1",
             "lerobot_version": _lerobot_version(),
@@ -245,9 +253,7 @@ def export_native_dataset(
                 "root_sha256": qc_root or "sha256:" + root_hash(source),
             },
             "truth_source": truth_source,
-            "independent_measurement": bool(
-                truth_source == "bus_read" and not dq_p07_inconclusive
-            ),
+            "independent_measurement": independent_measurement,
             "training_admission": (
                 "qualified" if training_qualified
                 else "pending" if report else "unknown"
