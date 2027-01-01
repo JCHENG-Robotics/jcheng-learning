@@ -200,7 +200,7 @@ The [2026-12-06 batch report](evidence/20261206_dtc/batch_replay.json) records 5
   and reports are checked in.
 - Image-mode LeRobot datasets embed image bytes in Parquet; the final dataset
   has no `images/` directory. Pixel equality is checked from the embedded image.
-- No `LICENSE` file exists; the organization license review is still open.
+- The repository is MIT; datasets and model artifacts keep their own licenses.
 - The M2.0 rehearsal is a harness check on synthetic/public data, not a policy
   quality result; the 6 GB GPU measurements only establish a memory envelope.
 - The M3 wrapper, `SkillIntent` mapping and node are implemented at L1; the
@@ -397,7 +397,7 @@ pre-registered for the next holdout (§7.8); it does not change this result.
   0.1680 rad mean.
 - The rerun record's `git_dirty: true` reflects another actor's uncommitted
   diagnostics work in the shared checkout; the training code was unchanged.
-- No `LICENSE` file exists; the organization license review is still open.
+- The repository is MIT; datasets and model artifacts keep their own licenses.
 
 ### 7.6 Sign-off (M2)
 
