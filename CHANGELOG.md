@@ -6,6 +6,11 @@ All notable changes to this project are documented here. Format based on
 
 ## [Unreleased]
 
+- **2027-01-01 — Security: `pyarrow` 24.0.0 → 26.0.1.** Fixes the critical
+  Brotli decoder out-of-bounds write (GHSA-9v8h-qqgm-4m35), reachable when
+  reading a Parquet file from an untrusted source. `numpy` 2.2.6 already meets
+  the NumPy 2 requirement. Existing environments must be re-synced.
+
 - **2026-12-21 — QC-only admission for state-derived datasets (owner-approved).**
   Separates structural QC export from training admission. Validation summary
   adds `usable_for_qc` (no errors and only `DQ-P07` may be inconclusive);

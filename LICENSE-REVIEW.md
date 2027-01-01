@@ -31,7 +31,7 @@ datasets or model artifacts. Two points were not decided with it:
 |---|---|---|---|
 | Python standard library | code | PSF | Low |
 | PyYAML 6.0.2 | manifest/profile parsing | MIT | Low |
-| pyarrow 24.0.0 | Parquet read/write | Apache-2.0 | Low; keep notices |
+| pyarrow 26.0.1 | Parquet read/write | Apache-2.0 | Low; keep notices |
 | numpy 2.2.6 | statistics | BSD-3-Clause | Low |
 | Pillow 13.0.0 | PNG encode/decode | HPND | Low |
 | jsonschema 4.26.0 | report/schema validation | MIT | Low |
