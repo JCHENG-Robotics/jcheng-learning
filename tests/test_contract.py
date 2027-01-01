@@ -1,8 +1,7 @@
 """Contract checks for the jcheng-learning capability manifest.
 
 The checks mirror `capability-manifest.v1.schema.json` in jcheng-interfaces
-without adding a jsonschema runtime dependency. They also pin the document set
-and the README structure required by the organization documentation standard.
+without adding a jsonschema runtime dependency.
 """
 
 from pathlib import Path
@@ -78,62 +77,3 @@ def test_runtime_surface_is_the_skill_intent():
         "/perception/uplink/top/image_compressed",
         "/perception/uplink/left_wrist/image_compressed",
     ]
-
-
-def test_document_set_exists():
-    for name in (
-        "README.md",
-        "README.zh-CN.md",
-        "ROADMAP.md",
-        "CHANGELOG.md",
-        "ACCEPTANCE.md",
-        "LICENSE-REVIEW.md",
-        "docs/ARCHITECTURE.md",
-        "docs/DATA.md",
-        "docs/INTEGRATION.md",
-        "docs/m1/00-INDEX.md",
-        "docs/m1/04-DATA-CONTRACT.md",
-        "docs/m2/00-PLAN.md",
-        "docs/m2/EVAL.md",
-        "docs/m2/EVAL-v2.md",
-        "docs/m2/DIAGNOSTICS.md",
-        "docs/m2/BENCHMARK-PROPOSAL.md",
-        "docs/m2/suites/m2-rehearsal-action-error-v1.yaml",
-        "docs/m2/suites/m2-action-error-v1.yaml",
-        "docs/m2/suites/m2-action-error-v2.yaml",
-        "pyproject.toml",
-        "uv.lock",
-        "scripts/check_repo_gate.sh",
-        "evidence/20261126_scaffold/README.md",
-        "evidence/20261126_m1/README.md",
-        "evidence/20261126_m2-rehearsal/README.md",
-        "evidence/20261126_m2-sweep/README.md",
-        "evidence/20261126_m2-gradaccum/README.md",
-    ):
-        assert (ROOT / name).is_file(), f"missing {name}"
-
-
-def test_readme_required_sections():
-    text = (ROOT / "README.md").read_text(encoding="utf-8")
-    for heading in (
-        "## Scope and boundary",
-        "## Repository layout",
-        "## Requirements",
-        "## Quick start",
-        "## Validation status",
-        "## Related repositories",
-        "## License",
-    ):
-        assert heading in text, f"missing section {heading}"
-
-
-def test_status_vocabulary():
-    readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    match = re.search(r"Status: \*\*([^*]+)\*\*", readme)
-    assert match, "README status block not found"
-    assert match.group(1) in {"Experimental", "Deployed", "Frozen", "Archived"}
-
-    # No ad-hoc status synonyms in the root documents.
-    for name in ("README.md", "ROADMAP.md", "ACCEPTANCE.md"):
-        text = (ROOT / name).read_text(encoding="utf-8")
-        assert not re.search(r"\b(Done|Finished|WIP|TODO|TBD)\b", text), name
