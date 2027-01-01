@@ -9,7 +9,7 @@ description = "JCHENG Robotics learning capability: offline datasets, validation
 requires-python = ">=3.12"
 dependencies = [
     "PyYAML==6.0.2",
-    "pyarrow==24.0.0",
+    "pyarrow==26.0.1",
     "numpy==2.2.6",
     "Pillow==13.0.0",
     "jsonschema==4.26.0",
