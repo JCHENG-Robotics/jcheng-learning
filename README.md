@@ -427,6 +427,6 @@ Full report: [ACCEPTANCE.md](ACCEPTANCE.md).
 
 ## License
 
-Pending third-party and copyright review; no `LICENSE` file has been added.
-Datasets and model artifacts carry their own licenses and are never covered by
-this repository's eventual license. See [LICENSE-REVIEW.md](LICENSE-REVIEW.md).
+MIT; see [LICENSE](LICENSE). Datasets, model artifacts and third-party
+dependencies carry their own licenses and are not covered by it. See
+[LICENSE-REVIEW.md](LICENSE-REVIEW.md).

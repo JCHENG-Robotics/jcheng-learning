@@ -1,15 +1,14 @@
 # License review — jcheng-learning
 
-> Status: **pending** as of 2026-11-26.
-> No `LICENSE` file exists. This repository follows the organization rule that
-> no license is added before the review is signed off
-> (`.github/docs/license-review.md`).
+> Status: original code and documentation are **MIT** (owner decision,
+> 2027-01-01); see [LICENSE](LICENSE). The third-party questions in section 4
+> remain open.
 
 ## 1. Current facts
 
 | Item | Fact |
 |---|---|
-| `LICENSE` file | none |
+| `LICENSE` file | MIT, `Copyright (c) 2026 Kewei (Jericho) Cheng` |
 | Code in v0.2.0 | offline Python package, tests, profiles and a shell gate; no runtime node |
 | Runtime dependencies | `PyYAML`, `pyarrow`, `numpy`, `Pillow`, `jsonschema`, `huggingface_hub`; optional `av` and `lerobot[dataset]` |
 | Test dependencies | `pytest` (MIT), `PyYAML` (MIT) — CI only |
@@ -17,19 +16,13 @@
 | Model artifacts | outside the repository (`/opt/jcheng/models/`); each carries its own license and provenance |
 | Vendor code or weights | none copied |
 
-## 2. Decision recorded on 2026-11-26
+## 2. Decision
 
-The repository is created **without** a `LICENSE` file until the ecosystem
-review closes. Adding MIT now would pre-empt the organization decision and
-would suggest the eventual license covers datasets and model artifacts, which
-it will not.
+MIT covers this repository's original code and documentation. It does not cover
+datasets or model artifacts. Two points were not decided with it:
 
-The review must decide before the ecosystem reaches v1.0 (M1 adds the offline dependency set above):
-
-1. The copyright holder and year for new repositories.
-2. Whether MIT is the intended license for capability repositories.
-3. How dataset and model-artifact licenses are recorded and surfaced.
-4. Whether a `THIRD_PARTY_NOTICES.md` is required once training dependencies
+1. How dataset and model-artifact licenses are recorded and surfaced.
+2. Whether a `THIRD_PARTY_NOTICES.md` is required once training dependencies
    (for example PyTorch or ROS packages) enter the repository.
 
 ## 3. Third-party inventory (to verify at M2/M3)
@@ -58,11 +51,11 @@ The review must decide before the ecosystem reaches v1.0 (M1 adds the offline de
 
 ## 4. Open questions
 
-- [ ] Confirm the copyright holder and year.
-- [ ] Confirm MIT for this capability repository.
+- [x] Confirm the copyright holder and year — `Kewei (Jericho) Cheng`, 2026.
+- [x] Confirm MIT for this capability repository.
 - [ ] Define the per-dataset and per-model license record.
 - [ ] Decide the notice requirement for the training stack.
-- [ ] Record the ecosystem-wide decision in `.github/docs/license-review.md`.
+- [x] Record the ecosystem-wide decision in `.github/docs/license-review.md`.
 
 ## 5. Related
 

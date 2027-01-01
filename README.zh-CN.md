@@ -360,5 +360,5 @@ episode 时段）；满足证据的真实独立对照样本会被准入，而状
 
 ## 许可证
 
-第三方与版权评审未完成；尚未添加 `LICENSE` 文件。数据集和模型产物有各自的
-许可证，不受本仓库最终许可证覆盖。见 [LICENSE-REVIEW.md](LICENSE-REVIEW.md)。
+MIT，见 [LICENSE](LICENSE)。数据集、模型产物与第三方依赖有各自的许可证，
+不受其覆盖。见 [LICENSE-REVIEW.md](LICENSE-REVIEW.md)。
