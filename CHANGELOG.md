@@ -6,6 +6,9 @@ All notable changes to this project are documented here. Format based on
 
 ## [Unreleased]
 
+- **2027-01-01 — Test dependency: `pytest` 8.3.4 → 9.0.3** (GHSA-6w46-j5rx-g56g,
+  temporary-directory handling). Tests only; no runtime change.
+
 - **2027-01-01 — Security: `pyarrow` 24.0.0 → 26.0.1.** Fixes the critical
   Brotli decoder out-of-bounds write (GHSA-9v8h-qqgm-4m35), reachable when
   reading a Parquet file from an untrusted source. `numpy` 2.2.6 already meets
