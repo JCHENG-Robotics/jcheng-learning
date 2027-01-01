@@ -5,7 +5,7 @@
   <version>0.1.0</version>
   <description>Thin ROS 2 Jazzy wrapper publishing bounded SkillIntent proposals. No lease and no motion.</description>
   <maintainer email="chengkewei77@gmail.com">JerichoCheng</maintainer>
-  <license>Proprietary (license review pending; no LICENSE file)</license>
+  <license>MIT</license>
 
   <depend>rclpy</depend>
   <depend>std_msgs</depend>

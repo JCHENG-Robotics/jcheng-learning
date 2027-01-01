@@ -17,7 +17,7 @@ setup(
     maintainer="JerichoCheng",
     maintainer_email="chengkewei77@gmail.com",
     description="Thin ROS 2 Jazzy wrapper publishing bounded SkillIntent proposals.",
-    license="Proprietary (license review pending; no LICENSE file)",
+    license="MIT",
     entry_points={
         "console_scripts": [
             "inference_node = jcheng_learning_inference.node:main",
