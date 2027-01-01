@@ -23,7 +23,7 @@ TOP_LEVEL = {
     "runtime",
 }
 CONTRACT_HASH = (
-    "sha256:d2185f4036e1c246c51d916c98c601811b7b9f458abeb770a9f7dab36e972027"
+    "sha256:e2688e9370382127d5886f3d50bfae37caed244a1eb8ce24cf27e94be44cd74f"
 )
 
 
@@ -41,7 +41,7 @@ def test_identity_and_version():
 def test_contract_hash_and_ranges():
     contract = MANIFEST["contract"]
     assert set(contract) == {"interfaces", "contract_hash", "system_api"}
-    assert contract["interfaces"] == ">=0.5,<0.6"
+    assert contract["interfaces"] == ">=0.9,<0.10"
     assert contract["system_api"] == ">=0.1,<0.2"
     assert re.fullmatch(r"sha256:[0-9a-f]{64}", contract["contract_hash"])
     assert contract["contract_hash"] == CONTRACT_HASH
